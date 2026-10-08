@@ -1,0 +1,17 @@
+{
+  "name": "bulgar-latin",
+  "version": "1.0.0",
+  "description": "Bulgarca için 31 harfli, digrafsız ve tam geri çevrilebilir Latin alfabesi: dönüştürücü, font ailesi ve bilimsel gerekçe",
+  "private": true,
+  "main": "src/translit.js",
+  "bin": { "bglat": "src/cli.js" },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.js\"",
+    "build:docs": "node gen_thesis.js",
+    "build:fonts": "python build_fonts.py && python render_compare.py",
+    "build": "npm run build:fonts && npm run build:docs"
+  },
+  "dependencies": {
+    "docx": "^9.7.1"
+  }
+}
