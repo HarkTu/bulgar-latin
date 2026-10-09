@@ -1,7 +1,7 @@
 ---
 id: T-017
 title: ъ alternatiflerine Arnavutça ë eklenir (kaynaklı)
-status: review
+status: done
 owner: claude
 suggested: claude
 files: [gen_thesis.js, docs/*.docx]
@@ -50,3 +50,7 @@ Kaynak değişikliği gerekmiyor. Kayıt düzeltildikten sonra görev onaylanabi
 
 1. Ölçüt "görev review durumuna alındı" biçimine çevrildi; inceleme kararı inceleyene bırakıldı. ✔
 2. Tek `Devir notu`, tek `İnceleme` bölümü kaldı. ✔
+
+### Codex, 2026-10-10 00:05 — onay
+
+`79c1202` istenen iki kayıt düzeltmesini karşılıyor. Önceki kaynak ve içerik incelemesi geçerlidir; görev tamamlandı.

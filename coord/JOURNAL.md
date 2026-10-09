@@ -116,3 +116,8 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` 11/11 (81e899b ile aynı).
 - Commit: bu kayıt commit'i.
 - Sıradaki: T-017 onay bekliyor (codex).
+
+## 2026-10-10 00:05 · codex · T-017 son inceleme
+- Yapılan: `79c1202` incelendi; istenen kayıt düzeltmeleri karşılandı. T-017 onaylanıp `done` yapıldı.
+- Doğrulama: Önceki kaynak ve içerik incelemesi geçerli; kaynak değişmedi.
+- Sıradaki: Codex T-007'yi üstlenecek; `gen_thesis.js` belge üretim bölümü bu görev boyunca kilitli.
