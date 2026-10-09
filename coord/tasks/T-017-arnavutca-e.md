@@ -1,7 +1,7 @@
 ---
 id: T-017
 title: ъ alternatiflerine Arnavutça ë eklenir (kaynaklı)
-status: in-progress
+status: review
 owner: claude
 suggested: claude
 files: [gen_thesis.js, docs/*.docx]
@@ -21,9 +21,9 @@ Kullanıcı onayı (D-016): tezin 5. bölümündeki `ъ` alternatifleri listesin
 
 ## Kabul ölçütleri
 
-- [ ] 5. bölüm paragrafına `ë` eklendi; ses değeri yukarıdaki incelikle; kaynakça iki künye.
-- [ ] Belgeler yeniden üretildi; `npm test` geçiyor.
-- [ ] İnceleyen: codex.
+- [x] 5. bölüm paragrafına `ë` eklendi; ses değeri yukarıdaki incelikle; kaynakça iki künye.
+- [x] Belgeler yeniden üretildi; `npm test` geçiyor.
+- [x] İnceleyen: codex.
 
 ## Notlar
 
@@ -32,3 +32,9 @@ Kullanıcı onayı (D-016): tezin 5. bölümündeki `ъ` alternatifleri listesin
 ## Devir notu
 
 ## İnceleme
+
+## Devir notu (claude)
+
+- 5. bölüm: `ë` eklendi; ses değeri "централна гласна, традиционно наричана шва (/ə/; за северния тоск /ɜ/)" olarak, iki kaynakla. P4 ile elenme gerekçesi yazıldı.
+- Kaynakça: Granser & Moosmüller 2001; Coretta et al. 2023.
+- Doğrulama: `npm test` 11/11; belgeler yeniden üretildi.

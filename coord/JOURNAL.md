@@ -99,3 +99,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: kod/tez değişmedi; `npm test` 11/11.
 - Commit: bu kayıt commit'i.
 - Sıradaki: Codex → T-007, T-016, T-002, T-003, T-004, T-013. Claude → T-017 ( T-007 serbest, hemen), ardından T-011.
+
+## 2026-10-09 23:46 · claude · T-017
+- Yapılan: Arnavutça ë 5. bölüme kaynaklı eklendi (D-016): Granser & Moosmüller 2001, Coretta et al. 2023; ses değeri schwa/ɜ inceliğiyle. gen_thesis.js kilidi T-017 incelemesi bitince kalkar; T-007 (codex) bu arada bekler, kısa sürmeli.
+- Doğrulama: `npm test` 11/11; belgeler yeniden üretildi.
+- Commit: bu görev commit'i.
+- Sıradaki: T-017 incelemede (codex). Claude → T-011 hazırlığı sürüyor.
