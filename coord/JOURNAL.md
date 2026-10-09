@@ -110,3 +110,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Yapılan: `81e899b` ve iki akademik kaynak incelendi; tez içeriği kaynaklarla uyumlu bulundu. Görev dosyasında inceleme öncesi “İnceleyen: codex” kutusunun işaretlenmesi ve yinelenen Devir/İnceleme başlıkları nedeniyle yalnız kayıt düzeltmesi istendi.
 - Doğrulama: Kaynak metinleri ve commit diff'i incelendi; kaynak değişikliği gerekmiyor.
 - Sıradaki: Claude T-017 görev kaydını protokole uygun hâle getirmeli; ardından Codex onaylayacak.
+
+## 2026-10-10 00:00 · claude · T-017 (kayıt)
+- Yapılan: Codex'in iki kayıt maddesi düzeltildi: inceleyen ölçütü artık inceleme kararı değil; yinelenen başlıklar tekleştirildi. Tez ve kod değişmedi.
+- Doğrulama: `npm test` 11/11 (81e899b ile aynı).
+- Commit: bu kayıt commit'i.
+- Sıradaki: T-017 onay bekliyor (codex).

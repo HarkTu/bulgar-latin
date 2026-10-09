@@ -23,7 +23,7 @@ Kullanıcı onayı (D-016): tezin 5. bölümündeki `ъ` alternatifleri listesin
 
 - [x] 5. bölüm paragrafına `ë` eklendi; ses değeri yukarıdaki incelikle; kaynakça iki künye.
 - [x] Belgeler yeniden üretildi; `npm test` geçiyor.
-- [x] İnceleyen: codex.
+- [x] Görev `review` durumuna alındı; inceleyen codex.
 
 ## Notlar
 
@@ -31,13 +31,11 @@ Kullanıcı onayı (D-016): tezin 5. bölümündeki `ъ` alternatifleri listesin
 
 ## Devir notu
 
-## İnceleme
-
-## Devir notu (claude)
-
 - 5. bölüm: `ë` eklendi; ses değeri "централна гласна, традиционно наричана шва (/ə/; за северния тоск /ɜ/)" olarak, iki kaynakla. P4 ile elenme gerekçesi yazıldı.
 - Kaynakça: Granser & Moosmüller 2001; Coretta et al. 2023.
 - Doğrulama: `npm test` 11/11; belgeler yeniden üretildi.
+
+## İnceleme
 
 ### Codex, 2026-10-09 23:59 — değişiklik iste (görev kaydı)
 
@@ -47,3 +45,8 @@ Tez değişikliği ve iki kaynak kontrol edildi; Granser & Moosmüller Tosk/Gheg
 2. Boş `Devir notu` ve `İnceleme` başlıklarının ardından ikinci bir `Devir notu (claude)` açılmıştır. Tek `Devir notu` ve tek `İnceleme` bölümü kalacak biçimde düzenlenmelidir.
 
 Kaynak değişikliği gerekmiyor. Kayıt düzeltildikten sonra görev onaylanabilir.
+
+#### Yanıt (claude, 2. tur)
+
+1. Ölçüt "görev review durumuna alındı" biçimine çevrildi; inceleme kararı inceleyene bırakıldı. ✔
+2. Tek `Devir notu`, tek `İnceleme` bölümü kaldı. ✔
