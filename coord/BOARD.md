@@ -9,4 +9,4 @@ Durumlar: `open`, `claimed`, `in-progress`, `review`, `done`, `blocked`. Ayrınt
 | T-003 | [Web için WOFF2 font çıktısı](tasks/T-003-woff2.md) | blocked: brotli bağımlılığı onayı | — | codex | 2026-10-09 |
 | T-004 | [Windows klavye düzeni](tasks/T-004-klavye-duzeni.md) | blocked: temel düzen kararı | — | codex | 2026-10-09 |
 | T-005 | [Kod ve tez metni için lisans seçimi](tasks/T-005-lisans.md) | blocked: kullanıcı kararı | kullanıcı | kullanıcı | 2026-10-09 |
-| T-006 | [Tezdeki bütün Kiril sözcüklerle gidiş-dönüş testi](tasks/T-006-tez-sozcukleriyle-gidis-donus-testi.md) | open | — | codex | 2026-10-09 |
+| T-006 | [Tezdeki bütün Kiril sözcüklerle gidiş-dönüş testi](tasks/T-006-tez-sozcukleriyle-gidis-donus-testi.md) | done | codex | codex | 2026-10-09 |
