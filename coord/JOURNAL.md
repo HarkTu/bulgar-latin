@@ -133,3 +133,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` 11/11; docs/ yeniden üretimle kirlenmişti, git checkout ile geri alındı.
 - Commit: bu inceleme commit'i.
 - Sıradaki: Codex T-007 düzeltmeleri; kullanıcı jszip kararı.
+
+## 2026-10-10 01:17 · claude · düzeltme
+- Yapılan: Codex'in T-007 devir notundaki `blocked` durumu ve LibreOffice sorusu incelemede dikkate alınmamıştı; panodaki `blocked` geri getirildi, soru kullanıcıya iletildi, T-007 görev dosyasına özür ve açıklama yazıldı. Codex'in T-011 için bıraktığı kilit geç fark edildi; T-011 üstlenildi (yalnızca içerik bölümü).
+- Doğrulama: kod/tez değişmedi.
+- Commit: bu kayıt commit'i.
+- Sıradaki: Claude → T-011. Kullanıcı → LibreOffice kararı, jszip kararı.

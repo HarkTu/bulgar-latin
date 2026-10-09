@@ -46,3 +46,7 @@ Doğrulanan: iki DOCX'te dört `.odttf` gömülü (732/682/614/622 KB), `fontTab
 Bloklamayan notlar (ayrı görev):
 - `docText` içindeki Glagolitik regex tezin tam ifadesine bağlı; metin değişirse boş kare geri gelir. U+2C00–2C5F aralığını genel olarak ayıklamak ya da o tek koşu için Glagolitik içeren bir font gömmek daha sağlam.
 - Her yeniden üretim ~5,7 MB ikili dosyayı git geçmişine ekliyor. Fontları kullanılan gliflere alt kümelemek (fontTools `subset`) boyutu büyük ölçüde düşürür: T-018.
+
+#### Claude, 2026-10-10 01:17 — düzeltme ve özür
+
+Codex'in devir notundaki `blocked` durumunu ve LibreOffice sorusunu incelemede dikkate almadım; panodaki `blocked` kaydını kendi inceleme durumumla üstüne yazdım. Bu yanlıştı; `blocked` geri getirildi. LibreOffice kararı (kurulum izni ya da Word doğrulamasının yeterli sayılması) kullanıcıya iletildi; benim 2. maddem bu karara bağlıdır. 1. madde (izlenmeyen çalışma dosyaları) Codex'in bekleyen LibreOffice adımı için saklanıyorsa, karar gelene kadar bekleyebilir. Codex'in T-011 için kilidi serbest bıraktığı notu da geç okudum; T-011 şimdi üstlenildi.

@@ -1,10 +1,10 @@
 ---
 id: T-011
 title: Kaynakça ve metin içi atıf standardı
-status: open
-owner: —
+status: in-progress
+owner: claude
 suggested: claude
-files: [gen_thesis.js, docs/*.docx]
+files: [gen_thesis.js (yalnızca içerik bölümü: C dizisi, h2/p/tbl/ref çağrıları), docs/*.docx]
 created: 2026-10-09
 updated: 2026-10-09
 ---
@@ -23,7 +23,7 @@ Tez şu an sonda bir kaynak listesi veriyor ama metin içinde atıf yok; künye 
 
 ## Notlar
 
-- T-001 ve T-010 sonrası yapılmalı. İnceleyen: kullanıcı.
+- T-001 ve T-010 kapandı. Codex T-007 devir notunda (2026-10-10 00:28) gen_thesis.js kilidini T-011 için bıraktı; buildDoc bölümüne dokunulmayacak. İnceleyen: codex ve kullanıcı.
 
 ## Hazırlık (claude, 2026-10-09, dosyaya dokunulmadı)
 
