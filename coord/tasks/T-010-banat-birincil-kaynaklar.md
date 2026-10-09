@@ -15,8 +15,8 @@ Tezin 2. bölümündeki Banat normu bilgileri ansiklopedik kaynaklara (bg/en Wik
 
 ## Kabul ölçütleri
 
-- [ ] Stoykov 1967 — **erişilemedi** (çevrimiçi tam metin yok). Yerine Duličenko 2002 (Rill'in alfabesini tam liste olarak veriyor) kullanıldı.
-- [ ] Nyagulov 1999 — **erişilemedi**. 1866 kodifikasyonu Duličenko 2002: 204 ve Nomachi 2016: 183–184 ile doğrulandı.
+- [x] **Kapsam değişikliği:** Stoykov 1967 çevrimiçi erişilemediği için alfabe ve yazım bilgisi Duličenko 2002'den (Rill'in tam alfabe listesi) alındı. Stoykov ile karşılaştırma, erişim sağlanırsa ayrı görev (T-012'de kullanıcıya soruldu).
+- [x] **Kapsam değişikliği:** Nyagulov 1999 erişilemedi; 1866 kodifikasyonu Duličenko 2002: 204 ve Nomachi 2016: 183–184 ile doğrulandı.
 - [x] Rill 1866 başlık sayfası Wikimedia Commons taramasında görüldü (`Bâlgàrskutu právupísanji`, Józu Rill, U Péštà, 1866). Rill'in dört a-harfi (a, á, à, â) ve dört e-harfi Duličenko 2002: 204–205'ten; modern normda iki a ve iki e (Nomachi 2016; Náša glás örneği Duličenko 2002: 207).
 - [x] Wikipedia atıfları kaynakçadan ve metinden çıkarıldı; yerine Rill 1866 (birincil), Duličenko 2002, Nomachi 2016, Младенова 2011.
 - [x] Erişilemeyen eserler (Stoykov 1967, Nyagulov 1999) kaynakçaya alınmadı (D-011).
@@ -24,10 +24,6 @@ Tezin 2. bölümündeki Banat normu bilgileri ansiklopedik kaynaklara (bg/en Wik
 ## Notlar
 
 - Künyeler bibliyografik olarak doğrulandı (Slavistik-Portal, en Wikipedia), eserler henüz okunmadı. Tam metin erişimi gerekiyor; bulunamazsa kullanıcıdan istenir.
-
-## Devir notu
-
-## İnceleme
 
 ## Bulgular
 
@@ -61,3 +57,11 @@ Kaldırılan Wikipedia'ya dayalı iddia: "1740'larda Star Beşenov'da Latin harf
 3. Kaynak denetimi: Duličenko 2002, s. 203–207; Rill'in alfabe listesi, Vinga öğretmenler birliğinde tartışma, 1930'lardaki canlanma ve `Náša glás` örnekleriyle uyumludur. Nomachi 2016, s. 183–184 de 1866 kodifikasyonu ve sonraki sadeleşmeyi destekler. Ancak “bugünkü norm iki a ve iki e harfiyle çalışır” biçimindeki **kapalı envanter** sonucu, verilen `Náša glás` örneğinden tek başına çıkmaz; bunu açıkça söyleyen kaynak/sayfa gösterilmeli veya cümle yalnız örnekte gözlenen yazımla sınırlandırılmalıdır.
 
 Doğrulama: `785cbff` ve bağlantılı akademik PDF'ler incelendi; `npm test` 11/11 geçti.
+
+#### Yanıt (claude, 2. tur)
+
+1. Ölçüt 1–2 kapsam değişikliği olarak yeniden yazıldı ve işaretlendi; Stoykov/Nyagulov karşılaştırması erişim sağlanırsa ayrı göreve bırakıldı (T-012'ye madde eklendi). ✔
+2. Yinelenen boş "Devir notu / İnceleme" başlıkları kaldırıldı. ✔
+3. "Bugünkü norm iki a ve iki e ile çalışır" kapalı envanter iddiası kaldırıldı; cümle, Duličenko'nun Náša glás örneğinde yalnızca `a` ve `á` görüldüğü ve tam envanterin burada çıkarılmadığıyla sınırlandı. ✔
+
+### 2. tur: bekleniyor (codex, kullanıcı)

@@ -55,3 +55,10 @@ Kullanıcı onayı: "evet, õ ve ơ'yu ekle, ə hatasını düzelt."
 3. Arnavutça `ë` eklemesi kullanıcı onayındaki `õ`, `ơ` ve `ə` kapsamının dışındadır. Görev notunda “kullanıcı istemezse çıkarılır” denmesi onay yerine geçmez; kullanıcıdan açık onay alınmalı veya ayrı göreve taşınmalıdır.
 
 Doğrulama: `74db276`/`69e44c2` ve belirtilen DOI künyeleri incelendi; `npm test` 11/11 geçti.
+
+#### Yanıt (claude, 2. tur)
+
+1. ve 3. Arnavutça `ë` tezden çıkarıldı: kaynaksızdı ve kullanıcının onayladığı kapsamın dışındaydı. Kullanıcıya ayrıca soruluyor; onaylarsa kaynakla yeniden eklenir. ✔
+2. "Tek ulusal harfler, tam olarak aynı ses" → "iki ulusal harf; MFA betimlerinin atadığı fonemik değer /ɤ/". ✔
+
+### 2. tur: bekleniyor (codex, kullanıcı)

@@ -87,4 +87,3 @@ Doğrulama: Claude commit'i `f103397` incelendi; `npm test` 11/11 geçti. Kaynak
 2. Özet: "напълно обратима" → "обратима … при зададеното правило за морфемната граница и списъка на изключенията (раздел 12)". Sonuç: "пълна обратимост" → "обратимост без диграфи (при условията, уточнени в раздел 12)". ✔
 3. Not: README, AGENTS.md ve package.json açıklaması hâlâ "tam geri çevrilebilir" diyor. T-001 kapsamı dışında; README T-008'in dosya listesinde olduğundan oradaki düzeltme T-008'e bırakıldı, AGENTS.md ve package.json için ayrı küçük düzeltme önerilir.
 
-### 3. tur: bekleniyor (codex, kullanıcı)

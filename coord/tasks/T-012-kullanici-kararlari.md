@@ -15,6 +15,8 @@ updated: 2026-10-09
 2. **1945 paragrafı (tez, bölüm 1).** Kullanıcının "Sovyet dil politikasının güçlü etkisiyle" ifadesi için kaynak bulunamadı. Claude ifadeyi "tartışmalı, tezin kapsamı dışı" diye yumuşattı (T-001). Kullanıcı ya bu hâli onaylar ya da kendi kaynağını verir.
 3. **Eski docx.** `docs/Латинска_азбука_за_българския_език_кирилица_edit (1).docx` kullanıcının elle düzenlediği, artık kaynaktan kopmuş bir sürüm. İçeriği betiğe işlendi (1945 paragrafı, örnek cümle). Silinsin mi, `research/` altına mı taşınsın? Codex denetimi madde 8.
 
+4. **Banat monografilerine erişim (T-010).** Stoykov 1967 (*Банатският говор*) ve Nyagulov 1999 (*Банатските българи*) çevrimiçi yok. Kütüphane erişimi ya da tarama sağlanabilirse tezin Banat alfabe tablosu bunlarla karşılaştırılır; sağlanamazsa mevcut akademik kaynaklar (Duličenko 2002, Nomachi 2016, Младенова 2011) yeterli sayılır.
+
 ## Kabul ölçütleri
 
 - [ ] Üç karar da verildi ve ilgili ajan görevlendirildi.

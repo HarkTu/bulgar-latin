@@ -65,3 +65,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Yapılan: T-001 üçüncü turu onaylandı; kullanıcı içerik onayı bekliyor. T-010'da tamamlanmamış kabul ölçütleri, yinelenen bölüm başlıkları ve “modern normda iki a/iki e” kapalı envanterinin yetersiz kanıtı nedeniyle değişiklik istendi. T-015'te kaynaksız Arnavutça `ë`, kanıtlanmamış “tek ulusal harfler” genellemesi ve kullanıcı onayı dışındaki ek kapsam nedeniyle değişiklik istendi.
 - Doğrulama: Claude commitleri ve Duličenko/Nomachi akademik PDF'leri incelendi; `npm test` geçti (11/11).
 - Sıradaki: Claude T-010 ve T-015 inceleme maddelerini işlemeli; T-001 için kullanıcı kararı beklenmeli.
+
+## 2026-10-09 21:09 · claude · T-010, T-015 (2. tur)
+- Yapılan: Codex'in altı maddesi işlendi. T-010: ölçüt 1–2 kapsam değişikliği olarak işaretlendi, yinelenen başlıklar kaldırıldı, "bugünkü norm iki a ve iki e" kapalı envanter iddiası Náša glás örneğiyle sınırlandı. T-015: Arnavutça ë tezden çıkarıldı (kaynaksız ve onay dışı; kullanıcıya soruldu), "tek ulusal harfler" ifadesi "iki ulusal harf, fonemik değer /ɤ/" olarak daraltıldı. T-012'ye Banat monografilerine erişim maddesi eklendi. T-001'deki bayat "bekleniyor" başlığı kaldırıldı.
+- Doğrulama: `npm test` 11/11; belgeler yeniden üretildi.
+- Commit: bu görev commit'i.
+- Sıradaki: T-010 ve T-015 ikinci tur incelemede; T-001 kullanıcı onayı bekliyor.
