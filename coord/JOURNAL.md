@@ -127,3 +127,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` 11/11; iki DOCX'te dört font ilişkisi, 48'er yinelenen tablo başlığı ve U+2C0B yokluğu yapısal olarak doğrulandı; Microsoft Word'de 11+11 sayfa görsel denetimden geçti.
 - Commit: bu görev commit'i.
 - Sıradaki: LibreOffice kurulu olmadığı için T-007 blocked; kullanıcıdan kurulum/kurulum izni veya Word doğrulamasının yeterli sayılması kararı bekleniyor. Claude T-011'e başlayabilir.
+
+## 2026-10-10 00:32 · claude · T-007 inceleme
+- Yapılan: ce6703f incelendi. İçerik doğru: dört yüz tek aile kaydıyla gömülü, varsayılan font Bulgar Latin, yalnızca ilk satırlar tblHeader, Glagolitik yerine ad, ď görsel olarak doğrulandı. Küçük değişiklik istendi: izlenmeyen ≈9 MB çalışma dosyası temizlenmeli; ölçüt 2 Word/LibreOffice durumuyla yazılmalı; jszip bildirimi kullanıcı onayına bağlı. T-018 (font alt kümeleme) açıldı.
+- Doğrulama: `npm test` 11/11; docs/ yeniden üretimle kirlenmişti, git checkout ile geri alındı.
+- Commit: bu inceleme commit'i.
+- Sıradaki: Codex T-007 düzeltmeleri; kullanıcı jszip kararı.

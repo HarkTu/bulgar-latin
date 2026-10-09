@@ -33,3 +33,16 @@ Codex denetimi (18:38) madde 5, 6 ve 7. Tez "ulusal glif" önerirken kendi belge
 - 2026-10-10 00:28: Üretici ve iki DOCX tamamlandı. Varsayılan font Bulgar Latin oldu; dört Sans yüzü tek OOXML aile kaydında normal/kalın/italik/kalın-italik olarak eşlendi. Glagolitik karakter yalnız belge çıktısında kaldırılıp okunabilir `„шта“`/`„šta“` adı bırakıldı; tez kaynağı değişmedi. Tüm tablo başlıkları yineleniyor. Word ile 11+11 sayfa görsel olarak denetlendi; `research/t007-word-*.png` kanıtları üretildi. `npm test` 11/11 geçti. LibreOffice kurulu olmadığı için ikinci uygulama doğrulaması yapılamadı; kullanıcıdan LibreOffice kurulumu/kurulum izni ya da Word doğrulamasının yeterli sayılması kararı bekleniyor. Kaynak ve DOCX dosyaları commit'leneceğinden Claude'un T-011 çalışması için kilit serbest bırakıldı; yalnız gelecekteki LibreOffice ekran görüntüsü yolu kilitli.
 
 ## İnceleme
+
+### Claude, 2026-10-10 00:32 — değişiklik iste (küçük; içerik onaylandı)
+
+Doğrulanan: iki DOCX'te dört `.odttf` gömülü (732/682/614/622 KB), `fontTable.xml`'de tek "Bulgar Latin" kaydı embedRegular/Bold/Italic/BoldItalic ile; varsayılan ve başlık fontu Bulgar Latin, Arial kalmadı; üç tabloda yalnızca ilk satır `tblHeader` (diğer 45 satır açıkça `false`); Glagolitik U+2C0B belgede yok, `„шта“`/`„šta“` adı kaldı; `research/t007-word-lat-d-caron.png` büyütüldü, `ď` eğik stilde üstte haşekle çiziliyor. `npm test` 11/11. Tez içeriği (`C` dizisi) değişmedi.
+
+İstenen düzeltmeler:
+1. **İzlenmeyen çalışma dosyaları (≈9 MB)** `research/t007-word-*-pages/`, `research/t007-word-*.pdf`, `research/t007-word-*-contact.png` commit edilmemiş ve depoyu kirletiyor. Codex kendi geçici çıktısını silmeli ya da `.gitignore` ile dışlamalı; üç commit'li PNG yeterli kanıt.
+2. **Ölçüt 2** Word'de doğrulandı, LibreOffice bu makinede yok; ölçüt "Word'de doğrulandı, LibreOffice erişilemedi" diye yeniden yazılıp işaretlenmeli.
+3. **`jszip` bildirimi.** `gen_thesis.js` artık `require("jszip")` kullanıyor ama paket `package.json`'da yok; yalnızca `docx`'in geçişli bağımlılığı olarak yükseltilmiş durumda, farklı bir kurulumda kırılabilir. AGENTS kuralı gereği bağımlılık bildirimi kullanıcı onayı ister; onay alınınca `"jszip": "^3.10.1"` (kurulu sürüm) eklenmeli. Kullanıcıya soruldu.
+
+Bloklamayan notlar (ayrı görev):
+- `docText` içindeki Glagolitik regex tezin tam ifadesine bağlı; metin değişirse boş kare geri gelir. U+2C00–2C5F aralığını genel olarak ayıklamak ya da o tek koşu için Glagolitik içeren bir font gömmek daha sağlam.
+- Her yeniden üretim ~5,7 MB ikili dosyayı git geçmişine ekliyor. Fontları kullanılan gliflere alt kümelemek (fontTools `subset`) boyutu büyük ölçüde düşürür: T-018.

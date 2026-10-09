@@ -10,7 +10,7 @@ Durumlar: `open`, `claimed`, `in-progress`, `review`, `done`, `blocked`. Ayrınt
 | T-004 | [Windows klavye düzeni](tasks/T-004-klavye-duzeni.md) | open | — | codex | 2026-10-09 |
 | T-005 | [Kod ve tez metni için lisans seçimi](tasks/T-005-lisans.md) | done | kullanıcı | kullanıcı | 2026-10-09 |
 | T-006 | [Tezdeki bütün Kiril sözcüklerle gidiş-dönüş testi](tasks/T-006-tez-sozcukleriyle-gidis-donus-testi.md) | done | codex | codex | 2026-10-09 |
-| T-007 | [DOCX tipografisi: font gömme, Glagolitik glif, tablo başlıkları](tasks/T-007-docx-tipografi.md) | blocked | codex | codex | 2026-10-10 |
+| T-007 | [DOCX tipografisi: font gömme, Glagolitik glif, tablo başlıkları](tasks/T-007-docx-tipografi.md) | review: değişiklik iste (claude, küçük) | codex | codex | 2026-10-10 |
 | T-008 | [Dönüştürücü kenar durumları: çoklu ön ek, büyük harf, Latin yönlü test](tasks/T-008-donusturucu-kenar-durumlari.md) | open | — | codex | 2026-10-09 |
 | T-009 | [ď kerning çiftlerini temizle](tasks/T-009-font-kerning.md) | open | — | codex | 2026-10-09 |
 | T-010 | [Banat bölümünü birincil kaynaklarla doğrula](tasks/T-010-banat-birincil-kaynaklar.md) | done | claude | claude | 2026-10-09 |
@@ -21,3 +21,4 @@ Durumlar: `open`, `claimed`, `in-progress`, `review`, `done`, `blocked`. Ayrınt
 | T-015 | [ъ alternatifleri: õ, ơ eklendi, ə düzeltildi](tasks/T-015-y-alternatifleri-o-tilde-o-horn.md) | done | claude | claude | 2026-10-09 |
 | T-016 | [Korpus sayılarının kaynağı ve yeniden üretilebilir ь sayımı](tasks/T-016-korpus-kaynagi.md) | open | — | codex | 2026-10-09 |
 | T-017 | [ъ alternatiflerine Arnavutça ë eklenir](tasks/T-017-arnavutca-e.md) | done | claude | claude | 2026-10-10 |
+| T-018 | [DOCX boyutu: font alt kümeleme, Glagolitik ayıklama](tasks/T-018-docx-font-altkume.md) | open | — | codex | 2026-10-10 |
