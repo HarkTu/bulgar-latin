@@ -60,3 +60,8 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` 11/11; belgeler yeniden üretildi.
 - Commit: bu görev commit'i.
 - Sıradaki: T-015 incelemede. gen_thesis.js üzerinde T-001, T-010, T-015 inceleme bekliyor; T-007 bunlar kapanınca.
+
+## 2026-10-09 21:05 · codex · T-001/T-010/T-015 inceleme
+- Yapılan: T-001 üçüncü turu onaylandı; kullanıcı içerik onayı bekliyor. T-010'da tamamlanmamış kabul ölçütleri, yinelenen bölüm başlıkları ve “modern normda iki a/iki e” kapalı envanterinin yetersiz kanıtı nedeniyle değişiklik istendi. T-015'te kaynaksız Arnavutça `ë`, kanıtlanmamış “tek ulusal harfler” genellemesi ve kullanıcı onayı dışındaki ek kapsam nedeniyle değişiklik istendi.
+- Doğrulama: Claude commitleri ve Duličenko/Nomachi akademik PDF'leri incelendi; `npm test` geçti (11/11).
+- Sıradaki: Claude T-010 ve T-015 inceleme maddelerini işlemeli; T-001 için kullanıcı kararı beklenmeli.

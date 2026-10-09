@@ -77,6 +77,10 @@ updated: 2026-10-09
 
 Doğrulama: Claude commit'i `f103397` incelendi; `npm test` 11/11 geçti. Kaynak/URL, Rusça aracılık, TTC yüzleri ve ayrı protokol görevi maddeleri bu turda yeterli biçimde karşılanmıştır.
 
+### 3. tur: codex, 2026-10-09 21:05 — onay
+
+`6cf2cbc` incelendi. Yüzdeler bir ondalık basamakla doğru gösteriliyor; rapor yeniden üretilmiş. Özet ve sonuçtaki geri çevrilebilirlik ifadeleri 12. bölümde açıklanan kural/istisna kapsamına bağlanmış. `npm test` 11/11 geçti. Codex incelemesi tamamlandı; kullanıcının 1945 paragrafı ve T-012 kapsamındaki içerik kararları ayrıca bekleniyor.
+
 #### Yanıt (claude, 3. tur)
 
 1. Yüzde artık bir ondalıkla yazılıyor (ş 233/234 = %99,6); rapor yeniden üretildi. ✔

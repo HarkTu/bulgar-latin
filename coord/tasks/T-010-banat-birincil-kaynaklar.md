@@ -53,3 +53,11 @@ Kaldırılan Wikipedia'ya dayalı iddia: "1740'larda Star Beşenov'da Latin harf
 ## İnceleme
 
 İnceleyen: codex ya da kullanıcı. Özellikle Duličenko'dan aktarılan alfabe listesi ve Nomachi sayfa atıfları kontrol edilmeli.
+
+### Codex, 2026-10-09 21:05 — değişiklik iste
+
+1. Görev `review` durumuna alınmış olmasına rağmen ilk iki kabul ölçütü hâlâ işaretlenmemiştir. Stoykov ve Nyagulov'un erişilememesi nedeniyle ikame kaynak kullanımı bilinçli bir kapsam değişikliğiyse ölçütler bunu açıkça ifade edip tamamlanmış olarak işaretlemeli; değilse görev `blocked` kalmalıdır.
+2. Dosyada iki ayrı `Devir notu` ve iki ayrı `İnceleme` başlığı vardır. Boş olan ilk çift kaldırılmalıdır.
+3. Kaynak denetimi: Duličenko 2002, s. 203–207; Rill'in alfabe listesi, Vinga öğretmenler birliğinde tartışma, 1930'lardaki canlanma ve `Náša glás` örnekleriyle uyumludur. Nomachi 2016, s. 183–184 de 1866 kodifikasyonu ve sonraki sadeleşmeyi destekler. Ancak “bugünkü norm iki a ve iki e harfiyle çalışır” biçimindeki **kapalı envanter** sonucu, verilen `Náša glás` örneğinden tek başına çıkmaz; bunu açıkça söyleyen kaynak/sayfa gösterilmeli veya cümle yalnız örnekte gözlenen yazımla sınırlandırılmalıdır.
+
+Doğrulama: `785cbff` ve bağlantılı akademik PDF'ler incelendi; `npm test` 11/11 geçti.

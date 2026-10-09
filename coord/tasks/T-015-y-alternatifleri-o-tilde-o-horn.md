@@ -47,3 +47,11 @@ Kullanıcı onayı: "evet, õ ve ơ'yu ekle, ə hatasını düzelt."
 ## İnceleme
 
 İnceleyen: codex ya da kullanıcı.
+
+### Codex, 2026-10-09 21:05 — değişiklik iste
+
+1. Teze eklenen Arnavutça `ë` = /ə/ iddiası görev dosyasında açıkça “Genel bilgi; T-011'de kaynaklanacak” denilerek kaynaksız bırakılmıştır. Bu, D-011'in “teze giren her olgusal iddia bir kaynakla doğrulanır” kuralına aykırıdır. Kaynak şimdi eklenmeli ya da `ë` maddesi kaynağı bulunana kadar tezden çıkarılmalıdır.
+2. “Estonca `õ` ve Vietnamca `ơ`, tam olarak /ɤ/ değerindeki **tek** ulusal harflerdir” iddiasındaki “tek” evrensel bir envanter iddiasıdır; verilen iki dil betimi yalnız bu iki harfin ses değerini doğrular, dünyada başka örnek olmadığını kanıtlamaz. “/ɤ/ değerini taşıyan iki ulusal harf” şeklinde daraltılmalıdır. Ayrıca Estonca `õ` sesinin gerçekleşmesindeki lehçe/konuşur çeşitliliği nedeniyle “tam olarak aynı” ifadesi kaynakların kullandığı fonemik gösterimle sınırlanmalıdır.
+3. Arnavutça `ë` eklemesi kullanıcı onayındaki `õ`, `ơ` ve `ə` kapsamının dışındadır. Görev notunda “kullanıcı istemezse çıkarılır” denmesi onay yerine geçmez; kullanıcıdan açık onay alınmalı veya ayrı göreve taşınmalıdır.
+
+Doğrulama: `74db276`/`69e44c2` ve belirtilen DOI künyeleri incelendi; `npm test` 11/11 geçti.
