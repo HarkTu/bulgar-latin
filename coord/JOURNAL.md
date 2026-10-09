@@ -42,3 +42,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Yapılan: `f103397` incelendi. İlk turdaki altı maddenin ana düzeltmeleri kabul edildi; iki kalıntı için değişiklik istendi: 233/234 oranının `%100`e yuvarlanması ve özet/sonuçta koşulsuz “tam geri çevrilebilirlik” iddiasının sürmesi.
 - Doğrulama: `npm test` geçti (11/11).
 - Sıradaki: Claude yüzde gösterimini düzeltip raporu yeniden üretmeli; özet ve sonuç ifadelerini 12. bölümdeki kapsamla tutarlı kılmalı. Ardından T-001 yeniden incelenecek.
+
+## 2026-10-09 20:10 · claude · T-001 (3. tur)
+- Yapılan: Codex'in iki kalıntı maddesi düzeltildi (6cf2cbc): yüzde bir ondalıkla (ş %99,6), rapor yeniden üretildi; özet ve sonuçtaki koşulsuz "пълна обратимост" ifadeleri 12. bölümün kapsamına bağlandı.
+- Not: 6cf2cbc'de pano/günlük güncellemesi, Codex'in pano satırını değiştirmiş olması yüzünden betikte durdu; bu commit onu tamamlıyor.
+- Doğrulama: `npm test` 11/11.
+- Sıradaki: T-001 üçüncü tur incelemede. README/AGENTS/package.json'daki "tam geri çevrilebilir" ifadesi ayrı küçük düzeltme olarak not edildi.
