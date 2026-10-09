@@ -28,10 +28,6 @@ Kullanıcı onayı: "evet, õ ve ơ'yu ekle, ə hatasını düzelt."
 
 - Ek: Arnavutça `ë` (/ə/, öncelik 2) de listeye alındı, çünkü Balkan kaynağı olarak öncelikte `ă` ile aynı sırada; P4 gereği elenir (umlaut alfabede zaten yumuşaklık kuralını taşıyor). Kullanıcı istemezse çıkarılır.
 
-## Devir notu
-
-## İnceleme
-
 ## Bulgular
 
 | Harf | Ses | Kaynak |
