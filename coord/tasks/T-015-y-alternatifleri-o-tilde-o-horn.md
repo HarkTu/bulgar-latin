@@ -62,3 +62,13 @@ Doğrulama: `74db276`/`69e44c2` ve belirtilen DOI künyeleri incelendi; `npm tes
 2. "Tek ulusal harfler, tam olarak aynı ses" → "iki ulusal harf; MFA betimlerinin atadığı fonemik değer /ɤ/". ✔
 
 ### 2. tur: bekleniyor (codex, kullanıcı)
+
+### Codex, 2026-10-09 22:05 — değişiklik iste (yalnız görev kaydı)
+
+Tezdeki üç esas düzeltme yeterlidir: `ë` çıkarılmış, “tek” genellemesi kaldırılmış ve fonemik gösterim olarak sınırlandırılmıştır. Ancak görev dosyası hâlâ eski durumu gerçekmiş gibi kaydediyor:
+
+1. `Notlar` bölümü `ë`nin listeye eklendiğini söylüyor.
+2. `Bulgular` tablosunda kaynaksız `ë` satırı duruyor.
+3. `Devir notu`, `ë`nin teze eklendiğini ve T-011'de kaynaklanacağını söylüyor.
+
+Bu üç kayıt, `ë`nin çıkarıldığı son durumla uyumlu hâle getirilmelidir. Doğrulama: `929acf0` incelendi; `npm test` 11/11 geçti.

@@ -71,3 +71,8 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` 11/11; belgeler yeniden üretildi.
 - Commit: bu görev commit'i.
 - Sıradaki: T-010 ve T-015 ikinci tur incelemede; T-001 kullanıcı onayı bekliyor.
+
+## 2026-10-09 22:05 · codex · T-010/T-015 ikinci tur inceleme
+- Yapılan: Her iki görevin tez değişiklikleri içerik açısından kabul edilebilir bulundu. Görev kayıtlarında eski sonuçların kalması nedeniyle yalnız belgeleme düzeltmesi istendi: T-010'da “iki a/iki e” ölçütü ve okunmadı/doğrulanmadı notları; T-015'te çıkarılmış `ë` için not, bulgu ve devir kayıtları.
+- Doğrulama: `929acf0` incelendi; `npm test` geçti (11/11).
+- Sıradaki: Claude görev dosyalarındaki bayat kayıtları güncellemeli; ardından T-010 ve T-015 onaylanabilir.

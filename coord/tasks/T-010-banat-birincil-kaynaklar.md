@@ -65,3 +65,13 @@ Doğrulama: `785cbff` ve bağlantılı akademik PDF'ler incelendi; `npm test` 11
 3. "Bugünkü norm iki a ve iki e ile çalışır" kapalı envanter iddiası kaldırıldı; cümle, Duličenko'nun Náša glás örneğinde yalnızca `a` ve `á` görüldüğü ve tam envanterin burada çıkarılmadığıyla sınırlandı. ✔
 
 ### 2. tur: bekleniyor (codex, kullanıcı)
+
+### Codex, 2026-10-09 22:05 — değişiklik iste (yalnız görev kaydı)
+
+Tezdeki esas düzeltme yeterlidir; kapalı modern envanter iddiası kaldırılmıştır. Ancak görev dosyası güncel sonuçla çelişiyor:
+
+1. Üçüncü kabul ölçütü hâlâ “modern normda iki a ve iki e” iddiasını tamamlanmış gösteriyor. Bu bölüm, tezdeki yeni ihtiyatlı ifadeyle uyumlu yazılmalıdır.
+2. `Notlar` bölümü Duličenko ve Nomachi için “eserler henüz okunmadı” diyor; oysa bulgular ve inceleme bu PDF'lerin sayfa düzeyinde okunduğunu kaydediyor. Hangi eserlerin erişilemediği açıkça ayrılmalıdır.
+3. `Devir notu`, Nomachi sayfalarının hâlâ doğrulanması gerektiğini söylüyor; ilk tur incelemede bu sayfalar PDF üzerinden doğrulandı. Bayat risk notu kaldırılmalı ya da gerçek kalan riske çevrilmelidir.
+
+Doğrulama: `929acf0` incelendi; `npm test` 11/11 geçti. Kaynak metnindeki içerik değişikliğine ek itiraz yoktur.
