@@ -25,6 +25,16 @@ Tez şu an sonda bir kaynak listesi veriyor ama metin içinde atıf yok; künye 
 
 - T-001 ve T-010 sonrası yapılmalı. İnceleyen: kullanıcı.
 
+## Hazırlık (claude, 2026-10-09, dosyaya dokunulmadı)
+
+Doğrulanan künyeler:
+- Ternes, E., T. Vladimirova-Buhtz. Illustrations of the IPA: Bulgarian. – JIPA 20(1), 1990, 45–47. DOI bulunamadı; Cambridge Core listesi ve PHOIBLE (https://phoible.org/sources/bul_ternes1990) ile doğrulandı. Aynı yazarların 1999 Handbook of the IPA bölümü (55–57) ayrı yayındır.
+- Ivanov, L. On the Romanization of Bulgarian and English. – Contrastive Linguistics (Съпоставително езикознание) 2003, кн. 2, 109–118. CEEOL: https://www.ceeol.com/search/article-detail?id=1164950 . Cilt numarası (28?) doğrulanmadı; dergi sayfasından kontrol edilmeli.
+- Ivanov, L., D. Skordev, D. Dobrev. The New National Standard for the Romanization of Bulgarian. – Mathematica Balkanica, New Series 24 (2010), fasc. 1–2, 121–130. ISSN 0205-3217. PDF: https://store.fmi.uni-sofia.bg/fmi/logic/skordev/B1-Ivanov-Skordev-Dobrev.pdf . Sayfa aralığı Wikipedia kaynak listelerinden; dergi içindekilerle doğrulanmalı.
+- Arnavutça `ë` için (T-015, kullanıcı onayına bağlı): Granser & Moosmüller 2001 (Eurospeech); Coretta et al., Northern Tosk Albanian, JIPA 53(3), 1122–1144, DOI 10.1017/S0025100322000044.
+
+Sıra: T-007 (Codex, gen_thesis.js) bittikten sonra başlanacak; metin içi atıf biçimi için `gen_thesis.js`'e `cite()` yardımcıları eklenebilir ya da düz metin kullanılabilir.
+
 ## Devir notu
 
 ## İnceleme
