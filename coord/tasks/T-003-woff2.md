@@ -1,0 +1,30 @@
+---
+id: T-003
+title: Web için WOFF2 font çıktısı
+status: blocked
+owner: —
+suggested: codex
+files: [build_fonts.py, specimen.html, fonts/*.woff2, package.json, README.md]
+created: 2026-10-09
+updated: 2026-10-09
+---
+
+## Amaç
+
+Numune sayfası şu an 12 TTF dosyası yüklüyor. Bunların her biri yaklaşık 700 KB. WOFF2 biçimi web için çok daha küçük.
+
+## Kabul ölçütleri
+
+- [ ] `build_fonts.py` her stil için TTF'nin yanında bir `.woff2` dosyası da üretiyor.
+- [ ] `specimen.html` içindeki `@font-face` kuralları önce WOFF2, yedek olarak TTF yüklüyor.
+- [ ] Sayfa tarayıcıda 12 fontun hepsini hatasız yüklüyor.
+- [ ] Mevcut TTF çıktısı değişmedi.
+- [ ] README'deki komutlar güncellendi.
+
+## Engel
+
+`fontTools` WOFF2 sıkıştırması için `brotli` Python paketine ihtiyaç duyar. Bağımlılık eklemek kullanıcı onayı gerektirir.
+
+## Devir notu
+
+## İnceleme

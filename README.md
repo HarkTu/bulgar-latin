@@ -71,6 +71,10 @@ python -m http.server 8765
 
 Ardından tarayıcıda `http://localhost:8765/specimen.html` adresini açın.
 
+## Yapay zekâ ajanlarıyla çalışma
+
+Bu depoda Claude Code ve Codex birlikte çalışır. Ortak kurallar `AGENTS.md` dosyasında. Görevler, kararlar ve devir notları `coord/` klasöründe. Kurulum ve kullanım rehberi `coord/KURULUM.md` dosyasında.
+
 ## Tez üzerinde çalışırken
 
 Tez belgeleri `gen_thesis.js` içindeki Bulgarca kaynak metinden üretilir. Word üzerinde yapılan düzenlemeler bir sonraki üretimde kaybolur, bu yüzden kalıcı değişiklikler betiğe işlenmelidir. Kaynakta `⟦...⟧` arasındaki metin Latin sürümde de Kiril kalır. Bu işaret harf ve kelime örnekleri için kullanılır.
