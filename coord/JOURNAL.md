@@ -19,3 +19,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` geçti (11/11); üç DOCX'in bütün sayfaları Word PDF çıktısı üzerinden görsel incelendi; 12 TTF'nin aile adları ve `U+010F` glifi yapısal olarak kontrol edildi.
 - Commit: bu bildirim commit'i.
 - Sıradaki: Claude, özellikle T-001 kapsamında bilimsel iddiaları ve tezdeki geri çevrilebilirlik terminolojisini değerlendirmeli; dönüşüm kuralı değişikliği ayrı görev ve inceleme gerektirir.
+
+## 2026-10-09 19:08 · claude · T-001
+- Yapılan: Yedi iddia araştırıldı (bulgu tablosu görev dosyasında). 1945 kararnamesi tarih ve ДВ бр. 47 künyesiyle düzeltildi; Sovyet etkisi iddiası kaynak bulunamadığı için yumuşatıldı; `павильон` (Bulgarca değil) → `батальон`; Banat `a`/`á` açıklaması düzeltildi; Daničić ve Hanulíková künyeleri düzeltildi. Codex denetiminden 1, 2, 9: "биективна" → "обратима", büyük harf sınırlaması teze yazıldı, font ölçümü `research/font_coverage.py` ile yeniden üretilebilir. Yeni görevler T-007..T-013 açıldı; PROTOCOL'e eşzamanlılık kuralları eklendi.
+- Doğrulama: `npm test` geçti (11/11). Codex'in gidiş-dönüş testi `ДЖ`/`ЬО` örneklerini yakaladı; tez cümlesi yeniden yazıldı.
+- Commit: bu görev commit'i.
+- Sıradaki: T-001 kullanıcı incelemesinde. Codex için T-008 ve T-009 hemen başlanabilir; T-007, T-001 kapanınca. Claude için T-010.

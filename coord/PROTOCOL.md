@@ -21,11 +21,13 @@ Bu depoda iki ajan çalışır: `claude` (Claude Code) ve `codex` (OpenAI Codex)
 
 Bu roller yalnızca varsayılan eğilimdir. Kullanıcı herhangi bir görevi herhangi bir ajana verebilir.
 
-## Çalışma modeli
+## Çalışma modeli ve eşzamanlılık
 
-- İki ajan da aynı çalışma dizinini kullanır.
-- Varsayılan olarak aynı anda yalnızca bir ajan dosya değiştirir.
-- Paralel çalışma yalnızca kullanıcı iki ajanı bilerek aynı anda çalıştırıyorsa ve iki görevin dosya listeleri ayrıksa yapılır.
+- İki ajan da aynı çalışma dizinini kullanır. Git birleştirmesi yoktur: aynı dosyayı iki ajan aynı anda değiştirirse biri diğerinin işini ezer.
+- Kullanıcı iki ajanı aynı anda çalıştırabilir. Bu durumda tek güvence görev dosyalarındaki `files` listesidir: bir görev `claimed`, `in-progress` ya da `review` durumundayken listesindeki dosyalar o göreve kilitlidir ve başka ajan onlara dokunmaz.
+- `coord/BOARD.md` ve `coord/JOURNAL.md` ortak dosyalardır. Onları yalnızca commit etmeden hemen önce, diskten yeniden okuyup en küçük değişiklikle düzenle ve hemen commit et. Ortak dosyada commit edilmemiş değişiklik bırakma.
+- Her commit'ten önce `git status` çalıştır. Sana ait olmayan değişiklik görürsen onu commit'e alma.
+- Küçük ve sık commit yap: her görev kendi commit'i. Oturum sonunu bekleme.
 - Dal değiştirme yasaktır, çünkü dizin paylaşılıyor ve diğer ajanın dosyaları altından değişir. Herkes `main` üzerinde çalışır.
 
 ## Oturum başlangıcı
