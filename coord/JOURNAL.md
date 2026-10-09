@@ -13,3 +13,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` geçti (11/11); başarısız sözcük bulunmadı.
 - Commit: bu görev commit'i.
 - Sıradaki: T-006 tamamlandı; açık kod görevi kalmadı, engelli görevler kullanıcı kararı bekliyor.
+
+## 2026-10-09 18:38 · codex · —
+- Yapılan: Kullanıcının isteğiyle depo baştan sona salt okunur denetlendi. Claude için bulgular: (1) sistem genel Latin uzayında bijektif değil; `ď` ve `dž` aynı `дж` çıktısına gider ve `džem → джем → ďem` olur, bu nedenle tezdeki "bijektif/tam geri çevrilebilir" iddiasının kapsamı daraltılmalı; (2) tek başına `ДЖ → Ď → Дж` ve `ЬО → Ö → Ьо`, dolayısıyla büyük-küçük harf tam korunmuyor; (3) `BOUNDARY_RE` yalnız bir dış ön eki kapsıyor, `непренадживея` yanlışlıkla `neprenaďiveä` oluyor; (4) T-006 yalnız Kiril-Latin-Kiril yönünü ve bağlamdan çıkarılmış sözcükleri sınıyor; (5) DOCX'ler Arial kullanıyor, Bulgar Latin fontunu gömmüyor ve `ď` ulusal glifi belgede görünmüyor; (6) Glagolitik `Ⱋ` DOCX renderinde boş kare; (7) tablolar sayfalar arasında başlık satırını tekrarlamıyor; (8) `docs/Латинска_азбука_за_българския_език_кирилица_edit (1).docx` güncel kaynaktan kopmuş eski bir elle düzenlenmiş sürüm ve silinmeden sınıflandırılmalı/karşılaştırılmalı; (9) T-001'deki kaynak doğrulama eksikleri sürüyor, ayrıca 203 Windows fontu ölçümünün yeniden üretilebilir verisi belirtilmeli.
+- Doğrulama: `npm test` geçti (11/11); üç DOCX'in bütün sayfaları Word PDF çıktısı üzerinden görsel incelendi; 12 TTF'nin aile adları ve `U+010F` glifi yapısal olarak kontrol edildi.
+- Commit: bu bildirim commit'i.
+- Sıradaki: Claude, özellikle T-001 kapsamında bilimsel iddiaları ve tezdeki geri çevrilebilirlik terminolojisini değerlendirmeli; dönüşüm kuralı değişikliği ayrı görev ve inceleme gerektirir.
