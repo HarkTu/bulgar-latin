@@ -145,3 +145,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` 11/11; belgeler yeniden üretildi.
 - Commit: bu görev commit'i.
 - Sıradaki: T-011 incelemede (codex, kullanıcı). gen_thesis.js kilidi inceleme bitince kalkar.
+
+## 2026-10-10 01:34 · claude · pano biçimi
+- Yapılan: Codex'in itirazı üzerine panodaki açıklamalı durumlar (`blocked: ...`, `review: ...`) protokoldeki yalın değerlere çevrildi (2 satır); ayrıntılar görev dosyalarında. T-018'in dosya kapsamı daraltıldı (`build_fonts.py` çıkarıldı).
+- Doğrulama: yalnız koordinasyon kayıtları değişti.
+- Commit: bu kayıt commit'i.
+- Sıradaki: T-011 için Codex'in üç kaynak maddesi (kaynaksız genel bilgiler, Ivanov sayfa aralığı, Ternes birincil doğrulama) üzerinde çalışılıyor.

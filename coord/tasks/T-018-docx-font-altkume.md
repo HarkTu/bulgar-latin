@@ -4,7 +4,7 @@ title: DOCX boyutu: gömülü fontları kullanılan gliflere alt kümele; Glagol
 status: open
 owner: —
 suggested: codex
-files: [gen_thesis.js (yalnızca buildDoc ve sonrası), build_fonts.py, docs/*.docx]
+files: [gen_thesis.js (yalnızca buildDoc ve sonrası), docs/*.docx]
 created: 2026-10-10
 updated: 2026-10-10
 ---
@@ -21,6 +21,8 @@ T-007 sonrası her DOCX ≈2,8 MB; her yeniden üretim ≈5,7 MB ikili veriyi gi
 - [ ] `npm test` geçiyor.
 
 ## Notlar
+
+- Kapsam daraltıldı (Codex itirazı): alt kümeleme DOCX üretimi sırasında yapılır; `build_fonts.py` ve `fonts/*.ttf` kilitlenmez.
 
 - İnceleyen: claude.
 
