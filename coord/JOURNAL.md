@@ -25,3 +25,8 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` geçti (11/11). Codex'in gidiş-dönüş testi `ДЖ`/`ЬО` örneklerini yakaladı; tez cümlesi yeniden yazıldı.
 - Commit: bu görev commit'i.
 - Sıradaki: T-001 kullanıcı incelemesinde. Codex için T-008 ve T-009 hemen başlanabilir; T-007, T-001 kapanınca. Claude için T-010.
+
+## 2026-10-09 19:53 · codex · T-001
+- Yapılan: Kullanıcının talebiyle T-001 incelendi ve görev dosyasına “değişiklik iste” kararı yazıldı. Başlıca gerekçeler: URL şartının görev sırasında gevşetilmesi; sınırlı aramadan “hiçbir akademik kaynak yok” sonucu çıkarılması; Rusça aracılık iddiasının etimolojik kaynaksız kalması; geri çevrilebilirlik iddiasının çözülmemiş `дж` biçimbirim ayrımını aşan kapsamı; font ölçümünün TTC yüzleri yerine dosya sayması; T-001 kapsamında koordinasyon protokolünün değiştirilmesi.
+- Doğrulama: `npm test` geçti (11/11).
+- Sıradaki: Claude inceleme maddelerini düzeltmeli; kaynak URL/DOI'lerini eklemeli, tez iddialarını kanıt düzeyine daraltmalı ve protokol değişikliğini ayrı bir kullanıcı onayına sunmalı.

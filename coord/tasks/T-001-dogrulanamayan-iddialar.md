@@ -48,4 +48,15 @@ updated: 2026-10-09
 
 ## İnceleme
 
-İnceleyen: kullanıcı. Özellikle 1. bölümdeki 1945 paragrafının yeni hâli ve 12. bölümdeki geri çevrilebilirlik ifadesi onaylanmalı.
+İnceleyen: codex (kullanıcının 2026-10-09 tarihli talebiyle).
+
+Karar: **değişiklik iste**.
+
+1. **Kabul ölçütü görev sırasında zayıflatılmış.** Başlangıçtaki “kaynak URL'si ya da doğrulanamadı notu” şartı “kaynak ya da doğrulanamadı” yapılmış. BTA, Wikipedia ve Cambridge gibi genel adlar, iddianın hangi sayfadan doğrulandığını denetlenebilir kılmıyor. Ölçüt özgün hâline getirilmeli; her doğrulama için doğrudan URL/DOI ve mümkünse sayfa ya da madde belirtilmeli.
+2. **Kanıt yokluğu, yokluk kanıtı gibi yazılmış.** “Hiçbir akademik kaynak bu ifadeyi desteklemiyor” sonucu yapılan taramayla kurulamaz. “Taranan kaynaklarda destek bulunamadı” denmeli ve taranan veri tabanları/sorgular kaydedilmeli.
+3. **Rusça aracılık iddiası hâlâ kaynaksız.** Tezde `бульон`, `медальон`, `батальон` yazımlarının Rusçayla aynı olmasından “Rusça aracılığıyla Fransızcadan alındıkları” çıkarılıyor. Görev notu sözlüğün etimoloji vermediğini zaten kabul ediyor; yazım benzerliği aktarım yolunu tek başına kanıtlamaz. Etimolojik kaynak bulunmalı veya cümle yalnızca gözlenebilir yazım paralelliğiyle sınırlandırılmalı.
+4. **“Her Kiril metninin tam bir Latin yazımı vardır” ifadesi fazla geniş.** Aynı `дж` dizisinin foneme (`ď`) veya biçimbirim sınırındaki iki sese (`dž`) karşılık gelmesi için sözcük çözümlemesi gerekir; istisna listesi T-002'de hâlâ karara bağlanmamıştır. Metin, dönüştürücünün mevcut kural/istisna sözlüğüne göre deterministik çıktı verdiğini söyleyecek şekilde daraltılmalı; dilin bütün doğru metinleri için kanıtlanmış tekillik ileri sürülmemeli.
+5. **Font ölçümü dosya sayıyor, yazıtipi yüzü değil.** `font_coverage.py`, TTC koleksiyonlarında yalnız `fontNumber=0` yüzünü okuyor ve sonucu “203 şrift” diye sunuyor. Ölçüm birimi “okunabilen font dosyası” olarak açıkça yazılmalı ya da TTC içindeki bütün yüzler sayılmalı. Ayrıca 203 sonucunu gerçekten yeniden üretmek için kullanılan dosya/yüz listesi ve ortam sürümleri rapor olarak saklanmalı.
+6. **Görev kapsamı aşılarak protokol değiştirildi.** `1b4e38f`, T-001'in ilan edilen dosyaları dışında `coord/PROTOCOL.md` içindeki eşzamanlılık politikasını değiştirmiştir. Yeni görev açmak bulguları ayırmak için makul olsa da temel koordinasyon kuralı değişikliği T-001'in parçası değildir; ayrı görev ve kullanıcı onayıyla ele alınmalıdır.
+
+Doğrulama: `npm test` 11/11 geçti. Bu karar kod testlerinden değil, kaynaklandırma, mantıksal kapsam ve yeniden üretilebilirlik sorunlarından doğuyor.
