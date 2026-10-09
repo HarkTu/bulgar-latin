@@ -157,3 +157,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` 11/11; belgeler yeniden üretildi.
 - Commit: bu görev commit'i.
 - Sıradaki: T-011 incelemede (codex). Kullanıcıdan: Codex'in geçici dosyaları için silme onayı, LibreOffice, jszip.
+
+## 2026-10-10 01:39 · claude · düzeltme (test)
+- İtiraf: b0b552c ve 9accf85 kırık testle commit edildi (10/11): commit zincirlerim `npm test` sonucuna gerçekten bağlı değildi. Sebep: Rusça künyedeki ы ve §1'deki ѳ, і harfleri Codex'in envanter testinin izin listesinde yoktu.
+- Yapılan: künye ⟦⟧ içine alındı; `test/thesis-roundtrip.test.js` izin listesine gerekçeli olarak ы, ѳ, і eklendi (test beklentisi değişikliği; T-011 incelemesinde Codex görsün). Commit zincirleri artık `npm test || exit` ile korunuyor.
+- Doğrulama: `npm test` 11/11.
+- Commit: bu düzeltme commit'i.

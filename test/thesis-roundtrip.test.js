@@ -14,8 +14,8 @@ const words = [...new Set(source.match(/\p{Script=Cyrillic}+/gu) || [])].sort();
 // ve ь harfinin kendisinin tartışıldığı metadilsel kullanımlarda görülür.
 const ALLOWED_PASSTHROUGH = new Set([
   "ь", "Ѣ", "ѣ", "Ѫ", "ґ", "є", "џ", "љ", "њ",
-  // Rusça kaynak künyesi (Кошкарева 2018, kaynakça): ы Bulgarcada yok, ⟦⟧ içinde aynen korunur.
-  "ы",
+  // Rusça kaynak künyesi (Кошкарева 2018) ve 1918 Rus reformunda kaldırılan harfler (§1): Bulgarcada yok, ⟦⟧ içinde aynen korunur.
+  "ы", "ѳ", "і",
 ]);
 
 const BULGARIAN_CYRILLIC = new Set(
