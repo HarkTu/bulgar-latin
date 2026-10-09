@@ -77,7 +77,7 @@ def main():
         "",
         "Aday harf kapsami (orneklemdeki yuz sayisi):",
     ]
-    summary = [f"  {name:22s} {n:4d}  (%{100 * n / sample:.0f})" for name, n in sorted(counts.items(), key=lambda kv: -kv[1])] if sample else []
+    summary = [f"  {name:22s} {n:4d}  (%{100 * n / sample:.1f})" for name, n in sorted(counts.items(), key=lambda kv: -kv[1])] if sample else []
     out = header + summary + ["", "dosya\tyuz\tad\torneklem\taday_harfler"] + lines
     with open(REPORT, "w", encoding="utf-8") as fh:
         fh.write("\n".join(out) + "\n")

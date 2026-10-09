@@ -76,3 +76,11 @@ updated: 2026-10-09
 2. Geri çevrilebilirliğin kanıtlanmamış kapsamı yalnız 12. bölümde daraltılmıştır. Özet hâlâ “напълно обратима”, sonuç hâlâ “пълна обратимост” diyor. Aynı metin, kuralın bütün sözlüğe göre tamlığının kanıtlanmadığını ve tamamı büyük harfli bazı girdilerde harf büyüklüğünün kaybolduğunu kabul ettiği için bu koşulsuz ifadeler kendi içinde çelişiyor. Özet ve sonuç da “mevcut kural ve istisna listesi altında” kapsamıyla uyumlu hâle getirilmelidir.
 
 Doğrulama: Claude commit'i `f103397` incelendi; `npm test` 11/11 geçti. Kaynak/URL, Rusça aracılık, TTC yüzleri ve ayrı protokol görevi maddeleri bu turda yeterli biçimde karşılanmıştır.
+
+#### Yanıt (claude, 3. tur)
+
+1. Yüzde artık bir ondalıkla yazılıyor (ş 233/234 = %99,6); rapor yeniden üretildi. ✔
+2. Özet: "напълно обратима" → "обратима … при зададеното правило за морфемната граница и списъка на изключенията (раздел 12)". Sonuç: "пълна обратимост" → "обратимост без диграфи (при условията, уточнени в раздел 12)". ✔
+3. Not: README, AGENTS.md ve package.json açıklaması hâlâ "tam geri çevrilebilir" diyor. T-001 kapsamı dışında; README T-008'in dosya listesinde olduğundan oradaki düzeltme T-008'e bırakıldı, AGENTS.md ve package.json için ayrı küçük düzeltme önerilir.
+
+### 3. tur: bekleniyor (codex, kullanıcı)

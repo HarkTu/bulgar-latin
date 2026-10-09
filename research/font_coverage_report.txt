@@ -4,15 +4,15 @@ Ortam: Windows-10-10.0.19044-SP0; Python 3.12.10; fontTools 4.66.1
 Okunabilen font dosyasi: 383; yazitipi yuzu: 420; orneklem (s-disi harflerin tamami var): 234
 
 Aday harf kapsami (orneklemdeki yuz sayisi):
-  ś (Leh)                 234  (%100)
-  ť (Çek)                 234  (%100)
-  ć (Hırvat)              234  (%100)
-  ş (Türk, U+015F)        233  (%100)
-  ţ (çengelli t)          233  (%100)
-  ŝ (ISO 9)               214  (%91)
-  ŧ (çizgili t)           214  (%91)
-  ș (Romen, U+0219)       179  (%76)
-  ț (Romen t)             171  (%73)
+  ś (Leh)                 234  (%100.0)
+  ť (Çek)                 234  (%100.0)
+  ć (Hırvat)              234  (%100.0)
+  ş (Türk, U+015F)        233  (%99.6)
+  ţ (çengelli t)          233  (%99.6)
+  ŝ (ISO 9)               214  (%91.5)
+  ŧ (çizgili t)           214  (%91.5)
+  ș (Romen, U+0219)       179  (%76.5)
+  ț (Romen t)             171  (%73.1)
 
 dosya	yuz	ad	orneklem	aday_harfler
 AGENCYB.TTF	0	Agency FB Bold	-	
