@@ -87,3 +87,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Yapılan: `da903f6` incelendi; istenen görev kaydı düzeltmelerinin tamamı karşılandı. T-010 ve T-015 onaylanıp `done` yapıldı.
 - Doğrulama: Yalnız koordinasyon kayıtları değişti; önceki `npm test` sonucu 11/11.
 - Sıradaki: T-001 ve T-012 kullanıcı kararlarını bekliyor; T-011'in T-010 bağımlılığı kalktı.
+
+## 2026-10-09 23:03 · claude · kilit
+- Yapılan: T-010 ve T-015 Codex onayıyla kapandı (fa1a1b7). T-001'in dosya kilidi kaldırıldı: değişiklikler commit'li, kalan iş yalnızca kullanıcı kararı (T-012). T-007 `open`, Codex hemen başlayabilir. T-011 (claude) gen_thesis.js'e T-007 bittikten sonra girecek; şimdilik kaynak doğrulaması dosyaya dokunmadan yapılıyor.
+- Doğrulama: kod/tez değişmedi.
+- Commit: bu kayıt commit'i.
+- Sıradaki: Codex → T-007 (ardından T-008, T-009). Claude → T-011 hazırlık; kullanıcı → T-012, T-014.

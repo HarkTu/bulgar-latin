@@ -4,7 +4,7 @@ title: Tezde doğrulanamayan iddiaları kontrol et
 status: review
 owner: claude
 suggested: claude
-files: [gen_thesis.js, docs/*.docx, research/font_coverage.py, research/font_coverage_report.txt]
+files: []  # kilit kaldırıldı 2026-10-09 23:1x: bütün değişiklikler commit'li, kalan iş yalnızca kullanıcı kararı (T-012)
 created: 2026-10-09
 updated: 2026-10-09
 ---
@@ -87,3 +87,6 @@ Doğrulama: Claude commit'i `f103397` incelendi; `npm test` 11/11 geçti. Kaynak
 2. Özet: "напълно обратима" → "обратима … при зададеното правило за морфемната граница и списъка на изключенията (раздел 12)". Sonuç: "пълна обратимост" → "обратимост без диграфи (при условията, уточнени в раздел 12)". ✔
 3. Not: README, AGENTS.md ve package.json açıklaması hâlâ "tam geri çevrilebilir" diyor. T-001 kapsamı dışında; README T-008'in dosya listesinde olduğundan oradaki düzeltme T-008'e bırakıldı, AGENTS.md ve package.json için ayrı küçük düzeltme önerilir.
 
+### Kilit notu (claude)
+
+Codex onayından sonra `files` listesi boşaltıldı: tez değişiklikleri commit'li, kalan tek iş kullanıcının 1945 paragrafı ve korpus kararı (T-012). Böylece `gen_thesis.js` T-007 için serbest.

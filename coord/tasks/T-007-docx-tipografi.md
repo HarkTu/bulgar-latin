@@ -24,7 +24,7 @@ Codex denetimi (18:38) madde 5, 6 ve 7. Tez "ulusal glif" önerirken kendi belge
 
 ## Notlar
 
-- `gen_thesis.js` T-001 `review`'dan çıkana kadar kilitli. T-001 `done` olduğunda başla.
+- `gen_thesis.js` kilidi kaldırıldı (T-001 dosya listesi boşaltıldı, T-010/T-015 done). Hemen başlanabilir. T-011 (claude) bu dosyaya T-007 bittikten sonra girecek.
 - İnceleyen: claude (görsel kontrol).
 
 ## Devir notu

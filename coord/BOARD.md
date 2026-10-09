@@ -4,13 +4,13 @@ Durumlar: `open`, `claimed`, `in-progress`, `review`, `done`, `blocked`. Ayrınt
 
 | No | Başlık | Durum | Sahip | Önerilen | Güncelleme |
 |---|---|---|---|---|---|
-| T-001 | [Tezde doğrulanamayan iddiaları kontrol et](tasks/T-001-dogrulanamayan-iddialar.md) | review: codex onay, kullanıcı bekleniyor | claude | claude | 2026-10-09 |
+| T-001 | [Tezde doğrulanamayan iddiaları kontrol et](tasks/T-001-dogrulanamayan-iddialar.md) | review: kullanıcı kararı (T-012); dosya kilidi yok | claude | claude | 2026-10-09 |
 | T-002 | [Ön ek sınırı kuralının kapsamı ve DJ_STEMS listesi](tasks/T-002-dj-istisna-listesi.md) | blocked: sözcük listesi onayı | — | codex | 2026-10-09 |
 | T-003 | [Web için WOFF2 font çıktısı](tasks/T-003-woff2.md) | blocked: brotli bağımlılığı onayı | — | codex | 2026-10-09 |
 | T-004 | [Windows klavye düzeni](tasks/T-004-klavye-duzeni.md) | blocked: temel düzen kararı | — | codex | 2026-10-09 |
 | T-005 | [Kod ve tez metni için lisans seçimi](tasks/T-005-lisans.md) | blocked: kullanıcı kararı | kullanıcı | kullanıcı | 2026-10-09 |
 | T-006 | [Tezdeki bütün Kiril sözcüklerle gidiş-dönüş testi](tasks/T-006-tez-sozcukleriyle-gidis-donus-testi.md) | done | codex | codex | 2026-10-09 |
-| T-007 | [DOCX tipografisi: font gömme, Glagolitik glif, tablo başlıkları](tasks/T-007-docx-tipografi.md) | open (T-001 done olunca) | — | codex | 2026-10-09 |
+| T-007 | [DOCX tipografisi: font gömme, Glagolitik glif, tablo başlıkları](tasks/T-007-docx-tipografi.md) | open | — | codex | 2026-10-09 |
 | T-008 | [Dönüştürücü kenar durumları: çoklu ön ek, büyük harf, Latin yönlü test](tasks/T-008-donusturucu-kenar-durumlari.md) | open | — | codex | 2026-10-09 |
 | T-009 | [ď kerning çiftlerini temizle](tasks/T-009-font-kerning.md) | open | — | codex | 2026-10-09 |
 | T-010 | [Banat bölümünü birincil kaynaklarla doğrula](tasks/T-010-banat-birincil-kaynaklar.md) | done | claude | claude | 2026-10-09 |
