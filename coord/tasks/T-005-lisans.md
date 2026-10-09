@@ -1,7 +1,7 @@
 ---
 id: T-005
 title: Kod ve tez metni için lisans seçimi
-status: blocked
+status: done
 owner: kullanıcı
 suggested: kullanıcı
 files: [LICENSE, README.md]
@@ -26,3 +26,7 @@ Fontlar DejaVu lisansına tabi. Dönüştürücü, betikler ve tez metni için h
 ## Devir notu
 
 ## İnceleme
+
+### Karar ve uygulama, 2026-10-09
+
+Kullanıcı kararı: kod MIT, tez metni CC BY 4.0 (D-014). `LICENSE` eklendi (MIT + kapsam notu), README lisans bölümü güncellendi. Telif satırında git kullanıcı adı (HarkTu) kullanıldı; kullanıcı isterse gerçek adıyla değiştirir.

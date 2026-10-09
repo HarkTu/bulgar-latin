@@ -1,7 +1,7 @@
 ---
 id: T-012
 title: Kullanıcı kararları: korpus kaynağı, 1945 paragrafı, eski docx
-status: blocked
+status: done
 owner: kullanıcı
 suggested: kullanıcı
 files: [gen_thesis.js, docs/]
@@ -23,3 +23,10 @@ updated: 2026-10-09
 ## Devir notu
 
 ## İnceleme
+
+### Kararlar, 2026-10-09
+
+1. Korpus kaynağı: tezin ilk taslağını ChatGPT hazırlamış; kaynak T-016 ile Codex'e soruldu, yeniden üretilebilir sayım planlandı.
+2. 1945 paragrafı: yumuşatılmış hâl onaylandı (D-015).
+3. Eski docx `research/` altına taşındı (D-020).
+4. Banat monografileri: erişim yok; mevcut kaynaklar yeterli (D-021).

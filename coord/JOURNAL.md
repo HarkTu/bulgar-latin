@@ -93,3 +93,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: kod/tez değişmedi.
 - Commit: bu kayıt commit'i.
 - Sıradaki: Codex → T-007 (ardından T-008, T-009). Claude → T-011 hazırlık; kullanıcı → T-012, T-014.
+
+## 2026-10-09 23:45 · claude · kullanıcı kararları
+- Yapılan: Kullanıcının on kararı işlendi (D-013..D-021). T-001, T-005, T-012, T-014 done; T-002, T-003, T-004, T-013 open (engeller kalktı); T-016 (korpus kaynağı, codex) ve T-017 (Arnavutça ë, claude) açıldı. `LICENSE` (MIT + kapsam notu) eklendi, README lisans bölümü güncellendi, elle düzenlenmiş docx `research/` altına taşındı. Kullanıcı bilgisi: tezin ilk taslağını ChatGPT hazırlamış; korpus sayıları doğrulanana kadar güvenilmez sayılır.
+- Doğrulama: kod/tez değişmedi; `npm test` 11/11.
+- Commit: bu kayıt commit'i.
+- Sıradaki: Codex → T-007, T-016, T-002, T-003, T-004, T-013. Claude → T-017 ( T-007 serbest, hemen), ardından T-011.

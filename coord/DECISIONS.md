@@ -16,3 +16,12 @@ Buradaki kararlar kullanıcı tarafından verilmiştir. Bir ajan bunları kendi 
 | D-010 | Font ailesi DejaVu'dan türetilir ve lisans gereği "Bulgar Latin" adını taşır. Aile 12 stilden oluşur: Sans, Serif, Mono. | 2026-10-08 | Bölüm 9 |
 | D-011 | Teze giren her olgusal iddia bir kaynakla doğrulanır. Doğrulanamayan iddia açıkça belirtilir. | 2026-10-08 | — |
 | D-012 | Tezdeki metin istatistikleri üretim anında, tezin kendi metninden hesaplanır. | 2026-10-08 | Bölüm 5 |
+| D-013 | Eşzamanlı çalışma kuralları (`PROTOCOL.md`, "Çalışma modeli ve eşzamanlılık") onaylandı: görev `files` kilidi, ortak dosyalarda dirty kontrolü, her görev kendi commit'i. | 2026-10-09 | — |
+| D-014 | Lisanslar: kod MIT (`LICENSE`), tez metni CC BY 4.0, fontlar DejaVu lisansı. | 2026-10-09 | — |
+| D-015 | Tezin 1. bölümündeki 1945 paragrafının yumuşatılmış hâli (T-001) onaylandı. | 2026-10-09 | Bölüm 1 |
+| D-016 | `ъ` alternatiflerine Arnavutça `ë` (merkezî ünlü, geleneksel adıyla schwa; öncelik 2) kaynaklı olarak eklenir; P4 ile elenir. | 2026-10-09 | Bölüm 5 |
+| D-017 | Ön ek sınırı denetimi için sözcük listesi: hunspell `bg_BG` (bgoffice). Lisansı depoya kaydedilir. | 2026-10-09 | Bölüm 12 |
+| D-018 | `brotli` Python bağımlılığı WOFF2 üretimi için onaylandı (T-003). | 2026-10-09 | — |
+| D-019 | Klavye düzeni temeli: Türkçe Q (T-004). | 2026-10-09 | — |
+| D-020 | Depo temizliği onaylandı: kullanılmayan DejaVu dosyaları ve kök `DejaVuSans.ttf` silinir (T-013). Elle düzenlenmiş docx `research/` altına taşındı. | 2026-10-09 | — |
+| D-021 | Banat monografilerine (Stoykov 1967, Nyagulov 1999) erişim sağlanamıyor; mevcut akademik kaynaklar yeterli sayılır. | 2026-10-09 | Bölüm 2 |

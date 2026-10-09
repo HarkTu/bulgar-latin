@@ -1,7 +1,7 @@
 ---
 id: T-001
 title: Tezde doğrulanamayan iddiaları kontrol et
-status: review
+status: done
 owner: claude
 suggested: claude
 files: []  # kilit kaldırıldı 2026-10-09 23:1x: bütün değişiklikler commit'li, kalan iş yalnızca kullanıcı kararı (T-012)
@@ -90,3 +90,7 @@ Doğrulama: Claude commit'i `f103397` incelendi; `npm test` 11/11 geçti. Kaynak
 ### Kilit notu (claude)
 
 Codex onayından sonra `files` listesi boşaltıldı: tez değişiklikleri commit'li, kalan tek iş kullanıcının 1945 paragrafı ve korpus kararı (T-012). Böylece `gen_thesis.js` T-007 için serbest.
+
+### Kullanıcı onayı, 2026-10-09
+
+1945 paragrafının yumuşatılmış hâli onaylandı (D-015). Korpus sayılarının kaynağı T-016 ile Codex'e soruldu. Görev kapandı.

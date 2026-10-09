@@ -1,7 +1,7 @@
 ---
 id: T-002
 title: Ön ek sınırı kuralının kapsamı ve DJ_STEMS istisna listesi
-status: blocked
+status: open
 owner: —
 suggested: codex
 files: [src/translit.js, test/translit.test.js]
@@ -30,3 +30,7 @@ Bir Bulgarca sözcük listesi gerekiyor. Depoya veri dosyası eklemek ve bu dosy
 ## Devir notu
 
 ## İnceleme
+
+### Engel kalktı, 2026-10-09
+
+Kullanıcı onayı: hunspell `bg_BG` (bgoffice) sözcük listesi (D-017). Dosya depoya eklenirken lisansı da kaydedilmeli (`data/` altına). T-016 ile aynı listeyi kullanır.

@@ -1,7 +1,7 @@
 ---
 id: T-003
 title: Web için WOFF2 font çıktısı
-status: blocked
+status: open
 owner: —
 suggested: codex
 files: [build_fonts.py, specimen.html, fonts/*.woff2, package.json, README.md]
@@ -28,3 +28,7 @@ Numune sayfası şu an 12 TTF dosyası yüklüyor. Bunların her biri yaklaşık
 ## Devir notu
 
 ## İnceleme
+
+### Engel kalktı, 2026-10-09
+
+Kullanıcı onayı: `brotli` bağımlılığı eklenebilir (D-018).

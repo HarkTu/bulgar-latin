@@ -1,7 +1,7 @@
 ---
 id: T-013
 title: Depo temizliği: kullanılmayan DejaVu dosyaları ve kök kopyası
-status: blocked
+status: open
 owner: —
 suggested: codex
 files: [dejavu-fonts-ttf-2.37/, DejaVuSans.ttf, build_fonts.py, README.md]
@@ -26,3 +26,7 @@ Dosya silme kullanıcı onayı gerektirir (AGENTS.md). Kullanıcı onaylayınca 
 ## Devir notu
 
 ## İnceleme
+
+### Engel kalktı, 2026-10-09
+
+Kullanıcı onayı: silme işlemleri onaylandı (D-020).

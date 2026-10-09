@@ -1,0 +1,34 @@
+---
+id: T-017
+title: ъ alternatiflerine Arnavutça ë eklenir (kaynaklı)
+status: in-progress
+owner: claude
+suggested: claude
+files: [gen_thesis.js, docs/*.docx]
+created: 2026-10-09
+updated: 2026-10-09
+---
+
+## Amaç
+
+Kullanıcı onayı (D-016): tezin 5. bölümündeki `ъ` alternatifleri listesine Arnavutça `ë` (öncelik 2) eklenir; P4 ile elenir (umlaut alfabede yumuşaklık kuralını taşır). T-015'te kaynaksız olduğu için çıkarılmıştı.
+
+## Doğrulanan kaynaklar
+
+- Granser, T., S. Moosmüller. The schwa in Albanian. – Proc. Eurospeech 2001, 317–320. DOI 10.21437/Eurospeech.2001-100. Schwa yalnızca Tosk'ta fonemdir; Gheg'de arka yuvarlak bir ünlüdür.
+- Coretta, S., J. Riverin-Coutlée, E. Kapia, S. Nichols. Northern Tosk Albanian. – JIPA 53(3), 2023, 1122–1144. DOI 10.1017/S0025100322000044. Envanter /i y u e ɜ ɔ a/; `ë` ile yazılan ünlü "geleneksel olarak schwa" denen merkezî /ɜ/, kanonik [ə]'den sapar.
+- Sonuç: tezde `ë` "централна гласна, традиционно наричана шва (/ə/ ~ /ɜ/)" olarak anılmalı; "/ə/" tek başına yazılmamalı.
+
+## Kabul ölçütleri
+
+- [ ] 5. bölüm paragrafına `ë` eklendi; ses değeri yukarıdaki incelikle; kaynakça iki künye.
+- [ ] Belgeler yeniden üretildi; `npm test` geçiyor.
+- [ ] İnceleyen: codex.
+
+## Notlar
+
+- `gen_thesis.js` T-007 ile paylaşılır; T-007 `claimed/in-progress/review` ise beklenir.
+
+## Devir notu
+
+## İnceleme

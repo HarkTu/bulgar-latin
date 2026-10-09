@@ -1,7 +1,7 @@
 ---
 id: T-014
 title: Protokol değişikliği: eşzamanlı çalışma kuralları (kullanıcı onayı)
-status: blocked
+status: done
 owner: kullanıcı
 suggested: kullanıcı
 files: [coord/PROTOCOL.md]
@@ -33,3 +33,7 @@ Kullanıcı 2026-10-09'da her iki ajana da koordinasyon klasörünü takip edip 
 ## Devir notu
 
 ## İnceleme
+
+### Kullanıcı onayı, 2026-10-09
+
+Metin onaylandı; D-013 olarak kaydedildi. Görev kapandı.

@@ -1,7 +1,7 @@
 ---
 id: T-004
 title: Windows klavye düzeni
-status: blocked
+status: open
 owner: —
 suggested: codex
 files: [keyboard/*, README.md]
@@ -26,3 +26,7 @@ Temel düzen kullanıcının kararı: ABD QWERTY mi, Türkçe Q mu, Bulgarca fon
 ## Devir notu
 
 ## İnceleme
+
+### Engel kalktı, 2026-10-09
+
+Kullanıcı kararı: temel düzen Türkçe Q (D-019).

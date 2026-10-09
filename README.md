@@ -81,4 +81,4 @@ Tez belgeleri `gen_thesis.js` içindeki Bulgarca kaynak metinden üretilir. Word
 
 ## Lisans
 
-Fontlar DejaVu fontlarından türetilmiştir ve Bitstream Vera / DejaVu lisansına tabidir; metin `fonts/LICENSE-DejaVu.txt` dosyasındadır. Lisans, değiştirilmiş fontların "Bitstream" ya da "Vera" içermeyen bir adla dağıtılmasını şart koşar. Aile adının "Bulgar Latin" olması bu yüzdendir. Dönüştürücü, betikler ve tez metni için henüz bir lisans seçilmedi.
+Kod (dönüştürücü, betikler, numune sayfası) MIT lisansıyla dağıtılır; metin `LICENSE` dosyasındadır. Tez metni (`gen_thesis.js` içindeki Bulgarca içerik ve `docs/` altındaki belgeler) Creative Commons Attribution 4.0 (CC BY 4.0) lisansındadır. Fontlar DejaVu fontlarından türetilmiştir ve Bitstream Vera / DejaVu lisansına tabidir; metin `fonts/LICENSE-DejaVu.txt` dosyasındadır. Bu lisans, değiştirilmiş fontların "Bitstream" ya da "Vera" içermeyen bir adla dağıtılmasını şart koşar. Aile adının "Bulgar Latin" olması bu yüzdendir.
