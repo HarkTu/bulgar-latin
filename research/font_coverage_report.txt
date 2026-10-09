@@ -1,0 +1,437 @@
+Tarih: 2026-10-09
+Dizin: C:\Windows\Fonts
+Ortam: Windows-10-10.0.19044-SP0; Python 3.12.10; fontTools 4.66.1
+Okunabilen font dosyasi: 383; yazitipi yuzu: 420; orneklem (s-disi harflerin tamami var): 234
+
+Aday harf kapsami (orneklemdeki yuz sayisi):
+  ś (Leh)                 234  (%100)
+  ť (Çek)                 234  (%100)
+  ć (Hırvat)              234  (%100)
+  ş (Türk, U+015F)        233  (%100)
+  ţ (çengelli t)          233  (%100)
+  ŝ (ISO 9)               214  (%91)
+  ŧ (çizgili t)           214  (%91)
+  ș (Romen, U+0219)       179  (%76)
+  ț (Romen t)             171  (%73)
+
+dosya	yuz	ad	orneklem	aday_harfler
+AGENCYB.TTF	0	Agency FB Bold	-	
+AGENCYR.TTF	0	Agency FB	-	
+ALGER.TTF	0	Algerian	-	
+ANTQUAB.TTF	0	Book Antiqua Bold	orneklem	ş,ŝ,ś,ţ,ť,ŧ,ć
+ANTQUABI.TTF	0	Book Antiqua Bold Italic	orneklem	ş,ŝ,ś,ţ,ť,ŧ,ć
+ANTQUAI.TTF	0	Book Antiqua Italic	orneklem	ş,ŝ,ś,ţ,ť,ŧ,ć
+ARIALN.TTF	0	Arial Narrow	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+ARIALNB.TTF	0	Arial Narrow Bold	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+ARIALNBI.TTF	0	Arial Narrow Bold Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+ARIALNI.TTF	0	Arial Narrow Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+ARLRDBD.TTF	0	Arial Rounded MT Bold	-	
+BASKVILL.TTF	0	Baskerville Old Face	-	
+BAUHS93.TTF	0	Bauhaus 93	-	
+BELL.TTF	0	Bell MT	-	
+BELLB.TTF	0	Bell MT Bold	-	
+BELLI.TTF	0	Bell MT Italic	-	
+BERNHC.TTF	0	Bernard MT Condensed	-	
+BKANT.TTF	0	Book Antiqua	orneklem	ş,ŝ,ś,ţ,ť,ŧ,ć
+BOD_B.TTF	0	Bodoni MT Bold	-	
+BOD_BI.TTF	0	Bodoni MT Bold Italic	-	
+BOD_BLAI.TTF	0	Bodoni MT Black Italic	-	
+BOD_BLAR.TTF	0	Bodoni MT Black	-	
+BOD_CB.TTF	0	Bodoni MT Condensed Bold	-	
+BOD_CBI.TTF	0	Bodoni MT Condensed Bold Italic	-	
+BOD_CI.TTF	0	Bodoni MT Condensed Italic	-	
+BOD_CR.TTF	0	Bodoni MT Condensed	-	
+BOD_I.TTF	0	Bodoni MT Italic	-	
+BOD_PSTC.TTF	0	Bodoni MT Poster Compressed	-	ş,ć
+BOD_R.TTF	0	Bodoni MT	-	
+BOOKOS.TTF	0	Bookman Old Style	orneklem	ş,ŝ,ś,ţ,ť,ŧ,ć
+BOOKOSB.TTF	0	Bookman Old Style Bold	orneklem	ş,ŝ,ś,ţ,ť,ŧ,ć
+BOOKOSBI.TTF	0	Bookman Old Style Bold Italic	orneklem	ş,ŝ,ś,ţ,ť,ŧ,ć
+BOOKOSI.TTF	0	Bookman Old Style Italic	orneklem	ş,ŝ,ś,ţ,ť,ŧ,ć
+BRADHITC.TTF	0	Bradley Hand ITC	-	
+BRITANIC.TTF	0	Britannic Bold	-	
+BRLNSB.TTF	0	Berlin Sans FB Bold	-	
+BRLNSDB.TTF	0	Berlin Sans FB Demi Bold	-	
+BRLNSR.TTF	0	Berlin Sans FB	-	
+BROADW.TTF	0	Broadway	-	
+BRUSHSCI.TTF	0	Brush Script MT Italic	-	
+BSSYM7.TTF	0	Bookshelf Symbol 7	-	
+CALIFB.TTF	0	Californian FB Bold	-	
+CALIFI.TTF	0	Californian FB Italic	-	
+CALIFR.TTF	0	Californian FB	-	
+CALIST.TTF	0	Calisto MT	-	
+CALISTB.TTF	0	Calisto MT Bold	-	
+CALISTBI.TTF	0	Calisto MT Bold Italic	-	
+CALISTI.TTF	0	Calisto MT Italic	-	
+CASTELAR.TTF	0	Castellar	-	ć
+CENSCBK.TTF	0	Century Schoolbook	orneklem	ş,ŝ,ś,ţ,ť,ŧ,ć
+CENTAUR.TTF	0	Centaur	-	
+CENTURY.TTF	0	Century	orneklem	ş,ŝ,ś,ţ,ť,ŧ,ć
+CHILLER.TTF	0	Chiller	-	
+COLONNA.TTF	0	Colonna MT	-	
+COOPBL.TTF	0	Cooper Black	-	
+COPRGTB.TTF	0	Copperplate Gothic Bold	-	
+COPRGTL.TTF	0	Copperplate Gothic Light	-	
+CURLZ___.TTF	0	Curlz MT	-	
+Candara.ttf	0	Candara	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+Candarab.ttf	0	Candara Bold	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+Candarai.ttf	0	Candara Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+Candaral.ttf	0	Candara Light	orneklem	ş,ș,ś,ţ,ț,ť,ć
+Candarali.ttf	0	Candara Light Italic	orneklem	ş,ș,ś,ţ,ț,ť,ć
+Candaraz.ttf	0	Candara Bold Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+CaskaydiaCoveNerdFont-Bold.ttf	0	CaskaydiaCove NF Bold	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+CaskaydiaCoveNerdFont-BoldItalic.ttf	0	CaskaydiaCove NF Bold Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+CaskaydiaCoveNerdFont-ExtraLight.ttf	0	CaskaydiaCove NF ExtraLight	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+CaskaydiaCoveNerdFont-ExtraLightItalic.ttf	0	CaskaydiaCove NF ExtraLight Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+CaskaydiaCoveNerdFont-Italic.ttf	0	CaskaydiaCove NF Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+CaskaydiaCoveNerdFont-Light.ttf	0	CaskaydiaCove NF Light	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+CaskaydiaCoveNerdFont-LightItalic.ttf	0	CaskaydiaCove NF Light Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+CaskaydiaCoveNerdFont-Regular.ttf	0	CaskaydiaCove NF Regular	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+CaskaydiaCoveNerdFont-SemiBold.ttf	0	CaskaydiaCove NF SemiBold	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+CaskaydiaCoveNerdFont-SemiBoldItalic.ttf	0	CaskaydiaCove NF SemiBold Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+CaskaydiaCoveNerdFont-SemiLight.ttf	0	CaskaydiaCove NF SemiLight	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+CaskaydiaCoveNerdFont-SemiLightItalic.ttf	0	CaskaydiaCove NF SemiLight Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+CaskaydiaCoveNerdFontMono-Bold.ttf	0	CaskaydiaCove NFM Bold	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+CaskaydiaCoveNerdFontMono-BoldItalic.ttf	0	CaskaydiaCove NFM Bold Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+CaskaydiaCoveNerdFontMono-ExtraLight.ttf	0	CaskaydiaCove NFM ExtraLight	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+CaskaydiaCoveNerdFontMono-ExtraLightItalic.ttf	0	CaskaydiaCove NFM ExtraLight Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+CaskaydiaCoveNerdFontMono-Italic.ttf	0	CaskaydiaCove NFM Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+CaskaydiaCoveNerdFontMono-Light.ttf	0	CaskaydiaCove NFM Light	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+CaskaydiaCoveNerdFontMono-LightItalic.ttf	0	CaskaydiaCove NFM Light Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+CaskaydiaCoveNerdFontMono-Regular.ttf	0	CaskaydiaCove NFM Regular	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+CaskaydiaCoveNerdFontMono-SemiBold.ttf	0	CaskaydiaCove NFM SemiBold	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+CaskaydiaCoveNerdFontMono-SemiBoldItalic.ttf	0	CaskaydiaCove NFM SemiBold Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+CaskaydiaCoveNerdFontMono-SemiLight.ttf	0	CaskaydiaCove NFM SemiLight	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+CaskaydiaCoveNerdFontMono-SemiLightItalic.ttf	0	CaskaydiaCove NFM SemiLight Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+CaskaydiaCoveNerdFontPropo-Bold.ttf	0	CaskaydiaCove NFP Bold	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+CaskaydiaCoveNerdFontPropo-BoldItalic.ttf	0	CaskaydiaCove NFP Bold Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+CaskaydiaCoveNerdFontPropo-ExtraLight.ttf	0	CaskaydiaCove NFP ExtraLight	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+CaskaydiaCoveNerdFontPropo-ExtraLightItalic.ttf	0	CaskaydiaCove NFP ExtraLight Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+CaskaydiaCoveNerdFontPropo-Italic.ttf	0	CaskaydiaCove NFP Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+CaskaydiaCoveNerdFontPropo-Light.ttf	0	CaskaydiaCove NFP Light	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+CaskaydiaCoveNerdFontPropo-LightItalic.ttf	0	CaskaydiaCove NFP Light Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+CaskaydiaCoveNerdFontPropo-Regular.ttf	0	CaskaydiaCove NFP Regular	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+CaskaydiaCoveNerdFontPropo-SemiBold.ttf	0	CaskaydiaCove NFP SemiBold	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+CaskaydiaCoveNerdFontPropo-SemiBoldItalic.ttf	0	CaskaydiaCove NFP SemiBold Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+CaskaydiaCoveNerdFontPropo-SemiLight.ttf	0	CaskaydiaCove NFP SemiLight	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+CaskaydiaCoveNerdFontPropo-SemiLightItalic.ttf	0	CaskaydiaCove NFP SemiLight Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+DUBAI-BOLD.TTF	0	Dubai Bold	-	
+DUBAI-LIGHT.TTF	0	Dubai Light	-	
+DUBAI-MEDIUM.TTF	0	Dubai Medium	-	
+DUBAI-REGULAR.TTF	0	Dubai Regular	-	
+ELEPHNT.TTF	0	Elephant	-	ş,ć
+ELEPHNTI.TTF	0	Elephant Italic	-	ş
+ENGR.TTF	0	Engravers MT	-	
+ERASBD.TTF	0	Eras Bold ITC	-	
+ERASDEMI.TTF	0	Eras Demi ITC	-	
+ERASLGHT.TTF	0	Eras Light ITC	-	
+ERASMD.TTF	0	Eras Medium ITC	-	
+FELIXTI.TTF	0	Felix Titling	-	
+FORTE.TTF	0	Forte	-	
+FRABK.TTF	0	Franklin Gothic Book	orneklem	ş,ŝ,ś,ţ,ť,ŧ,ć
+FRABKIT.TTF	0	Franklin Gothic Book Italic	orneklem	ş,ŝ,ś,ţ,ť,ŧ,ć
+FRADM.TTF	0	Franklin Gothic Demi	orneklem	ş,ŝ,ś,ţ,ť,ŧ,ć
+FRADMCN.TTF	0	Franklin Gothic Demi Cond	orneklem	ş,ŝ,ś,ţ,ť,ŧ,ć
+FRADMIT.TTF	0	Franklin Gothic Demi Italic	orneklem	ş,ŝ,ś,ţ,ť,ŧ,ć
+FRAHV.TTF	0	Franklin Gothic Heavy	orneklem	ş,ŝ,ś,ţ,ť,ŧ,ć
+FRAHVIT.TTF	0	Franklin Gothic Heavy Italic	orneklem	ş,ŝ,ś,ţ,ť,ŧ,ć
+FRAMDCN.TTF	0	Franklin Gothic Medium Cond	orneklem	ş,ŝ,ś,ţ,ť,ŧ,ć
+FREESCPT.TTF	0	Freestyle Script	-	
+FRSCRIPT.TTF	0	French Script MT	-	
+FTLTLT.TTF	0	Footlight MT Light	-	
+GARA.TTF	0	Garamond	orneklem	ş,ŝ,ś,ţ,ť,ŧ,ć
+GARABD.TTF	0	Garamond Bold	orneklem	ş,ŝ,ś,ţ,ť,ŧ,ć
+GARAIT.TTF	0	Garamond Italic	orneklem	ş,ŝ,ś,ţ,ť,ŧ,ć
+GIGI.TTF	0	Gigi	-	
+GILBI___.TTF	0	Gill Sans MT Bold Italic	orneklem	ş,ś,ţ,ť,ć
+GILB____.TTF	0	Gill Sans MT Bold	orneklem	ş,ś,ţ,ť,ć
+GILC____.TTF	0	Gill Sans MT Condensed	orneklem	ş,ś,ţ,ť,ć
+GILI____.TTF	0	Gill Sans MT Italic	orneklem	ş,ś,ţ,ť,ć
+GILLUBCD.TTF	0	Gill Sans Ultra Bold Condensed	orneklem	ş,ś,ţ,ť,ć
+GILSANUB.TTF	0	Gill Sans Ultra Bold	orneklem	ş,ś,ţ,ť,ć
+GIL_____.TTF	0	Gill Sans MT	orneklem	ş,ś,ţ,ť,ć
+GLECB.TTF	0	Gloucester MT Extra Condensed	-	
+GLSNECB.TTF	0	Gill Sans MT Ext Condensed Bold	orneklem	ş,ś,ţ,ť,ć
+GOTHIC.TTF	0	Century Gothic	orneklem	ş,ŝ,ś,ţ,ť,ŧ,ć
+GOTHICB.TTF	0	Century Gothic Bold	orneklem	ş,ŝ,ś,ţ,ť,ŧ,ć
+GOTHICBI.TTF	0	Century Gothic Bold Italic	orneklem	ş,ŝ,ś,ţ,ť,ŧ,ć
+GOTHICI.TTF	0	Century Gothic Italic	orneklem	ş,ŝ,ś,ţ,ť,ŧ,ć
+GOUDOS.TTF	0	Goudy Old Style	-	
+GOUDOSB.TTF	0	Goudy Old Style Bold	-	
+GOUDOSI.TTF	0	Goudy Old Style Italic	-	
+GOUDYSTO.TTF	0	Goudy Stout	-	
+Gabriola.ttf	0	Gabriola	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+HARLOWSI.TTF	0	Harlow Solid Italic	-	
+HARNGTON.TTF	0	Harrington	-	
+HATTEN.TTF	0	Haettenschweiler	orneklem	ş,ŝ,ś,ţ,ť,ŧ,ć
+HTOWERT.TTF	0	High Tower Text	-	
+HTOWERTI.TTF	0	High Tower Text Italic	-	
+IMPRISHA.TTF	0	Imprint MT Shadow	-	
+INFROMAN.TTF	0	Informal Roman	-	ş,ć
+ITCBLKAD.TTF	0	Blackadder ITC	-	
+ITCEDSCR.TTF	0	Edwardian Script ITC	-	
+ITCKRIST.TTF	0	Kristen ITC	-	
+Inkfree.ttf	0	Ink Free	orneklem	ś,ť,ć
+JOKERMAN.TTF	0	Jokerman	-	
+JUICE___.TTF	0	Juice ITC	-	ş,ć
+KUNSTLER.TTF	0	Kunstler Script	-	
+LATINWD.TTF	0	Wide Latin	-	
+LBRITE.TTF	0	Lucida Bright	-	
+LBRITED.TTF	0	Lucida Bright Demibold	-	
+LBRITEDI.TTF	0	Lucida Bright Demibold Italic	-	
+LBRITEI.TTF	0	Lucida Bright Italic	-	
+LCALLIG.TTF	0	Lucida Calligraphy Italic	-	
+LEELAWAD.TTF	0	Leelawadee	-	
+LEELAWDB.TTF	0	Leelawadee Bold	-	
+LFAX.TTF	0	Lucida Fax Regular	-	
+LFAXD.TTF	0	Lucida Fax Demibold	-	
+LFAXDI.TTF	0	Lucida Fax Demibold Italic	-	
+LFAXI.TTF	0	Lucida Fax Italic	-	
+LHANDW.TTF	0	Lucida Handwriting Italic	-	
+LSANS.TTF	0	Lucida Sans Regular	-	
+LSANSD.TTF	0	Lucida Sans Demibold Roman	-	
+LSANSDI.TTF	0	Lucida Sans Demibold Italic	-	
+LSANSI.TTF	0	Lucida Sans Italic	-	
+LTYPE.TTF	0	Lucida Sans Typewriter Regular	-	
+LTYPEB.TTF	0	Lucida Sans Typewriter Bold	-	
+LTYPEBO.TTF	0	Lucida Sans Typewriter Bold Oblique	-	
+LTYPEO.TTF	0	Lucida Sans Typewriter Oblique	-	
+LatoWeb-Bold.ttf	0	Lato Bold	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+LatoWeb-BoldItalic.ttf	0	Lato Bold Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+LatoWeb-Italic.ttf	0	Lato Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+LatoWeb-Light.ttf	0	Lato Light	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+LatoWeb-LightItalic.ttf	0	Lato Light Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+LatoWeb-Regular.ttf	0	Lato Regular	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+LatoWeb-Semibold.ttf	0	Lato Semibold	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+LatoWeb-SemiboldItalic.ttf	0	Lato Semibold Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+LeelUIsl.ttf	0	Leelawadee UI Semilight	-	
+LeelaUIb.ttf	0	Leelawadee UI Bold	-	
+LeelawUI.ttf	0	Leelawadee UI	-	
+MAGNETOB.TTF	0	Magneto Bold	-	
+MAIAN.TTF	0	Maiandra GD	-	ş,ć
+MATURASC.TTF	0	Matura MT Script Capitals	-	
+MISTRAL.TTF	0	Mistral	orneklem	ş,ŝ,ś,ţ,ť,ŧ,ć
+MOD20.TTF	0	Modern No. 20	-	
+MSUIGHUB.TTF	0	Microsoft Uighur Bold	-	
+MSUIGHUR.TTF	0	Microsoft Uighur	-	
+MTCORSVA.TTF	0	Monotype Corsiva	orneklem	ş,ŝ,ś,ţ,ť,ŧ,ć
+MTEXTRA.TTF	0	MT Extra	-	
+NIAGENG.TTF	0	Niagara Engraved	-	
+NIAGSOL.TTF	0	Niagara Solid	-	
+Nirmala.ttf	0	Nirmala UI	-	
+NirmalaB.ttf	0	Nirmala UI Bold	-	
+NirmalaS.ttf	0	Nirmala UI Semilight	-	
+OCRAEXT.TTF	0	OCR A Extended	-	
+OLDENGL.TTF	0	Old English Text MT	-	
+ONYX.TTF	0	Onyx	-	
+OUTLOOK.TTF	0	MS Outlook	-	
+PALSCRI.TTF	0	Palace Script MT	-	
+PAPYRUS.TTF	0	Papyrus	-	
+PARCHM.TTF	0	Parchment	-	
+PERBI___.TTF	0	Perpetua Bold Italic	-	
+PERB____.TTF	0	Perpetua Bold	-	
+PERI____.TTF	0	Perpetua Italic	-	
+PERTIBD.TTF	0	Perpetua Titling MT Bold	-	ş,ć
+PERTILI.TTF	0	Perpetua Titling MT Light	-	
+PER_____.TTF	0	Perpetua	-	
+PLAYBILL.TTF	0	Playbill	-	
+POORICH.TTF	0	Poor Richard	-	
+PRISTINA.TTF	0	Pristina	-	
+RAGE.TTF	0	Rage Italic	-	
+RAVIE.TTF	0	Ravie	-	
+REFSAN.TTF	0	MS Reference Sans Serif	orneklem	ş,ŝ,ś,ţ,ť,ŧ,ć
+REFSPCL.TTF	0	MS Reference Specialty	-	
+ROCCB___.TTF	0	Rockwell Condensed Bold	-	
+ROCC____.TTF	0	Rockwell Condensed	-	
+ROCK.TTF	0	Rockwell	-	
+ROCKB.TTF	0	Rockwell Bold	-	
+ROCKBI.TTF	0	Rockwell Bold Italic	orneklem	ş,ś,ţ,ť,ć
+ROCKEB.TTF	0	Rockwell Extra Bold	-	
+ROCKI.TTF	0	Rockwell Italic	-	
+SCHLBKB.TTF	0	Century Schoolbook Bold	orneklem	ş,ŝ,ś,ţ,ť,ŧ,ć
+SCHLBKBI.TTF	0	Century Schoolbook Bold Italic	orneklem	ş,ŝ,ś,ţ,ť,ŧ,ć
+SCHLBKI.TTF	0	Century Schoolbook Italic	orneklem	ş,ŝ,ś,ţ,ť,ŧ,ć
+SCRIPTBL.TTF	0	Script MT Bold	-	
+SHOWG.TTF	0	Showcard Gothic	-	
+SNAP____.TTF	0	Snap ITC	-	ş,ć
+STENCIL.TTF	0	Stencil	-	ć
+SimsunExtG.ttf	0	SimSun-ExtG	-	
+Sitka.ttc	0	Sitka Small	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+Sitka.ttc	1	Sitka Text	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+Sitka.ttc	2	Sitka Subheading	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+Sitka.ttc	3	Sitka Heading	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+Sitka.ttc	4	Sitka Display	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+Sitka.ttc	5	Sitka Banner	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+SitkaB.ttc	0	Sitka Small Bold	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+SitkaB.ttc	1	Sitka Text Bold	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+SitkaB.ttc	2	Sitka Subheading Bold	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+SitkaB.ttc	3	Sitka Heading Bold	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+SitkaB.ttc	4	Sitka Display Bold	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+SitkaB.ttc	5	Sitka Banner Bold	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+SitkaI.ttc	0	Sitka Small Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+SitkaI.ttc	1	Sitka Text Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+SitkaI.ttc	2	Sitka Subheading Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+SitkaI.ttc	3	Sitka Heading Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+SitkaI.ttc	4	Sitka Display Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+SitkaI.ttc	5	Sitka Banner Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+SitkaZ.ttc	0	Sitka Small Bold Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+SitkaZ.ttc	1	Sitka Text Bold Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+SitkaZ.ttc	2	Sitka Subheading Bold Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+SitkaZ.ttc	3	Sitka Heading Bold Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+SitkaZ.ttc	4	Sitka Display Bold Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+SitkaZ.ttc	5	Sitka Banner Bold Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+TCBI____.TTF	0	Tw Cen MT Bold Italic	orneklem	ş,ś,ţ,ť,ć
+TCB_____.TTF	0	Tw Cen MT Bold	orneklem	ş,ś,ţ,ť,ć
+TCCB____.TTF	0	Tw Cen MT Condensed Bold	orneklem	ş,ś,ţ,ť,ć
+TCCEB.TTF	0	Tw Cen MT Condensed Extra Bold	orneklem	ş,ś,ţ,ť,ć
+TCCM____.TTF	0	Tw Cen MT Condensed	orneklem	ş,ś,ţ,ť,ć
+TCMI____.TTF	0	Tw Cen MT Italic	orneklem	ş,ś,ţ,ť,ć
+TCM_____.TTF	0	Tw Cen MT	orneklem	ş,ś,ţ,ť,ć
+TEMPSITC.TTF	0	Tempus Sans ITC	-	
+VINERITC.TTF	0	Viner Hand ITC	-	
+VIVALDII.TTF	0	Vivaldi Italic	-	
+VLADIMIR.TTF	0	Vladimir Script	-	
+WINGDNG2.TTF	0	Wingdings 2	-	
+WINGDNG3.TTF	0	Wingdings 3	-	
+YuGothB.ttc	0	Yu Gothic Bold	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+YuGothB.ttc	1	Yu Gothic UI Bold	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+YuGothB.ttc	2	Yu Gothic UI Semibold	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+YuGothL.ttc	0	Yu Gothic Light	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+YuGothL.ttc	1	Yu Gothic UI Light	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+YuGothM.ttc	0	Yu Gothic Medium	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+YuGothM.ttc	1	Yu Gothic UI Regular	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+YuGothR.ttc	0	Yu Gothic Regular	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+YuGothR.ttc	1	Yu Gothic UI Semilight	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+arial.ttf	0	Arial	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+arialbd.ttf	0	Arial Bold	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+arialbi.ttf	0	Arial Bold Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+ariali.ttf	0	Arial Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+ariblk.ttf	0	Arial Black	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+bahnschrift.ttf	0	Bahnschrift	orneklem	ş,ș,ś,ţ,ț,ť,ć
+calibri.ttf	0	Calibri	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+calibrib.ttf	0	Calibri Bold	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+calibrii.ttf	0	Calibri Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+calibril.ttf	0	Calibri Light	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+calibrili.ttf	0	Calibri Light Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+calibriz.ttf	0	Calibri Bold Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+cambria.ttc	0	Cambria	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+cambria.ttc	1	Cambria Math	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+cambriab.ttf	0	Cambria Bold	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+cambriai.ttf	0	Cambria Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+cambriaz.ttf	0	Cambria Bold Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+comic.ttf	0	Comic Sans MS	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+comicbd.ttf	0	Comic Sans MS Bold	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+comici.ttf	0	Comic Sans MS Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+comicz.ttf	0	Comic Sans MS Bold Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+consola.ttf	0	Consolas	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+consolab.ttf	0	Consolas Bold	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+consolai.ttf	0	Consolas Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+consolaz.ttf	0	Consolas Bold Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+constan.ttf	0	Constantia	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+constanb.ttf	0	Constantia Bold	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+constani.ttf	0	Constantia Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+constanz.ttf	0	Constantia Bold Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+corbel.ttf	0	Corbel	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+corbelb.ttf	0	Corbel Bold	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+corbeli.ttf	0	Corbel Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+corbell.ttf	0	Corbel Light	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+corbelli.ttf	0	Corbel Light Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+corbelz.ttf	0	Corbel Bold Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+cour.ttf	0	Courier New	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+courbd.ttf	0	Courier New Bold	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+courbi.ttf	0	Courier New Bold Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+couri.ttf	0	Courier New Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+ebrima.ttf	0	Ebrima	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+ebrimabd.ttf	0	Ebrima Bold	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+framd.ttf	0	Franklin Gothic Medium	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+framdit.ttf	0	Franklin Gothic Medium Italic	orneklem	ş,ŝ,ś,ţ,ť,ŧ,ć
+gadugi.ttf	0	Gadugi	-	
+gadugib.ttf	0	Gadugi Bold	-	
+georgia.ttf	0	Georgia	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+georgiab.ttf	0	Georgia Bold	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+georgiai.ttf	0	Georgia Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+georgiaz.ttf	0	Georgia Bold Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+himalaya.ttf	0	Microsoft Himalaya	-	
+impact.ttf	0	Impact	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+javatext.ttf	0	Javanese Text	-	
+l_10646.ttf	0	Lucida Sans Unicode	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+lucon.ttf	0	Lucida Console	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+malgun.ttf	0	Malgun Gothic	-	ŧ
+malgunbd.ttf	0	Malgun Gothic Bold	-	ŧ
+malgunsl.ttf	0	Malgun Gothic Semilight	-	ŧ
+marlett.ttf	0	Marlett	-	
+micross.ttf	0	Microsoft Sans Serif	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+mingliub.ttc	0	MingLiU-ExtB	-	
+mingliub.ttc	1	PMingLiU-ExtB	-	
+mingliub.ttc	2	MingLiU_HKSCS-ExtB	-	
+mmrtext.ttf	0	Myanmar Text	-	
+mmrtextb.ttf	0	Myanmar Text Bold	-	
+monbaiti.ttf	0	Mongolian Baiti	-	
+msgothic.ttc	0	MS Gothic	orneklem	ş,ŝ,ś,ţ,ť,ŧ,ć
+msgothic.ttc	1	MS UI Gothic	orneklem	ş,ŝ,ś,ţ,ť,ŧ,ć
+msgothic.ttc	2	MS PGothic	orneklem	ş,ŝ,ś,ţ,ť,ŧ,ć
+msjh.ttc	0	Microsoft JhengHei	-	
+msjh.ttc	1	Microsoft JhengHei UI	-	
+msjhbd.ttc	0	Microsoft JhengHei Bold	-	
+msjhbd.ttc	1	Microsoft JhengHei UI Bold	-	
+msjhl.ttc	0	Microsoft JhengHei Light	-	ŧ
+msjhl.ttc	1	Microsoft JhengHei UI Light	-	ŧ
+msyh.ttc	0	Microsoft YaHei	orneklem	ş,ș,ŝ,ś,ţ,ť,ŧ,ć
+msyh.ttc	1	Microsoft YaHei UI	orneklem	ş,ș,ŝ,ś,ţ,ť,ŧ,ć
+msyhbd.ttc	0	Microsoft YaHei Bold	orneklem	ş,ș,ŝ,ś,ţ,ť,ŧ,ć
+msyhbd.ttc	1	Microsoft YaHei UI Bold	orneklem	ş,ș,ŝ,ś,ţ,ť,ŧ,ć
+msyhl.ttc	0	Microsoft YaHei Light	orneklem	ş,ș,ŝ,ś,ţ,ť,ŧ,ć
+msyhl.ttc	1	Microsoft YaHei UI Light	orneklem	ş,ș,ŝ,ś,ţ,ť,ŧ,ć
+msyi.ttf	0	Microsoft Yi Baiti	-	
+mvboli.ttf	0	MV Boli	-	
+ntailu.ttf	0	Microsoft New Tai Lue	-	
+ntailub.ttf	0	Microsoft New Tai Lue Bold	-	
+pala.ttf	0	Palatino Linotype	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+palab.ttf	0	Palatino Linotype Bold	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+palabi.ttf	0	Palatino Linotype Bold Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+palai.ttf	0	Palatino Linotype Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+phagspa.ttf	0	Microsoft PhagsPa	orneklem	ş,ŝ,ś,ţ,ť,ŧ,ć
+phagspab.ttf	0	Microsoft PhagsPa Bold	orneklem	ş,ŝ,ś,ţ,ť,ŧ,ć
+segmdl2.ttf	0	Segoe MDL2 Assets	-	
+segoepr.ttf	0	Segoe Print	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+segoeprb.ttf	0	Segoe Print Bold	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+segoesc.ttf	0	Segoe Script	orneklem	ş,ș,ŝ,ś,ţ,ť,ŧ,ć
+segoescb.ttf	0	Segoe Script Bold	orneklem	ş,ș,ŝ,ś,ţ,ť,ŧ,ć
+segoeui.ttf	0	Segoe UI	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+segoeuib.ttf	0	Segoe UI Bold	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+segoeuii.ttf	0	Segoe UI Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+segoeuil.ttf	0	Segoe UI Light	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+segoeuisl.ttf	0	Segoe UI Semilight	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+segoeuiz.ttf	0	Segoe UI Bold Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+seguibl.ttf	0	Segoe UI Black	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+seguibli.ttf	0	Segoe UI Black Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+seguiemj.ttf	0	Segoe UI Emoji	-	
+seguihis.ttf	0	Segoe UI Historic	-	
+seguili.ttf	0	Segoe UI Light Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+seguisb.ttf	0	Segoe UI Semibold	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+seguisbi.ttf	0	Segoe UI Semibold Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+seguisli.ttf	0	Segoe UI Semilight Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+seguisym.ttf	0	Segoe UI Symbol	-	
+simsun.ttc	0	SimSun	-	
+simsun.ttc	1	NSimSun	-	
+simsunb.ttf	0	SimSun-ExtB	-	
+sylfaen.ttf	0	Sylfaen	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+symbol.ttf	0	Symbol	-	
+tahoma.ttf	0	Tahoma	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+tahomabd.ttf	0	Tahoma Bold	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+taile.ttf	0	Microsoft Tai Le	-	
+taileb.ttf	0	Microsoft Tai Le Bold	-	
+times.ttf	0	Times New Roman	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+timesbd.ttf	0	Times New Roman Bold	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+timesbi.ttf	0	Times New Roman Bold Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+timesi.ttf	0	Times New Roman Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+trebuc.ttf	0	Trebuchet MS	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+trebucbd.ttf	0	Trebuchet MS Bold	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+trebucbi.ttf	0	Trebuchet MS Bold Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+trebucit.ttf	0	Trebuchet MS Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+verdana.ttf	0	Verdana	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+verdanab.ttf	0	Verdana Bold	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+verdanai.ttf	0	Verdana Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+verdanaz.ttf	0	Verdana Bold Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+webdings.ttf	0	Webdings	-	
+wingding.ttf	0	Wingdings	-	
