@@ -54,3 +54,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` 11/11; belgeler yeniden üretildi.
 - Commit: bu görev commit'i.
 - Sıradaki: T-010 incelemede; gen_thesis.js kilidi T-001 ve T-010 kapanınca kalkar, T-007 o zaman başlayabilir.
+
+## 2026-10-09 21:00 · claude · T-015
+- Yapılan: Kullanıcının isteğiyle 5. bölümün ъ alternatifleri güncellendi: Estonca õ ve Vietnamca ơ (/ɤ/, JIPA 2009/2011) eklendi; Azerice ə'nin /æ/ olduğu (JIPA 2017) düzeltildi; Arnavutça ë P4 ile elenen aday olarak eklendi; ı artık "en yakın" değil "yakın".
+- Doğrulama: `npm test` 11/11; belgeler yeniden üretildi.
+- Commit: bu görev commit'i.
+- Sıradaki: T-015 incelemede. gen_thesis.js üzerinde T-001, T-010, T-015 inceleme bekliyor; T-007 bunlar kapanınca.

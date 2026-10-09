@@ -18,3 +18,4 @@ Durumlar: `open`, `claimed`, `in-progress`, `review`, `done`, `blocked`. Ayrınt
 | T-012 | [Kullanıcı kararları: korpus, 1945 paragrafı, eski docx](tasks/T-012-kullanici-kararlari.md) | blocked: kullanıcı kararı | kullanıcı | kullanıcı | 2026-10-09 |
 | T-013 | [Depo temizliği: kullanılmayan DejaVu dosyaları](tasks/T-013-depo-temizligi.md) | blocked: silme onayı | — | codex | 2026-10-09 |
 | T-014 | [Protokol değişikliği: eşzamanlı çalışma kuralları](tasks/T-014-protokol-eszamanlilik-onayi.md) | blocked: kullanıcı onayı | kullanıcı | kullanıcı | 2026-10-09 |
+| T-015 | [ъ alternatifleri: õ, ơ eklendi, ə düzeltildi](tasks/T-015-y-alternatifleri-o-tilde-o-horn.md) | review: inceleyen codex/kullanıcı | claude | claude | 2026-10-09 |

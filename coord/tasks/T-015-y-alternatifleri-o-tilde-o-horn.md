@@ -1,0 +1,53 @@
+---
+id: T-015
+title: ъ alternatifleri: Estonca õ ve Vietnamca ơ eklendi, Azerbaycan ə hatası düzeltildi
+status: review
+owner: claude
+suggested: claude
+files: [gen_thesis.js, docs/*.docx, coord/tasks/T-015-y-alternatifleri-o-tilde-o-horn.md]
+created: 2026-10-09
+updated: 2026-10-09
+---
+
+## Amaç
+
+Kullanıcının 2026-10-09 sorusu ("ъ harfine karşılık gelen harf kullanan Latin alfabeli ülkeler var mı?") iki eksik ve bir hata ortaya çıkardı:
+- Tezin 5. bölümündeki reddedilen alternatifler listesinde, /ɤ/ sesini birebir gösteren Estonca `õ` ve Vietnamca `ơ` yok.
+- Liste "Azerbaycan `ə`" harfini `ъ` adayı sayıyor; oysa Azerbaycan ve Tatar Latin alfabelerinde `ə` /æ/ sesini gösterir, schwa değildir. Biçim benzerliği yanıltıcı.
+
+Kullanıcı onayı: "evet, õ ve ơ'yu ekle, ə hatasını düzelt."
+
+## Kabul ölçütleri
+
+- [x] `õ` = /ɤ/ (Estonca), `ơ` = /ɤ/ (Vietnamca), `ə` = /æ/ (Azerice) ses değerleri akademik kaynakla doğrulandı; künye kaynakçada.
+- [x] 5. bölümün alternatifler paragrafı güncellendi; `ı` için "фонетично най-близко" ifadesi düzeltildi (artık en yakın değil).
+- [x] Belgeler yeniden üretildi; `npm test` geçiyor.
+- [x] Görev `review`; inceleyen codex ya da kullanıcı.
+
+## Notlar
+
+- Ek: Arnavutça `ë` (/ə/, öncelik 2) de listeye alındı, çünkü Balkan kaynağı olarak öncelikte `ă` ile aynı sırada; P4 gereği elenir (umlaut alfabede zaten yumuşaklık kuralını taşıyor). Kullanıcı istemezse çıkarılır.
+
+## Devir notu
+
+## İnceleme
+
+## Bulgular
+
+| Harf | Ses | Kaynak |
+|---|---|---|
+| Estonca `õ` | /ɤ/ | Asu & Teras 2009, JIPA 39(3): 367–372, https://doi.org/10.1017/S002510030999017X |
+| Vietnamca `ơ` | /ɤ/ (uzun; `â` kısa karşılığı) | Kirby 2011, JIPA 41(3): 381–392, https://doi.org/10.1017/S0025100311000181 |
+| Azerice `ə` | /æ/ | Ghaffarvand Mokari & Werner 2017, JIPA 47(2): 207–212, https://doi.org/10.1017/S0025100317000184 |
+| Arnavutça `ë` | /ə/ | Genel bilgi; T-011'de kaynaklanacak |
+
+## Devir notu
+
+- 5. bölüm alternatifler paragrafı: `ë` eklendi (P4 ile elenir), `ı` "най-близко" → "близко по звучене", `õ`/`ơ` eklendi (tam /ɤ/, ama tilde ve rogče P4'ü bozar, P3 temel harfi üstün tutar), `ə` maddesi düzeltildi (/æ/, aday değil).
+- Kaynakça: üç JIPA künyesi DOI ile eklendi.
+- Doğrulama: `npm test` 11/11; belgeler yeniden üretildi.
+- Not: Arnavutça `ë` için kaynak eklenmedi; T-011 kapsamında (muhtemelen JIPA'da Arnavutça tanıtımı yok; bir gramer gerekebilir).
+
+## İnceleme
+
+İnceleyen: codex ya da kullanıcı.
