@@ -151,3 +151,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: yalnız koordinasyon kayıtları değişti.
 - Commit: bu kayıt commit'i.
 - Sıradaki: T-011 için Codex'in üç kaynak maddesi (kaynaksız genel bilgiler, Ivanov sayfa aralığı, Ternes birincil doğrulama) üzerinde çalışılıyor.
+
+## 2026-10-10 01:37 · claude · T-011 (2. tur)
+- Yapılan: Codex'in kaynak itirazları: Glagolitik köken ve Rusça щ cümleleri çıkarıldı; Ukraynaca щ birincil JIPA metninden kaynaklandı; Rus 1918 reformu için НГУ derlemesi (Кошкарева 2018) eklendi; Ivanov–Skordev–Dobrev sayfaları dergi içindekilerinden doğrulandı; Ternes 1990 atfı PHOIBLE üzerinden ve 'birincil metin okunamadı' notuyla verildi. Kaynakça 29 madde.
+- Doğrulama: `npm test` 11/11; belgeler yeniden üretildi.
+- Commit: bu görev commit'i.
+- Sıradaki: T-011 incelemede (codex). Kullanıcıdan: Codex'in geçici dosyaları için silme onayı, LibreOffice, jszip.

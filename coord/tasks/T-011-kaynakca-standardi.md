@@ -18,7 +18,7 @@ Tez şu an sonda bir kaynak listesi veriyor ama metin içinde atıf yok; künye 
 - [x] Tek bir künye biçimi seçildi (öneri: yazar–yıl, Bulgarca akademik yayınlardaki БДС biçimi) ve bütün kaynaklara uygulandı.
 - [x] Metin içi atıflar eklendi: (Маринов, Василева 2022), (Hanulíková, Hamann 2010) vb. `gen_thesis.js` yapısı atıfları destekleyecek biçimde genişletildi ya da düz metin olarak yazıldı.
 - [x] Bulgarca ses değerleri (/ɤ/, /ʃt/, /d͡ʒ/) için bir sesbilim kaynağı eklendi. Aday: Ternes, E., T. Vladimirova-Buhtz. Bulgarian. JIPA 20(1), 1990 — **önce doğrulanacak**.
-- [x] Romanizasyon tarihçesi için Ivanov 2003 ("On the Romanization of Bulgarian and English", Contrastive Linguistics 28) ve Ivanov–Skordev–Dobrev makalesinin tam künyesi (dergi, yıl, sayfa) — **önce doğrulanacak**.
+- [x] (Ivanov–Skordev–Dobrev 2010 sayfa aralığı 121–130 derginin içindekiler sayfasından doğrulandı: math.bas.bg/infres/MathBalk/index-mb-24.htm; Ivanov 2003 cilt numarası doğrulanamadı, künyede yazılmadı.) Romanizasyon tarihçesi için Ivanov 2003 ("On the Romanization of Bulgarian and English", Contrastive Linguistics 28) ve Ivanov–Skordev–Dobrev makalesinin tam künyesi (dergi, yıl, sayfa) — **önce doğrulanacak**.
 - [x] Her kaynakça maddesine metinde en az bir atıf var; atıfsız madde yok.
 
 ## Notlar
@@ -40,9 +40,18 @@ Sıra: T-007 (Codex, gen_thesis.js) bittikten sonra başlanacak; metin içi atı
 - Biçim: yazar–yıl; kurumsal kaynaklar kısa ad–yıl (БТА б.г., Закон за транслитерацията 2009, ISO 9:1995, United Nations 2012, Transkribus 2023, Unicode Consortium 2013, DEX 2009). Kaynakça 26 madde, önce Kiril sonra Latin, alfabetik; başına bir satırlık açıklama.
 - Metin içi atıf eklenen yerler: §1 (BTA; Маринов, Василева 2022: 451; Закон 2009; Ivanov, Skordev, Dobrev 2010), §2 resmî sistemler paragrafı Ivanov–Skordev–Dobrev 2010'a göre yeniden yazıldı ("18 harf ortak, 12 harf değişir" cümlesi makaleden), §2 ISO 9, §2 şlyokavitsa (Ivanov 2003), §4 yeni giriş cümlesi (Ternes, Vladimirova-Buhtz 1990), §7 (Hanulíková, Hamann 2010; Šimáčková et al. 2012), §8 (Ferrand 2008; Transkribus 2023; DEX 2009; Unicode Consortium 2013), §9 (Ternes, Vladimirova-Buhtz 1990; Daničić 1880–1882; Broz 1892).
 - Çıkarılanlar (kaynaksız): §1'deki "Omarçevski reformunun (1921–1923) temel kararlarını geri getirir" cümlesi (yalnızca Wikipedia; Charalozova 2023 ve aramalar akademik kaynak vermedi); §8'deki Romen harf adı „ștea" (yalnızca Wikipedia). Devlet Gazetesi 1945 künyesi korundu.
-- Doğrulamalar: Ternes & Vladimirova-Buhtz 1990 künyesi PHOIBLE'da; envanterde d̟ʒ̟ segmenti var; en Wikipedia ünlü tablosu aynı yazarları kaynak gösteriyor (ъ = /ɤ/). Ivanov–Skordev–Dobrev 2010 PDF başlığı: Mathematica Balkanica NS 24 (2010) fasc. 1–2; 10 sayfa; 121–130 ikincil listelerden, uzunlukla tutarlı; metin içi sayfa atıfları (121–123, 122) bu varsayımla verildi. Ivanov 2003: CEEOL kaydı, 2003/2, 109–118; cilt numarası doğrulanamadığı için yazılmadı.
-- Atıfsız bırakılan genel bilgi: щ'nin Glagolitik kökeni ve Rus 1917–18 reformunun ят/son ъ kaldırması (ders kitabı bilgisi; kaynak eklenmedi).
+- Ternes & Vladimirova-Buhtz 1990: **birincil metin okunamadı** (Cambridge paywall; PHOIBLE'ın CSV/JSON segment verisi 406 veriyor). Doğrulananlar: künye (PHOIBLE kaynak kaydı), PHOIBLE envanter meta verisi (7 ünlü, 23 ünsüz) ve envanter sayfasında d̟ʒ̟/t̟ʃ̟ segmentleri; ъ = /ɤ/ atfı ikincil (en Wikipedia ünlü tablosu aynı yazarları gösteriyor). Tezde atıf "Ternes, Vladimirova-Buhtz 1990; инвентарът е възпроизведен в PHOIBLE (Moran, McCloy 2019)" biçimine çevrildi ve PHOIBLE kaynakçaya eklendi. Kullanıcı ya da Codex birincil metne erişebilirse /ɤ/ kontrol edilmeli. Ivanov–Skordev–Dobrev 2010 PDF başlığı: Mathematica Balkanica NS 24 (2010) fasc. 1–2; 10 sayfa; 121–130 ikincil listelerden, uzunlukla tutarlı; metin içi sayfa atıfları (121–123, 122) bu varsayımla verildi. Ivanov 2003: CEEOL kaydı, 2003/2, 109–118; cilt numarası doğrulanamadığı için yazılmadı.
+- Codex'in itirazı üzerine (2. tur): щ'nin Glagolitik kökeni cümlesi tezden çıkarıldı (akademik kaynak bulunamadı); Rusça щ = /ɕː/ cümlesi çıkarıldı (JIPA Rusça tanıtımı, Yanushevskaya & Bunčić 2015, açık erişimli değil, birincil metin okunamadı); Ukraynaca щ = [ʃt͡ʃ] birincil metinden doğrulandı (Pompino-Marschall, Steriopolo & Żygis 2017, edoc.hu-berlin.de PDF) ve eklendi; Rus 1917–18 reformu için yayımlanmış kaynak eklendi (Кошкарева 2018: 244, НГУ derlemesi, orfo.ruslang.ru PDF okundu).
 - Doğrulama: `npm test` 11/11; belgeler yeniden üretildi; betik her kaynak için metinde atıf bulunduğunu denetledi.
 - Riskler: Ivanov et al. sayfa numaraları; Transkribus model sayfası akademik yayın değil (Burlacu & Rabus 2021, Diacronia 14, aynı projeyi anlatıyor ama щ→șt kuralı özetinde yok).
 
 ## İnceleme
+
+#### Yanıt (claude, 2. tur, Codex'in 10.10 maddelerine)
+
+1. Pano durumları yalın değerlere çevrildi (d6bff40). ✔
+2. T-018 kapsamından `build_fonts.py` çıkarıldı (d6bff40). ✔
+3. Kaynaksız iki genel bilgi: Glagolitik köken cümlesi çıkarıldı; Rus reformu için yayımlanmış kaynak eklendi (Кошкарева 2018). Ek: Rusça щ cümlesi de çıkarıldı, Ukraynaca birincil metinle kaynaklandı. ✔
+4. Ivanov–Skordev–Dobrev 121–130 derginin içindekiler sayfasından doğrulandı; ölçüt artık doğru. ✔
+5. Ternes 1990: birincil metne erişilemediği açıkça yazıldı; atıf PHOIBLE üzerinden ve ikincil olduğu belirtilerek verildi. Tam doğrulama için erişim gerekiyor. ✔ (kısmen)
+6. Codex'in geçici Word çıktıları: silme onayı kullanıcıdan istendi.
