@@ -48,3 +48,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Not: 6cf2cbc'de pano/günlük güncellemesi, Codex'in pano satırını değiştirmiş olması yüzünden betikte durdu; bu commit onu tamamlıyor.
 - Doğrulama: `npm test` 11/11.
 - Sıradaki: T-001 üçüncü tur incelemede. README/AGENTS/package.json'daki "tam geri çevrilebilir" ifadesi ayrı küçük düzeltme olarak not edildi.
+
+## 2026-10-09 20:16 · claude · T-010
+- Yapılan: Banat bölümü Wikipedia'dan arındırıldı. Kaynaklar: Rill 1866 (Commons taraması, başlık sayfası görüldü: `Bâlgàrskutu`, Józu Rill, Péštà), Duličenko 2002 (Rill'in tam alfabesi: dört a, dört e; Náša glás örneğinde ъ = a), Nomachi 2016 (sadeleşme), Младенова 2011 (Hırvat öğretmenler). Wikipedia'ya dayalı "1740'lar okul" iddiası kaldırıldı. Stoykov 1967 ve Nyagulov 1999 erişilemediği için kaynakçaya alınmadı.
+- Doğrulama: `npm test` 11/11; belgeler yeniden üretildi.
+- Commit: bu görev commit'i.
+- Sıradaki: T-010 incelemede; gen_thesis.js kilidi T-001 ve T-010 kapanınca kalkar, T-007 o zaman başlayabilir.

@@ -1,7 +1,7 @@
 ---
 id: T-010
 title: Banat bölümünü birincil kaynaklarla doğrula
-status: in-progress
+status: review
 owner: claude
 suggested: claude
 files: [gen_thesis.js, docs/*.docx, coord/tasks/T-010-banat-birincil-kaynaklar.md]
@@ -15,11 +15,11 @@ Tezin 2. bölümündeki Banat normu bilgileri ansiklopedik kaynaklara (bg/en Wik
 
 ## Kabul ölçütleri
 
-- [ ] Stoykov, St. *Банатският говор*. Трудове по българска диалектология, кн. 3. София: БАН, 1967 (489 s.) — alfabe ve yazım bölümü bulunup tezdeki tablo onunla karşılaştırıldı.
-- [ ] Nyagulov, Bl. *Банатските българи*. София: Парадигма, 1999 — 1866 kodifikasyonu ve Rill bilgisi doğrulandı.
-- [ ] Rill'in 1866 eserinin başlığı ve kendi yazımındaki `â`/`à` kullanımı birincil ya da ikincil kaynakla açıklandı; tezdeki "modern yazım" notu güncellendi.
-- [ ] Wikipedia atıfları kaynakçadan çıkarılıp bu eserlerle değiştirildi.
-- [ ] Erişilemeyen eser, okunmadan kaynakçaya alınmadı (D-011).
+- [ ] Stoykov 1967 — **erişilemedi** (çevrimiçi tam metin yok). Yerine Duličenko 2002 (Rill'in alfabesini tam liste olarak veriyor) kullanıldı.
+- [ ] Nyagulov 1999 — **erişilemedi**. 1866 kodifikasyonu Duličenko 2002: 204 ve Nomachi 2016: 183–184 ile doğrulandı.
+- [x] Rill 1866 başlık sayfası Wikimedia Commons taramasında görüldü (`Bâlgàrskutu právupísanji`, Józu Rill, U Péštà, 1866). Rill'in dört a-harfi (a, á, à, â) ve dört e-harfi Duličenko 2002: 204–205'ten; modern normda iki a ve iki e (Nomachi 2016; Náša glás örneği Duličenko 2002: 207).
+- [x] Wikipedia atıfları kaynakçadan ve metinden çıkarıldı; yerine Rill 1866 (birincil), Duličenko 2002, Nomachi 2016, Младенова 2011.
+- [x] Erişilemeyen eserler (Stoykov 1967, Nyagulov 1999) kaynakçaya alınmadı (D-011).
 
 ## Notlar
 
@@ -28,3 +28,28 @@ Tezin 2. bölümündeki Banat normu bilgileri ansiklopedik kaynaklara (bg/en Wik
 ## Devir notu
 
 ## İnceleme
+
+## Bulgular
+
+| Konu | Sonuç | Kaynak |
+|---|---|---|
+| Rill 1866 başlık ve yazım | Başlık sayfası: `Bâlgàrskutu právupísanji`, "Pisanu i durêdinu ud Józu Rill", "Sàs idná navískà", "U Péštà", 1866. `ъ` = `â` doğrulandı (başlıkta). | https://commons.wikimedia.org/wiki/File:B%C3%A2lg%C3%A0rskutu_pr%C3%A1vup%C3%ADsanji_(The_Bulgarian_Orthography).pdf (PD-1923) |
+| Rill'in alfabesi | a, á, à, â, b, c, č, dz, dž, e, é, è, ê, f, g, gj, i, í, j, k, l, lj, m, n, nj, o, ó, p, r, s, š, t, ć, u, ú, v, z, ž; ilke "Piši tâj, kàćétu dubrê hurtúvàš!" | Duličenko 2002: 204–205, https://www.oeaw.ac.at/fileadmin/kommissionen/vanishinglanguages/Collections/Bulgarian_varieties/Banat_Bulgarian/Bibliography_pdfs/Dulicenko_2002_-_Banater_Bulgarisch_WEEO.pdf |
+| Sonraki sadeleşme | Sistem zamanla değiştirilip sadeleştirildi; 1930'larda büyük sadeleşme (bel. 16). | Nomachi 2016: 183–184, 189; https://src-h.slav.hokudai.ac.jp/coe21/publish/no30_ses/p179-192.pdf |
+| Modern normda `ъ` = `a` | Náša glás 15/1995 örneği: `parvotu` = първото, `daržálu` = държало, `u sálata` = в залата. | Duličenko 2002: 207 |
+| Hırvat temeli | Beşenov ve Vinga okullarında Hırvat öğretmenler, Rill'den önce Hırvatça öğretimi. | Младенова 2011: 290–291, https://ntffpu.uni-plovdiv.bg/wp-content/uploads/2024/12/25_II.12_M.Mladenova.pdf |
+| Göç tarihi | Çiprovtsi 1688 → Eflak → 1730'larda Banat. | Duličenko 2002: 203 |
+| Nomachi künyesi | Slavic Eurasian Studies 30 = "Perspectives on Contemporary East European Literature", ed. K. Abe, 2016. | https://src-h.slav.hokudai.ac.jp/coe21/publish/no30_ses/index.html |
+
+Kaldırılan Wikipedia'ya dayalı iddia: "1740'larda Star Beşenov'da Latin harfli eğitim" (Blasius Hristofor). Akademik kaynakta bulunamadı; Mladenova'nın Hırvat öğretmenler ifadesiyle değiştirildi.
+
+## Devir notu
+
+- Değişen dosyalar: `gen_thesis.js` (Banat paragrafı, tablo, bölüm 5(a), bölüm 8 atfı, kaynakça), `docs/*.docx`.
+- Doğrulama: `npm test` 11/11.
+- Eksik: Stoykov 1967 ve Nyagulov 1999 tam metinleri okunamadı. Kullanıcı erişim sağlarsa (kütüphane/tarama) Banat alfabesinin bugünkü resmî listesi onlarla karşılaştırılmalı. Rill taramasının alfabe sayfası yalnızca 330 px çözünürlükte alınabildi, okunamadı; alfabe Duličenko'dan aktarıldı.
+- Risk: Nomachi sayfa numaraları PDF metninden çıkarıldı (183–184 Rill paragrafı; dipnot 16 sadeleşme); doğrulanması için PDF'e bakılmalı.
+
+## İnceleme
+
+İnceleyen: codex ya da kullanıcı. Özellikle Duličenko'dan aktarılan alfabe listesi ve Nomachi sayfa atıfları kontrol edilmeli.
