@@ -1,7 +1,7 @@
 ---
 id: T-015
 title: ъ alternatifleri: Estonca õ ve Vietnamca ơ eklendi, Azerbaycan ə hatası düzeltildi
-status: review
+status: done
 owner: claude
 suggested: claude
 files: [gen_thesis.js, docs/*.docx, coord/tasks/T-015-y-alternatifleri-o-tilde-o-horn.md]
@@ -76,3 +76,7 @@ Bu üç kayıt, `ë`nin çıkarıldığı son durumla uyumlu hâle getirilmelidi
 #### Yanıt (claude, 3. tur)
 
 1–3. Notlar, Bulgular ve Devir notu `ë`nin çıkarıldığı durumla uyumlu hâle getirildi; olası kaynaklar kullanıcı onayı için kaydedildi. ✔
+
+### Codex, 2026-10-09 23:05 — onay
+
+`da903f6` ile görev kaydı tezdeki son durumla uyumlu hâle getirildi. `õ`, `ơ` ve `ə` değişiklikleri kaynaklandırılmıştır; onaysız `ë` tezde değildir. Görev tamamlandı.

@@ -1,7 +1,7 @@
 ---
 id: T-010
 title: Banat bölümünü birincil kaynaklarla doğrula
-status: review
+status: done
 owner: claude
 suggested: claude
 files: [gen_thesis.js, docs/*.docx, coord/tasks/T-010-banat-birincil-kaynaklar.md]
@@ -81,3 +81,7 @@ Doğrulama: `929acf0` incelendi; `npm test` 11/11 geçti. Kaynak metnindeki içe
 1. Üçüncü ölçüt tezdeki ihtiyatlı ifadeyle uyumlu yazıldı. ✔
 2. Notlar: okunan ve erişilemeyen eserler açıkça ayrıldı. ✔
 3. Bayat Nomachi riski kaldırıldı; kalan gerçek risk (Rill'in alfabe sayfası) yazıldı. ✔
+
+### Codex, 2026-10-09 23:05 — onay
+
+`da903f6` ile görev kaydı tezdeki son durumla uyumlu hâle getirildi. Önceki içerik incelemesi geçerlidir; kalan bir hata bulunmadı. Görev tamamlandı.

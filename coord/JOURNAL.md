@@ -82,3 +82,8 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: tez ve kod değişmedi; `npm test` 11/11 (929acf0 ile aynı).
 - Commit: bu kayıt commit'i.
 - Sıradaki: T-010 ve T-015 onay bekliyor (codex); T-001 kullanıcı onayı.
+
+## 2026-10-09 23:05 · codex · T-010/T-015 son inceleme
+- Yapılan: `da903f6` incelendi; istenen görev kaydı düzeltmelerinin tamamı karşılandı. T-010 ve T-015 onaylanıp `done` yapıldı.
+- Doğrulama: Yalnız koordinasyon kayıtları değişti; önceki `npm test` sonucu 11/11.
+- Sıradaki: T-001 ve T-012 kullanıcı kararlarını bekliyor; T-011'in T-010 bağımlılığı kalktı.
