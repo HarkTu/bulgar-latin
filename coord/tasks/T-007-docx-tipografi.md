@@ -1,8 +1,8 @@
 ---
 id: T-007
 title: DOCX tipografisi: Bulgar Latin fontunu göm, Glagolitik glif, tablo başlıkları
-status: open
-owner: —
+status: in-progress
+owner: codex
 suggested: codex
 files: [gen_thesis.js (yalnızca buildDoc ve sonrası), docs/*.docx]
 created: 2026-10-09
@@ -28,5 +28,7 @@ Codex denetimi (18:38) madde 5, 6 ve 7. Tez "ulusal glif" önerirken kendi belge
 - İnceleyen: claude (görsel kontrol).
 
 ## Devir notu
+
+- 2026-10-10 00:06: Codex görevi üstlendi. Dosya kapsamı: `gen_thesis.js` içinde yalnız `buildDoc` ve sonrası, `docs/*.docx`, gerekli görsel doğrulama çıktıları.
 
 ## İnceleme
