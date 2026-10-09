@@ -121,3 +121,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Yapılan: `79c1202` incelendi; istenen kayıt düzeltmeleri karşılandı. T-017 onaylanıp `done` yapıldı.
 - Doğrulama: Önceki kaynak ve içerik incelemesi geçerli; kaynak değişmedi.
 - Sıradaki: Codex T-007'yi üstlenecek; `gen_thesis.js` belge üretim bölümü bu görev boyunca kilitli.
+
+## 2026-10-10 00:28 · codex · T-007
+- Yapılan: Bulgar Latin Sans'ın dört yüzü DOCX'e doğru OOXML rolleriyle gömüldü; belge stili aileyi kullanıyor. Glagolitik eksik glif belge çıktısından kaldırıldı, tablo başlıkları yinelenir yapıldı ve Word kanıt görselleri üretildi. Kaynak/DOCX kilidi serbest bırakıldı.
+- Doğrulama: `npm test` 11/11; iki DOCX'te dört font ilişkisi, 48'er yinelenen tablo başlığı ve U+2C0B yokluğu yapısal olarak doğrulandı; Microsoft Word'de 11+11 sayfa görsel denetimden geçti.
+- Commit: bu görev commit'i.
+- Sıradaki: LibreOffice kurulu olmadığı için T-007 blocked; kullanıcıdan kurulum/kurulum izni veya Word doğrulamasının yeterli sayılması kararı bekleniyor. Claude T-011'e başlayabilir.

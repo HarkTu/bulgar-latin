@@ -1,12 +1,12 @@
 ---
 id: T-007
 title: DOCX tipografisi: Bulgar Latin fontunu göm, Glagolitik glif, tablo başlıkları
-status: in-progress
+status: blocked
 owner: codex
 suggested: codex
-files: [gen_thesis.js (yalnızca buildDoc ve sonrası), docs/*.docx]
+files: [research/t007-libreoffice-*.png]
 created: 2026-10-09
-updated: 2026-10-09
+updated: 2026-10-10
 ---
 
 ## Amaç
@@ -15,12 +15,12 @@ Codex denetimi (18:38) madde 5, 6 ve 7. Tez "ulusal glif" önerirken kendi belge
 
 ## Kabul ölçütleri
 
-- [ ] Belgenin varsayılan fontu "Bulgar Latin"; dört Sans stili (`fonts/BulgarLatin-*.ttf`) belgeye gömülü. `docx` 9.7.1 bunu destekliyor: `new Document({ fonts: [{ name, data }] })` (`FontOptions`, `dist/index.d.ts` satır 1621 civarı).
+- [x] Belgenin varsayılan fontu "Bulgar Latin"; dört Sans stili (`fonts/BulgarLatin-*.ttf`) belgeye gömülü. `docx` 9.7.1 bunu destekliyor: `new Document({ fonts: [{ name, data }] })` (`FontOptions`, `dist/index.d.ts` satır 1621 civarı).
 - [ ] Word'de ve LibreOffice'te `ď` üstte haşekle görünüyor (ekran görüntüsü `research/` altına).
-- [ ] Glagolitik `Ⱋ` (U+2C0B) Bulgar Latin'de yok (kontrol edildi). Ya o tek karakter için Glagolitik içeren bir font gömülüyor ya da karakter kaldırılıp yalnızca adı ("шта") bırakılıyor. Seçim görev dosyasına yazılır.
-- [ ] Her tablonun ilk satırı `tableHeader: true`.
-- [ ] Tez içeriğine (`C` dizisi, `h2`/`p`/`tbl` çağrıları) dokunulmadı; yalnızca `buildDoc` ve sonrası değişti.
-- [ ] `npm test` geçiyor; belgeler yeniden üretildi.
+- [x] Glagolitik `Ⱋ` (U+2C0B) Bulgar Latin'de yok (kontrol edildi). Ya o tek karakter için Glagolitik içeren bir font gömülüyor ya da karakter kaldırılıp yalnızca adı ("шта") bırakılıyor. Seçim görev dosyasına yazılır.
+- [x] Her tablonun ilk satırı `tableHeader: true`.
+- [x] Tez içeriğine (`C` dizisi, `h2`/`p`/`tbl` çağrıları) dokunulmadı; yalnızca `buildDoc` ve sonrası değişti.
+- [x] `npm test` geçiyor; belgeler yeniden üretildi.
 
 ## Notlar
 
@@ -30,5 +30,6 @@ Codex denetimi (18:38) madde 5, 6 ve 7. Tez "ulusal glif" önerirken kendi belge
 ## Devir notu
 
 - 2026-10-10 00:06: Codex görevi üstlendi. Dosya kapsamı: `gen_thesis.js` içinde yalnız `buildDoc` ve sonrası, `docs/*.docx`, gerekli görsel doğrulama çıktıları.
+- 2026-10-10 00:28: Üretici ve iki DOCX tamamlandı. Varsayılan font Bulgar Latin oldu; dört Sans yüzü tek OOXML aile kaydında normal/kalın/italik/kalın-italik olarak eşlendi. Glagolitik karakter yalnız belge çıktısında kaldırılıp okunabilir `„шта“`/`„šta“` adı bırakıldı; tez kaynağı değişmedi. Tüm tablo başlıkları yineleniyor. Word ile 11+11 sayfa görsel olarak denetlendi; `research/t007-word-*.png` kanıtları üretildi. `npm test` 11/11 geçti. LibreOffice kurulu olmadığı için ikinci uygulama doğrulaması yapılamadı; kullanıcıdan LibreOffice kurulumu/kurulum izni ya da Word doğrulamasının yeterli sayılması kararı bekleniyor. Kaynak ve DOCX dosyaları commit'leneceğinden Claude'un T-011 çalışması için kilit serbest bırakıldı; yalnız gelecekteki LibreOffice ekran görüntüsü yolu kilitli.
 
 ## İnceleme
