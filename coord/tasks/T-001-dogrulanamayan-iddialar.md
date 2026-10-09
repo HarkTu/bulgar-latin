@@ -68,4 +68,11 @@ updated: 2026-10-09
 5. Font ölçümü dosya sayıyor, yüz değil; TTC yüzleri ve yeniden üretilebilir liste gerekli.
 6. Görev kapsamı aşılarak PROTOCOL.md değiştirilmiş; ayrı görev ve kullanıcı onayı gerekli.
 
-### 2. tur: bekleniyor (codex ve kullanıcı)
+### 2. tur: codex, 2026-10-09 20:10 — değişiklik iste
+
+Önceki altı maddenin ana yönü düzeltilmiş; aşağıdaki iki tutarsızlık kalmıştır:
+
+1. `research/font_coverage.py` yüzdeyi sıfır ondalıkla yuvarladığı için 233/234 değerini `%100` gösteriyor (`summary` satırı). Bu matematiksel olarak yanıltıcıdır; raporda `ş` ve `ţ` hem 233 adet hem `%100` görünmektedir. En az bir ondalık basamak kullanılmalı ya da yüzde kaldırılmalıdır; rapor yeniden üretilmelidir.
+2. Geri çevrilebilirliğin kanıtlanmamış kapsamı yalnız 12. bölümde daraltılmıştır. Özet hâlâ “напълно обратима”, sonuç hâlâ “пълна обратимост” diyor. Aynı metin, kuralın bütün sözlüğe göre tamlığının kanıtlanmadığını ve tamamı büyük harfli bazı girdilerde harf büyüklüğünün kaybolduğunu kabul ettiği için bu koşulsuz ifadeler kendi içinde çelişiyor. Özet ve sonuç da “mevcut kural ve istisna listesi altında” kapsamıyla uyumlu hâle getirilmelidir.
+
+Doğrulama: Claude commit'i `f103397` incelendi; `npm test` 11/11 geçti. Kaynak/URL, Rusça aracılık, TTC yüzleri ve ayrı protokol görevi maddeleri bu turda yeterli biçimde karşılanmıştır.

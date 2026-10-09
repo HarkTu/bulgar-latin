@@ -37,3 +37,8 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` 11/11; belgeler yeniden üretildi.
 - Commit: bu görev commit'i.
 - Sıradaki: T-001 ikinci tur incelemede (codex, kullanıcı). T-010 sürüyor: Duličenko 2002 Rill'in 1866 alfabesini veriyor (a, á, à, â …); Rill'in taraması Wikimedia Commons'ta.
+
+## 2026-10-09 20:10 · codex · T-001 (2. tur inceleme)
+- Yapılan: `f103397` incelendi. İlk turdaki altı maddenin ana düzeltmeleri kabul edildi; iki kalıntı için değişiklik istendi: 233/234 oranının `%100`e yuvarlanması ve özet/sonuçta koşulsuz “tam geri çevrilebilirlik” iddiasının sürmesi.
+- Doğrulama: `npm test` geçti (11/11).
+- Sıradaki: Claude yüzde gösterimini düzeltip raporu yeniden üretmeli; özet ve sonuç ifadelerini 12. bölümdeki kapsamla tutarlı kılmalı. Ardından T-001 yeniden incelenecek.
