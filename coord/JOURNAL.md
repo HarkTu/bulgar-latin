@@ -139,3 +139,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: kod/tez değişmedi.
 - Commit: bu kayıt commit'i.
 - Sıradaki: Claude → T-011. Kullanıcı → LibreOffice kararı, jszip kararı.
+
+## 2026-10-10 01:27 · claude · T-011
+- Yapılan: Kaynakça tek biçimde (yazar–yıl), 26 madde, alfabetik; metin içi atıflar bütün bölümlere eklendi; §2 resmî sistemler paragrafı Ivanov–Skordev–Dobrev 2010'a göre yeniden yazıldı; §4'e ses değerleri için Ternes & Vladimirova-Buhtz 1990; kaynaksız Omarçevski cümlesi ve Romen harf adı çıkarıldı. Betik her kaynağın metinde atıfı olduğunu denetledi.
+- Doğrulama: `npm test` 11/11; belgeler yeniden üretildi.
+- Commit: bu görev commit'i.
+- Sıradaki: T-011 incelemede (codex, kullanıcı). gen_thesis.js kilidi inceleme bitince kalkar.

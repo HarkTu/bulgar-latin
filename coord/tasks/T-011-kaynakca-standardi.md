@@ -1,7 +1,7 @@
 ---
 id: T-011
 title: Kaynakça ve metin içi atıf standardı
-status: in-progress
+status: review
 owner: claude
 suggested: claude
 files: [gen_thesis.js (yalnızca içerik bölümü: C dizisi, h2/p/tbl/ref çağrıları), docs/*.docx]
@@ -15,11 +15,11 @@ Tez şu an sonda bir kaynak listesi veriyor ama metin içinde atıf yok; künye 
 
 ## Kabul ölçütleri
 
-- [ ] Tek bir künye biçimi seçildi (öneri: yazar–yıl, Bulgarca akademik yayınlardaki БДС biçimi) ve bütün kaynaklara uygulandı.
-- [ ] Metin içi atıflar eklendi: (Маринов, Василева 2022), (Hanulíková, Hamann 2010) vb. `gen_thesis.js` yapısı atıfları destekleyecek biçimde genişletildi ya da düz metin olarak yazıldı.
-- [ ] Bulgarca ses değerleri (/ɤ/, /ʃt/, /d͡ʒ/) için bir sesbilim kaynağı eklendi. Aday: Ternes, E., T. Vladimirova-Buhtz. Bulgarian. JIPA 20(1), 1990 — **önce doğrulanacak**.
-- [ ] Romanizasyon tarihçesi için Ivanov 2003 ("On the Romanization of Bulgarian and English", Contrastive Linguistics 28) ve Ivanov–Skordev–Dobrev makalesinin tam künyesi (dergi, yıl, sayfa) — **önce doğrulanacak**.
-- [ ] Her kaynakça maddesine metinde en az bir atıf var; atıfsız madde yok.
+- [x] Tek bir künye biçimi seçildi (öneri: yazar–yıl, Bulgarca akademik yayınlardaki БДС biçimi) ve bütün kaynaklara uygulandı.
+- [x] Metin içi atıflar eklendi: (Маринов, Василева 2022), (Hanulíková, Hamann 2010) vb. `gen_thesis.js` yapısı atıfları destekleyecek biçimde genişletildi ya da düz metin olarak yazıldı.
+- [x] Bulgarca ses değerleri (/ɤ/, /ʃt/, /d͡ʒ/) için bir sesbilim kaynağı eklendi. Aday: Ternes, E., T. Vladimirova-Buhtz. Bulgarian. JIPA 20(1), 1990 — **önce doğrulanacak**.
+- [x] Romanizasyon tarihçesi için Ivanov 2003 ("On the Romanization of Bulgarian and English", Contrastive Linguistics 28) ve Ivanov–Skordev–Dobrev makalesinin tam künyesi (dergi, yıl, sayfa) — **önce doğrulanacak**.
+- [x] Her kaynakça maddesine metinde en az bir atıf var; atıfsız madde yok.
 
 ## Notlar
 
@@ -36,5 +36,13 @@ Doğrulanan künyeler:
 Sıra: T-007 (Codex, gen_thesis.js) bittikten sonra başlanacak; metin içi atıf biçimi için `gen_thesis.js`'e `cite()` yardımcıları eklenebilir ya da düz metin kullanılabilir.
 
 ## Devir notu
+
+- Biçim: yazar–yıl; kurumsal kaynaklar kısa ad–yıl (БТА б.г., Закон за транслитерацията 2009, ISO 9:1995, United Nations 2012, Transkribus 2023, Unicode Consortium 2013, DEX 2009). Kaynakça 26 madde, önce Kiril sonra Latin, alfabetik; başına bir satırlık açıklama.
+- Metin içi atıf eklenen yerler: §1 (BTA; Маринов, Василева 2022: 451; Закон 2009; Ivanov, Skordev, Dobrev 2010), §2 resmî sistemler paragrafı Ivanov–Skordev–Dobrev 2010'a göre yeniden yazıldı ("18 harf ortak, 12 harf değişir" cümlesi makaleden), §2 ISO 9, §2 şlyokavitsa (Ivanov 2003), §4 yeni giriş cümlesi (Ternes, Vladimirova-Buhtz 1990), §7 (Hanulíková, Hamann 2010; Šimáčková et al. 2012), §8 (Ferrand 2008; Transkribus 2023; DEX 2009; Unicode Consortium 2013), §9 (Ternes, Vladimirova-Buhtz 1990; Daničić 1880–1882; Broz 1892).
+- Çıkarılanlar (kaynaksız): §1'deki "Omarçevski reformunun (1921–1923) temel kararlarını geri getirir" cümlesi (yalnızca Wikipedia; Charalozova 2023 ve aramalar akademik kaynak vermedi); §8'deki Romen harf adı „ștea" (yalnızca Wikipedia). Devlet Gazetesi 1945 künyesi korundu.
+- Doğrulamalar: Ternes & Vladimirova-Buhtz 1990 künyesi PHOIBLE'da; envanterde d̟ʒ̟ segmenti var; en Wikipedia ünlü tablosu aynı yazarları kaynak gösteriyor (ъ = /ɤ/). Ivanov–Skordev–Dobrev 2010 PDF başlığı: Mathematica Balkanica NS 24 (2010) fasc. 1–2; 10 sayfa; 121–130 ikincil listelerden, uzunlukla tutarlı; metin içi sayfa atıfları (121–123, 122) bu varsayımla verildi. Ivanov 2003: CEEOL kaydı, 2003/2, 109–118; cilt numarası doğrulanamadığı için yazılmadı.
+- Atıfsız bırakılan genel bilgi: щ'nin Glagolitik kökeni ve Rus 1917–18 reformunun ят/son ъ kaldırması (ders kitabı bilgisi; kaynak eklenmedi).
+- Doğrulama: `npm test` 11/11; belgeler yeniden üretildi; betik her kaynak için metinde atıf bulunduğunu denetledi.
+- Riskler: Ivanov et al. sayfa numaraları; Transkribus model sayfası akademik yayın değil (Burlacu & Rabus 2021, Diacronia 14, aynı projeyi anlatıyor ama щ→șt kuralı özetinde yok).
 
 ## İnceleme
