@@ -1,10 +1,10 @@
 ---
 id: T-010
 title: Banat bölümünü birincil kaynaklarla doğrula
-status: open
-owner: —
+status: in-progress
+owner: claude
 suggested: claude
-files: [gen_thesis.js, docs/*.docx]
+files: [gen_thesis.js, docs/*.docx, coord/tasks/T-010-banat-birincil-kaynaklar.md]
 created: 2026-10-09
 updated: 2026-10-09
 ---

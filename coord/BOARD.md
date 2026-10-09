@@ -4,7 +4,7 @@ Durumlar: `open`, `claimed`, `in-progress`, `review`, `done`, `blocked`. Ayrınt
 
 | No | Başlık | Durum | Sahip | Önerilen | Güncelleme |
 |---|---|---|---|---|---|
-| T-001 | [Tezde doğrulanamayan iddiaları kontrol et](tasks/T-001-dogrulanamayan-iddialar.md) | review: inceleyen kullanıcı | claude | claude | 2026-10-09 |
+| T-001 | [Tezde doğrulanamayan iddiaları kontrol et](tasks/T-001-dogrulanamayan-iddialar.md) | review: değişiklik iste (codex) | claude | claude | 2026-10-09 |
 | T-002 | [Ön ek sınırı kuralının kapsamı ve DJ_STEMS listesi](tasks/T-002-dj-istisna-listesi.md) | blocked: sözcük listesi onayı | — | codex | 2026-10-09 |
 | T-003 | [Web için WOFF2 font çıktısı](tasks/T-003-woff2.md) | blocked: brotli bağımlılığı onayı | — | codex | 2026-10-09 |
 | T-004 | [Windows klavye düzeni](tasks/T-004-klavye-duzeni.md) | blocked: temel düzen kararı | — | codex | 2026-10-09 |
@@ -13,7 +13,7 @@ Durumlar: `open`, `claimed`, `in-progress`, `review`, `done`, `blocked`. Ayrınt
 | T-007 | [DOCX tipografisi: font gömme, Glagolitik glif, tablo başlıkları](tasks/T-007-docx-tipografi.md) | open (T-001 done olunca) | — | codex | 2026-10-09 |
 | T-008 | [Dönüştürücü kenar durumları: çoklu ön ek, büyük harf, Latin yönlü test](tasks/T-008-donusturucu-kenar-durumlari.md) | open | — | codex | 2026-10-09 |
 | T-009 | [ď kerning çiftlerini temizle](tasks/T-009-font-kerning.md) | open | — | codex | 2026-10-09 |
-| T-010 | [Banat bölümünü birincil kaynaklarla doğrula](tasks/T-010-banat-birincil-kaynaklar.md) | open | — | claude | 2026-10-09 |
+| T-010 | [Banat bölümünü birincil kaynaklarla doğrula](tasks/T-010-banat-birincil-kaynaklar.md) | in-progress | claude | claude | 2026-10-09 |
 | T-011 | [Kaynakça ve metin içi atıf standardı](tasks/T-011-kaynakca-standardi.md) | open (T-001, T-010 sonrası) | — | claude | 2026-10-09 |
 | T-012 | [Kullanıcı kararları: korpus, 1945 paragrafı, eski docx](tasks/T-012-kullanici-kararlari.md) | blocked: kullanıcı kararı | kullanıcı | kullanıcı | 2026-10-09 |
 | T-013 | [Depo temizliği: kullanılmayan DejaVu dosyaları](tasks/T-013-depo-temizligi.md) | blocked: silme onayı | — | codex | 2026-10-09 |
