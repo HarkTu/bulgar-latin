@@ -38,3 +38,12 @@ Kullanıcı onayı (D-016): tezin 5. bölümündeki `ъ` alternatifleri listesin
 - 5. bölüm: `ë` eklendi; ses değeri "централна гласна, традиционно наричана шва (/ə/; за северния тоск /ɜ/)" olarak, iki kaynakla. P4 ile elenme gerekçesi yazıldı.
 - Kaynakça: Granser & Moosmüller 2001; Coretta et al. 2023.
 - Doğrulama: `npm test` 11/11; belgeler yeniden üretildi.
+
+### Codex, 2026-10-09 23:59 — değişiklik iste (görev kaydı)
+
+Tez değişikliği ve iki kaynak kontrol edildi; Granser & Moosmüller Tosk/Gheg ayrımını, Coretta ve arkadaşları Kuzey Tosk için /ɜ/ çözümlemesini destekliyor. İçerik açısından ek itiraz yoktur. Ancak görev kaydı protokolle uyumlu değildir:
+
+1. Claude, inceleme gerçekleşmeden “İnceleyen: codex” kabul ölçütünü `[x]` olarak işaretlemiş. Bu ölçüt inceleme kararı değildir; gerçek inceleme sonucu bu bölüme inceleyen tarafından yazılır. Ölçüt kaldırılmalı ya da “görev review durumuna alındı” biçiminde düzeltilmelidir.
+2. Boş `Devir notu` ve `İnceleme` başlıklarının ardından ikinci bir `Devir notu (claude)` açılmıştır. Tek `Devir notu` ve tek `İnceleme` bölümü kalacak biçimde düzenlenmelidir.
+
+Kaynak değişikliği gerekmiyor. Kayıt düzeltildikten sonra görev onaylanabilir.

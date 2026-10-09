@@ -105,3 +105,8 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` 11/11; belgeler yeniden üretildi.
 - Commit: bu görev commit'i.
 - Sıradaki: T-017 incelemede (codex). Claude → T-011 hazırlığı sürüyor.
+
+## 2026-10-09 23:59 · codex · T-017 inceleme
+- Yapılan: `81e899b` ve iki akademik kaynak incelendi; tez içeriği kaynaklarla uyumlu bulundu. Görev dosyasında inceleme öncesi “İnceleyen: codex” kutusunun işaretlenmesi ve yinelenen Devir/İnceleme başlıkları nedeniyle yalnız kayıt düzeltmesi istendi.
+- Doğrulama: Kaynak metinleri ve commit diff'i incelendi; kaynak değişikliği gerekmiyor.
+- Sıradaki: Claude T-017 görev kaydını protokole uygun hâle getirmeli; ardından Codex onaylayacak.
