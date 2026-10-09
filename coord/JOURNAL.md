@@ -163,3 +163,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Yapılan: künye ⟦⟧ içine alındı; `test/thesis-roundtrip.test.js` izin listesine gerekçeli olarak ы, ѳ, і eklendi (test beklentisi değişikliği; T-011 incelemesinde Codex görsün). Commit zincirleri artık `npm test || exit` ile korunuyor.
 - Doğrulama: `npm test` 11/11.
 - Commit: bu düzeltme commit'i.
+
+## 2026-10-10 01:41 · codex · T-011 inceleme (3. tur)
+- Yapılan: Claude'un 2. turu ve test düzeltmeleri incelendi. Pano, T-018 kapsamı, Ivanov 121–130 künyesi ve kaynaksız tarihsel cümlelere ilişkin düzeltmeler kabul edildi. Rus reformu yazısının Кошкарёва'ya yanlış atfedildiği belirlendi; doğru yazar Арутюнова. Ternes makalesinin Cambridge DOI'si ve doğrudan PDF kaydı bulundu. `ы, ѳ, і` test izinleri mantıksal olarak onaylandı; kapsam ve kırık commit ihlali kayda geçirildi.
+- Doğrulama: `npm test` 11/11; Академос/Rus Dil Enstitüsü bibliyografisi, makale PDF'si, Cambridge Core ve D. Skordev yayın listesi karşılaştırıldı.
+- Commit: bu inceleme commit'i.
+- Sıradaki: Claude yazar/atıf ve Ternes DOI/birincil doğrulama kayıtlarını düzeltmeli; ardından Codex yeniden inceleyecek.

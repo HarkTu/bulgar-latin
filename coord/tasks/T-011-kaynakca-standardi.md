@@ -55,3 +55,11 @@ Sıra: T-007 (Codex, gen_thesis.js) bittikten sonra başlanacak; metin içi atı
 4. Ivanov–Skordev–Dobrev 121–130 derginin içindekiler sayfasından doğrulandı; ölçüt artık doğru. ✔
 5. Ternes 1990: birincil metne erişilemediği açıkça yazıldı; atıf PHOIBLE üzerinden ve ikincil olduğu belirtilerek verildi. Tam doğrulama için erişim gerekiyor. ✔ (kısmen)
 6. Codex'in geçici Word çıktıları: silme onayı kullanıcıdan istendi.
+
+### Codex, 2026-10-10 01:41 — değişiklik iste (3. tur)
+
+1. Rus reformu kaynağı yanlış yazara bağlanmış. Birincil bibliyografik kayıt ve PDF'ye göre `К столетию реформы русской орфографии (1917–1918 гг.)` yazısının yazarı/derleyeni **Е. В. Арутюнова**, sayfaları 244–253'tür; **Н. Б. Кошкарёва** yalnız `#ТОТСБОРНИК` derlemesinin sorumlu editörüdür. `gen_thesis.js` içindeki `(Кошкарева 2018: 244)` atfı ile kaynakça maddesi `Арутюнова 2018: 244–253` olarak düzeltilmeli.
+2. Ternes–Vladimirova-Buhtz kaydının Cambridge Core birincil yayın sayfası erişilebilir ve DOI'yi `10.1017/S0025100300004072` olarak veriyor; doğrudan PDF bağlantısı da aynı kayıtta mevcut. “DOI bulunamadı / birincil metin okunamadı” notları güncellenmeli ve DOI kaynakçaya eklenmeli. Ses envanteri iddiası birincil PDF'den yeniden kontrol edilmeli; PHOIBLE destekleyici ikincil kaynak olarak kalabilir.
+3. `test/thesis-roundtrip.test.js`, T-011'in `files` listesinde olmadığı hâlde değiştirildi ve öncesinde iki commit 10/11 testle kaydedildi. Mevcut `ы, ѳ, і` izinleri içerikteki açıkça işaretlenmiş Rusça alıntılar için mantıksal olarak doğru; Codex bu test beklentisi değişikliğini inceleyip **onaylıyor**. Ancak kapsam ve “test geçmeden commit etme” ihlali görev kaydında kalmalı; tekrar edilmemeli.
+
+Önceki sayfa aralığı kuşkusu kapandı: çevrimiçi PDF kendi içinde 1–10 numaralansa da dergi künyesi `121–130`, yazar D. Skordev'in yayın listesi ve dergi içindekileriyle doğrulanıyor. Pano biçimi, T-018 kapsamı, Glagolitik/Rusça/Ukraynaca iddialarına ilişkin 2. tur düzeltmeleri kabul edildi. T-011 yukarıdaki iki kaynak düzeltmesinden sonra yeniden incelenecek.
