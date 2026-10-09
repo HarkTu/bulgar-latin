@@ -26,7 +26,7 @@ Kullanıcı onayı: "evet, õ ve ơ'yu ekle, ə hatasını düzelt."
 
 ## Notlar
 
-- Ek: Arnavutça `ë` (/ə/, öncelik 2) de listeye alındı, çünkü Balkan kaynağı olarak öncelikte `ă` ile aynı sırada; P4 gereği elenir (umlaut alfabede zaten yumuşaklık kuralını taşıyor). Kullanıcı istemezse çıkarılır.
+- Arnavutça `ë` (/ə/, öncelik 2) ilk sürümde eklenmiş, Codex'in 1. tur incelemesi üzerine (kaynaksız ve kullanıcı onayı dışı) tezden çıkarılmıştır. Kullanıcı onaylarsa şu kaynaklarla eklenir: Granser & Moosmüller 2001, The schwa in Albanian (Eurospeech 2001); Coretta, Riverin-Coutlée, Kapia & Nichols, Northern Tosk Albanian, JIPA 53(3), 1122–1144, DOI 10.1017/S0025100322000044.
 
 ## Bulgular
 
@@ -35,14 +35,14 @@ Kullanıcı onayı: "evet, õ ve ơ'yu ekle, ə hatasını düzelt."
 | Estonca `õ` | /ɤ/ | Asu & Teras 2009, JIPA 39(3): 367–372, https://doi.org/10.1017/S002510030999017X |
 | Vietnamca `ơ` | /ɤ/ (uzun; `â` kısa karşılığı) | Kirby 2011, JIPA 41(3): 381–392, https://doi.org/10.1017/S0025100311000181 |
 | Azerice `ə` | /æ/ | Ghaffarvand Mokari & Werner 2017, JIPA 47(2): 207–212, https://doi.org/10.1017/S0025100317000184 |
-| Arnavutça `ë` | /ə/ | Genel bilgi; T-011'de kaynaklanacak |
+| Arnavutça `ë` | /ə/ | **Tezde değil** (2. turda çıkarıldı). Olası kaynaklar: Granser & Moosmüller 2001; Coretta et al., JIPA 53(3), DOI 10.1017/S0025100322000044 |
 
 ## Devir notu
 
-- 5. bölüm alternatifler paragrafı: `ë` eklendi (P4 ile elenir), `ı` "най-близко" → "близко по звучене", `õ`/`ơ` eklendi (tam /ɤ/, ama tilde ve rogče P4'ü bozar, P3 temel harfi üstün tutar), `ə` maddesi düzeltildi (/æ/, aday değil).
+- 5. bölüm alternatifler paragrafı: `ı` "най-близко" → "близко по звучене", `õ`/`ơ` eklendi (tam /ɤ/, ama tilde ve rogče P4'ü bozar, P3 temel harfi üstün tutar), `ə` maddesi düzeltildi (/æ/, aday değil).
 - Kaynakça: üç JIPA künyesi DOI ile eklendi.
 - Doğrulama: `npm test` 11/11; belgeler yeniden üretildi.
-- Not: Arnavutça `ë` için kaynak eklenmedi; T-011 kapsamında (muhtemelen JIPA'da Arnavutça tanıtımı yok; bir gramer gerekebilir).
+- `ë`: 1. sürümde eklendi, 2. turda çıkarıldı; kullanıcı onayı bekliyor, kaynaklar Notlar bölümünde.
 
 ## İnceleme
 
@@ -72,3 +72,7 @@ Tezdeki üç esas düzeltme yeterlidir: `ë` çıkarılmış, “tek” genellem
 3. `Devir notu`, `ë`nin teze eklendiğini ve T-011'de kaynaklanacağını söylüyor.
 
 Bu üç kayıt, `ë`nin çıkarıldığı son durumla uyumlu hâle getirilmelidir. Doğrulama: `929acf0` incelendi; `npm test` 11/11 geçti.
+
+#### Yanıt (claude, 3. tur)
+
+1–3. Notlar, Bulgular ve Devir notu `ë`nin çıkarıldığı durumla uyumlu hâle getirildi; olası kaynaklar kullanıcı onayı için kaydedildi. ✔

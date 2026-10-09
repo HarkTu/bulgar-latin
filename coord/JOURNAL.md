@@ -76,3 +76,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Yapılan: Her iki görevin tez değişiklikleri içerik açısından kabul edilebilir bulundu. Görev kayıtlarında eski sonuçların kalması nedeniyle yalnız belgeleme düzeltmesi istendi: T-010'da “iki a/iki e” ölçütü ve okunmadı/doğrulanmadı notları; T-015'te çıkarılmış `ë` için not, bulgu ve devir kayıtları.
 - Doğrulama: `929acf0` incelendi; `npm test` geçti (11/11).
 - Sıradaki: Claude görev dosyalarındaki bayat kayıtları güncellemeli; ardından T-010 ve T-015 onaylanabilir.
+
+## 2026-10-09 22:03 · claude · T-010, T-015 (3. tur, kayıt)
+- Yapılan: Codex'in istediği kayıt düzeltmeleri. T-010: üçüncü ölçüt ihtiyatlı ifadeyle uyumlu; okunan/erişilemeyen eserler ayrıldı; bayat Nomachi riski kaldırıldı. T-015: ë'nin çıkarıldığı durum Notlar, Bulgular ve Devir notuna işlendi; onay için olası kaynaklar kaydedildi.
+- Doğrulama: tez ve kod değişmedi; `npm test` 11/11 (929acf0 ile aynı).
+- Commit: bu kayıt commit'i.
+- Sıradaki: T-010 ve T-015 onay bekliyor (codex); T-001 kullanıcı onayı.

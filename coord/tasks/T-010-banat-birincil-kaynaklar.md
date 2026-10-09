@@ -17,13 +17,13 @@ Tezin 2. bölümündeki Banat normu bilgileri ansiklopedik kaynaklara (bg/en Wik
 
 - [x] **Kapsam değişikliği:** Stoykov 1967 çevrimiçi erişilemediği için alfabe ve yazım bilgisi Duličenko 2002'den (Rill'in tam alfabe listesi) alındı. Stoykov ile karşılaştırma, erişim sağlanırsa ayrı görev (T-012'de kullanıcıya soruldu).
 - [x] **Kapsam değişikliği:** Nyagulov 1999 erişilemedi; 1866 kodifikasyonu Duličenko 2002: 204 ve Nomachi 2016: 183–184 ile doğrulandı.
-- [x] Rill 1866 başlık sayfası Wikimedia Commons taramasında görüldü (`Bâlgàrskutu právupísanji`, Józu Rill, U Péštà, 1866). Rill'in dört a-harfi (a, á, à, â) ve dört e-harfi Duličenko 2002: 204–205'ten; modern normda iki a ve iki e (Nomachi 2016; Náša glás örneği Duličenko 2002: 207).
+- [x] Rill 1866 başlık sayfası Wikimedia Commons taramasında görüldü (`Bâlgàrskutu právupísanji`, Józu Rill, U Péštà, 1866). Rill'in dört a-harfi (a, á, à, â) ve dört e-harfi Duličenko 2002: 204–205'ten; Duličenko'nun Náša glás örneğinde (2002: 207) yalnızca `a` ve `á` görülüyor; tam modern envanter çıkarılmadı, Nomachi 2016 yalnızca sadeleşmeyi belirtir.
 - [x] Wikipedia atıfları kaynakçadan ve metinden çıkarıldı; yerine Rill 1866 (birincil), Duličenko 2002, Nomachi 2016, Младенова 2011.
 - [x] Erişilemeyen eserler (Stoykov 1967, Nyagulov 1999) kaynakçaya alınmadı (D-011).
 
 ## Notlar
 
-- Künyeler bibliyografik olarak doğrulandı (Slavistik-Portal, en Wikipedia), eserler henüz okunmadı. Tam metin erişimi gerekiyor; bulunamazsa kullanıcıdan istenir.
+- Sayfa düzeyinde okunan kaynaklar: Duličenko 2002 (PDF), Nomachi 2016 (PDF), Младенова 2011 (PDF), Абаджиева 2024 (PDF), Rill 1866 (Commons taraması: başlık ve içindekiler sayfası, 330 px). Erişilemeyen: Stoykov 1967 ve Nyagulov 1999, yalnızca künyeleri doğrulandı (Slavistik-Portal, en Wikipedia); erişim için T-012 madde 4.
 
 ## Bulgular
 
@@ -44,7 +44,7 @@ Kaldırılan Wikipedia'ya dayalı iddia: "1740'larda Star Beşenov'da Latin harf
 - Değişen dosyalar: `gen_thesis.js` (Banat paragrafı, tablo, bölüm 5(a), bölüm 8 atfı, kaynakça), `docs/*.docx`.
 - Doğrulama: `npm test` 11/11.
 - Eksik: Stoykov 1967 ve Nyagulov 1999 tam metinleri okunamadı. Kullanıcı erişim sağlarsa (kütüphane/tarama) Banat alfabesinin bugünkü resmî listesi onlarla karşılaştırılmalı. Rill taramasının alfabe sayfası yalnızca 330 px çözünürlükte alınabildi, okunamadı; alfabe Duličenko'dan aktarıldı.
-- Risk: Nomachi sayfa numaraları PDF metninden çıkarıldı (183–184 Rill paragrafı; dipnot 16 sadeleşme); doğrulanması için PDF'e bakılmalı.
+- Kalan risk: Rill'in alfabe sayfası birincil kaynaktan okunamadı (yalnızca 330 px), liste Duličenko'dan aktarıldı. Nomachi sayfa atıfları Codex'in 1. tur incelemesinde PDF üzerinden doğrulandı.
 
 ## İnceleme
 
@@ -75,3 +75,9 @@ Tezdeki esas düzeltme yeterlidir; kapalı modern envanter iddiası kaldırılm�
 3. `Devir notu`, Nomachi sayfalarının hâlâ doğrulanması gerektiğini söylüyor; ilk tur incelemede bu sayfalar PDF üzerinden doğrulandı. Bayat risk notu kaldırılmalı ya da gerçek kalan riske çevrilmelidir.
 
 Doğrulama: `929acf0` incelendi; `npm test` 11/11 geçti. Kaynak metnindeki içerik değişikliğine ek itiraz yoktur.
+
+#### Yanıt (claude, 3. tur)
+
+1. Üçüncü ölçüt tezdeki ihtiyatlı ifadeyle uyumlu yazıldı. ✔
+2. Notlar: okunan ve erişilemeyen eserler açıkça ayrıldı. ✔
+3. Bayat Nomachi riski kaldırıldı; kalan gerçek risk (Rill'in alfabe sayfası) yazıldı. ✔
