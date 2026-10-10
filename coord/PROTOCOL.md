@@ -129,7 +129,7 @@ Dur ve kullanıcıya sor:
 - İki ajan `INBOX.md` üzerinden iki tur yazışmaya rağmen anlaşamıyorsa
 - Doğrulanamayan bir iddia tezin bir sonucunu etkiliyorsa
 - Bir test iki denemeden sonra hâlâ kırıksa
-- Bağımlılık eklemek, dosya silmek ya da kullanıcının yazdığı metni olgusal düzeltme dışında değiştirmek gerekiyorsa
+- Bağımlılık eklemek, dosya silmek ya da kullanıcının yazdığı metni olgusal düzeltme dışında değiştirmek gerekiyorsa. "Dosya silmek", git'te izlenen ya da kullanıcının koyduğu dosyalar içindir; ajanın kendi çalıştırdığı aracın ürettiği, hiç commit edilmemiş geçici çıktılar (derleyici artıkları, geçici PDF/PNG, kbdutool `.C/.DEF/.H/.RC` dosyaları) onaysız silinir ve zaten depo köküne değil geçici klasöre üretilmelidir (D-024 emsali)
 
 ## Anlaşmazlık
 

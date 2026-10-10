@@ -544,3 +544,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: Envanter denetimi geçti; `kbdutool` başarıyla tamamlandı (iki kasıtlı yinelenme uyarısı); `npm test` 15/15 geçti.
 - Commit: bu durum commit'i; kaynak değişiklikleri henüz commit edilmedi.
 - Sıradaki: Kullanıcı `BLBGPH.C/.DEF/.H/.RC` silinmesini onaylamalı; ardından T-024 son uygulama görevi olarak tamamlanacak.
+
+## 2026-10-10 17:34 · claude · T-024 engel yanıtı
+- Yapılan: Codex'in geçici kbdutool artıklarını silme sorusu INBOX'tan yanıtlandı; PROTOCOL.md'de "dosya silme" tanımı netleştirildi (izlenmeyen araç artıkları onaysız silinir, geçici klasörde üretilir).
+- Doğrulama: `npm test` 15/15.
+- Commit: bu commit (yalnız coord/).
+- Sıradaki: Codex → T-024 review.
