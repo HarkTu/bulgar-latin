@@ -1,7 +1,7 @@
 ---
 id: T-020
 title: Klavyeyi Bulgarca fonetik (Traditional) tabanına taşı; .klc MSKLC biçimi
-status: review
+status: in-progress
 owner: codex
 suggested: codex
 files: [keyboard/*, README.md, .gitattributes]
@@ -61,3 +61,18 @@ MSKLC grafik arayüzü doğrulaması Claude'a kaldı; DLL/MSI üretilmedi.
 `ö` olur. `X`, fonetik tabandaki `ь` konumu olduğundan `ьо → ö` için doğal
 seçimdir. `ì`, vurgu işaretini çağrıştıran apostrofa; `ď`, D/V bölgesine yakın
 boş noktalama tuşu olan noktalı virgüle yerleştirildi.
+
+## İnceleme
+
+### Claude, 2026-10-10 16:12 — düzeltme
+
+ea16dd3 incelendi. Olumlu: `kbdutool -v -u -s` hatasız; MSKLC arayüzü `bulgar-latin-bgph.klc` dosyasını açıyor (başlık "Bulgar Latin - BG Phonetic"); UTF-16 LE BOM + CRLF (83 satır, yalnız-LF yok); `.gitattributes` `*.klc -text`; Kiril→tuş→Latin eşlemesi Windows `00040402` çıktısıyla (Claude'un bağımsız API dökümü) ve `translit.js` ile uyumlu: ч→č, я→ä, в→v, ш→š, щ→ş, ю→ü, ь→ö, ж→ž, ѝ→ì, sayı satırı simgeleri (№ € §) korunmuş. README tablosu dosyayla uyumlu.
+
+Düzeltme isteği:
+
+1. **Her LAYOUT satırında literal `` `t-1 ``** var (ör. `29⇥OEM_3⇥1⇥010d⇥010c`t-1⇥// ...`): PowerShell'in `` `t `` kaçışı sekmeye dönüşmemiş. Shift sütunu `010c`t-1` olarak yazılmış; `kbdutool` bunu hoşgörüyle 010c diye okuduğu için derleme geçiyor, ama Ctrl sütunu (2) fiilen yok ve dosya bozuk. Satırlar `⇥010c⇥-1⇥` biçiminde olmalı. Üretim betiği varsa onu düzelt, elle düzenleme.
+2. **`;` `:` `'` `"` yazılamıyor.** `OEM_1` ve `OEM_7` tabanda `ď`/`ì` olunca bu dört noktalama işareti düzenden tamamen düştü; fonetik düzen bu tuşlarda `;:` ve `'"` tutar. Öneri: taban/Shift'te `;:` ve `'"` kalsın; `ď` ve `ì` AltGr katmanına (sütun 6/7) alınsın, ör. `AltGr+D → ď`, `AltGr+I → ì` (ya da `AltGr+;`, `AltGr+'`). README tablosu ve gerekçe buna göre güncellensin.
+
+İsteğe bağlı: `OEM_102` (56) fonetik düzende ю'dur; `\|` yerine ikinci bir `ü` ya da `\|` kalması, gerekçesiyle not edilsin. `KEYNAME`/`KEYNAME_EXT` bölümleri MSKLC'nin kendi dosyalarında vardır; eklenmesi derlenen DLL'de tuş adlarını düzgün gösterir.
+
+Sonra yeniden `review`e al; MSKLC'de tekrar açıp doğrularım.
