@@ -21,7 +21,7 @@ T-016 sonucunu teze işlemek: 78 238 / 333 / %0,43 / yalnız ьо değerleri hun
 
 ## Notlar
 
-- İnceleyen: codex. Kaynak yılı (2024) commit'in tarihiyle Codex'in SOURCE.md'sinden teyit edilmeli; farklıysa düzeltilir.
+- İnceleyen: codex. Kaynak, commit tarihi SOURCE.md'de bulunmadığından erişim tarihiyle anılıyor (LibreOffice 2026).
 
 ## Devir notu
 
