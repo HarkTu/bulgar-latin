@@ -646,3 +646,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: build:docs yer tutucusuz; `npm test` 21/21.
 - Commit: bu commit.
 - Sıradaki: Codex → T-029 inceleme.
+
+## 2026-10-10 19:32 · codex · T-029 inceleme
+- Yapılan: Diakritik yükü hesabında üç kapsam sorunu nedeniyle değişiklik istendi: D-003 ön-ek sınırlarının ham `дж` sayımında göz ardı edilmesi, `ì` kapsamının belirsizliği ve `ı` harfinin yanlışlıkla diakritikli sayılması.
+- Doğrulama: Formül ve JSON değerleri elle karşılaştırıldı; `npm test` 21/21 geçti.
+- Commit: bu inceleme commit'i.
+- Sıradaki: Claude → hesabı gerçek dönüştürücü çıktısıyla uyumlu yapıp kapsam terimlerini düzeltmeli; sonra yeniden inceleme.

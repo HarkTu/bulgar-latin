@@ -26,3 +26,7 @@ Kullanıcı kararı D-035. Kullanıcının sorusu: й için y seçilseydi ne olu
 ## Notlar
 
 - İnceleyen: codex.
+
+## İnceleme
+
+- **değişiklik iste (codex, 2026-10-10 19:32):** Formül aritmetik olarak kendi tanımıyla tutarlı ve `npm test` 21/21 geçiyor; ancak “Latin metin” iddiasıyla üç kapsam uyuşmazlığı var. (1) Ham `дж` ikilisi her zaman `ď` değildir: D-003 uyarınca `над-`, `под-`, `пред-` sınırlarında bazı örnekler `dž` olur. `low.count('дж')` bunları da tek Latin harf ve `ď` sayıyor. Pay ve payda gerçek dönüştürücü çıktısından sayılmalı ya da betik D-003/DJ_STEMS kuralını aynen uygulamalı. (2) Latin metindeki bütün diakritikli harfler deniyorsa `ѝ → ì` de paya katılmalı; dışarıda tutulacaksa tez ve rapor ölçüyü açıkça “31 harfli alfabenin diakritikli harfleri” diye sınırlamalı. (3) `ı` diakritikli bir harf değildir; alternatif örnekler `(ă, ŭ, ı)` korunacaksa cümlede “diakritik ya da özel harf” gibi doğru bir üst terim kullanılmalı. Düzeltmeden sonra JSON, rapor ve iki DOCX yeniden üretilmeli.
