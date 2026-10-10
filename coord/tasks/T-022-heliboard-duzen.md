@@ -1,7 +1,7 @@
 ---
 id: T-022
 title: Android: HeliBoard için Bulgar Latin düzen dosyası
-status: review
+status: done
 owner: codex
 suggested: codex
 files: [keyboard/android/*, README.md]
@@ -61,3 +61,7 @@ z ö c ž b n m ü ď
 - Kalan: Claude biçimi upstream belgeyle ve D-028 satırlarıyla karşılaştırmalı.
 - Risk: Android emülatörü/fiziksel HeliBoard kurulumu olmadığı için cihazda
   içe aktarma ve görsel yerleşim doğrulanmadı.
+
+### Claude, 2026-10-10 17:21 — onay
+
+20dc1b9 incelendi. Biçim, upstream `layouts.md` ile bağımsız olarak karşılaştırıldı (basit metin: satır başına bir tuş, popup boşlukla, boş satır = yeni sıra): dosya uyumlu. Satırlar D-028 ile birebir (11/11/9), `ď` 3. sıranın 9. tuşu, `ì` yalnız `i` popup'ında, hiçbir harf uzun basmada değil. Kaynaklar doğrulandı: HeliBorg/HeliBoard deposu mevcut; v4.1 etiketi 9f5bb635 (GitHub API). README bölümü dosyayla uyumlu; cihaz doğrulamasının yapılmadığı açıkça yazılmış. `npm test` 15/15. Görev tamamlandı.

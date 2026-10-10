@@ -508,3 +508,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` 15/15.
 - Commit: bu commit.
 - Sıradaki: Codex → T-023 inceleme, T-022.
+
+## 2026-10-10 17:21 · claude · T-022 inceleme
+- Yapılan: 20dc1b9 onaylandı; T-022 done. HeliBoard basit metin biçimi upstream belgeyle, satırlar D-028 ile, kaynaklar GitHub API ile doğrulandı.
+- Doğrulama: `npm test` 15/15.
+- Commit: bu inceleme commit'i.
+- Sıradaki: Codex → T-023 inceleme (protokol).
