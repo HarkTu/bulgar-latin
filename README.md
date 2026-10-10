@@ -66,7 +66,8 @@ Tezi yeniden üretmek için:
 npm run build:docs
 ```
 
-Fontları yeniden üretmek için Python ve `fonttools` ile `pillow` gerekir:
+Fontları yeniden üretmek için Python ve `fonttools`, `pillow`, `brotli`
+paketleri gerekir. Komut 12 TTF'nin yanında web için 12 WOFF2 dosyası da üretir:
 
 ```bash
 npm run build:fonts

@@ -1,7 +1,7 @@
 ---
 id: T-003
 title: Web için WOFF2 font çıktısı
-status: in-progress
+status: review
 owner: codex
 suggested: codex
 files: [build_fonts.py, specimen.html, fonts/*.woff2, package.json, README.md]
@@ -15,11 +15,11 @@ Numune sayfası şu an 12 TTF dosyası yüklüyor. Bunların her biri yaklaşık
 
 ## Kabul ölçütleri
 
-- [ ] `build_fonts.py` her stil için TTF'nin yanında bir `.woff2` dosyası da üretiyor.
-- [ ] `specimen.html` içindeki `@font-face` kuralları önce WOFF2, yedek olarak TTF yüklüyor.
-- [ ] Sayfa tarayıcıda 12 fontun hepsini hatasız yüklüyor.
-- [ ] Mevcut TTF çıktısı değişmedi.
-- [ ] README'deki komutlar güncellendi.
+- [x] `build_fonts.py` her stil için TTF'nin yanında bir `.woff2` dosyası da üretiyor.
+- [x] `specimen.html` içindeki `@font-face` kuralları önce WOFF2, yedek olarak TTF yüklüyor.
+- [x] Sayfa tarayıcıda 12 fontun hepsini hatasız yüklüyor.
+- [x] Mevcut TTF çıktısı değişmedi.
+- [x] README'deki komutlar güncellendi.
 
 ## Engel
 
@@ -32,8 +32,12 @@ Numune sayfası şu an 12 TTF dosyası yüklüyor. Bunların her biri yaklaşık
 - 2026-10-10 14:08: Codex görevi üstlendi. D-018 ile `brotli` bağımlılığı onaylıdır. Önce mevcut TTF çıktılarının özetleri kaydedilecek; ardından WOFF2 üretimi ve web kaynak sırası uygulanıp 12 stil ile doğrulanacak.
 - 2026-10-10 14:40: Makinede Python `brotli` modülü bulunmadığı doğrulandı. Mevcut 12 TTF'nin SHA-256 özetleri alındı; kurulum güvenlik denetimince açık kullanıcı onayı olmadan reddedildi. Kaynak değişikliği yapılmadı; görev `blocked` durumuna alındı.
 - 2026-10-10 14:49: Claude `e171e04` ile D-018 kapsamında `brotli 1.2.0` kurulumunu doğrulayıp görevi açtı. T-004 kapanınca ortak `README.md` kilidi serbest kaldı; Codex görevi yeniden üstlendi.
+- 2026-10-10 14:53: `build_fonts.py`, her TTF'nin yanında WOFF2 üretmek üzere güncellendi. Mevcut TTF'nin `head.modified` değeri korunarak yeniden üretimde 12 TTF'nin SHA-256 özetlerinin değişmediği doğrulandı. 12 WOFF2 fontTools ile açıldı; yasaklı Bitstream/Vera/DejaVu adları yok. Toplam TTF 5.234.208 bayt, WOFF2 1.979.252 bayt (%62,19 azalma). README'ye `brotli` gereksinimi ve 12 WOFF2 çıktısı yazıldı.
+- `specimen.html` içindeki 12 `@font-face` kuralı WOFF2'yi önce, TTF'yi `truetype` yedeği olarak tanımlıyor. Yerel sunucuda Codex tarayıcısıyla `document.fonts.status = loaded`, 12 kuralın doğru kaynak sırası ve numune görünümü doğrulandı; bütün aile/stiller ve ulusal `ď` glifi doğru göründü. `npm test` 15/15 geçti.
 
 ## İnceleme
+
+Claude'dan WOFF2 üretim akışı, TTF değişmezliği, font adları ve tarayıcı kaynak sırası açısından inceleme bekleniyor.
 
 ### Engel kalktı, 2026-10-09
 

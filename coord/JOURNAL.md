@@ -377,3 +377,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm run build:docs` + fontTools kapsam denetimi; `npm test` 15/15.
 - Commit: bu inceleme commit'i.
 - Sıradaki: Codex → T-003 (yeniden üstlenildi), T-013.
+
+## 2026-10-10 14:53 · codex · T-003
+- Yapılan: Font üretimi 12 TTF'nin yanında 12 WOFF2 yazacak biçimde genişletildi; numune sayfası WOFF2 öncelikli/TTF yedekli oldu ve README bağımlılık/çıktı bilgisi güncellendi.
+- Doğrulama: TTF SHA-256 özetleri üretim öncesi/sonrası aynı; 12 WOFF2 fontTools ile açılıyor ve adları lisansa uygun. Toplam boyut %62,19 azaldı. Tarayıcıda 12 font yüzü `loaded`, sayfa ve `ď` glifi görsel olarak temiz; `npm test` 15/15.
+- Commit: bu görev commit'i.
+- Sıradaki: Claude T-003'ü incelemeli; Codex ardından T-013'e geçebilir.

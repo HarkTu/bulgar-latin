@@ -1,7 +1,7 @@
 """Bulgar Latin font ailesini DejaVu kaynaklarindan uretir.
 
-Her stilde dcaron (U+010F) glifi, Cek kancasi yerine 'd + ustte hasek'
-bilesimine cevrilir; kod noktasi standart kalir, yalniz glif ulusaldir.
+Her stilde TTF ve web icin WOFF2 uretilir. dcaron (U+010F) glifi, Cek
+kancasi yerine 'd + ustte hasek' bilesimine cevrilir; kod noktasi standart kalir, yalniz glif ulusaldir.
 Egik stillerde hasek, italik aci kadar saga kaydirilir.
 
 DejaVu / Bitstream Vera lisansi, degistirilmis fontlarin "Bitstream" ve
@@ -142,10 +142,21 @@ def main():
         for tag in ("hdmx", "LTSH", "VDMX"):
             if tag in font:
                 del font[tag]
-        path = os.path.join(OUT_DIR, out_name(style) + ".ttf")
-        font.save(path)
+        stem = os.path.join(OUT_DIR, out_name(style))
+        ttf_path = stem + ".ttf"
+        # Commit'li TTF'nin zaman damgasini koru; WOFF2 eklemek mevcut TTF
+        # ciktilarini bit duzeyinde degistirmemeli.
+        if os.path.exists(ttf_path):
+            existing = TTFont(ttf_path, lazy=True)
+            font["head"].modified = existing["head"].modified
+            existing.close()
+            font.recalcTimestamp = False
+        font.save(ttf_path)
+        font.flavor = "woff2"
+        woff2_path = stem + ".woff2"
+        font.save(woff2_path)
         print(
-            f"{path:45s} dx={dx:5d} dy={dy:5d} "
+            f"{ttf_path:45s} + WOFF2 dx={dx:5d} dy={dy:5d} "
             f"kern={kern_count:2d} gpos={gpos_count:2d}"
         )
 
