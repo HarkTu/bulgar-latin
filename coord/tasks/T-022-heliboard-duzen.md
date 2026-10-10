@@ -1,8 +1,8 @@
 ---
 id: T-022
 title: Android: HeliBoard için Bulgar Latin düzen dosyası
-status: open
-owner: —
+status: in-progress
+owner: codex
 suggested: codex
 files: [keyboard/android/*, README.md]
 created: 2026-10-10
