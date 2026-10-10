@@ -10,7 +10,7 @@ A B V G D Ď E Ž Z I J K L M N O P R S T U F H C Č Š Ş Y Ö Ü Ä
 
 - **Hašek ailesi:** `č š ž ď`. Hašek, harfi art-diş eti karşılığına çevirir. `ď` = `дж` /d͡ʒ/, `č` ile sessiz-sesli ayna çifti kurar.
 - **Umlaut ailesi:** `ä ö ü`. İki nokta yumuşaklığı ya da y-kaymasını gösterir. `ä` = `я`, `ü` = `ю`, `ö` = `ьо`.
-- **`ş` = `щ` /ʃt/.** Romen `ș` (`șt`) örneğine dayanır; norm biçimi Tatar ve Gagauz Latin alfabelerindeki seditli `ş` (U+015F), çünkü font desteği daha geniştir. Romen `ș` (U+0219) girdide kabul edilir ve `ş`'ye çevrilir.
+- **`ş` = `щ` /ʃt/.** Harf Tatar ve Gagauz Latin alfabelerinden alınmıştır (seditli, U+015F); Romen `ș` (`șt`) yalnız ses emsalidir, ayrı bir harftir. Romen `ș` (U+0219) girdide kabul edilir ve `ş`'ye çevrilir.
 - **`y` = `ъ` /ɤ/.** Temel Latin harfi, Leh ve Belarus Latin normlarına dayanır.
 - **Ön ek sınırı:** `над-/под-/пред-` + `ж` iki ayrı sestir, `d+ž` yazılır. Örnek: `надживея` → `nadživeä`, ama `джудже` → `ďuďe`.
 
