@@ -10,7 +10,7 @@ Bu dosya bu depoda çalışan her yapay zekâ ajanı içindir: Codex, Claude Cod
 
 ## Proje
 
-Bulgarca için 31 harfli, digrafsız ve kirilceye geri çevrilebilir bir Latin alfabesi önerisi. Geri çevrilebilirlik NFC'ye normalleştirilmiş çağdaş Bulgarca metin için geçerlidir; iki harfli `дж`/`ьо` birimlerinde ikinci harfin bağımsız kasa bilgisi korunmaz (olağan metinde yalnız yalın `ДЖ`/`ЬО` etkilenir).
+Bulgarca için 30 harfli, tek fonem için digraf kullanmayan ve kirilceye geri çevrilebilir bir Latin alfabesi önerisi; `щ` ayrı harf değildir, `št` yazılır (D-042). Geri çevrilebilirlik NFC'ye normalleştirilmiş çağdaş Bulgarca metin için geçerlidir; iki harfli `дж`/`ьо` birimlerinde ikinci harfin bağımsız kasa bilgisi korunmaz (olağan metinde yalnız yalın `ДЖ`/`ЬО` etkilenir).
 
 | Yol | İçerik |
 |---|---|

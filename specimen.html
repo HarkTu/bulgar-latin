@@ -69,7 +69,7 @@
 <body>
 <main>
   <h1>Bulgar Latin</h1>
-  <p class="sub">Bulgarca için 31 harfli, digrafsız ve kirilceye geri çevrilebilir Latin alfabesi önerisi (NFC'ye normalleştirilmiş çağdaş Bulgarca metin için; iki harfli дж/ьо birimlerinde ikinci harfin bağımsız kasası korunmaz, olağan metinde yalnız yalın ДЖ/ЬО etkilenir). Font numunesi, canlı dönüştürücü ve başvuru tablosu.</p>
+  <p class="sub">Bulgarca için 30 harfli, tek fonem için digraf kullanmayan ve kirilceye geri çevrilebilir Latin alfabesi önerisi (NFC'ye normalleştirilmiş çağdaş Bulgarca metin için; iki harfli дж/ьо birimlerinde ikinci harfin bağımsız kasası korunmaz, olağan metinde yalnız yalın ДЖ/ЬО etkilenir). Font numunesi, canlı dönüştürücü ve başvuru tablosu.</p>
 
   <h2>Alfabe</h2>
   <div class="controls">
@@ -83,12 +83,12 @@
     <input type="checkbox" id="italic"> <label for="italic">Eğik</label>
   </div>
   <div id="specimen" lang="bg-Latn">
-    <p class="alphabet">A B V G D Ď E Ž Z I J K L M N O P R S T U F H C Č Š Ş Y Ö Ü Ä</p>
-    <p class="alphabet">a b v g d ď e ž z i j k l m n o p r s t u f h c č š ş y ö ü ä</p>
+    <p class="alphabet">A B V G D Ď E Ž Z I J K L M N O P R S T U F H C Č Š Y Ö Ü Ä</p>
+    <p class="alphabet">a b v g d ď e ž z i j k l m n o p r s t u f h c č š y ö ü ä</p>
     <p class="big">ďuďe · Ďob</p>
-    <p class="pangram">Šoföryt ädosano sčupi klüča na şanda, zaşoto mu dadoha grešen ygyl.
+    <p class="pangram">Šoföryt ädosano sčupi klüča na štanda, zaštoto mu dadoha grešen ygyl.
       <span class="cyr" lang="bg">Шофьорът ядосано счупи ключа на щанда, защото му дадоха грешен ъгъл.</span></p>
-    <p class="pangram">Žyltata dülä beše şastliva, če puhyt, kojto cyfna, zamryzna kato gön.
+    <p class="pangram">Žyltata dülä beše štastliva, če puhyt, kojto cyfna, zamryzna kato gön.
       <span class="cyr" lang="bg">Жълтата дюля беше щастлива, че пухът, който цъфна, замръзна като гьон.</span></p>
     <p class="pangram">Gorda Stara planina, do nej Dunava sinej.
       <span class="cyr" lang="bg">Горда Стара планина, до ней Дунава синей.</span></p>
@@ -115,7 +115,7 @@
       </div>
     </div>
     <div id="warn" role="status" aria-live="polite"></div>
-    <p class="note">Yazdıkça soldan sağa dönüşür. Ön ek sınırı kuralı uygulanır: <em>надживя</em> → nadživä (d+ž), <em>джоб</em> → ďob. Romen ș girdisi Türk ş'ye normalize edilir.</p>
+    <p class="note">Yazdıkça soldan sağa dönüşür. Ön ek sınırı kuralı uygulanır: <em>надживя</em> → nadživä (d+ž), <em>джоб</em> → ďob. <em>щ</em> iki harfle yazılır: <em>щастие</em> → štastie; ters yönde št → щ. Eski ş / ș girdisi щ olarak kabul edilir.</p>
   </div>
 
   <h2>Harf tablosu</h2>
@@ -131,12 +131,11 @@
     <tbody>
       <tr><td class="l">ď Ď</td><td><kbd>010F</kbd> / <kbd>010E</kbd> sonra <kbd>Alt</kbd>+<kbd>X</kbd></td><td>Karakter Görüntüleyici</td><td>Çekçe, Slovakça (ölü tuş ˇ + d)</td></tr>
       <tr><td class="l">č š ž</td><td><kbd>010D</kbd> <kbd>0161</kbd> <kbd>017E</kbd> + <kbd>Alt</kbd>+<kbd>X</kbd></td><td>Karakter Görüntüleyici</td><td>Çekçe, Slovakça, Hırvatça, Slovence</td></tr>
-      <tr><td class="l">ş Ş</td><td><kbd>015F</kbd> / <kbd>015E</kbd> + <kbd>Alt</kbd>+<kbd>X</kbd></td><td>Türkçe Q</td><td>Türkçe Q / F</td></tr>
       <tr><td class="l">ö ü</td><td>ABD-Uluslararası: <kbd>"</kbd> sonra <kbd>o</kbd> / <kbd>u</kbd></td><td><kbd>⌥</kbd>+<kbd>U</kbd>, sonra harf</td><td>Türkçe, Almanca</td></tr>
       <tr><td class="l">ä</td><td>ABD-Uluslararası: <kbd>"</kbd> sonra <kbd>a</kbd></td><td><kbd>⌥</kbd>+<kbd>U</kbd>, sonra <kbd>a</kbd></td><td>Almanca, Slovakça</td></tr>
     </tbody>
   </table>
-  <p class="note">Hazır sistem düzenlerinin hiçbirinde 31 harfin hepsi yoktur. Projenin kendi düzenleri (<code>keyboard/</code>: Windows için MSKLC kaynağı, Android için HeliBoard dosyası) 31 harfin tamamını doğrudan tuşta verir. Kısa yol olarak yukarıdaki dönüştürücü de kullanılabilir: Kiril yazıp Latin metni kopyalamak yeterlidir.</p>
+  <p class="note">Hazır sistem düzenlerinin hiçbirinde 30 harfin hepsi yoktur. Projenin kendi düzenleri (<code>keyboard/</code>: Windows, Linux, macOS ve Android) 30 harfin tamamını doğrudan tuşta verir; щ iki tuşla (š, t) yazılır. Kısa yol olarak yukarıdaki dönüştürücü de kullanılabilir: Kiril yazıp Latin metni kopyalamak yeterlidir.</p>
 </main>
 
 <script src="src/translit.js"></script>
@@ -162,7 +161,7 @@
     const n = document.createElement("div"); n.className = "name"; n.textContent = `${short} ${label}`;
     const t = document.createElement("div"); t.className = "smp";
     t.style.cssText = `font-family:"${fam}";font-weight:${w};font-style:${s}`;
-    t.textContent = "Ďď ďuďe Šoföryt ädosano sčupi klüča na şanda — 0123456789";
+    t.textContent = "Ďď ďuďe Šoföryt ädosano sčupi klüča na štanda — 0123456789";
     grid.append(n, t);
   }
 
@@ -208,7 +207,7 @@
     ["Ц ц","C c","/t͡s/","0043 0063","ortak Slav Latin normu (1)"],
     ["Ч ч","Č č","/t͡ʃ/","010C 010D","Çek, Slovak, Hırvat, Sloven (1)",1],
     ["Ш ш","Š š","/ʃ/","0160 0161","Çek, Slovak, Hırvat, Sloven (1)",1],
-    ["Щ щ","Ş ş","/ʃt/","015E 015F","Tatar ve Gagauz Latin alfabeleri (2, 4); Romen ș (șt) yalnız ses emsali; yeni değer",1],
+    ["Щ щ","Št št","/ʃt/","0160 0074","iki ses, iki harf: š + t; Romen șt modeli (2); alfabede ayrı harf değil"],
     ["Ъ ъ","Y y","/ɤ/","0059 0079","Leh ve Belarus normu /ɨ/ (1)"],
     ["Ьо ьо","Ö ö","/ʲɔ/","00D6 00F6","Gagauz ve Tatar Latin alfabeleri (2, 4), yeni değer",1],
     ["Ю ю","Ü ü","/ju/","00DC 00FC","Gagauz ve Tatar Latin alfabeleri (2, 4), yeni değer",1],

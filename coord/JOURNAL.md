@@ -811,3 +811,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` 22/22.
 - Commit: bu commit.
 - Sıradaki: T-038 tez.
+
+## 2026-10-10 22:52 · claude · T-038, T-039, T-040 (D-042)
+- Yapılan: tez щ = št olarak yeniden yazıldı (§8 baştan, П1, §12, §14) ve §9'a đ karşılaştırması; klavyeler (щ tuşu kaldırıldı, konumu köşeli parantez; D-043) ve kurulum 0.2; belgeler ve numune sayfası.
+- Doğrulama: `npm test` 22/22; kbdutool; MSKLC derleme; 0.2 kurulumu exit 0, DLL eşleşmesi; numune sayfası tarayıcıda. Eksik: docx (Word'de açık, EBUSY), cihaz testleri.
+- Commit: bu üç commit.
+- Sıradaki: kullanıcı Word'ü kapatınca build:docs.

@@ -8,6 +8,7 @@ A B V G D Ď E Ž Z I J K L M N O P R S T U F H C Č Š Y Ö Ü Ä
 
 ## Alfabenin özü
 
+- **30 harf, iki işaret.** Hašek ve umlaut dışında diakritik yok; `щ` iki harfle (`št`) yazılır.
 - **Hašek ailesi:** `č š ž ď`. Hašek, harfi art-diş eti karşılığına çevirir. `ď` = `дж` /d͡ʒ/, `č` ile sessiz-sesli ayna çifti kurar.
 - **Umlaut ailesi:** `ä ö ü`. İki nokta yumuşaklığı ya da y-kaymasını gösterir. `ä` = `я`, `ü` = `ю`, `ö` = `ьо`.
 - **`щ` = `št`.** `щ` ayrı bir fonem değil, `ш`+`т` dizisidir; Romen `șt` modeliyle iki harf yazılır ve alfabeye harf eklemez (30 harf). Ters yönde `št` daima `щ`; tek Bulgarca istisna `ш` ile biten dişil ad + `-та` (`пустошта`). Yabancı adlardaki `шт` (`Кшиштоф`) bilinen sınırlamadır. Eski `ş`/`ș` girdide `щ` olarak kabul edilir.
@@ -27,7 +28,7 @@ A B V G D Ď E Ž Z I J K L M N O P R S T U F H C Č Š Y Ö Ü Ä
 | `specimen.html` | Font numunesi, canlı dönüştürücü, harf tablosu ve yazım kılavuzu |
 | `keyboard/` | Klavye düzenleri: Windows (`.klc`, MSKLC paketi), Linux (XKB), macOS (`.keylayout`), Android (HeliBoard, FUTO, FlorisBoard, AnySoftKeyboard); üretici `gen_layouts.py`; platform rehberi `keyboard/README.md` |
 | `docs/` | Üretilmiş tez belgeleri |
-| `release/` | Tek kurulum dosyası: fontlar + Windows klavyesi (`BulgarLatin-Setup-0.1.exe`, Inno Setup; kaynak `keyboard/installer/`) |
+| `release/` | Tek kurulum dosyası: fontlar + Windows klavyesi (`BulgarLatin-Setup-0.2.exe`, Inno Setup; kaynak `keyboard/installer/`) |
 | `data/bg_BG/` | Hunspell `bg_BG` sözlüğü (GPL v2); gidiş-dönüş testi ve korpus sayımları için |
 | `research/` | Karar destek betikleri, raporlar ve görsel kanıtlar |
 
@@ -100,7 +101,7 @@ Ardından tarayıcıda `http://localhost:8765/specimen.html` adresini açın.
 
 ## Tek kurulum dosyası (Windows)
 
-`release/BulgarLatin-Setup-0.1.exe` 12 fontu sistem geneli kurar ve ardından klavye düzeninin
+`release/BulgarLatin-Setup-0.2.exe` 12 fontu sistem geneli kurar ve ardından klavye düzeninin
 MSI'sini sessizce yükler; Programlar ve Özellikler'de tek girdi olur. Kaynak betik
 `keyboard/installer/BulgarLatin.iss`, Inno Setup 6 ile derlenir. Paket imzasızdır (SmartScreen
 uyarısı çıkabilir); özet `release/SHA256SUMS.txt`. Kurulumdan sonra oturumu kapatıp açın.
@@ -115,11 +116,12 @@ konumu `ъ → y`, `V` konumu `ж → ž` ve `[` konumu `ш → š` üretir.
 | Özel harf | Tuş | Gerekçe |
 |---|---|---|
 | `ä`, `v`, `ž`, `ö` | `Q`, `W`, `V`, `X` | Sırasıyla fonetik `я`, `в`, `ж`, `ь` |
-| `š`, `ş`, `ü` | `[`, `]`, `\` | Fonetik `ш`, `щ`, `ю` |
+| `š`, `ü` | `[`, `\` | Fonetik `ш`, `ю` |
+| `št` | `[` sonra `T` | `щ` alfabede ayrı harf değildir; iki tuşla yazılır. Fonetik düzendeki `щ` konumu (`]`) doğrudan `]` ve `}` verir (D-042, D-043) |
 | `ď` | `;` | `дж`; D tuşuna yakın doğrudan konum |
 | `č` | `'` | Fonetik `ч` için doğrudan konum |
 | `ì` | `AltGr+I` | Alfabe dışı `ѝ`; `и/ѝ` aynı tuş ailesinde |
-| Simgeler (AltGr) | `AltGr+š/ş`, `AltGr+3/6/7`, `AltGr+-/=` | `[ { ] } # ^ &`, ters eğik çizgi ve dikey çizgi |
+| Simgeler (AltGr) | `AltGr+š` (`[` `{`), `AltGr+3/6/7`, `AltGr+-/=` | `[ { # ^ &`, ters eğik çizgi ve dikey çizgi; `]` ve `}` doğrudan `]` tuşunda |
 Alfabede bulunmayan `q`, `w` ve `x` üretilmez; bu fiziksel konumlar sırasıyla
 `ä`, `v` ve `ö` için kullanılır.
 
@@ -144,7 +146,7 @@ biçimindedir. Git bu dosyaları metin dönüşümü uygulamadan saklar.
 
 `keyboard/android/heliboard/bulgar-latin-bgph.txt`, HeliBoard için üç satırlı
 Bulgar Latin ana düzenidir. Android düzeni Gboard Bulgarca fonetik alışkanlığını
-izler; bu yüzden `š`, `ş`, `ü` ve `č` gibi bazı harflerin yeri Windows
+izler; bu yüzden `š`, `ü` ve `č` gibi bazı harflerin yeri Windows
 düzeninden bilinçli olarak farklıdır. `ì`, `i` tuşuna uzun basılarak seçilir;
 rakam sırası dosyaya gömülü değildir ve HeliBoard ayarından açılır.
 
@@ -168,7 +170,7 @@ yapılmamıştır.
 
 | Bileşen | Durum | Doğrulama |
 |---|---|---|
-| Dönüştürücü | Node 18+ (yerleşik test koşucusu), tarayıcı (UMD), CLI | 21 test; 78 238 sözcük üç kasada gidiş-dönüş |
+| Dönüştürücü | Node 18+ (yerleşik test koşucusu), tarayıcı (UMD), CLI | 22 test; 78 238 sözcük üç kasada gidiş-dönüş |
 | Fontlar | 12 stil, TTF ve WOFF2; DOCX'e gömülü alt küme | ad ve glif denetimi, `compare.png`, numune sayfası |
 | Windows klavyesi | `.klc` kaynağı, MSKLC paketi (`keyboard/dist/`) ve tek kurulum dosyası (`release/`) | MSKLC 1.4 ile derlendi; geliştirici makinesinde kuruldu ve doğrulandı (2026-10-10) |
 | Android klavyesi | HeliBoard, FUTO, FlorisBoard (.flex), AnySoftKeyboard (düzen XML; APK derlenmedi) | biçimler upstream belgelerle doğrulandı; cihazda denenmedi. Gboard, SwiftKey, Typewise özel düzen almaz |

@@ -41,3 +41,6 @@ Durumlar: `open`, `claimed`, `in-progress`, `review`, `done`, `blocked`. Ayrınt
 | T-035 | [Çok platformlu klavye düzenleri](tasks/T-035-coklu-platform-duzenler.md) | done | claude | claude | 2026-10-10 |
 | T-036 | [Tez: Türk dili latinleri, ä/ö/ü ve ş kaynağı](tasks/T-036-turk-dili-latinleri.md) | done | claude | claude | 2026-10-10 |
 | T-037 | [щ kaldırılır: dönüştürücü ve testler](tasks/T-037-sht-donusturucu.md) | done | claude | claude | 2026-10-10 |
+| T-038 | [Tez: щ = št, §8 yeniden yazıldı; §9 đ](tasks/T-038-sht-tez.md) | done | claude | claude | 2026-10-10 |
+| T-039 | [Klavyeler ve kurulum 0.2: щ tuşu kaldırıldı](tasks/T-039-sht-klavyeler.md) | done | claude | claude | 2026-10-10 |
+| T-040 | [Belgeler: 30 harf, щ = št](tasks/T-040-sht-belgeler.md) | done | claude | claude | 2026-10-10 |

@@ -1,12 +1,12 @@
 # Bulgar Latin klavye düzenleri: bütün platformlar
 
 Tek kaynak: `gen_layouts.py` (Windows `.klc` dışındaki her şeyi üretir). Yerleşim kararları: D-025
-(Bulgarca fonetik taban), D-027 (31 harf doğrudan tuşta), D-028 (Android: Gboard Bulgarca fonetik
-sırası, `ď` 3. sıranın 9. tuşu, `ì` yalnız `i` uzun basma), D-031 (simgeler AltGr).
+(Bulgarca fonetik taban), D-027 (bütün harfler doğrudan tuşta), D-028 (Android: Gboard Bulgarca fonetik
+sırası, `ď` 3. sıranın 9. tuşu, `ì` yalnız `i` uzun basma), D-031 (simgeler AltGr), D-042 ve D-043 (щ ayrı harf değil, `št` iki tuşla yazılır; щ konumu `]` `}` verir; alfabe 30 harf).
 
 | Platform | Dosya | Durum |
 |---|---|---|
-| Windows | `bulgar-latin-bgph.klc`, `dist/` (MSKLC paketi), `../release/BulgarLatin-Setup-0.1.exe` | derlendi, kuruldu, doğrulandı |
+| Windows | `bulgar-latin-bgph.klc`, `dist/` (MSKLC paketi), `../release/BulgarLatin-Setup-0.2.exe` | derlendi, kuruldu, doğrulandı |
 | Linux (X11/Wayland, XKB) | `linux/xkb/bglatin` | üretildi; bir Linux makinede denenmedi |
 | macOS | `macos/Bulgar Latin - BG Phonetic.keylayout` | üretildi; bir Mac'te denenmedi |
 | Android: HeliBoard | `android/heliboard/bulgar-latin-bgph.txt` | biçim upstream belgeyle doğrulandı; cihazda denenmedi |
@@ -16,17 +16,17 @@ sırası, `ď` 3. sıranın 9. tuşu, `ì` yalnız `i` uzun basma), D-031 (simge
 | Android: Gboard, SwiftKey, Typewise | — | **mümkün değil:** bu uygulamalar kullanıcı tanımlı düzen dosyası kabul etmiyor |
 | iOS / iPadOS | — | **mümkün değil:** sistem özel düzen almıyor; yalnız App Store'dan tam klavye uygulaması yoluyla olur |
 
-Dokunmatik dizilim (Android, üç sıra):
+Dokunmatik dizilim (Android, üç sıra; щ tuşu yoktur, `št` iki tuşla yazılır):
 
 ```
 ä v e r t y u i o p č
-a s d f g h j k l š ş
+a s d f g h j k l š
 z ö c ž b n m ü ď
 ```
 
 Fiziksel klavye (Windows, Linux, macOS): Bulgarian Phonetic Traditional tabanı; `q`→ä, `w`→v,
-`[`→š, `]`→ş, `\`→ü, `;`→ď, `'`→č, `x`→ö, `v`→ž; `' "` `` ` `` tuşunda, `; :` Shift+`,`/`.`;
-`[ ] { } # ^ & \ | ` ~ < >` AltGr (macOS'ta Option) katmanında; `ì` AltGr+i.
+`[`→š, `]`→`]` ve `}` (щ konumu; `št` iki tuşla yazılır), `\`→ü, `;`→ď, `'`→č, `x`→ö, `v`→ž; `' "` `` ` `` tuşunda, `; :` Shift+`,`/`.`;
+`[ { # ^ & \ | ` ~ < >` AltGr (macOS'ta Option) katmanında; `ì` AltGr+i.
 
 ## Linux (XKB)
 
