@@ -247,6 +247,12 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Commit: bu görev commit'i.
 - Sıradaki: Bağımlılık bildirimi nedeniyle T-007 Claude son incelemesinde.
 
+## 2026-10-10 12:00 · codex · T-016
+- Yapılan: Korpus kaynağı ve yeniden üretilebilir `ь` sayımı görevi üstlenildi. İlk taramada bgoffice kökenli Hunspell listesinin 78.234 satırlı güncel aynası bulundu; tezdeki 78.238 sayısıyla eşit olmadığı kaydedildi.
+- Doğrulama: T-007 ve diğer etkin görevlerin dosya kapsamlarıyla çakışma yok.
+- Commit: bu üstlenme commit'i.
+- Sıradaki: Resmî LibreOffice sözlük kaynağı ve lisansları `data/` altına alınacak; betik ve rapor üretilecek.
+
 ## 2026-10-10 12:19 · claude · T-007 inceleme
 - Yapılan: 89e9516 onaylandı; T-007 done.
 - Doğrulama: `npm test` 15/15; jszip require ediliyor.

@@ -1,12 +1,12 @@
 ---
 id: T-016
 title: Korpus sayılarının kaynağı ve yeniden üretilebilir ь sayımı
-status: open
-owner: —
+status: in-progress
+owner: codex
 suggested: codex
 files: [research/corpus_yo.py, research/corpus_yo_report.txt, data/]
 created: 2026-10-09
-updated: 2026-10-09
+updated: 2026-10-10
 ---
 
 ## Amaç
@@ -27,5 +27,7 @@ Tezin 10. bölümü şu sayıları veriyor: "78 238 birimlik yazım sözlüğü 
 - İnceleyen: claude.
 
 ## Devir notu
+
+- 2026-10-10 12:00: Codex görevi üstlendi. İlk kaynak taraması bgoffice kökenli listenin güncel dağıtım aynalarında 78.234 satır olarak göründüğünü gösterdi; bu, tezdeki 78.238 sayısına yakın ama aynı değil. Liste ve üçlü lisans dosyaları resmî LibreOffice sözlük deposundan alınarak sayım yeniden üretilecek; tez metnine dokunulmayacak.
 
 ## İnceleme
