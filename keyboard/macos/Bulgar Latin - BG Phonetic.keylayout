@@ -64,7 +64,7 @@
       <key code="39" output="č"/>
       <key code="40" output="k"/>
       <key code="41" output="ď"/>
-      <key code="42" output="]"/>
+      <key code="42" output="["/>
       <key code="43" output=","/>
       <key code="44" output="/"/>
       <key code="45" output="n"/>
@@ -121,7 +121,7 @@
       <key code="39" output="Č"/>
       <key code="40" output="K"/>
       <key code="41" output="Ď"/>
-      <key code="42" output="}"/>
+      <key code="42" output="]"/>
       <key code="43" output=";"/>
       <key code="44" output="?"/>
       <key code="45" output="N"/>
@@ -143,7 +143,7 @@
       <key code="26" output="&amp;"/>
       <key code="27" output="\"/>
       <key code="34" output="ì"/>
-      <key code="42" output="["/>
+      <key code="42" output="{"/>
       <key code="43" output="&lt;"/>
       <key code="47" output="&gt;"/>
       <key code="50" output="`"/>
@@ -155,8 +155,11 @@
       <key code="117" output="&#x007F;"/>
     </keyMap>
     <keyMap index="3">
+      <key code="27" output="–"/>
       <key code="34" output="Ì"/>
-      <key code="42" output="{"/>
+      <key code="42" output="}"/>
+      <key code="43" output="„"/>
+      <key code="47" output="“"/>
       <key code="50" output="~"/>
       <key code="36" output="&#x000D;"/>
       <key code="48" output="&#x0009;"/>
@@ -207,7 +210,7 @@
       <key code="39" output="Č"/>
       <key code="40" output="K"/>
       <key code="41" output="Ď"/>
-      <key code="42" output="]"/>
+      <key code="42" output="["/>
       <key code="43" output=","/>
       <key code="44" output="/"/>
       <key code="45" output="N"/>

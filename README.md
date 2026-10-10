@@ -121,8 +121,9 @@ konumu `ъ → y`, `V` konumu `ж → ž` ve `[` konumu `ш → š` üretir.
 | `ď` | `;` | `дж`; D tuşuna yakın doğrudan konum |
 | `č` | `'` | Fonetik `ч` için doğrudan konum |
 | `ì` | `AltGr+I` | Alfabe dışı `ѝ`; `и/ѝ` aynı tuş ailesinde |
-| Parantezler | `\` tuşu | `]`, Shift ile `}`, AltGr ile `[`, AltGr+Shift ile `{` (D-045, D-046) |
+| Parantezler | `\` tuşu | `[`, Shift ile `]`, AltGr ile `{`, AltGr+Shift ile `}`: açan parantez hep kısa yolda (D-045, D-046, D-047) |
 | Simgeler (AltGr) | `AltGr+3/6/7`, `AltGr+-/=` | `# ^ &`, ters eğik çizgi ve dikey çizgi |
+| Bulgar tırnakları ve tire | `AltGr+Shift+,` `AltGr+Shift+.` `AltGr+Shift+-` | `„` `“` `–` (D-047) |
 Alfabede bulunmayan `q`, `w` ve `x` üretilmez; bu fiziksel konumlar sırasıyla
 `ä`, `v` ve `ö` için kullanılır.
 

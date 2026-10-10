@@ -842,3 +842,8 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Yapılan: alfabe tablosunda ď, ž, č, š satırlarına 'хачекова система'; docx yeniden üretildi.
 - Doğrulama: docx'te dört satır; `npm test` 22/22.
 - Commit: bu commit.
+
+## 2026-10-10 23:19 · claude · D-047 simgeler
+- Yapılan: parantez sırası (açan kısa yolda), Bulgar tırnakları ve kısa tire eklendi; paket ve 0.2 kurulum dosyası yeniden üretildi; belgeler güncellendi.
+- Doğrulama: DLL bayt denetimi (altı kontrol); `npm test` 22/22. Canlı tuş çıktısı oturum yeniden açılınca denenecek.
+- Commit: bu commit.

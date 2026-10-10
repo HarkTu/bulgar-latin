@@ -16,7 +16,7 @@ xkb_symbols "basic" {
     key <AE08> { [ 8, asterisk ] };
     key <AE09> { [ 9, parenleft ] };
     key <AE10> { [ 0, parenright ] };
-    key <AE11> { [ minus, underscore, backslash, NoSymbol ] };
+    key <AE11> { [ minus, underscore, backslash, endash ] };
     key <AE12> { [ equal, plus, bar, NoSymbol ] };
     key <AD01> { [ adiaeresis, Adiaeresis ] };
     key <AD02> { [ v, V ] };
@@ -30,7 +30,7 @@ xkb_symbols "basic" {
     key <AD10> { [ p, P ] };
     key <AD11> { [ scaron, Scaron ] };
     key <AD12> { [ udiaeresis, Udiaeresis ] };
-    key <BKSL> { [ bracketright, braceright, bracketleft, braceleft ] };
+    key <BKSL> { [ bracketleft, bracketright, braceleft, braceright ] };
     key <AC01> { [ a, A ] };
     key <AC02> { [ s, S ] };
     key <AC03> { [ d, D ] };
@@ -50,8 +50,8 @@ xkb_symbols "basic" {
     key <AB05> { [ b, B ] };
     key <AB06> { [ n, N ] };
     key <AB07> { [ m, M ] };
-    key <AB08> { [ comma, semicolon, less, NoSymbol ] };
-    key <AB09> { [ period, colon, greater, NoSymbol ] };
+    key <AB08> { [ comma, semicolon, less, doublelowquotemark ] };
+    key <AB09> { [ period, colon, greater, leftdoublequotemark ] };
     key <AB10> { [ slash, question ] };
 
     include "level3(ralt_switch)"

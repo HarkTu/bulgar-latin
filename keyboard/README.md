@@ -24,9 +24,7 @@ a s d f g h j k l š
 z ö c ž b n m ü ď
 ```
 
-Fiziksel klavye (Windows, Linux, macOS): Bulgarian Phonetic Traditional tabanı; `q`→ä, `w`→v,
-`[`→š, `]`→ü, `\`→`]` `}` (AltGr ile `[` `{`), `;`→ď, `'`→č, `x`→ö, `v`→ž; `' "` `` ` `` tuşunda, `; :` Shift+`,`/`.`;
-`[ { # ^ & \ | ` ~ < >` AltGr (macOS'ta Option) katmanında; `ì` AltGr+i.
+Fiziksel klavye (Windows, Linux, macOS): Bulgarian Phonetic Traditional tabanı; `q`→ä, `w`→v, `x`→ö, `v`→ž, `[`→š, `]`→ü, `;`→ď, `'`→č. Köşedeki `\` tuşu dört parantezi taşır: `[`, Shift `]`, AltGr `{`, AltGr+Shift `}`. Kesme ve tırnak (`'` `"`) sol üst tuşta, AltGr ile ters kesme ve tilde; `;` `:` Shift+`,` ve Shift+`.`, `<` `>` aynı tuşların AltGr'ında, Bulgar tırnakları `„` `“` AltGr+Shift'inde. `#` `^` `&` AltGr+3/6/7; ters eğik çizgi AltGr+`-`, dikey çizgi AltGr+`=`, kısa tire `–` AltGr+Shift+`-`; `ì` AltGr+i. macOS'ta AltGr yerine Option. `щ` ayrı harf değildir, `št` iki tuşla yazılır.
 
 ## Linux (XKB)
 
