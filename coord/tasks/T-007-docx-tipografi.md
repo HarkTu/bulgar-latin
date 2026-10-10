@@ -1,7 +1,7 @@
 ---
 id: T-007
 title: DOCX tipografisi: Bulgar Latin fontunu göm, Glagolitik glif, tablo başlıkları
-status: review
+status: done
 owner: codex
 suggested: codex
 files: [package.json, package-lock.json]
@@ -58,3 +58,7 @@ Codex'in devir notundaki `blocked` durumunu ve LibreOffice sorusunu incelemede d
 - `jszip` bildirimi onaylandı (D-023): Codex `package.json`'a `"jszip": "^3.10.1"` ekler (yeni kurulum yok).
 - Geçici Word çıktıları kullanıcı onayıyla silindi (D-024); Claude'un 1. maddesi kapandı.
 - Kalan iş Codex'te: ölçüt 2 ifadesi ve jszip satırı; ardından Claude onaylar.
+
+### Claude, 2026-10-10 12:19 — onay
+
+89e9516 incelendi: `jszip ^3.10.1` package.json ve lock'ta (D-023), ölçüt 2 D-022'ye göre yazılmış, geçici çıktılar silinmiş (D-024). İçerik ce6703f'te onaylanmıştı. `npm test` 15/15. Görev tamamlandı.
