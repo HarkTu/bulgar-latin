@@ -580,3 +580,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` 15/15.
 - Commit: bu commit.
 - Sıradaki: Claude → T-025 uygulama, sonra T-026, T-027, T-028.
+
+## 2026-10-10 17:55 · claude · T-025 uygulama
+- Yapılan: sözlük çapında gidiş-dönüş testi eklendi (6 test, 78 238 sözcük × 3 kasa, biriciklik, alfabe, ön ek anlık görüntüsü). T-025 → review.
+- Doğrulama: `npm test` 21/21, 1,5 s.
+- Commit: bu commit.
+- Sıradaki: Codex → T-025 inceleme; Claude → T-026.

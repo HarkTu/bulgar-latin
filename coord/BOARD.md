@@ -28,7 +28,7 @@ Durumlar: `open`, `claimed`, `in-progress`, `review`, `done`, `blocked`. Ayrınt
 | T-022 | [Android: HeliBoard düzen dosyası](tasks/T-022-heliboard-duzen.md) | done | codex | codex | 2026-10-10 |
 | T-023 | [Protokol: INBOX kanalı, kirli ağaç kuralı](tasks/T-023-protokol-inbox.md) | done | claude | claude | 2026-10-10 |
 | T-024 | [Windows klavye: simgeler için AltGr](tasks/T-024-klavye-simge-altgr.md) | done | codex | codex | 2026-10-10 |
-| T-025 | [Sözlük çapında gidiş-dönüş testi](tasks/T-025-sozluk-gidis-donus-testi.md) | in-progress | claude | claude | 2026-10-10 |
+| T-025 | [Sözlük çapında gidiş-dönüş testi](tasks/T-025-sozluk-gidis-donus-testi.md) | review | claude | claude | 2026-10-10 |
 | T-026 | [İddia sınırlama, README, requirements, destek matrisi](tasks/T-026-iddia-ve-belge-sertlestirme.md) | open | — | claude | 2026-10-10 |
 | T-027 | [Numune sayfası erişilebilirlik](tasks/T-027-numune-erisilebilirlik.md) | open | — | claude | 2026-10-10 |
 | T-028 | [Tez istatistikleri için gerçek korpus](tasks/T-028-tez-korpus.md) | open | — | claude | 2026-10-10 |

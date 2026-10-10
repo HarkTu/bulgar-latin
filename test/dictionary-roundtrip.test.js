@@ -1,0 +1,81 @@
+"use strict";
+// Sozluk capinda gidis-donus testi (T-025).
+// Kaynak: data/bg_BG/bg_BG.dic (hunspell bg_BG, bgoffice; bkz. data/bg_BG/SOURCE.md).
+// Iddia: NFC'ye normallestirilmis cagdas Bulgarca metin icin toCyrillic(toLatin(w)) === w.
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const { toLatin, toCyrillic, BOUNDARY_RE, ALPHABET } = require("../src/translit.js");
+
+const DIC = path.join(__dirname, "..", "data", "bg_BG", "bg_BG.dic");
+const lines = fs.readFileSync(DIC, "utf8").normalize("NFC").split(/\r?\n/);
+const declared = Number(lines[0]);
+const WORDS = lines
+  .slice(1)
+  .map(l => l.split("/")[0].trim())
+  .filter(w => w && /^[Ѐ-ӿ]+$/u.test(w));
+
+// Latin cikti alfabesi: 31 harf (buyuk + kucuk) ve alfabe disi vurgulu i (ѝ -> ì).
+const LATIN_LETTERS = new Set();
+for (const L of ALPHABET) { LATIN_LETTERS.add(L); LATIN_LETTERS.add(L.toLowerCase()); }
+LATIN_LETTERS.add("Ì"); LATIN_LETTERS.add("ì");
+
+// T-002'de tek tek dogrulanan on ek siniri eslesmeleri (над-/под-/пред- + ж = /d/ + /ʒ/).
+// Liste degisirse kural ya da sozluk degismis demektir; yeni girdiler gozle dogrulanmali.
+const BOUNDARY_SNAPSHOT = [
+  "наджасвам", "наджасване", "наджасквам", "наджаскване",
+  "надживея", "надживявам", "надживяване",
+  "наджъна", "наджънвам", "наджънване",
+];
+
+test("sozluk okunabildi ve beklenen buyuklukte", () => {
+  assert.equal(declared, 78238);
+  assert.equal(WORDS.length, declared);
+});
+
+test("sozlukteki her sozcuk gidis-donuste korunur (kucuk harf)", () => {
+  const bad = [];
+  for (const w of WORDS) {
+    const back = toCyrillic(toLatin(w));
+    if (back !== w) bad.push(`${w} -> ${toLatin(w)} -> ${back}`);
+  }
+  assert.deepEqual(bad.slice(0, 20), [], `${bad.length} hata`);
+});
+
+test("tamami buyuk ve bas harfi buyuk bicimler de korunur", () => {
+  const bad = [];
+  for (const w of WORDS) {
+    const upper = w.toUpperCase();
+    const title = w[0].toUpperCase() + w.slice(1);
+    // Yalin iki harfli ДЖ/ЬО bilinen kasa siniridir (bkz. README); sozlukte bu tur girdi yoktur.
+    for (const v of [upper, title]) {
+      const back = toCyrillic(toLatin(v));
+      if (back !== v) bad.push(`${v} -> ${toLatin(v)} -> ${back}`);
+    }
+  }
+  assert.deepEqual(bad.slice(0, 20), [], `${bad.length} hata`);
+});
+
+test("iki farkli Kiril sozcuk ayni Latin bicime dusmez", () => {
+  const seen = new Map();
+  const collisions = [];
+  for (const w of WORDS) {
+    const l = toLatin(w);
+    if (seen.has(l) && seen.get(l) !== w) collisions.push(`${seen.get(l)} / ${w} -> ${l}`);
+    seen.set(l, w);
+  }
+  assert.deepEqual(collisions, []);
+});
+
+test("Latin ciktida 31 harf ve ì disinda harf yok", () => {
+  const foreign = new Set();
+  for (const w of WORDS) for (const ch of toLatin(w)) if (!LATIN_LETTERS.has(ch)) foreign.add(ch);
+  assert.deepEqual([...foreign], []);
+});
+
+test("on ek siniri kuralinin sozlukteki eslesmeleri sabit", () => {
+  const hits = WORDS.filter(w => BOUNDARY_RE.test(w.toLowerCase())).sort();
+  assert.deepEqual(hits, BOUNDARY_SNAPSHOT);
+  for (const w of hits) assert.ok(toLatin(w).includes("dž"), `${w} -> ${toLatin(w)} d+ž bekleniyor`);
+});

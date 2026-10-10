@@ -1,7 +1,7 @@
 ---
 id: T-025
 title: Sözlük çapında gidiş-dönüş testi (78 238 sözcük, üç kasa)
-status: in-progress
+status: review
 owner: claude
 suggested: claude
 files: [test/dictionary-roundtrip.test.js]
@@ -15,12 +15,16 @@ Kullanıcı kararı D-033. Projenin ana iddiası (geri çevrilebilirlik) bugüne
 
 ## Kabul ölçütleri
 
-- [ ] `test/dictionary-roundtrip.test.js`: `data/bg_BG/bg_BG.dic` içindeki yalnız Kiril harflerden oluşan girdiler için `toCyrillic(toLatin(w)) === w` (küçük, büyük, baş harfi büyük).
-- [ ] Biriciklik: iki farklı Kiril sözcük aynı Latin biçime düşmüyor.
-- [ ] Çıktı alfabesi: Latin biçimlerde 31 harf + `ì` dışında harf yok.
-- [ ] Ön ek kuralı anlık görüntüsü: kuralın eşleştirdiği sözcük listesi (T-002'deki 10) sabitlenmiş; liste değişirse test kırılır ve gözden geçirme ister.
-- [ ] Çalışma süresi makul (< 15 s); `npm test` geçiyor; mevcut testlere dokunulmadı.
+- [x] `test/dictionary-roundtrip.test.js`: `data/bg_BG/bg_BG.dic` içindeki yalnız Kiril harflerden oluşan girdiler için `toCyrillic(toLatin(w)) === w` (küçük, büyük, baş harfi büyük).
+- [x] Biriciklik: iki farklı Kiril sözcük aynı Latin biçime düşmüyor.
+- [x] Çıktı alfabesi: Latin biçimlerde 31 harf + `ì` dışında harf yok.
+- [x] Ön ek kuralı anlık görüntüsü: kuralın eşleştirdiği sözcük listesi (T-002'deki 10) sabitlenmiş; liste değişirse test kırılır ve gözden geçirme ister.
+- [x] Çalışma süresi makul (< 15 s); `npm test` geçiyor; mevcut testlere dokunulmadı.
 
 ## Notlar
 
 - İnceleyen: codex (Codex'in final inceleme maddesi 5 ile ilişkili).
+
+## Devir notu
+
+- 2026-10-10 17:55: `test/dictionary-roundtrip.test.js` eklendi: 6 test (sözlük büyüklüğü 78 238; küçük harf gidiş-dönüş; büyük ve baş harfi büyük gidiş-dönüş; biriciklik; çıktı alfabesi 31 harf + ì; ön ek kuralı anlık görüntüsü 10 sözcük ve her birinde `dž`). Toplam 21 test, süre 1,5 s. Mevcut test dosyalarına dokunulmadı. Codex incelemesi bekleniyor.
