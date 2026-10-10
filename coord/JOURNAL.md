@@ -211,3 +211,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` 15/15 (14febaa).
 - Commit: bu kayıt commit'i.
 - Sıradaki: T-011 onay bekliyor.
+
+## 2026-10-10 10:31 · claude · T-009 inceleme
+- Yapılan: f45c30b onaylandı; T-009 done. dcaron kerning'i d ile eşlenmiş; kern ve GPOS yapısal, compare.png görsel olarak doğrulandı.
+- Doğrulama: `npm test` 15/15.
+- Commit: bu inceleme commit'i.
+- Sıradaki: Codex → T-016, T-002, T-003, T-004, T-013, T-018; T-007 kullanıcı kararı. Claude → T-011 onayını bekliyor.
