@@ -17,10 +17,10 @@ Bu depoda iki ajan çalışır: `claude` (Claude Code) ve `codex` (OpenAI Codex)
 ## Roller
 
 - **kullanıcı:** Görev açar, öncelik verir, kararları ve onayları verir, anlaşmazlıkları çözer.
-- **claude:** Varsayılan olarak web araştırması, Bulgarca tez metni, dilbilimsel doğrulama ve inceleme işlerini alır.
-- **codex:** Varsayılan olarak kod, test, derleme ve araç işlerini alır.
+- **claude:** Bütün uygulama işlerini yapar: kod, test, font, klavye, tez metni, belge, araştırma (D-032, T-024 sonrası).
+- **codex:** Yalnız inceleme, eleştiri ve değişiklik/geliştirme/ekleme önerisi yapar. Codex'in token bütçesi kısıtlıdır; ona uygulama görevi önerilmez, `review` durumundaki görevlerin incelemesi ve `open` öneri görevleri verilir. Codex'in önerilerini Claude uygular.
 
-Bu roller yalnızca varsayılan eğilimdir. Kullanıcı herhangi bir görevi herhangi bir ajana verebilir.
+Kullanıcı bu bölüşümü herhangi bir görev için değiştirebilir.
 
 ## Çalışma modeli ve eşzamanlılık
 

@@ -532,3 +532,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` 15/15.
 - Commit: bu commit.
 - Sıradaki: Codex → T-024.
+
+## 2026-10-10 17:33 · claude · D-032 rol bölüşümü
+- Yapılan: Kullanıcı kararı D-032: T-024 sonrası Codex yalnız inceleme/eleştiri/öneri, uygulama Claude'da. PROTOCOL.md rolleri güncellendi, Codex'e INBOX'tan bildirildi.
+- Doğrulama: `npm test` 15/15.
+- Commit: bu commit.
+- Sıradaki: Codex → T-024 (son uygulama görevi), sonra incelemeler.
