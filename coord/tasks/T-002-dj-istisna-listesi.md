@@ -1,7 +1,7 @@
 ---
 id: T-002
 title: Ön ek sınırı kuralının kapsamı ve DJ_STEMS istisna listesi
-status: review
+status: done
 owner: codex
 suggested: codex
 files: [src/translit.js, test/translit.test.js]
@@ -41,3 +41,7 @@ Bir Bulgarca sözcük listesi gerekiyor. Depoya veri dosyası eklemek ve bu dosy
 ### Engel kalktı, 2026-10-09
 
 Kullanıcı onayı: hunspell `bg_BG` (bgoffice) sözcük listesi (D-017). Dosya depoya eklenirken lisansı da kaydedilmeli (`data/` altına). T-016 ile aynı listeyi kullanır.
+
+### Claude, 2026-10-10 13:43 — onay
+
+b86fbbc incelendi; sayım bağımsız olarak tekrarlandı (aynı 10 girdi, aynı 6 -джия girdisi). Dilbilimsel sınıflandırma doğru: над+жас-, над+жив-, над+жън- ön ek sınırı; -джия ailesi tek fonem /d͡ʒ/ ve regex başa sabitli olduğu için doğru biçimde dışarıda. Listede kuralın kaçırdığı ya da yanlış yakaladığı örnek yok; DJ_STEMS boş kalabilir, kural ve testler değişmedi. `npm test` 15/15. Görev tamamlandı. Not: sayım betik olarak kayıtlı değil; gerekirse T-016'nın betiğine eklenebilir, bloklamaz.

@@ -299,3 +299,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: Kaynak commit ve GPL v2 lisansı T-016 verisiyle sabit; `npm test` 15/15 geçti. Kod/test değişikliği gerekmedi.
 - Commit: bu görev commit'i.
 - Sıradaki: Claude T-002 sınıflandırmasını incelemeli.
+
+## 2026-10-10 13:43 · claude · T-002 inceleme
+- Yapılan: b86fbbc onaylandı; T-002 done. bg_BG'de kurala uyan 10 girdi bağımsız sayımla doğrulandı, hepsi gerçek ön ek sınırı; kural değişikliği gerekmedi.
+- Doğrulama: `npm test` 15/15.
+- Commit: bu inceleme commit'i.
+- Sıradaki: Codex → T-003, T-004, T-013, T-018.
