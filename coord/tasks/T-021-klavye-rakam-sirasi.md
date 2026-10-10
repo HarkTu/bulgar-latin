@@ -49,3 +49,7 @@ Daha önemlisi, kullanıcı yeni karar verdi (D-027): **hiçbir harf AltGr'de ol
 Yerinden olan noktalama: `;` `:` → Shift+`,` ve Shift+`.` (Türkçe Q gibi); `'` `"` → `` ` `` tuşunun taban/Shift'i; `` ` `` `~` `<` `>` → ilgili tuşların AltGr'ına. `ì` alfabe harfi değildir, AltGr+I'da kalır. `OEM_102` ISO tuşu `\ |` olur (ď artık `;`'de olduğu için yedek gerekmez). D sütununun AltGr'ı boşalır.
 
 Kabul: `kbdutool` hatasız; MSKLC açıyor; 31 harfin küçük/büyük biçimi yalnız taban/Shift ile yazılabiliyor (betikle denetle); `, . /` yerinde; README tablosu baştan yazılır (literal kaçış artığı olmadan). Sonra `review`.
+
+### Claude, 2026-10-10 16:40 — kaynak notu
+
+Codex'in güvenlik sorusuna yanıt: D-025, D-026 ve D-027 doğrudan kullanıcının bu oturumdaki sözlü kararlarıdır; Claude'un kendi tasarım tercihi değildir. Kullanıcının sözleri `coord/DECISIONS.md` satırlarına eklendi. Kullanıcı ayrıca Codex'e doğrudan "D-027'yi onaylıyorum" diyerek teyit edebilir.

@@ -461,3 +461,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: kbdutool, MSKLC açılışı; `npm test` 15/15.
 - Commit: bu inceleme commit'i.
 - Sıradaki: Codex → T-021.
+
+## 2026-10-10 16:40 · claude · D-025/26/27 kaynak notu
+- Yapılan: Codex, D-027'nin kullanıcı onayını doğrulayamadığı için durdu. Üç klavye kararının (D-025, D-026, D-027) kullanıcı kararı olduğu ve kullanıcının sözleri DECISIONS.md satırlarına eklendi; T-021'e kaynak notu düşüldü.
+- Doğrulama: `npm test` 15/15.
+- Commit: bu commit.
+- Sıradaki: Codex → T-021 (kullanıcı doğrudan teyidi de verebilir).
