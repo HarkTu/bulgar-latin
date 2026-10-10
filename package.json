@@ -12,6 +12,7 @@
     "build": "npm run build:fonts && npm run build:docs"
   },
   "dependencies": {
-    "docx": "^9.7.1"
+    "docx": "^9.7.1",
+    "jszip": "^3.10.1"
   }
 }

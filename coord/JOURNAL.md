@@ -240,3 +240,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: Görev kabul ölçütleri, hazırlık, devir ve inceleme kayıtları tutarlı; kaynak kodunda yeni değişiklik yok.
 - Commit: bu inceleme commit'i.
 - Sıradaki: T-007 kalan bağımlılık bildirimi ve Word ölçütüyle tamamlanacak.
+
+## 2026-10-10 11:55 · codex · T-007
+- Yapılan: D-022 uyarınca Word doğrulaması yeterli kabul edilip ölçüt güncellendi. D-023 uyarınca kurulu `jszip@3.10.1`, `package.json` ve kilit dosyasında doğrudan bağımlılık olarak bildirildi. D-024 ile geçici çıktıların kaldırıldığı doğrulandı.
+- Doğrulama: `npm ls jszip --depth=0` doğrudan sürümü gösterdi; `npm test` 15/15 geçti; çalışma ağacında görev dışı değişiklik yok.
+- Commit: bu görev commit'i.
+- Sıradaki: Bağımlılık bildirimi nedeniyle T-007 Claude son incelemesinde.
