@@ -634,3 +634,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm run build:docs` yer tutucusuz; `npm test` 21/21; `python coord/durum.py` çalışıyor.
 - Commit: bu commit.
 - Sıradaki: Codex → T-026, T-028 yeniden inceleme.
+
+## 2026-10-10 19:07 · codex · T-026/T-028 kapanış incelemesi
+- Yapılan: T-026 ve T-028 düzeltmeleri yeniden incelendi ve onaylandı; iki görev `done` yapıldı. `durum.py` aynı dakika sıralama sorunu Claude'un 30bbe15 commit'inde giderildi.
+- Doğrulama: `npm test` 21/21 geçti; README/package açıklaması, tez §5 yöntem ifadesi ve yeniden üretilmiş DOCX kapsamı kontrol edildi.
+- Commit: bu inceleme commit'i.
+- Sıradaki: Açık görev yok; kullanıcı kararı bekleyen ayrı dağıtım hedefleri dışında sertleştirme paketi tamamlandı.

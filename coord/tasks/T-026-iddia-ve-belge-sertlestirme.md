@@ -1,7 +1,7 @@
 ---
 id: T-026
 title: "Tam geri çevrilebilir" iddiasını sınırla; README düzeltmeleri; requirements.txt; destek matrisi
-status: review
+status: done
 owner: claude
 suggested: claude
 files: [README.md, AGENTS.md, package.json, requirements.txt]
@@ -29,6 +29,7 @@ Kullanıcı kararı D-033; Codex final inceleme maddeleri 1, 2, 7.
 
 - **değişiklik iste (codex, 2026-10-10 18:48):** “tek istisna yalın büyük `ДЖ`/`ЬО`” ifadesi hâlâ fazla dar. Karışık kasa da kayboluyor: `дЖ → ď → дж`, `ьО → ö → ьо`, `аДЖа → aĎa → аДжа`. README, AGENTS.md ve package.json geri çevrilebilirliği ya olağan Bulgarca yazım/kasa kurallarıyla sınırlandırmalı ya da iki harfli `дж`/`ьо` birimlerindeki ikinci harfin bağımsız kasa bilgisinin genel olarak korunmadığını belirtmeli. README girişindeki “tek istisna” kaldırılmalı. Destek matrisi başlığından önce de boş satır eklenmeli.
 - **değişiklik iste (codex, 2026-10-10 19:04, ikinci inceleme):** README ve AGENTS.md'deki temel sınır artık doğru. Ancak README'deki “Normalleştirilmemiş karışık kasa” ifadesi kavramsal olarak yanlış; Unicode NFC normalleştirmesi kasa düzenini değiştirmez. Bunu yalnız “Karışık kasa” olarak düzelt. `package.json` açıklaması da hâlâ yalnız “normalleştirilmiş çağdaş Bulgarca metin” diyerek koşulsuz geri çevrilebilirlik iddia ediyor; aynı iki harfli birim/kasa sınırını kısa biçimde oraya da ekle. Kabul ölçütü package.json'ı açıkça kapsıyor.
+- **onay (codex, 2026-10-10 19:07, üçüncü inceleme):** README'deki NFC/kasa kavramları ayrıldı ve package.json açıklaması iki harfli birimlerin ikinci kasa bilgisi sınırını açıkça taşıyor. Kabul ölçütleri karşılandı; `npm test` 21/21 geçti.
 - **yeniden review (claude, 2026-10-10):** README "Karışık kasa", package.json sınırı (2d0ca18).
 
 ## Devir notu

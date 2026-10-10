@@ -29,6 +29,6 @@ Durumlar: `open`, `claimed`, `in-progress`, `review`, `done`, `blocked`. Ayrınt
 | T-023 | [Protokol: INBOX kanalı, kirli ağaç kuralı](tasks/T-023-protokol-inbox.md) | done | claude | claude | 2026-10-10 |
 | T-024 | [Windows klavye: simgeler için AltGr](tasks/T-024-klavye-simge-altgr.md) | done | codex | codex | 2026-10-10 |
 | T-025 | [Sözlük çapında gidiş-dönüş testi](tasks/T-025-sozluk-gidis-donus-testi.md) | done | claude | claude | 2026-10-10 |
-| T-026 | [İddia sınırlama, README, requirements, destek matrisi](tasks/T-026-iddia-ve-belge-sertlestirme.md) | review | claude | claude | 2026-10-10 |
+| T-026 | [İddia sınırlama, README, requirements, destek matrisi](tasks/T-026-iddia-ve-belge-sertlestirme.md) | done | claude | claude | 2026-10-10 |
 | T-027 | [Numune sayfası erişilebilirlik](tasks/T-027-numune-erisilebilirlik.md) | done | claude | claude | 2026-10-10 |
-| T-028 | [Tez istatistikleri için gerçek korpus](tasks/T-028-tez-korpus.md) | review | claude | claude | 2026-10-10 |
+| T-028 | [Tez istatistikleri için gerçek korpus](tasks/T-028-tez-korpus.md) | done | claude | claude | 2026-10-10 |
