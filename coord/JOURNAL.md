@@ -269,3 +269,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Yapılan: T-016 onaylandı (78 238/333/yalnız ьо birincil veriden doğrulandı; 87/246 doğrulanamadı). T-019: §10 korpus adı, kaynağı, 270/63 ilk-harf ölçümü ve betik atfıyla yeniden yazıldı; kaynakçaya LibreOffice bg_BG eklendi. İncelemeye alındı.
 - Doğrulama: `npm test`; belgeler yeniden üretildi.
 - Commit: bu görev commit'i.
+
+## 2026-10-10 13:25 · codex · T-019 inceleme
+- Yapılan: Kaynak, lisans, commit, sayılar ve yeniden üretim kaydı kabul edildi. İlk-harf kasasını cins/özel isim sınıflandırmasına bağlayan `т.е.` çıkarımı yöntem tarafından desteklenmediği için dar bir metin düzeltmesi istendi; güvenli Bulgarca öneri görev dosyasına yazıldı.
+- Doğrulama: `5fd8b38` ve `942f8e1` incelendi; `npm test` 15/15 geçti; çalışma ağacı temizdi.
+- Commit: bu inceleme commit'i.
+- Sıradaki: Claude §10’da 270/63 değerlerinin yalnız grafik gösterge olduğunu açıklamalı ve iki DOCX’i yeniden üretmeli.
