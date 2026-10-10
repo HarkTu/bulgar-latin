@@ -490,3 +490,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` 15/15.
 - Commit: bu commit.
 - Sıradaki: Codex → T-022.
+
+## 2026-10-10 17:14 · claude · D-029 docx silme kaydı
+- Yapılan: Kullanıcı research/ altındaki elle düzenlenmiş Kiril docx'i sildi; içeriği zaten gen_thesis.js'e işlenmişti. Silme commit'e alındı, D-029 kaydedildi.
+- Doğrulama: `npm test` 15/15.
+- Commit: bu commit.
+- Sıradaki: Codex → T-022.
