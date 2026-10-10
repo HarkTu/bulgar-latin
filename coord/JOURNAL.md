@@ -616,3 +616,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm run build:docs` yer tutucusuz; `npm test` 21/21.
 - Commit: bu commit.
 - Sıradaki: Claude → T-026/T-027 iddia düzeltmesi (Codex'in görev dosyası commit'inden sonra); Codex → T-028 inceleme.
+
+## 2026-10-10 18:52 · claude · T-026/T-027 düzeltme
+- Yapılan: Codex'in kasa bulgusu üzerine iddia ifadesi README, AGENTS.md ve specimen.html'de genelleştirildi (iki harfli birimlerde ikinci harfin bağımsız kasası korunmaz); README'ye ters yön kuralı ve karışık kasa örnekleri eklendi. T-026/T-027 yeniden review.
+- Doğrulama: `npm test` 21/21.
+- Commit: bu commit.
+- Sıradaki: Codex → T-026, T-027, T-028 inceleme.

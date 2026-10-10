@@ -1,6 +1,6 @@
 # Bulgar Latin
 
-Bulgarca için 31 harfli, digrafsız ve kirilceye geri çevrilebilir bir Latin alfabesi önerisi. Geri çevrilebilirlik, NFC'ye normalleştirilmiş çağdaş Bulgarca metin için geçerlidir; tek istisna yalın büyük `ДЖ`/`ЬО` biçimleridir (bkz. [Bilinen sınırlama](#bilinen-sınırlama)). Hunspell `bg_BG` sözlüğünün 78 238 sözcüğü üç kasada testle doğrulanır (`test/dictionary-roundtrip.test.js`). Proje üç parçadan oluşur: iki yönlü dönüştürücü, `ď` harfini ulusal glifle çizen bir font ailesi ve alfabenin bilimsel gerekçesini anlatan tez.
+Bulgarca için 31 harfli, digrafsız ve kirilceye geri çevrilebilir bir Latin alfabesi önerisi. Geri çevrilebilirlik, NFC'ye normalleştirilmiş çağdaş Bulgarca metin için geçerlidir. Tek sınırlama iki harfli birimlerdir: `дж` ve `ьо` tek Latin harfe (`ď`, `ö`) indiği için ikinci Kiril harfin bağımsız kasa bilgisi korunmaz; olağan metinde (tamamı küçük, baş harfi büyük ya da tamamı büyük sözcükler) bu yalnız yalın `ДЖ`/`ЬО` biçimlerinde görülür (bkz. [Bilinen sınırlama](#bilinen-sınırlama)). Hunspell `bg_BG` sözlüğünün 78 238 sözcüğü üç kasada testle doğrulanır (`test/dictionary-roundtrip.test.js`). Proje üç parçadan oluşur: iki yönlü dönüştürücü, `ď` harfini ulusal glifle çizen bir font ailesi ve alfabenin bilimsel gerekçesini anlatan tez.
 
 ```
 A B V G D Ď E Ž Z I J K L M N O P R S T U F H C Č Š Ş Y Ö Ü Ä
@@ -56,11 +56,14 @@ echo "Ďuďeto nadživä ďoba si." | node src/cli.js --cyr
 
 ### Bilinen sınırlama
 
-`дж` ve `ьо` iki Kiril harfinden tek Latin harfe (`ď`, `ö`) indiği için, tek
-başına tamamı büyük yazılan `ДЖ` ve `ЬО` biçimlerinde ikinci Kiril harfinin
-büyük olduğu bilgisi korunamaz: `ДЖ` → `Ď` → `Дж`, `ЬО` → `Ö` → `Ьо`.
-Sözcük içindeki tamamı büyük biçimler komşu harflerden anlaşılır; örneğin
-`ДЖОБ` → `ĎOB` → `ДЖОБ` korunur.
+`дж` ve `ьо` iki Kiril harfinden tek Latin harfe (`ď`, `ö`) indiği için
+ikinci Kiril harfinin bağımsız kasa bilgisi taşınamaz. Ters yönde ikinci harfin
+kasası komşulardan türetilir: tamamı büyük bağlamda büyük (`ДЖОБ` → `ĎOB` →
+`ДЖОБ`), aksi hâlde küçük (`Джоб` → `Ďob` → `Джоб`). Bu kural olağan metinde
+yalnız tek başına yazılan `ДЖ` ve `ЬО` biçimlerinde bozulur: `ДЖ` → `Ď` → `Дж`,
+`ЬО` → `Ö` → `Ьо`. Normalleştirilmemiş karışık kasa da korunmaz: `дЖ` → `ď` →
+`дж`, `ьО` → `ö` → `ьо`, `аДЖа` → `aĎa` → `аДжа`. Sözlük testi (78 238 sözcük,
+üç kasa) bu sınırın olağan metinde ortaya çıkmadığını gösterir.
 
 Çağdaş Bulgarca alfabesi dışındaki Kiril harfler (`ы`, `э`, `ѣ`, `ѫ`, `ґ`, `є`
 vb.) dönüştürülmez, olduğu gibi geçer; `ьо` dışındaki `ь` de korunur ve
@@ -152,6 +155,7 @@ bir sonraki klavye satırıdır. Shift büyük biçimleri otomatik üretir; `i �
 satırındaki ikinci değer uzun basma seçeneğidir. Android emülatörü veya fiziksel
 HeliBoard kurulumu bu depoda bulunmadığından cihaz üzerinde görsel doğrulama
 yapılmamıştır.
+
 ## Destek matrisi
 
 | Bileşen | Durum | Doğrulama |
