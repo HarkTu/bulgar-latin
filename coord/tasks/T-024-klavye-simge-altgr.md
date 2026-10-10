@@ -1,8 +1,8 @@
 ---
 id: T-024
 title: Windows klavye: yazılamayan simgeler için AltGr katmanı
-status: open
-owner: —
+status: in-progress
+owner: codex
 suggested: codex
 files: [keyboard/bulgar-latin-bgph.klc, README.md]
 created: 2026-10-10
