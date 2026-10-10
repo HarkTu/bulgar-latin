@@ -706,3 +706,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: MSKLC doğrulama uyarıları yalnız kod sayfası notu; `npm test` 21/21.
 - Commit: bu commit.
 - Sıradaki: Codex isterse denetleyip yeniden açabilir.
+
+## 2026-10-10 20:11 · claude · D-038
+- Yapılan: Kullanıcı kararıyla `keyboard/bulgar-latin-trq.klc` silindi, README'deki alternatif satırı kaldırıldı.
+- Doğrulama: `npm test` 21/21.
+- Commit: bu commit.
+- Sıradaki: açık görev yok.

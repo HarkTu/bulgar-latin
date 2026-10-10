@@ -113,8 +113,7 @@ konumu `ъ → y`, `V` konumu `ж → ž` ve `[` konumu `ш → š` üretir.
 | `ì` | `AltGr+I` | Alfabe dışı `ѝ`; `и/ѝ` aynı tuş ailesinde |
 | Simgeler (AltGr) | `AltGr+š/ş`, `AltGr+3/6/7`, `AltGr+-/=` | `[ { ] } # ^ &`, ters eğik çizgi ve dikey çizgi |
 Alfabede bulunmayan `q`, `w` ve `x` üretilmez; bu fiziksel konumlar sırasıyla
-`ä`, `v` ve `ö` için kullanılır. Önceki Türkçe Q tabanlı
-`keyboard/bulgar-latin-trq.klc` alternatif olarak tutulur.
+`ä`, `v` ve `ö` için kullanılır.
 
 Derlemek ve kurmak için:
 
