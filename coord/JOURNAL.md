@@ -795,3 +795,8 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Yapılan: ş harfi kaynağı Tatar+Gagauz, Romen yalnız ses emsali; docx yeniden üretildi.
 - Doğrulama: `npm test` 21/21.
 - Commit: bu commit.
+
+## 2026-10-10 22:00 · claude · §4 tablosu я/ю/ьо
+- Yapılan: tabloda kalan 'турска буква' ifadeleri kaldırıldı; docx yeniden üretildi.
+- Doğrulama: docx'te 'турска буква' yok; `npm test` 21/21.
+- Commit: bu commit.

@@ -27,3 +27,4 @@ Düzeltme: sohbette Başkurtça için "ö, ü kullanır" demiştim; doğrulama b
 - 2026-10-10 21:50: §8 reddedilen alternatiflerde ţ/ț genişletildi: kullanıldığı alfabelerde /ts/ (Romence, Moldovaca, Gagauzca), Romen okur için ц çağrışımı, š ailesinden kopma, eşit font desteği (245/245).
 - 2026-10-10 21:54: Kullanıcı isteğiyle ş için 'Türk harfi' ifadeleri kaldırıldı: §4 tablosu, §8 (giriş, Източник и кодиране), §14 sonuç; README ve specimen. Kaynak anlatımı: Romen ⟦ș⟧ örneği, seditli biçim Tatar (Закон РТ 2013) ve Gagauz (Moldova 1993) latinleri; Romen basımında da virgül kod noktaları gelene kadar seditli biçim (Unicode 2013).
 - 2026-10-10 21:55: Kullanıcı düzeltmesi: ş harfinin kaynağı yalnız Tatar ve Gagauz latinleri (seditli); Romen ⟦ș⟧ ayrı bir harf, yalnız ses emsali. §4, §8, §14, README, specimen.
+- 2026-10-10 22:00: Gözden kaçan §4 tablo satırları (я, ю, ьо) düzeltildi: Tatar ve Gagauz latinleri (2, 4); я için Slovak etimolojik paralel notu kaldı.
