@@ -1,12 +1,12 @@
 ---
 id: T-013
 title: Depo temizliği: kullanılmayan DejaVu dosyaları ve kök kopyası
-status: open
-owner: —
+status: in-progress
+owner: codex
 suggested: codex
 files: [dejavu-fonts-ttf-2.37/, DejaVuSans.ttf, build_fonts.py, README.md]
 created: 2026-10-09
-updated: 2026-10-09
+updated: 2026-10-10
 ---
 
 ## Amaç
@@ -24,6 +24,9 @@ updated: 2026-10-09
 Dosya silme kullanıcı onayı gerektirir (AGENTS.md). Kullanıcı onaylayınca `open`.
 
 ## Devir notu
+
+Codex görevi üstlendi. D-020 ile silme onayı mevcut; kaynak başvuruları ve
+saklanacak 12 TTF doğrulandıktan sonra temizlik uygulanacak.
 
 ## İnceleme
 
