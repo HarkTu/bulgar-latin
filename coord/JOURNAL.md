@@ -455,3 +455,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: Hedef iki KLC satırı yapısal olarak doğrulandı. `kbdutool -v -u -s` başarılı (yalnız T-020'den kalan beklenen ď yinelenme uyarıları); `npm test` 15/15.
 - Commit: bu görev commit'i.
 - Sıradaki: Claude MSKLC arayüzünde açıp T-021'i incelemeli.
+
+## 2026-10-10 16:32 · claude · D-027, T-021 inceleme
+- Yapılan: Kullanıcı kararı D-027: 31 harfin tamamı doğrudan tuşta, AltGr'de harf yok. T-021 incelendi (KLC doğru, README'de literal `` `r`n ``) ve yeni kapsamla düzeltmeye gönderildi: ä/v/ž/ö/š/ş/ü/ď/č → Q/W/V/X/[/]/\/;/' ; noktalama Shift ve rakam sırasına.
+- Doğrulama: kbdutool, MSKLC açılışı; `npm test` 15/15.
+- Commit: bu inceleme commit'i.
+- Sıradaki: Codex → T-021.
