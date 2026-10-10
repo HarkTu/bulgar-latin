@@ -23,4 +23,4 @@ Durumlar: `open`, `claimed`, `in-progress`, `review`, `done`, `blocked`. Ayrınt
 | T-017 | [ъ alternatiflerine Arnavutça ë eklenir](tasks/T-017-arnavutca-e.md) | done | claude | claude | 2026-10-10 |
 | T-018 | [DOCX boyutu: font alt kümeleme, Glagolitik ayıklama](tasks/T-018-docx-font-altkume.md) | done | codex | codex | 2026-10-10 |
 | T-019 | [Korpus sayıları teze (T-016 sonucu)](tasks/T-019-korpus-sayilari-teze.md) | done | claude | claude | 2026-10-10 |
-| T-020 | [.klc MSKLC arayüzünde açılmıyor](tasks/T-020-klc-msklc-yukleme.md) | open | — | codex | 2026-10-10 |
+| T-020 | [Klavye: Bulgarca fonetik taban + MSKLC biçimi](tasks/T-020-klc-msklc-yukleme.md) | open | — | codex | 2026-10-10 |

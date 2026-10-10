@@ -22,9 +22,10 @@ Buradaki kararlar kullanıcı tarafından verilmiştir. Bir ajan bunları kendi 
 | D-016 | `ъ` alternatiflerine Arnavutça `ë` (merkezî ünlü, geleneksel adıyla schwa; öncelik 2) kaynaklı olarak eklenir; P4 ile elenir. | 2026-10-09 | Bölüm 5 |
 | D-017 | Ön ek sınırı denetimi için sözcük listesi: hunspell `bg_BG` (bgoffice). Lisansı depoya kaydedilir. | 2026-10-09 | Bölüm 12 |
 | D-018 | `brotli` Python bağımlılığı WOFF2 üretimi için onaylandı (T-003). | 2026-10-09 | — |
-| D-019 | Klavye düzeni temeli: Türkçe Q (T-004). | 2026-10-09 | — |
+| D-019 | Klavye düzeni temeli: Türkçe Q (T-004). **D-025 ile geçersiz.** | 2026-10-09 | — |
 | D-020 | Depo temizliği onaylandı: kullanılmayan DejaVu dosyaları ve kök `DejaVuSans.ttf` silinir (T-013). Elle düzenlenmiş docx `research/` altına taşındı. | 2026-10-09 | — |
 | D-021 | Banat monografilerine (Stoykov 1967, Nyagulov 1999) erişim sağlanamıyor; mevcut akademik kaynaklar yeterli sayılır. | 2026-10-09 | Bölüm 2 |
 | D-022 | T-007: Word'deki görsel doğrulama yeterli; LibreOffice kurulmaz. | 2026-10-10 | — |
 | D-023 | `jszip` (docx'in geçişli bağımlılığı, kurulu sürüm 3.10.1) `package.json`'a bildirilir. | 2026-10-10 | — |
 | D-024 | Codex'in T-007 geçici Word çıktıları (research/t007-word-*-pages, *.pdf, *-contact.png) silindi; üç commit'li PNG kanıt olarak kalır. | 2026-10-10 | — |
+| D-025 | Klavye düzeni temeli Türkçe Q yerine Windows "Bulgarian (Phonetic Traditional)" (00040402) olur: her Latin harf, karşılık geldiği Kiril harfin fonetik düzendeki tuşuna oturur; Bulgar kullanıcının alışkanlığı zorlanmaz. D-019 geçersiz (T-020). | 2026-10-10 | — |

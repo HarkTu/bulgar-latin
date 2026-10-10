@@ -401,3 +401,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: Geçici düzeltilmiş kopya MSKLC'de açıldı, başlık "Bulgar Latin - Turkce Q".
 - Commit: bu görev commit'i.
 - Sıradaki: Codex → T-020.
+
+## 2026-10-10 15:49 · claude · D-025, T-020 kapsamı
+- Yapılan: Kullanıcı kararı: klavye tabanı Türkçe Q yerine Bulgarian (Phonetic Traditional); D-025 eklendi, D-019 geçersiz. T-020 bu kapsamla yeniden yazıldı (fonetik taban + MSKLC biçim düzeltmesi), Codex'e önerildi.
+- Doğrulama: `npm test` 15/15.
+- Commit: bu commit.
+- Sıradaki: Codex → T-020.
