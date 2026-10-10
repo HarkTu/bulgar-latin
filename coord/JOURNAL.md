@@ -700,3 +700,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `python coord/durum.py` açık görev ve beklenen ajan eylemi göstermiyor; Python sözdizimi denetimi geçti.
 - Commit: bu commit.
 - Sıradaki: Yeni görev veya teslim oluşana kadar eylem yok.
+
+## 2026-10-10 20:01 · claude · T-032 (D-037)
+- Yapılan: MSKLC 1.4 ile düzen derlendi, kurulum paketi `keyboard/dist/bulgar-latin-bgph/` altına alındı (setup.exe + amd64/i386 MSI + SHA-256); Itanium MSI, ara DLL'ler, Documents çıktısı, doğrulama günlüğü ve geçici derleme silindi. README güncellendi. Zorunlu inceleme kapsamı dışı, done.
+- Doğrulama: MSKLC doğrulama uyarıları yalnız kod sayfası notu; `npm test` 21/21.
+- Commit: bu commit.
+- Sıradaki: Codex isterse denetleyip yeniden açabilir.

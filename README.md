@@ -126,8 +126,9 @@ Derlemek ve kurmak için:
    paketini çalıştırın; ardından Windows dil/klavye ayarlarından
    **Bulgar Latin - BG Phonetic** düzenini seçin.
 
-Bu depoda yalnız kaynak `.klc` tutulur; derlenmiş Windows DLL/MSI dosyaları
-kullanıcının kendi MSKLC kurulumunda üretilir.
+Derlenmiş kurulum paketi `keyboard/dist/bulgar-latin-bgph/` altındadır
+(`setup.exe`, `BLBGPH_amd64.msi`, `BLBGPH_i386.msi`, `SHA256SUMS.txt`; MSKLC 1.4 ile
+2026-10-10'da üretildi). Yukarıdaki adımlar paketi yeniden üretmek isteyenler içindir.
 
 `.klc` kaynakları MSKLC grafik arayüzüyle uyum için UTF-16 LE BOM ve CRLF
 biçimindedir. Git bu dosyaları metin dönüşümü uygulamadan saklar.
@@ -162,7 +163,7 @@ yapılmamıştır.
 |---|---|---|
 | Dönüştürücü | Node 18+ (yerleşik test koşucusu), tarayıcı (UMD), CLI | 21 test; 78 238 sözcük üç kasada gidiş-dönüş |
 | Fontlar | 12 stil, TTF ve WOFF2; DOCX'e gömülü alt küme | ad ve glif denetimi, `compare.png`, numune sayfası |
-| Windows klavyesi | `.klc` kaynağı, Bulgarian Phonetic Traditional tabanı | `kbdutool` ve MSKLC 1.4 ile doğrulandı; derlenmiş paket yok, kurulum denenmedi |
+| Windows klavyesi | `.klc` kaynağı ve derlenmiş paket (`keyboard/dist/`), Bulgarian Phonetic Traditional tabanı | `kbdutool` ve MSKLC 1.4 ile doğrulandı ve derlendi; kurulum bir makinede denenmedi |
 | Android klavyesi | HeliBoard 4.1 düzen dosyası | biçim upstream belgeyle doğrulandı; cihazda denenmedi |
 | macOS, Linux, iOS klavyesi | yok | — |
 | Yazım denetimi sözlüğü, sıralama (collation), hece bölme | yok | — |
