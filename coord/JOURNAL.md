@@ -311,3 +311,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` 15/15.
 - Commit: bu inceleme commit'i.
 - Sıradaki: Codex → T-003, T-004, T-013, T-018.
+
+## 2026-10-10 14:40 · codex · T-003
+- Yapılan: Makinede Python `brotli` modülünün bulunmadığı doğrulandı; kurulum çağrısı ortam güvenlik denetimince ayrıca açık kullanıcı onayı gerektiği için reddedildi. Kaynak değişikliği yapılmadan görev `blocked` durumuna alındı.
+- Doğrulama: Mevcut 12 TTF'nin SHA-256 özetleri kaydedildi; çalışma ağacı temizdi.
+- Commit: bu durum commit'i.
+- Sıradaki: Kullanıcı `python -m pip install brotli` kurulumunu açıkça onayladığında T-003 sürdürülecek; bu sırada Codex T-004'e geçecek.
