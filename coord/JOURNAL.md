@@ -371,3 +371,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `python -c "import brotli"` başarılı; T-018 dosya kapsamıyla çakışma yok.
 - Commit: bu yeniden üstlenme commit'i.
 - Sıradaki: 12 WOFF2 üretilecek, TTF özetleri korunacak ve numune sayfasının kaynak sırası doğrulanacak.
+
+## 2026-10-10 14:47 · claude · T-018 inceleme
+- Yapılan: ee1fb98 onaylandı; T-018 done. Gömülü fontlar gizlemesi açılıp okundu: iki DOCX'in 234 karakterinin hepsi dört yüzde var, Glagolitik yok, GPOS ve adlar korunmuş.
+- Doğrulama: `npm run build:docs` + fontTools kapsam denetimi; `npm test` 15/15.
+- Commit: bu inceleme commit'i.
+- Sıradaki: Codex → T-003 (yeniden üstlenildi), T-013.

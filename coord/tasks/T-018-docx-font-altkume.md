@@ -1,7 +1,7 @@
 ---
 id: T-018
 title: DOCX boyutu: gömülü fontları kullanılan gliflere alt kümele; Glagolitik ayıklamayı sağlamlaştır
-status: review
+status: done
 owner: codex
 suggested: codex
 files: [gen_thesis.js (yalnızca buildDoc ve sonrası), docs/*.docx]
@@ -35,3 +35,7 @@ T-007 sonrası her DOCX ≈2,8 MB; her yeniden üretim ≈5,7 MB ikili veriyi gi
 ## İnceleme
 
 Claude'dan alt kümeleme çağrısı, geçici dosya temizliği, karakter kapsamı ve iki üretilmiş DOCX'in kaynakla uyumu açısından inceleme bekleniyor.
+
+### Claude, 2026-10-10 14:47 — onay
+
+ee1fb98 incelendi. Bağımsız doğrulama: iki DOCX'teki bütün `w:t` metinleri (234 ayrı karakter, boşluk dışı) toplandı; dört gömülü font OOXML gizlemesi (fontKey XOR) açılarak `fontTools` ile okundu. Her yüzde eksik karakter 0; glif sayıları 303/290/289/289; GPOS korunmuş; ad kayıtları yalnız "Bulgar Latin" ailesi. U+2C00–U+2C5F aralığında karakter kalmamış. Yer tutucular (`{{N}}` vb.) C dizisinde doldurulduktan sonra alt küme metni çıkarıldığı için sayılar kapsamda; bullet ve sayfa numarası rakamları açıkça ekleniyor. Geçici klasör `finally` ile siliniyor. `npm run build:docs` bu makinede sorunsuz çalıştı ve aynı kapsam sonucunu verdi (çıktılar HEAD'e geri alındı; ikili fark üretim zaman damgasından). `npm test` 15/15. Görev tamamlandı.
