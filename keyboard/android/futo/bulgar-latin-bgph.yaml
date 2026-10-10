@@ -1,0 +1,42 @@
+# Bulgar Latin - BG Phonetic: FUTO Keyboard özel düzeni (keyboard/gen_layouts.py üretti)
+# Ekleme: Help & Feedback → sürüm koduna 8 kez dokun → Developer Settings → Custom layouts → Create new layout →
+# bu metni yapıştır → Save. Dil listesinden seç (boşluk tuşuna uzun bas).
+name: Bulgar Latin
+description: Bulgarca fonetik dizilimde 31 harfli Latin alfabesi
+languages: [bg]
+attributes: {moreKeyMode: OnlyExplicit}
+rows:
+  - letters:
+      - ä
+      - v
+      - e
+      - r
+      - t
+      - y
+      - u
+      - [i, ì]
+      - o
+      - p
+      - č
+  - letters:
+      - a
+      - s
+      - d
+      - f
+      - g
+      - h
+      - j
+      - k
+      - l
+      - š
+      - ş
+  - letters:
+      - z
+      - ö
+      - c
+      - ž
+      - b
+      - n
+      - m
+      - ü
+      - ď

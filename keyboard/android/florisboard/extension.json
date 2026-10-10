@@ -1,0 +1,25 @@
+{
+  "$": "ime.extension.keyboard",
+  "meta": {
+    "id": "org.bulgarlatin.layouts",
+    "version": "0.1.0",
+    "title": "Bulgar Latin layouts",
+    "description": "Bulgar Latin: 31-letter digraph-free Latin alphabet for Bulgarian, Bulgarian phonetic key order.",
+    "maintainers": [
+      "Bulgar Latin"
+    ],
+    "license": "mit"
+  },
+  "layouts": {
+    "characters": [
+      {
+        "id": "bulgar_latin_bgph",
+        "label": "Bulgar Latin (BG Phonetic)",
+        "authors": [
+          "Bulgar Latin"
+        ],
+        "direction": "ltr"
+      }
+    ]
+  }
+}

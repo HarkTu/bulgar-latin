@@ -25,7 +25,7 @@ A B V G D Ď E Ž Z I J K L M N O P R S T U F H C Č Š Ş Y Ö Ü Ä
 | `build_fonts.py` | DejaVu kaynaklarından 12 stilli font ailesini `fonts/` klasörüne üretir |
 | `render_compare.py` | Tüm stilleri `compare.png` görselinde karşılaştırır |
 | `specimen.html` | Font numunesi, canlı dönüştürücü, harf tablosu ve yazım kılavuzu |
-| `keyboard/` | Windows düzeni (`.klc`, Bulgarian Phonetic Traditional tabanı; MSKLC ile derlenir) ve Android düzeni (`android/heliboard/`) |
+| `keyboard/` | Klavye düzenleri: Windows (`.klc`, MSKLC paketi), Linux (XKB), macOS (`.keylayout`), Android (HeliBoard, FUTO, FlorisBoard, AnySoftKeyboard); üretici `gen_layouts.py`; platform rehberi `keyboard/README.md` |
 | `docs/` | Üretilmiş tez belgeleri |
 | `release/` | Tek kurulum dosyası: fontlar + Windows klavyesi (`BulgarLatin-Setup-0.1.exe`, Inno Setup; kaynak `keyboard/installer/`) |
 | `data/bg_BG/` | Hunspell `bg_BG` sözlüğü (GPL v2); gidiş-dönüş testi ve korpus sayımları için |
@@ -171,8 +171,10 @@ yapılmamıştır.
 | Dönüştürücü | Node 18+ (yerleşik test koşucusu), tarayıcı (UMD), CLI | 21 test; 78 238 sözcük üç kasada gidiş-dönüş |
 | Fontlar | 12 stil, TTF ve WOFF2; DOCX'e gömülü alt küme | ad ve glif denetimi, `compare.png`, numune sayfası |
 | Windows klavyesi | `.klc` kaynağı, MSKLC paketi (`keyboard/dist/`) ve tek kurulum dosyası (`release/`) | MSKLC 1.4 ile derlendi; geliştirici makinesinde kuruldu ve doğrulandı (2026-10-10) |
-| Android klavyesi | HeliBoard 4.1 düzen dosyası | biçim upstream belgeyle doğrulandı; cihazda denenmedi |
-| macOS, Linux, iOS klavyesi | yok | — |
+| Android klavyesi | HeliBoard, FUTO, FlorisBoard (.flex), AnySoftKeyboard (düzen XML; APK derlenmedi) | biçimler upstream belgelerle doğrulandı; cihazda denenmedi. Gboard, SwiftKey, Typewise özel düzen almaz |
+| Linux klavyesi | XKB symbols (`keyboard/linux/xkb/bglatin`) | üretildi; bir Linux makinede denenmedi |
+| macOS klavyesi | `.keylayout` (Ukelele biçimi) | üretildi; bir Mac'te denenmedi |
+| iOS klavyesi | yok | sistem özel düzen almıyor; yalnız App Store klavye uygulamasıyla mümkün |
 | Yazım denetimi sözlüğü, sıralama (collation), hece bölme | yok | — |
 
 ## Yapay zekâ ajanlarıyla çalışma

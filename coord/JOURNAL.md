@@ -754,3 +754,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: setup exit 0; Programlar listesi, 12 sistem fontu, klavye kaydı; `npm test` 21/21.
 - Commit: bu commit.
 - Sıradaki: kullanıcı talimatı.
+
+## 2026-10-10 21:19 · claude · T-035 (D-040)
+- Yapılan: platform araştırması; gen_layouts.py ile FUTO/FlorisBoard/ASK/XKB/macOS düzenleri üretildi; keyboard/README.md platform rehberi; ana README güncellendi. Gboard/SwiftKey/Typewise/iOS: mümkün değil, gerekçeli.
+- Doğrulama: yapısal (zip, JSON, XML, keysym); cihaz testi yok; `npm test` 21/21.
+- Commit: bu commit.
+- Sıradaki: kullanıcı talimatı.

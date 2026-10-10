@@ -38,3 +38,4 @@ Durumlar: `open`, `claimed`, `in-progress`, `review`, `done`, `blocked`. Ayrınt
 | T-032 | [Windows klavyesi: derleme ve kurulum paketi](tasks/T-032-windows-kurulum-paketi.md) | done | claude | claude | 2026-10-10 |
 | T-033 | [Klavye doğrulamasında oturum yan etkisini önle](tasks/T-033-klavye-oturum-yan-etkisi.md) | done | codex | codex | 2026-10-10 |
 | T-034 | [Tek kurulum dosyası (Inno Setup), release 0.1](tasks/T-034-tek-kurulum-dosyasi.md) | done | claude | claude | 2026-10-10 |
+| T-035 | [Çok platformlu klavye düzenleri](tasks/T-035-coklu-platform-duzenler.md) | done | claude | claude | 2026-10-10 |
