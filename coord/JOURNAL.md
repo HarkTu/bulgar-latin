@@ -780,3 +780,8 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Yapılan: ď, ť, đ, ǆ kapsamı 421 yüzde sayıldı; §9 alternatifler paragrafına eklendi; docx yeniden üretildi.
 - Doğrulama: docx denetimi; `npm test` 21/21.
 - Commit: bu commit.
+
+## 2026-10-10 21:50 · claude · §8 ţ alternatifi
+- Yapılan: ţ/ț gerekçesi genişletildi; docx yeniden üretildi.
+- Doğrulama: docx denetimi; `npm test` 21/21.
+- Commit: bu commit.
