@@ -853,3 +853,8 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` 22/22; iki docx'te yer tutucu yok, bölüm 23 paragraf, yeni tablo üç sütun, gömülü fontlarda eksik glif yok.
 - Not: D-047 görüşmesindeki «„ “ – fonetik düzende var» sözüm yanlıştı; sistem dökümü yok dedi, kullanıcıya bildirildi.
 - Commit: bu commit.
+
+## 2026-10-10 23:41 · claude · T-038 özet ve sonuç
+- Yapılan: щ = št için «шт dizisi sözlükte yok» gerekçesi özete ve sonuca eklendi; docx yeniden üretildi. D-048 denemesi (ISO tuşuna < >) kullanıcı vazgeçtiği için geri alındı, karar kaydı açılmadı.
+- Doğrulama: `npm test` 22/22; docx'te yer tutucu yok.
+- Commit: bu commit.
