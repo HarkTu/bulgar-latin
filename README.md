@@ -95,7 +95,7 @@ konumu `ъ → y`, `V` konumu `ж → ž` ve `[` konumu `ш → š` üretir.
 | `š`, `ş`, `ü`, `č`, `ž` | `[`, `]`, `\`, `` ` ``, `V` | Sırasıyla `ш`, `щ`, `ю`, `ч`, `ж` |
 | `ö` | `X` | Fonetik tabandaki `ь`; `ьо` biriminin Latin karşılığı |
 | `ì` | `AltGr+I` | `и/ѝ` aynı Kiril tuş ailesinde kalır |
-| `ď` | Bulgarca düzende ikinci `ю` olan `OEM_102` | Yinelenen `ю` konumu digraf harfine ayrılır |
+| `ď` | `AltGr+D`; ISO klavyede ayrıca `OEM_102` | ANSI ve ISO klavyelerde erişilebilir |
 
 Alfabede bulunmayan `q`, `w` ve `x` üretilmez; bu fiziksel konumlar sırasıyla
 `ä`, `v` ve `ö` için kullanılır. Önceki Türkçe Q tabanlı

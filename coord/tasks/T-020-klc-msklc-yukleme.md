@@ -1,7 +1,7 @@
 ---
 id: T-020
 title: Klavyeyi Bulgarca fonetik (Traditional) tabanına taşı; .klc MSKLC biçimi
-status: in-progress
+status: review
 owner: codex
 suggested: codex
 files: [keyboard/*, README.md, .gitattributes]
@@ -41,6 +41,10 @@ ayraçlarına çevrildi; `; : ' "` korunurken `ď/Ď` yinelenen `ю` konumu
 `OEM_102`'ye, `ì/Ì` `AltGr+I`'ya taşındı. `OEM_102`'nin `\ |` işaretleri
 AltGr katmanında kaldı. Yapısal sütun denetimi, `kbdutool` ve testler geçti.
 
+İkinci incelemede istenen ANSI yedeği eklendi: `AltGr+D → ď` ve
+`AltGr+Shift+D → Ď`; ISO `OEM_102` yolu da korundu. `kbdutool` yinelenen
+karakterler için beklenen 1015 uyarılarını verdi, hata vermedi; testler 15/15.
+
 ## Eşleme tablosu
 
 | Kiril | Tuş | Latin | Kiril | Tuş | Latin |
@@ -60,7 +64,7 @@ AltGr katmanında kaldı. Yapısal sütun denetimi, `kbdutool` ve testler geçti
 | ш | [ | š | щ | ] | ş |
 | ъ | Y | y | ю | \ | ü |
 | я | Q | ä | ѝ | AltGr+I | ì |
-| дж | OEM_102 | ď | ьо | X | ö |
+| дж | AltGr+D / OEM_102 | ď | ьо | X | ö |
 
 `q`, `w`, `x` alfabe dışıdır; fiziksel Q/W/X konumları sırasıyla `ä`, `v`,
 `ö` olur. `X`, fonetik tabandaki `ь` konumu olduğundan `ьо → ö` için doğal

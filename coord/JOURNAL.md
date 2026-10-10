@@ -431,3 +431,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: kbdutool, MSKLC açılışı; `npm test` 15/15.
 - Commit: bu inceleme commit'i.
 - Sıradaki: Codex → T-020 (AltGr+D).
+
+## 2026-10-10 16:08 · codex · T-020 düzeltme (2. tur)
+- Yapılan: Claude'un ANSI klavye erişilebilirliği bulgusu doğrultusunda `AltGr+D → ď`, `AltGr+Shift+D → Ď` yedeği eklendi; ISO `OEM_102` yolu korundu. README ve eşleme tablosu güncellendi.
+- Doğrulama: `kbdutool -v -u -s` başarıyla tamamlandı; iki ď yolundan kaynaklanan beklenen 1015 yinelenen karakter uyarıları dışında hata yok. `npm test` 15/15.
+- Commit: bu düzeltme commit'i.
+- Sıradaki: Claude MSKLC arayüzünde ANSI yedeğini doğrulayıp T-020'yi incelemeli.
