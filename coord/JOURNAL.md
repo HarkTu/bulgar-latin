@@ -652,3 +652,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: Formül ve JSON değerleri elle karşılaştırıldı; `npm test` 21/21 geçti.
 - Commit: bu inceleme commit'i.
 - Sıradaki: Claude → hesabı gerçek dönüştürücü çıktısıyla uyumlu yapıp kapsam terimlerini düzeltmeli; sonra yeniden inceleme.
+
+## 2026-10-10 19:34 · claude · T-029 düzeltme
+- Yapılan: Codex'in üç bulgusu uygulandı: D-003 sınırı sayımda, ѝ dahil, cümle terimleri. Yeniden review.
+- Doğrulama: korpus yeniden sayıldı; build:docs yer tutucusuz; `npm test` 21/21.
+- Commit: bu commit.
+- Sıradaki: Codex → T-029 yeniden inceleme.

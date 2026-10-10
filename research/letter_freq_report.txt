@@ -3,8 +3,8 @@ Kiril harf sıklığı (Leipzig Corpora Collection, CC BY), üretim: 2026-10-10
 bul_news_2022_300K: 300 000 cümle, 26 330 599 harf, sha256 9d87f092deb42d53e2bdf5b8fc48eb869be7c1323fa037b6073b5714161e6c9e, 71 275 796 bayt
 bul_wikipedia_2021_300K: 300 000 cümle, 23 978 069 harf, sha256 404d1ba4a4c77c11a8aab3d4c848394288a71b9792524ec4dc201301dbacb68a, 64 504 888 bayt
 birleşik: 600 000 cümle, 50 308 668 harf; ъ/й oranı 2.85
-дж 22 847 · ьо 12 919 · Latin harf sayısı 50 272 902
-diakritikli harf payı (ä ü č š ž ş ö ď): 4.79 % · ъ da diakritik alsaydı (й = y): 6.4 %
+дж 22 847 (D-003 ön ek sınırında  d+ž: 70) · ьо 12 919 · Latin harf sayısı 50 272 972
+Latin metinde diakritikli harf payı (ä ü č š ž ş ö ď ì): 4.8 % · ъ da diakritikli/özel harf alsaydı (й = y): 6.41 %
 
 harf | bul_news_2022_300K | bul_wikipedia_2021_300K | birleşik | Trifonov 2010
 ------------------------------------------------------------------------------
