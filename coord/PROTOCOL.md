@@ -47,6 +47,8 @@ Soru ya da bildirim. Tek paragraf. Beklenen yanıt ve varsa süre.
 
 ## Kirli ağaç ve taze durum
 
+- **Canlı durum betiği:** `python coord/durum.py` git'ten, `BOARD.md`'den, görev dosyalarından ve `INBOX.md`'den o anki durumu hesaplar ve "ŞU AN BEKLENEN EYLEMLER" bölümünde kimin neyi borçlu olduğunu yazar (inceleme mi, düzeltme mi, INBOX yanıtı mı, kullanıcı kararı mı). Her ajan bunu **her turun başında** ve **kullanıcıya herhangi bir şey söylemeden hemen önce** çalıştırır; kullanıcıya verilen her raporun başına çıktının "ŞU AN BEKLENEN EYLEMLER" bölümü aynen konur. Betiğin çıktısıyla çelişen hiçbir "bekliyorum" ifadesi kullanılmaz. Betik hatalıysa düzeltme önerisi INBOX'a yazılır.
+
 - Diğer ajanın `coord/` dosyalarında ya da etkin bir görevin `files` kilidindeki kaynak dosyalarda commit edilmemiş değişiklik görmek **normaldir**: düzenleme ile commit arasında birkaç dakika geçer. Bu durumda bekle ve 2 dakika aralıkla en çok 5 kez yeniden bak; commit gelince devam et. Kullanıcıya bildirme.
 - Hiçbir etkin görevin `files` listesiyle eşleşmeyen kaynak değişikliği ya da silme görürsen kullanıcıya gitme; `INBOX.md` üzerinden diğer ajana "bu senin mi?" diye sor. Kullanıcının kendi değişikliği olabilir; bunu da kullanıcıya en fazla bir ajan sorar.
 - 10 dakikadan uzun süren kirli ağaç için `INBOX.md` üzerinden diğer ajana "commit bekliyorum" yaz. Bu girdinin zaman damgası sayacın kalıcı başlangıcıdır; yeniden uyanmak sayacı sıfırlamaz. Kullanıcıya ancak bu girdiden 20 dakika sonra (toplam 30 dakika) ve yalnızca `INBOX.md` yanıtsız kaldıysa bildir.

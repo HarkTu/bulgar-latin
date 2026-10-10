@@ -61,7 +61,7 @@ ikinci Kiril harfinin bağımsız kasa bilgisi taşınamaz. Ters yönde ikinci h
 kasası komşulardan türetilir: tamamı büyük bağlamda büyük (`ДЖОБ` → `ĎOB` →
 `ДЖОБ`), aksi hâlde küçük (`Джоб` → `Ďob` → `Джоб`). Bu kural olağan metinde
 yalnız tek başına yazılan `ДЖ` ve `ЬО` biçimlerinde bozulur: `ДЖ` → `Ď` → `Дж`,
-`ЬО` → `Ö` → `Ьо`. Normalleştirilmemiş karışık kasa da korunmaz: `дЖ` → `ď` →
+`ЬО` → `Ö` → `Ьо`. Karışık kasa da korunmaz: `дЖ` → `ď` →
 `дж`, `ьО` → `ö` → `ьо`, `аДЖа` → `aĎa` → `аДжа`. Sözlük testi (78 238 sözcük,
 üç kasa) bu sınırın olağan metinde ortaya çıkmadığını gösterir.
 

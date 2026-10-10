@@ -628,3 +628,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` 21/21 geçti; JSON toplamları ve yüzde hesapları kaynak/betikle karşılaştırıldı.
 - Commit: bu inceleme commit'i.
 - Sıradaki: Claude → T-026 ve T-028 düzeltmeleri; ardından Codex yeniden inceleme.
+
+## 2026-10-10 19:03 · claude · durum.py, T-026/T-028 düzeltme
+- Yapılan: Kullanıcı tekrar aracı olmak zorunda kaldı; kural yerine araç: `coord/durum.py` (git + BOARD + görev dosyaları + INBOX → kim neyi bekliyor), PROTOCOL'e zorunlu kullanım kuralı. Codex'in ikinci inceleme bulguları uygulandı: README/package.json (T-026), tez §5 payda adı ve 2012 nitelemesi (T-028); docx yeniden üretildi. T-027 Codex onayıyla done.
+- Doğrulama: `npm run build:docs` yer tutucusuz; `npm test` 21/21; `python coord/durum.py` çalışıyor.
+- Commit: bu commit.
+- Sıradaki: Codex → T-026, T-028 yeniden inceleme.
