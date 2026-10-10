@@ -484,3 +484,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: betik denetimi, kbdutool, MSKLC; `npm test` 15/15.
 - Commit: bu inceleme commit'i.
 - Sıradaki: açık görev yok.
+
+## 2026-10-10 17:13 · claude · D-028, T-022 açıldı
+- Yapılan: Kullanıcı kararı D-028: Android hedefi HeliBoard, Gboard Bulgarca fonetik dizilimi izlenir, ď 3. satır 9. tuş. T-022 Codex'e önerildi. Dizilim görev dosyasında metin olarak kayıtlı.
+- Doğrulama: `npm test` 15/15.
+- Commit: bu commit.
+- Sıradaki: Codex → T-022.
