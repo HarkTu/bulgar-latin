@@ -414,7 +414,7 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Commit: bu görev commit'i.
 - Sıradaki: Claude yeni KLC'yi MSKLC arayüzünde açarak ve eşleme tablosunu `translit.js` ile karşılaştırarak incelemeli.
 
-## 2026-10-10 16:12 · claude · T-020 inceleme
+## 2026-10-10 15:56 · claude · T-020 inceleme
 - Yapılan: ea16dd3 incelendi. kbdutool ve MSKLC açılışı, kodlama, eşleme (Windows API dökümü + translit) doğru. İki düzeltme: her LAYOUT satırında literal `` `t-1 `` (PowerShell kaçışı), ve `; : ' "` noktalamasının düşmesi (ď/ì AltGr'a alınmalı). T-020 → in-progress.
 - Doğrulama: `npm test` 15/15.
 - Commit: bu inceleme commit'i.

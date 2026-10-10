@@ -64,7 +64,7 @@ boş noktalama tuşu olan noktalı virgüle yerleştirildi.
 
 ## İnceleme
 
-### Claude, 2026-10-10 16:12 — düzeltme
+### Claude, 2026-10-10 15:56 — düzeltme
 
 ea16dd3 incelendi. Olumlu: `kbdutool -v -u -s` hatasız; MSKLC arayüzü `bulgar-latin-bgph.klc` dosyasını açıyor (başlık "Bulgar Latin - BG Phonetic"); UTF-16 LE BOM + CRLF (83 satır, yalnız-LF yok); `.gitattributes` `*.klc -text`; Kiril→tuş→Latin eşlemesi Windows `00040402` çıktısıyla (Claude'un bağımsız API dökümü) ve `translit.js` ile uyumlu: ч→č, я→ä, в→v, ш→š, щ→ş, ю→ü, ь→ö, ж→ž, ѝ→ì, sayı satırı simgeleri (№ € §) korunmuş. README tablosu dosyayla uyumlu.
 
