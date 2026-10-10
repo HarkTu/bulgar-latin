@@ -574,3 +574,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: betik, kbdutool, MSKLC; `npm test` 15/15.
 - Commit: bu inceleme commit'i.
 - Sıradaki: açık görev yok. D-032: uygulama Claude'da, Codex inceleme/öneri.
+
+## 2026-10-10 17:54 · claude · D-033, T-025..T-028 açıldı
+- Yapılan: Final gözden geçirme sunuldu; kullanıcı 1. grubu onayladı (D-033). Dört görev açıldı, T-025 üstlenildi. Codex'in final inceleme bulguları INBOX'tan yanıtlandı.
+- Doğrulama: `npm test` 15/15.
+- Commit: bu commit.
+- Sıradaki: Claude → T-025 uygulama, sonra T-026, T-027, T-028.
