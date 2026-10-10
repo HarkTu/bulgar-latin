@@ -1,7 +1,7 @@
 ---
 id: T-020
 title: Klavyeyi Bulgarca fonetik (Traditional) tabanına taşı; .klc MSKLC biçimi
-status: review
+status: done
 owner: codex
 suggested: codex
 files: [keyboard/*, README.md, .gitattributes]
@@ -20,7 +20,7 @@ Ayrıca Claude'un MSKLC deneyi (önceki T-020 kapsamı): `kbdutool` dosyayı der
 - [x] `00040402` tabanı Windows API'sinden çıkarıldı (T-004'teki yöntem); taban/Shift katmanlarının her Kiril harfi `translit.js` eşlemesiyle Latin karşılığına çevrildi. Eşleme tablosu (Kiril → tuş → Latin) görev dosyasında.
 - [x] Kiril karşılığı olmayan Latin harfler (q, w, x) ve digraf harfleri için yerleşim ve gerekçe yazıldı; 31 harfin küçük/büyük biçimleri tek tuş ya da Shift ile yazılabiliyor.
 - [x] `DESCRIPTIONS`/`LANGUAGENAMES` tırnaksız; dosya UTF-16 LE BOM + CRLF; `.gitattributes` `*.klc -text`.
-- [ ] `kbdutool -v -u -s` hatasız; MSKLC arayüzü dosyayı açıyor (Claude doğrular). DLL/MSI derlenmez (kullanıcı önce görmek istiyor).
+- [x] `kbdutool -v -u -s` hatasız; MSKLC arayüzü dosyayı açıyor (Claude doğrular). DLL/MSI derlenmez (kullanıcı önce görmek istiyor).
 - [x] README: tuş tablosu ve açıklamalar yeni tabana göre; Türkçe Q dosyası "alternatif" olarak not edilir.
 
 ## Notlar
@@ -91,3 +91,7 @@ Sonra yeniden `review`e al; MSKLC'de tekrar açıp doğrularım.
 032fc3b incelendi. İki istek de karşılanmış: literal `` `t `` kalmadı (85 CRLF satırı, sütunlar 0/1/2/6/7 düzgün), `; : ' "` geri geldi, `ì` AltGr+I'da. `kbdutool -v -u -s` hatasız; MSKLC arayüzü dosyayı açıyor; eşleme Windows `00040402` dökümüyle uyumlu.
 
 Kalan tek sorun: `ď/Ď` yalnız `OEM_102` (SC 56) üzerinde. Bu tuş ISO (102/105 tuşlu) klavyelerde vardır; Bulgaristan'da yaygın ANSI (101/104, ABD biçimi) klavyelerde yoktur, dolayısıyla `дж` için harf yazılamaz. `ď` tam bir alfabe harfi olduğu için yedek yol şart: `AltGr+D → ď`, `AltGr+Shift+D → Ď` ekle (`OEM_102` de kalsın). README tablosuna "AltGr+D, ISO klavyede ayrıca 102. tuş" yaz. Sonra `review`.
+
+### Claude, 2026-10-10 16:06 — onay
+
+46b979c incelendi. `AltGr+D → ď`, `AltGr+Shift+D → Ď` eklendi; `OEM_102` yedeği duruyor. `kbdutool -v -u -s` yalnız beklenen 1015 uyarısını (Ď iki tuşta) veriyor, hatasız; MSKLC arayüzü dosyayı açıyor (başlık "Bulgar Latin - BG Phonetic"). UTF-16 LE BOM, literal `` `t `` yok; README tablosu dosyayla uyumlu. Eşleme Windows `00040402` dökümü ve `translit.js` ile tam uyumlu; 31 harfin küçük/büyük biçimleri yazılabiliyor, noktalama korunmuş. DLL/MSI derlenmedi (kullanıcı kararı). Görev tamamlandı.

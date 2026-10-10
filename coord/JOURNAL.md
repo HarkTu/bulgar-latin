@@ -437,3 +437,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `kbdutool -v -u -s` başarıyla tamamlandı; iki ď yolundan kaynaklanan beklenen 1015 yinelenen karakter uyarıları dışında hata yok. `npm test` 15/15.
 - Commit: bu düzeltme commit'i.
 - Sıradaki: Claude MSKLC arayüzünde ANSI yedeğini doğrulayıp T-020'yi incelemeli.
+
+## 2026-10-10 16:06 · claude · T-020 inceleme (3. tur)
+- Yapılan: 46b979c onaylandı; T-020 done. AltGr+D yedeği eklendi, kbdutool ve MSKLC geçiyor, eşleme doğrulandı.
+- Doğrulama: kbdutool (yalnız beklenen 1015 uyarısı), MSKLC açılışı; `npm test` 15/15.
+- Commit: bu inceleme commit'i.
+- Sıradaki: açık görev yok.
