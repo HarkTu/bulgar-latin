@@ -42,16 +42,29 @@ def iter_sentences(path):
 
 def count_file(path):
     c = Counter(); other = Counter(); sentences = 0
+    bg = Counter()  # дж, ьо (Latin'de tek harf: ď, ö)
     for line in iter_sentences(path):
         parts = line.rstrip("\n").split("\t", 1)
         text = parts[1] if len(parts) == 2 else parts[0]
         sentences += 1
-        for ch in text.lower():
+        low = text.lower(); bg['дж'] += low.count('дж'); bg['ьо'] += low.count('ьо')
+        for ch in low:
             if ch in BG_SET:
                 c[ch] += 1
             elif "Ѐ" <= ch <= "ӿ":
                 other[ch] += 1
+    c['дж'] = bg['дж']; c['ьо'] = bg['ьо']
     return c, other, sentences
+
+def diacritic_shares(c):
+    """Latin metinde diakritikli harf payı: ä ü č š ž ş (tek harf) + ö (ьо) + ď (дж); дж içindeki ж ve ьо içindeki ь çift sayılmaz.
+    Latin harf sayısı = Kiril harf sayısı − дж − ьо. İkinci değer: ъ da diakritik alsaydı (й = y senaryosu)."""
+    dj, yo = c.get('дж', 0), c.get('ьо', 0)
+    latin_total = sum(c[ch] for ch in BG) + c.get('ѝ', 0) - dj - yo
+    dia = c['я'] + c['ю'] + c['ч'] + c['ш'] + c['щ'] + (c['ж'] - dj) + yo + dj
+    cur = 100.0 * dia / latin_total
+    alt = 100.0 * (dia + c['ъ']) / latin_total
+    return round(cur, 2), round(alt, 2), latin_total
 
 def pct_table(c):
     total = sum(c[ch] for ch in BG) + c.get("ѝ", 0)
@@ -87,6 +100,10 @@ def main():
                       "counts": {ch: combined.get(ch, 0) for ch in BG + "ѝ"},
                       "percent": {ch: round(v, 3) for ch, v in pct.items()},
                       "ratio_y_to_j": round(combined["ъ"] / combined["й"], 2) if combined["й"] else None,
+                      "bigrams": {"дж": combined.get("дж", 0), "ьо": combined.get("ьо", 0)},
+                      "diacritic_share_percent": diacritic_shares(combined)[0],
+                      "diacritic_share_if_y_for_j_percent": diacritic_shares(combined)[1],
+                      "latin_letters": diacritic_shares(combined)[2],
                       "other_cyrillic": dict(combined_other.most_common(10))},
     }
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
@@ -103,6 +120,9 @@ def main():
     for cp in corpora:
         lines.append(f"{cp['id']}: {fmt(cp['sentences'])} cümle, {fmt(cp['letters'])} harf, sha256 {cp['sha256']}, {fmt(cp['bytes'])} bayt")
     lines.append(f"birleşik: {fmt(combined_sent)} cümle, {fmt(total)} harf; ъ/й oranı {out['combined']['ratio_y_to_j']}")
+    cur, alt, lt = diacritic_shares(combined)
+    lines.append(f"дж {combined.get('дж',0):,} · ьо {combined.get('ьо',0):,} · Latin harf sayısı {lt:,}".replace(",", " "))
+    lines.append(f"diakritikli harf payı (ä ü č š ž ş ö ď): {cur} % · ъ da diakritik alsaydı (й = y): {alt} %")
     lines.append("")
     head = "harf | " + " | ".join(cp["id"] for cp in corpora) + " | birleşik | Trifonov 2010"
     lines.append(head); lines.append("-" * len(head))

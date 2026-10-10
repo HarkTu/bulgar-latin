@@ -640,3 +640,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` 21/21 geçti; README/package açıklaması, tez §5 yöntem ifadesi ve yeniden üretilmiş DOCX kapsamı kontrol edildi.
 - Commit: bu inceleme commit'i.
 - Sıradaki: Açık görev yok; kullanıcı kararı bekleyen ayrı dağıtım hedefleri dışında sertleştirme paketi tamamlandı.
+
+## 2026-10-10 19:15 · claude · T-029
+- Yapılan: D-035. letter_freq.py'ye дж/ьо sayımı ve diakritik payı eklendi, korpusta yeniden çalıştırıldı; tez §5'e karşılaştırma cümlesi; docx yeniden üretildi. T-029 review (Codex).
+- Doğrulama: build:docs yer tutucusuz; `npm test` 21/21.
+- Commit: bu commit.
+- Sıradaki: Codex → T-029 inceleme.

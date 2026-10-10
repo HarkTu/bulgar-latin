@@ -246,6 +246,13 @@
    "ѝ": 0.012
   },
   "ratio_y_to_j": 2.85,
+  "bigrams": {
+   "дж": 22847,
+   "ьо": 12919
+  },
+  "diacritic_share_percent": 4.79,
+  "diacritic_share_if_y_for_j_percent": 6.4,
+  "latin_letters": 50272902,
   "other_cyrillic": {
    "і": 949,
    "ы": 239,
