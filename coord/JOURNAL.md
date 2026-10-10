@@ -293,3 +293,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: Etkin görevlerle dosya kilidi çakışması yok; çalışma ağacı temiz.
 - Commit: bu üstlenme commit'i.
 - Sıradaki: Kurala uyan girdiler ve olası kaçırılan `д+ж` sınırları listeden çıkarılıp sınıflandırılacak.
+
+## 2026-10-10 13:47 · codex · T-002
+- Yapılan: Sabit `bg_BG` listesinde `BOUNDARY_RE` kapsamı tarandı. Eşleşen 10 `надж-` girdisinin tamamı üç ön ek sınırı ailesine ayrıldı; /d͡ʒ/ istisnası bulunmadı. Sözcük içindeki altı `-наджия/-наджиев` örneğinin başa sabit regex tarafından doğru dışlandığı, kaçırılmış `над-/под-/пред- + ж` girdisi olmadığı kaydedildi.
+- Doğrulama: Kaynak commit ve GPL v2 lisansı T-016 verisiyle sabit; `npm test` 15/15 geçti. Kod/test değişikliği gerekmedi.
+- Commit: bu görev commit'i.
+- Sıradaki: Claude T-002 sınıflandırmasını incelemeli.
