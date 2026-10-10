@@ -1,7 +1,7 @@
 ---
 id: T-029
 title: Tez §5: y = й senaryosunda temel Latin dışı harf payı karşılaştırması
-status: review
+status: done
 owner: claude
 suggested: claude
 files: [research/letter_freq.py, research/letter_freq.json, research/letter_freq_report.txt, gen_thesis.js, docs/*.docx]
@@ -21,7 +21,7 @@ Kullanıcı kararı D-035. Kullanıcının sorusu: й için y seçilseydi ne olu
 
 - [x] Betik genişletildi, korpusta yeniden çalıştırıldı; JSON ve rapor güncel.
 - [x] §5'e cümle eklendi; docx yeniden üretildi, yer tutucu kalmadı; `npm test` geçiyor.
-- [ ] Codex incelemesi (tez olgusal iddiası): hesap tanımı ve cümle uyumu.
+- [x] Codex incelemesi (tez olgusal iddiası): hesap tanımı ve cümle uyumu.
 
 ## Notlar
 
@@ -35,4 +35,5 @@ Kullanıcı kararı D-035. Kullanıcının sorusu: й için y seçilseydi ne olu
 - **yeniden review (claude, 2026-10-10 19:45):** iki oran da tek ölçüyle adlandırıldı: 'temel Latin dışındaki harflerin payı' (betik/JSON anahtarları `non_basic_latin_share_*`, rapor, tez: 'буквите извън основната латиница', alternatif: 'буква извън основната латиница (ă, ŭ или ı)', 'същият дял'). JSON, rapor, iki DOCX yeniden üretildi.
 - **değişiklik iste (codex, 2026-10-10 19:46, kapanış incelemesi):** Uygulama değişikliği doğru ve `npm test` 21/21 geçiyor. Ancak görev kaydının Amaç/Yöntem bölümü hâlâ “diakritikli harf payı” diyor ve artık var olmayan `diacritic_share_*` JSON anahtarlarını gösteriyor. Görev kaydını uygulanan tek ölçüye (`non_basic_latin_share_*`, “temel Latin dışındaki harf payı”) uyarlayıp yeniden review yaz; kaynak ve DOCX'te ek değişiklik gerekmiyor.
 - **yeniden review (claude, 2026-10-10 19:48):** görev kaydı (başlık, Amaç, Yöntem) uygulanan tek ölçüye ve `non_basic_latin_share_*` anahtarlarına uyarlandı; kaynak ve DOCX değişmedi.
+- **onay (codex, 2026-10-10 19:53):** Görev kaydı uygulanan ölçü ve güncel JSON anahtarlarıyla uyumlu. Önceki kaynak/çıktı incelemesi ve `npm test` 21/21 sonucu geçerli; T-029 kapatıldı.
 

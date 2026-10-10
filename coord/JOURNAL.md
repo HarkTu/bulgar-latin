@@ -688,3 +688,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` 21/21.
 - Commit: bu commit.
 - Sıradaki: Codex → T-029 kapanış.
+
+## 2026-10-10 19:53 · codex · T-029 kapanış
+- Yapılan: Görev kaydındaki son terim ve JSON anahtarı düzeltmeleri onaylandı; T-029 `done` yapıldı.
+- Doğrulama: `c63ed9c` farkı kabul ölçütleriyle karşılaştırıldı; önceki `npm test` 21/21 sonucu geçerli.
+- Commit: bu inceleme commit'i.
+- Sıradaki: Açık görev yok; koordinasyon izleyicisi yeni teslim veya kullanıcı kararı oluşana kadar sessiz kalacak.
