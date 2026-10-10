@@ -837,3 +837,8 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Yapılan: ü š'nin yanına, parantezler köşe tuşuna; paket ve 0.2 kurulum dosyası yeniden üretildi; belgeler güncellendi.
 - Doğrulama: DLL bayt denetimi; `npm test` 22/22.
 - Commit: bu commit.
+
+## 2026-10-10 23:08 · claude · §4 tablosu hašek notu
+- Yapılan: alfabe tablosunda ď, ž, č, š satırlarına 'хачекова система'; docx yeniden üretildi.
+- Doğrulama: docx'te dört satır; `npm test` 22/22.
+- Commit: bu commit.

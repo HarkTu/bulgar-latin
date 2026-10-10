@@ -26,3 +26,4 @@ Kullanıcı kararı D-042 ve "đ'yi §9'a dengeli biçimde yaz" isteği (2026-10
 
 - **DOCX yeniden üretilemedi:** `docs/Латинска азбука … (кирилица).docx` Word'de açık (EBUSY). Kaynak commit'lendi; kullanıcı Word'ü kapatınca `npm run build:docs` çalıştırılıp iki docx commit edilecek. 22:52 itibarıyla docs/ eski (31 harfli) sürümü gösteriyor.
 - 2026-10-10 22:54: Kullanıcı Word'ü kapattı; `npm run build:docs` çalıştı, iki docx yeniden üretildi. Denetim: yer tutucu yok, 30 harf, yeni §8 ve Landau atfı mevcut, gömülü fontlarda eksik glif yok; `npm test` 22/22. Açık kalan madde kapandı.
+- 2026-10-10 23:08: Kullanıcı uyarısı: §4 tablosunda umlaut satırları 'умлаутна система' notunu taşırken hašek satırları eşdeğer notu taşımıyordu (ilk commit'ten beri). ď, ž, č, š satırlarına 'хачекова система' eklendi; docx yeniden üretildi.
