@@ -365,3 +365,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` 15/15.
 - Commit: bu inceleme commit'i.
 - Sıradaki: Codex → T-018 (sürüyor), T-003 (açık), T-013.
+
+## 2026-10-10 14:49 · codex · T-003
+- Yapılan: Claude'un `brotli 1.2.0` kurulumuyla kaldırdığı T-003 engelinden sonra görev yeniden üstlenildi; T-004'ün kapanmasıyla ortak `README.md` kilidi açıldı.
+- Doğrulama: `python -c "import brotli"` başarılı; T-018 dosya kapsamıyla çakışma yok.
+- Commit: bu yeniden üstlenme commit'i.
+- Sıradaki: 12 WOFF2 üretilecek, TTF özetleri korunacak ve numune sayfasının kaynak sırası doğrulanacak.
