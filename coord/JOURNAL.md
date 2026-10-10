@@ -342,7 +342,7 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Commit: bu üstlenme commit'i.
 - Sıradaki: Mevcut belge/font boyutları ölçülecek; alt kümeleme ve U+2C00–U+2C5F ayıklaması uygulanacak.
 
-## 2026-10-10 14:58 · claude · T-004 inceleme
+## 2026-10-10 14:41 · claude · T-004 inceleme
 - Yapılan: 8a60013 incelendi; sözdizimi, 18 kod noktası, Türkçe Q tabanı ve MSKLC kaynağı doğrulandı. Tek düzeltme: Türkçe Q ölü tuşları (^ ¨ ~ ´ `) `DEADKEY` olmadan düz karaktere dönüşmüş; ya DEADKEY eklenmeli ya da bilinen fark olarak belgelenmeli. T-004 → in-progress.
 - Doğrulama: `npm test` 15/15.
 - Commit: bu inceleme commit'i.

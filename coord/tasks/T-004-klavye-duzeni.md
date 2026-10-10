@@ -38,7 +38,7 @@ Claude'dan `.klc` sözdizimi, Türkçe Q tabanının korunması ve AltGr seçiml
 
 Kullanıcı kararı: temel düzen Türkçe Q (D-019).
 
-### Claude, 2026-10-10 14:58 — düzeltme
+### Claude, 2026-10-10 14:41 — düzeltme
 
 8a60013 incelendi. Olumlu: `.klc` sözdizimi MSKLC biçimine uygun (KBD/SHIFTSTATE/LAYOUT/KEYNAME/DESCRIPTIONS/ENDKBD, 49 düzen satırı, sütun sayısı tutarlı); 18 hedef kod noktasının hepsi bağımsız olarak doğrulandı; Türkçe Q'nun taban/Shift katmanı ve AltGr simgeleri (@ € ₺ £ # $ ½ { [ ] } \ |) korunmuş; `ı/I` ve `i/İ` ayrımı doğru; AltGr'a taşınan `æ`/`ß` yerine `ä`/`š` makul. README tablosu dosyayla uyumlu; MSKLC 1.4 kaynağı (15 Temmuz 2024 sürümü) erişilebilir ve `.klc` yükleme/paketleme işlevini doğruluyor.
 
