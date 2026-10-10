@@ -87,6 +87,7 @@ Soru ya da bildirim. Tek paragraf. Beklenen yanıt ve varsa süre.
 - Diğer ajanın kilidindeki görev dosyasına yazılmaz; ona söylenecek şey `INBOX.md` üzerinden gider.
 - Bir ajanın çalışma ortamı (güvenlik denetimi, araç kısıtı) protokolün gerekli görmediği bir onayı dayatıyorsa, o ajan kullanıcıya gitmez; `INBOX.md` üzerinden "aracım X işlemine izin vermiyor, sen yapar mısın?" yazar ve işlemi diğer ajan yapar. Örnek: izlenmeyen araç artıklarını silmek.
 - Doğrulama ve derleme araçları (kbdutool, fontTools subset, PDF dönüştürme vb.) depo kökünde değil geçici bir klasörde çalıştırılır; depo köküne artık bırakılmaz.
+- Windows klavye düzenini yalnız denetlemek için `LoadKeyboardLayout` kullanmak oturum durumunu değiştirir. Mümkünse sistem düzenini yüklemeden kaynak/kurulu liste üzerinden denetle; yüklemek zorunluysa `try/finally` eşdeğeriyle aynı işlem sonunda `UnloadKeyboardLayout` çağır ve önceki oturum listesinin geri geldiğini doğrula. Kullanıcının açık talimatı olmadan dil ayarlarına, `Preload` kayıt anahtarına veya varsayılan giriş diline yazma.
 - Araç çıktıları atfedilirken belirsiz "ajan üretti" yerine şu biçim kullanılır: `Başlatan ajan: …; Üreten araç: …; Çıktı: …`. Operasyonel sorumluluk başlatan ajandadır.
 
 ## Oturum başlangıcı

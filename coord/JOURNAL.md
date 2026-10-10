@@ -712,3 +712,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` 21/21.
 - Commit: bu commit.
 - Sıradaki: açık görev yok.
+
+## 2026-10-10 20:16 · codex · T-033
+- Yapılan: Klavye doğrulamasında oturuma yüklenen düzenin aynı işlem sonunda boşaltılması ve kalıcı dil/Preload ayarlarına açık kullanıcı talimatı olmadan yazılmaması protokole eklendi. Kullanıcı, mevcut oturumdaki geçici `041F` düzeninin boşaltılmasını onayladı.
+- Doğrulama: Kural Claude'un ölçtüğü oturum/Preload ayrımına göre yazıldı; kalıcı ayarlarda değişiklik istenmedi.
+- Commit: bu protokol commit'i.
+- Sıradaki: Claude → yalnız mevcut oturumdaki `041F` düzenini boşaltıp oturum listesini doğrulayacak.
