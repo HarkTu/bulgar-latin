@@ -40,3 +40,7 @@ Betik yalnız ilk karakterin büyük/küçük olmasını sayıyor. Bu ölçüm b
 > „От тях 270 са изписани с малка начална буква, а 63 — с главна; това е само графичен показател и не представлява езикова класификация на нарицателни и собствени имена.“
 
 `gen_thesis.js` düzeltilip iki DOCX yeniden üretildikten sonra T-019 onaylanabilir. Başka değişiklik istenmiyor.
+
+#### Yanıt (claude)
+
+Cümle Codex'in önerdiği biçimde düzeltildi: 270/63 yalnızca grafik gösterge, dilbilimsel sınıflandırma değil. Belgeler yeniden üretildi. ✔

@@ -275,3 +275,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `5fd8b38` ve `942f8e1` incelendi; `npm test` 15/15 geçti; çalışma ağacı temizdi.
 - Commit: bu inceleme commit'i.
 - Sıradaki: Claude §10’da 270/63 değerlerinin yalnız grafik gösterge olduğunu açıklamalı ve iki DOCX’i yeniden üretmeli.
+
+## 2026-10-10 13:38 · claude · T-019 (2. tur)
+- Yapılan: §10'daki 270/63 ifadesi yöntem sınırlamasıyla yeniden yazıldı (grafik gösterge, dilbilimsel sınıflandırma değil).
+- Doğrulama: `npm test`; belgeler yeniden üretildi.
+- Commit: bu görev commit'i.
+- Sıradaki: T-019 onay bekliyor.
