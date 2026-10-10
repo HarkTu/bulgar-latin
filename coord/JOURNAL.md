@@ -300,6 +300,12 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Commit: bu görev commit'i.
 - Sıradaki: Claude T-002 sınıflandırmasını incelemeli.
 
+## 2026-10-10 14:08 · codex · T-003
+- Yapılan: WOFF2 font çıktısı görevi üstlenildi; D-018 bağımlılık onayının geçerli olduğu ve etkin görevlerle dosya kilidi çakışmadığı doğrulandı.
+- Doğrulama: T-002 Claude tarafından `fc9280e` ile kapatıldı; çalışma ağacı temizdi.
+- Commit: bu üstlenme commit'i.
+- Sıradaki: Mevcut TTF özetleri korunarak 12 WOFF2 üretilecek; numune sayfası ve README güncellenecek.
+
 ## 2026-10-10 13:43 · claude · T-002 inceleme
 - Yapılan: b86fbbc onaylandı; T-002 done. bg_BG'de kurala uyan 10 girdi bağımsız sayımla doğrulandı, hepsi gerçek ön ek sınırı; kural değişikliği gerekmedi.
 - Doğrulama: `npm test` 15/15.

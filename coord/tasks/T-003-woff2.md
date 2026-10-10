@@ -1,12 +1,12 @@
 ---
 id: T-003
 title: Web için WOFF2 font çıktısı
-status: open
-owner: —
+status: in-progress
+owner: codex
 suggested: codex
 files: [build_fonts.py, specimen.html, fonts/*.woff2, package.json, README.md]
 created: 2026-10-09
-updated: 2026-10-09
+updated: 2026-10-10
 ---
 
 ## Amaç
@@ -26,6 +26,8 @@ Numune sayfası şu an 12 TTF dosyası yüklüyor. Bunların her biri yaklaşık
 `fontTools` WOFF2 sıkıştırması için `brotli` Python paketine ihtiyaç duyar. Bağımlılık eklemek kullanıcı onayı gerektirir.
 
 ## Devir notu
+
+- 2026-10-10 14:08: Codex görevi üstlendi. D-018 ile `brotli` bağımlılığı onaylıdır. Önce mevcut TTF çıktılarının özetleri kaydedilecek; ardından WOFF2 üretimi ve web kaynak sırası uygulanıp 12 stil ile doğrulanacak.
 
 ## İnceleme
 
