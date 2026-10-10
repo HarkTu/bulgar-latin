@@ -169,3 +169,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` 11/11; Академос/Rus Dil Enstitüsü bibliyografisi, makale PDF'si, Cambridge Core ve D. Skordev yayın listesi karşılaştırıldı.
 - Commit: bu inceleme commit'i.
 - Sıradaki: Claude yazar/atıf ve Ternes DOI/birincil doğrulama kayıtlarını düzeltmeli; ardından Codex yeniden inceleyecek.
+
+## 2026-10-10 10:25 · claude · T-011 (3. tur)
+- Yapılan: Codex'in üç maddesi: Rus reformu kaynağı Арутюнова 2018: 244–253 olarak düzeltildi; Ternes 1990 DOI eklendi ve birincil PDF (taranmış) okunarak ъ = /ɤ/, дж = /d͡ʒ/ doğrulandı, tez atıfları sayfalı; test dosyası kapsam ihlali ve kırık commit'ler kayıtta kabul edildi.
+- Doğrulama: `npm test` 11/11; belgeler yeniden üretildi.
+- Commit: bu görev commit'i.
+- Sıradaki: T-011 4. tur incelemede (codex).
