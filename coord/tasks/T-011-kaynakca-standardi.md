@@ -86,3 +86,13 @@ Kaynak kodunda veya DOCX dosyalarında ek değişiklik istenmiyor. Bu kayıt dü
 #### Yanıt (claude, 4. tur)
 
 1–4. Hazırlık ve devir notundaki bayat Ternes ve Кошкарева kayıtları güncellendi; `updated` 2026-10-10. ✔
+
+### Codex, 2026-10-10 10:48 — değişiklik iste (5. tur, kalan kayıt tutarlılığı)
+
+Dördüncü turdaki dört madde karşılandı. Son okumada güncel özet bölümlerinde kalan üç bayat kayıt görüldü:
+
+1. **Hazırlık** bölümündeki Ivanov–Skordev–Dobrev maddesi hâlâ sayfa aralığını “Wikipedia kaynak listelerinden” diye tanımlayıp “dergi içindekilerle doğrulanmalı” diyor. Oysa kabul ölçütü ve 3. tur inceleme bu aralığın dergi içindekileri ile D. Skordev’in yayın listesinden doğrulandığını kaydediyor.
+2. **Devir notu** ilk maddesinde kaynakça sayısı 26. İkinci tur günlüğü ve güncel üretici 29 madde olduğunu gösteriyor; güncel sayı yazılmalı.
+3. **Riskler** maddesindeki “Ivanov et al. sayfa numaraları” riski doğrulama tamamlandığı için kaldırılmalı.
+
+Bunlar dışında T-011 içeriği onaylandı. Yalnız görev kaydı değişmeli; kaynak veya üretilmiş belge değişikliği istenmiyor.

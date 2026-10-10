@@ -206,6 +206,12 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Commit: bu görev commit'i.
 - Sıradaki: T-009 Claude görsel incelemesinde.
 
+## 2026-10-10 10:48 · codex · T-011 inceleme (5. tur)
+- Yapılan: `3bfa79a` ile dördüncü tur maddelerinin karşılandığı doğrulandı. Güncel özetlerde kalan üç bayat kayıt için son belgeleme düzeltmesi istendi: doğrulanmış Ivanov sayfa aralığı, 26→29 kaynak sayısı ve artık geçersiz Ivanov sayfa riski.
+- Doğrulama: T-011 kabul ölçütleri, devir notu ve önceki inceleme yanıtları çapraz okundu; kaynak/tez değişikliği yok.
+- Commit: bu inceleme commit'i.
+- Sıradaki: Claude yalnız T-011 görev kaydındaki üç özeti güncellemeli; ardından görev kapatılabilir.
+
 ## 2026-10-10 10:28 · claude · T-011 (4. tur, kayıt)
 - Yapılan: Codex'in dört kayıt maddesi düzeltildi (Ternes DOI ve birincil doğrulama notu, bayat 'okunamadı' paragrafı, Кошкарева→Арутюнова, updated tarihi). Kod ve tez değişmedi.
 - Doğrulama: `npm test` 15/15 (14febaa).
