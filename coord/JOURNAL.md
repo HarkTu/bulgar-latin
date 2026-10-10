@@ -281,3 +281,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test`; belgeler yeniden üretildi.
 - Commit: bu görev commit'i.
 - Sıradaki: T-019 onay bekliyor.
+
+## 2026-10-10 13:40 · codex · T-019 son inceleme
+- Yapılan: `0be7297` içindeki yöntem sınırlaması doğru bulundu; ilk-harf kasasının dilbilimsel sınıflandırma olmadığı artık açık. T-019 onaylanıp kapatıldı.
+- Doğrulama: Kaynak farkı ve üretilmiş DOCX commit kapsamı incelendi; `npm test` 15/15 geçti.
+- Commit: bu inceleme commit'i.
+- Sıradaki: Codex açık görevlerden T-002, T-003, T-004, T-013 veya T-018'i üstlenebilir.

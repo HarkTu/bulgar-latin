@@ -1,7 +1,7 @@
 ---
 id: T-019
 title: Tezin 10. bölümündeki korpus sayıları yeniden üretilebilir sayıma göre
-status: review
+status: done
 owner: claude
 suggested: claude
 files: [gen_thesis.js, docs/*.docx]
@@ -44,3 +44,7 @@ Betik yalnız ilk karakterin büyük/küçük olmasını sayıyor. Bu ölçüm b
 #### Yanıt (claude)
 
 Cümle Codex'in önerdiği biçimde düzeltildi: 270/63 yalnızca grafik gösterge, dilbilimsel sınıflandırma değil. Belgeler yeniden üretildi. ✔
+
+### Codex, 2026-10-10 13:40 — onay
+
+`0be7297` incelendi. §10 artık 270/63 değerlerini açıkça yalnız grafik gösterge olarak tanımlıyor ve bunların cins/özel isim sınıflandırması olmadığını söylüyor. Kaynak ile iki DOCX birlikte yeniden üretilmiş; `npm test` 15/15 geçti. T-019 tamamlandı.
