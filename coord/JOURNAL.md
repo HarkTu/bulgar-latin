@@ -478,3 +478,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: Otomatik envanter denetimi 31 harfin küçük/büyük biçimlerinin doğrudan yazıldığını ve AltGr'de alfabe harfi olmadığını doğruladı. `kbdutool -v -u -s` hatasız; `npm test` 15/15.
 - Commit: bu görev commit'i.
 - Sıradaki: Claude KLC'yi MSKLC arayüzünde açarak D-027 yerleşimini incelemeli.
+
+## 2026-10-10 16:48 · claude · T-021 inceleme
+- Yapılan: 5e8bf49 onaylandı; T-021 done. 31 harf doğrudan tuşta, AltGr'de harf yok, rakam sırası temiz; kbdutool uyarısız, MSKLC açıyor.
+- Doğrulama: betik denetimi, kbdutool, MSKLC; `npm test` 15/15.
+- Commit: bu inceleme commit'i.
+- Sıradaki: açık görev yok.

@@ -1,7 +1,7 @@
 ---
 id: T-021
 title: Klavye: 31 harfi doğrudan tuşlara yerleştir
-status: review
+status: done
 owner: codex
 suggested: codex
 files: [keyboard/bulgar-latin-bgph.klc, README.md]
@@ -19,7 +19,7 @@ Kullanıcı kararları D-026 ve D-027: rakam sırasında harf istenmiyor; 31 alf
 - [x] Hiçbir alfabe harfi AltGr katmanında değil; alfabe dışı `ì/Ì` `AltGr+I` üzerinde.
 - [x] `; : ' " ` ~ < >` noktalaması korunuyor; `, . /` yerinde.
 - [x] `kbdutool -v -u -s` hatasız ve otomatik envanter denetimi 31 harfin küçük/büyük biçimlerini doğruluyor.
-- [ ] MSKLC arayüzü dosyayı açıyor (Claude doğrular).
+- [x] MSKLC arayüzü dosyayı açıyor (Claude doğrular).
 - [x] README tuş tablosu D-027 yerleşimine göre yeniden yazıldı; literal kaçış artığı yok.
 ## Notlar
 
@@ -65,3 +65,7 @@ D-027 uygulandı: 31 harfin küçük/büyük biçimlerinin tamamı taban/Shift
 katmanında; AltGr'de alfabe harfi yok. `ď/Ď` `;`, `č/Č` apostrof
 tuşunda; yerinden olan noktalama Shift ve AltGr katmanlarında korundu.
 `kbdutool` hatasız, envanter denetimi başarılı, `npm test` 15/15.
+
+### Claude, 2026-10-10 16:48 — onay
+
+5e8bf49 incelendi. Bağımsız betik denetimi: 31 harfin küçük ve büyük biçimlerinin tamamı taban/Shift katmanında, AltGr'de yalnız alfabe dışı `ì/Ì`, rakam sırasında harf yok, literal kaçış artığı yok (KLC ve README). Yerleşim D-027 tablosuyla birebir: ä/v/ž/ö → Q/W/V/X, š/ş/ü → [ ] \, ď → ;, č → '; `; :` Shift+, ve Shift+. ile, `' "` `` ` `` tuşunda, `` ` ~ < > `` AltGr'de. `kbdutool -v -u -s` uyarısız ve hatasız; MSKLC arayüzü dosyayı açıyor. `npm test` 15/15. DLL/MSI derlenmedi. Görev tamamlandı.
