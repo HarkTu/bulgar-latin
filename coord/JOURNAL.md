@@ -748,3 +748,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: —
 - Commit: bu commit.
 - Sıradaki: kullanıcı talimatı.
+
+## 2026-10-10 20:52 · claude · T-034 tek kurulum dosyası
+- Yapılan: Inno Setup kuruldu (kullanıcı onayı); BulgarLatin.iss yazıldı; release/BulgarLatin-Setup-0.1.exe üretildi, sessiz kurulumla doğrulandı; README güncellendi.
+- Doğrulama: setup exit 0; Programlar listesi, 12 sistem fontu, klavye kaydı; `npm test` 21/21.
+- Commit: bu commit.
+- Sıradaki: kullanıcı talimatı.

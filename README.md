@@ -27,6 +27,7 @@ A B V G D Ď E Ž Z I J K L M N O P R S T U F H C Č Š Ş Y Ö Ü Ä
 | `specimen.html` | Font numunesi, canlı dönüştürücü, harf tablosu ve yazım kılavuzu |
 | `keyboard/` | Windows düzeni (`.klc`, Bulgarian Phonetic Traditional tabanı; MSKLC ile derlenir) ve Android düzeni (`android/heliboard/`) |
 | `docs/` | Üretilmiş tez belgeleri |
+| `release/` | Tek kurulum dosyası: fontlar + Windows klavyesi (`BulgarLatin-Setup-0.1.exe`, Inno Setup; kaynak `keyboard/installer/`) |
 | `data/bg_BG/` | Hunspell `bg_BG` sözlüğü (GPL v2); gidiş-dönüş testi ve korpus sayımları için |
 | `research/` | Karar destek betikleri, raporlar ve görsel kanıtlar |
 
@@ -97,6 +98,13 @@ python -m http.server 8765
 
 Ardından tarayıcıda `http://localhost:8765/specimen.html` adresini açın.
 
+## Tek kurulum dosyası (Windows)
+
+`release/BulgarLatin-Setup-0.1.exe` 12 fontu sistem geneli kurar ve ardından klavye düzeninin
+MSI'sini sessizce yükler; Programlar ve Özellikler'de tek girdi olur. Kaynak betik
+`keyboard/installer/BulgarLatin.iss`, Inno Setup 6 ile derlenir. Paket imzasızdır (SmartScreen
+uyarısı çıkabilir); özet `release/SHA256SUMS.txt`. Kurulumdan sonra oturumu kapatıp açın.
+
 ## Windows klavye düzeni
 
 Ana düzen `keyboard/bulgar-latin-bgph.klc`, Windows **Bulgarian (Phonetic
@@ -162,7 +170,7 @@ yapılmamıştır.
 |---|---|---|
 | Dönüştürücü | Node 18+ (yerleşik test koşucusu), tarayıcı (UMD), CLI | 21 test; 78 238 sözcük üç kasada gidiş-dönüş |
 | Fontlar | 12 stil, TTF ve WOFF2; DOCX'e gömülü alt küme | ad ve glif denetimi, `compare.png`, numune sayfası |
-| Windows klavyesi | `.klc` kaynağı ve derlenmiş paket (`keyboard/dist/`), Bulgarian Phonetic Traditional tabanı | `kbdutool` ve MSKLC 1.4 ile doğrulandı ve derlendi; kurulum bir makinede denenmedi |
+| Windows klavyesi | `.klc` kaynağı, MSKLC paketi (`keyboard/dist/`) ve tek kurulum dosyası (`release/`) | MSKLC 1.4 ile derlendi; geliştirici makinesinde kuruldu ve doğrulandı (2026-10-10) |
 | Android klavyesi | HeliBoard 4.1 düzen dosyası | biçim upstream belgeyle doğrulandı; cihazda denenmedi |
 | macOS, Linux, iOS klavyesi | yok | — |
 | Yazım denetimi sözlüğü, sıralama (collation), hece bölme | yok | — |
