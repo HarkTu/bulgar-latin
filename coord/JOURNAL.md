@@ -822,3 +822,8 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Yapılan: tez belgeleri D-042 kaynağından yeniden üretildi.
 - Doğrulama: docx içerik ve glif denetimi; `npm test` 22/22.
 - Commit: bu commit.
+
+## 2026-10-10 22:54 · claude · D-044
+- Yapılan: eski 0.1 kurulum dosyası silindi; release/README ve özet listesi güncellendi.
+- Doğrulama: `npm test` 22/22.
+- Commit: bu commit.

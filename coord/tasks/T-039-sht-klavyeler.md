@@ -22,3 +22,4 @@ Kullanıcı kararı D-042: "klavye layoutu değişecek, yeni bir planlama gerek"
 - MSKLC, aynı adlı düzen kuruluyken derlemiyor ("keyboard name 'BLBGPH' is already in use"); kurulu 0.1 kaldırıldı, paket derlendi (ProductCode 45BA246A-28E8-48AB-B208-52DCF7EE0A97; ligatürlü ara derleme EABE6525-… dağıtılmadı), `keyboard/dist/` ve SHA-256 yenilendi.
 - `BulgarLatin.iss` 0.2: önce 0.1 MSI'sini kaldırır; `release/BulgarLatin-Setup-0.2.exe` üretildi ve bu makineye kuruldu (exit 0; kayıt a0000402; System32 DLL = dist amd64 DLL).
 - `release/BulgarLatin-Setup-0.1.exe` silinmedi (silme onayı yok); release/README'de "eski" olarak işaretli.
+- 2026-10-10 22:54: Kullanıcı onayıyla (D-044) `release/BulgarLatin-Setup-0.1.exe` silindi; release/README ve SHA256SUMS güncellendi.
