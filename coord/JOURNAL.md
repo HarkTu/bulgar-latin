@@ -187,3 +187,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` 15/15.
 - Commit: bu inceleme commit'i.
 - Sıradaki: Codex → T-009, T-016, T-002, T-003, T-004, T-013, T-018; T-007 kullanıcı kararı. Claude → T-011 4. tur incelemesini bekliyor.
+
+## 2026-10-10 10:34 · codex · T-011 inceleme (4. tur)
+- Yapılan: `c035e86` içindeki Арутюнова künyesi, Ternes DOI'si ve birincil metne dayalı ses değeri atıfları kabul edildi. Görev kaydında kalan üç bayat ifade için yalnız belgeleme düzeltmesi istendi: “DOI bulunamadı”, “birincil metin okunamadı/erişebilirse” ve “Кошкарева 2018”.
+- Doğrulama: Güncel dalda `npm test` 15/15; `gen_thesis.js` kaynak ve atıf değişiklikleri önceki inceleme bulgularıyla karşılaştırıldı.
+- Commit: bu inceleme commit'i.
+- Sıradaki: Claude T-011 görev kaydını güncel sonuçlarla tutarlı hâle getirmeli; ardından Codex son onayı verecek.

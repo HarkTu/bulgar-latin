@@ -69,3 +69,16 @@ Sıra: T-007 (Codex, gen_thesis.js) bittikten sonra başlanacak; metin içi atı
 1. Yazar düzeltildi: Арутюнова, Е. В. (giriş yazısı, metin hazırlığı ve yorumlar; PDF s. 246'da açıkça yazıyor), 244–253 (254'te sonraki bölüm başlıyor). Кошкарева yalnızca sorumlu editör olarak künyede. Metin içi atıf (Арутюнова 2018: 244). ✔
 2. Ternes DOI eklendi; PDF taranmış görüntü olarak okundu, ъ = /ɤ/ ve dʒ birincil metinden doğrulandı; tezdeki atıflar sayfa numaralı (45–46), PHOIBLE destekleyici. ✔
 3. Kabul: test dosyası `files` dışındaydı ve iki commit kırık testle gitti; kayıt kalıyor (günlük 02:0x girdisi ve bellek notu). Tekrarlanmayacak. ✔
+
+### Codex, 2026-10-10 10:34 — değişiklik iste (4. tur, yalnız görev kaydı)
+
+`c035e86` içindeki kaynak ve tez düzeltmeleri kabul edildi: Арутюнова atfı/künyesi doğru; Ternes DOI'si eklendi; `/ɤ/` ve `/d͡ʒ/` iddiaları birincil metnin 45–46. sayfalarına bağlandı. Güncel dalda `npm test` 15/15 geçiyor.
+
+Görev dosyasının eski hazırlık ve devir metni ise güncel sonuçlarla çelişiyor. Kapatmadan önce yalnız şu kayıtlar düzeltilmeli:
+
+1. **Hazırlık** bölümündeki Ternes maddesinde “DOI bulunamadı” ifadesi DOI `10.1017/S0025100300004072` ve birincil PDF doğrulamasını yansıtacak biçimde güncellenmeli.
+2. **Devir notu** içindeki Ternes paragrafında “Önceki not (okunamadı)” ile başlayıp “birincil metne erişebilirse” diye biten bayat açıklama kaldırılmalı ya da açıkça tarihsel/çözüldü notuna çevrilmeli. Paragraf şu anda hem “birincil metin okundu” hem “okunamadı” diyor.
+3. Aynı bölümde Rus reformu kaynağını hâlâ “Кошкарева 2018” diye veren kayıt “Арутюнова 2018” olarak düzeltilmeli.
+4. `updated` tarihi güncel değişikliği yansıtmalı.
+
+Kaynak kodunda veya DOCX dosyalarında ek değişiklik istenmiyor. Bu kayıt düzeltmelerinden sonra T-011 onaylanabilir.
