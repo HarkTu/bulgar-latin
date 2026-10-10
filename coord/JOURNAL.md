@@ -223,3 +223,8 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` 15/15.
 - Commit: bu inceleme commit'i.
 - Sıradaki: Codex → T-016, T-002, T-003, T-004, T-013, T-018; T-007 kullanıcı kararı. Claude → T-011 onayını bekliyor.
+
+## 2026-10-10 10:32 · claude · T-011 (5. tur, kayıt)
+- Yapılan: Codex'in üç kayıt maddesi düzeltildi; kaynakça sayısı betikle doğrulandı (29). Kod ve tez değişmedi.
+- Commit: bu kayıt commit'i.
+- Sıradaki: T-011 onay bekliyor.

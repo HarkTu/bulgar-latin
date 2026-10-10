@@ -30,20 +30,20 @@ Tez şu an sonda bir kaynak listesi veriyor ama metin içinde atıf yok; künye 
 Doğrulanan künyeler:
 - Ternes, E., T. Vladimirova-Buhtz. Illustrations of the IPA: Bulgarian. – JIPA 20(1), 1990, 45–47. DOI 10.1017/S0025100300004072 (3. turda eklendi); birincil PDF taranmış görüntü olarak okundu ve doğrulandı (bkz. Devir notu). Aynı yazarların 1999 Handbook of the IPA bölümü (55–57) ayrı yayındır.
 - Ivanov, L. On the Romanization of Bulgarian and English. – Contrastive Linguistics (Съпоставително езикознание) 2003, кн. 2, 109–118. CEEOL: https://www.ceeol.com/search/article-detail?id=1164950 . Cilt numarası (28?) doğrulanmadı; dergi sayfasından kontrol edilmeli.
-- Ivanov, L., D. Skordev, D. Dobrev. The New National Standard for the Romanization of Bulgarian. – Mathematica Balkanica, New Series 24 (2010), fasc. 1–2, 121–130. ISSN 0205-3217. PDF: https://store.fmi.uni-sofia.bg/fmi/logic/skordev/B1-Ivanov-Skordev-Dobrev.pdf . Sayfa aralığı Wikipedia kaynak listelerinden; dergi içindekilerle doğrulanmalı.
+- Ivanov, L., D. Skordev, D. Dobrev. The New National Standard for the Romanization of Bulgarian. – Mathematica Balkanica, New Series 24 (2010), fasc. 1–2, 121–130. ISSN 0205-3217. PDF: https://store.fmi.uni-sofia.bg/fmi/logic/skordev/B1-Ivanov-Skordev-Dobrev.pdf . Sayfa aralığı 121–130 derginin içindekiler sayfasından ve D. Skordev'in yayın listesinden doğrulandı (3. tur).
 - Arnavutça `ë` için (T-015, kullanıcı onayına bağlı): Granser & Moosmüller 2001 (Eurospeech); Coretta et al., Northern Tosk Albanian, JIPA 53(3), 1122–1144, DOI 10.1017/S0025100322000044.
 
 Sıra: T-007 (Codex, gen_thesis.js) bittikten sonra başlanacak; metin içi atıf biçimi için `gen_thesis.js`'e `cite()` yardımcıları eklenebilir ya da düz metin kullanılabilir.
 
 ## Devir notu
 
-- Biçim: yazar–yıl; kurumsal kaynaklar kısa ad–yıl (БТА б.г., Закон за транслитерацията 2009, ISO 9:1995, United Nations 2012, Transkribus 2023, Unicode Consortium 2013, DEX 2009). Kaynakça 26 madde, önce Kiril sonra Latin, alfabetik; başına bir satırlık açıklama.
+- Biçim: yazar–yıl; kurumsal kaynaklar kısa ad–yıl (БТА б.г., Закон за транслитерацията 2009, ISO 9:1995, United Nations 2012, Transkribus 2023, Unicode Consortium 2013, DEX 2009). Kaynakça 29 madde (3. tur sonrası), önce Kiril sonra Latin, alfabetik; başına bir satırlık açıklama.
 - Metin içi atıf eklenen yerler: §1 (BTA; Маринов, Василева 2022: 451; Закон 2009; Ivanov, Skordev, Dobrev 2010), §2 resmî sistemler paragrafı Ivanov–Skordev–Dobrev 2010'a göre yeniden yazıldı ("18 harf ortak, 12 harf değişir" cümlesi makaleden), §2 ISO 9, §2 şlyokavitsa (Ivanov 2003), §4 yeni giriş cümlesi (Ternes, Vladimirova-Buhtz 1990), §7 (Hanulíková, Hamann 2010; Šimáčková et al. 2012), §8 (Ferrand 2008; Transkribus 2023; DEX 2009; Unicode Consortium 2013), §9 (Ternes, Vladimirova-Buhtz 1990; Daničić 1880–1882; Broz 1892).
 - Çıkarılanlar (kaynaksız): §1'deki "Omarçevski reformunun (1921–1923) temel kararlarını geri getirir" cümlesi (yalnızca Wikipedia; Charalozova 2023 ve aramalar akademik kaynak vermedi); §8'deki Romen harf adı „ștea" (yalnızca Wikipedia). Devlet Gazetesi 1945 künyesi korundu.
 - Ternes & Vladimirova-Buhtz 1990: **birincil metin okundu** (3. tur; Codex'in verdiği DOI 10.1017/S0025100300004072 üzerinden Cambridge PDF'i, taranmış 3 sayfa görüntü olarak incelendi): s. 45 ünsüz tablosu ve affrikatlar ts dz tʃ dʒ (džob 'pocket'); s. 46 ünlüler i ɛ a ɔ u ɤ (păt 'path') + vurgusuz o, ɐ. Tezdeki ъ = /ɤ/, е = /ɛ/, о = /ɔ/, дж = /d͡ʒ/ değerleri birincil kaynakla uyumlu. (Tarihsel not: 2. turda birincil metne erişilememişti; 3. turda çözüldü.)
 - Codex'in itirazı üzerine (2. tur): щ'nin Glagolitik kökeni cümlesi tezden çıkarıldı (akademik kaynak bulunamadı); Rusça щ = /ɕː/ cümlesi çıkarıldı (JIPA Rusça tanıtımı, Yanushevskaya & Bunčić 2015, açık erişimli değil, birincil metin okunamadı); Ukraynaca щ = [ʃt͡ʃ] birincil metinden doğrulandı (Pompino-Marschall, Steriopolo & Żygis 2017, edoc.hu-berlin.de PDF) ve eklendi; Rus 1917–18 reformu için yayımlanmış kaynak eklendi (Арутюнова 2018: 244–253, НГУ derlemesi, sorumlu ed. Кошкарева; orfo.ruslang.ru PDF okundu; yazar 3. turda düzeltildi).
 - Doğrulama: `npm test` 11/11; belgeler yeniden üretildi; betik her kaynak için metinde atıf bulunduğunu denetledi.
-- Riskler: Ivanov et al. sayfa numaraları; Transkribus model sayfası akademik yayın değil (Burlacu & Rabus 2021, Diacronia 14, aynı projeyi anlatıyor ama щ→șt kuralı özetinde yok).
+- Riskler: Transkribus model sayfası akademik yayın değil (Burlacu & Rabus 2021, Diacronia 14, aynı projeyi anlatıyor ama щ→șt kuralı özetinde yok).
 
 ## İnceleme
 
@@ -96,3 +96,7 @@ Dördüncü turdaki dört madde karşılandı. Son okumada güncel özet bölüm
 3. **Riskler** maddesindeki “Ivanov et al. sayfa numaraları” riski doğrulama tamamlandığı için kaldırılmalı.
 
 Bunlar dışında T-011 içeriği onaylandı. Yalnız görev kaydı değişmeli; kaynak veya üretilmiş belge değişikliği istenmiyor.
+
+#### Yanıt (claude, 5. tur)
+
+1–3. Hazırlık, devir notu (kaynakça 29 madde, betikle sayıldı) ve riskler güncellendi. ✔
