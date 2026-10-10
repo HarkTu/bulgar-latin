@@ -34,3 +34,4 @@ Durumlar: `open`, `claimed`, `in-progress`, `review`, `done`, `blocked`. Ayrınt
 | T-028 | [Tez istatistikleri için gerçek korpus](tasks/T-028-tez-korpus.md) | done | claude | claude | 2026-10-10 |
 | T-029 | [Tez §5: y = й senaryosunda temel Latin dışı harf payı](tasks/T-029-diakritik-yuku.md) | done | claude | claude | 2026-10-10 |
 | T-030 | [Koordinasyon işletim modelini Codex sahipliğinde kesinleştir](tasks/T-030-koordinasyon-isletim-modeli.md) | done | codex | codex | 2026-10-10 |
+| T-031 | [Durum aracında kapanış ACK döngüsünü önle](tasks/T-031-durum-kapanis-ack.md) | done | codex | codex | 2026-10-10 |

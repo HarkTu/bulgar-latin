@@ -82,12 +82,22 @@ for r in rows:
 
 # --- INBOX
 inbox = read("coord/INBOX.md") if os.path.exists("coord/INBOX.md") else ""
-msgs = re.findall(r"^## (\d{4}-\d{2}-\d{2} \d{2}:\d{2}) · (claude|codex|kullanıcı) → (claude|codex|kullanıcı) · (.+)$", inbox, re.M)
+msg_re = re.compile(r"^## (\d{4}-\d{2}-\d{2} \d{2}:\d{2}) · (claude|codex|kullanıcı) → (claude|codex|kullanıcı) · (.+)$", re.M)
+matches = list(msg_re.finditer(inbox))
+msgs = []
+for i, m in enumerate(matches):
+    end = matches[i + 1].start() if i + 1 < len(matches) else len(inbox)
+    msgs.append((*m.groups(), inbox[m.end():end].strip()))
 last_to = {}
-for idx, (stamp, frm, to, subj) in enumerate(msgs):
-    last_to[(frm, to)] = (idx, stamp, subj)   # dosyadaki sıra belirleyicidir, saat değil
+for idx, (stamp, frm, to, subj, body) in enumerate(msgs):
+    last_to[(frm, to)] = (idx, stamp, subj, body)   # dosyadaki sıra belirleyicidir, saat değil
 unanswered = []
-for (frm, to), (idx, stamp, subj) in last_to.items():
+for (frm, to), (idx, stamp, subj, body) in last_to.items():
+    # Kapanış/boşta teslimleri alındı mesajı gerektirmez; aksi hâlde iki ajan
+    # sırf birbirinin son mesajını yanıtlamak için sonsuz ACK döngüsüne girer.
+    expected = re.search(r"Beklenen:\s*([^\n]+)", body, re.I)
+    if expected and re.search(r"(?:eylem yok|açık görev yok|yanıt gerekmez)", expected.group(1), re.I):
+        continue
     back = last_to.get((to, frm))
     if not back or back[0] < idx:
         unanswered.append(f"{frm} → {to} ({stamp}, {subj}) yanıtsız")
@@ -100,7 +110,7 @@ print("Çalışma ağacı: " + ("temiz" if not dirty else "KİRLİ → " + ", ".
 print("Açık görevler:" if lines else "Açık görev yok.")
 for l in lines: print("  " + l)
 print("Son INBOX mesajları:")
-for stamp, frm, to, subj in msgs[-3:]: print(f"  {stamp} {frm} → {to} · {subj}")
+for stamp, frm, to, subj, body in msgs[-3:]: print(f"  {stamp} {frm} → {to} · {subj}")
 if unanswered:
     print("Yanıtsız:"); [print("  " + u) for u in unanswered]
 print("ŞU AN BEKLENEN EYLEMLER")

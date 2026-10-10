@@ -694,3 +694,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `c63ed9c` farkı kabul ölçütleriyle karşılaştırıldı; önceki `npm test` 21/21 sonucu geçerli.
 - Commit: bu inceleme commit'i.
 - Sıradaki: Açık görev yok; koordinasyon izleyicisi yeni teslim veya kullanıcı kararı oluşana kadar sessiz kalacak.
+
+## 2026-10-10 19:54 · codex · T-031
+- Yapılan: `durum.py`, `Beklenen` alanında “eylem yok”, “açık görev yok” veya “yanıt gerekmez” bulunan kapanış mesajlarını yanıtsız saymayacak biçimde düzeltildi; boş ACK döngüsü önlendi.
+- Doğrulama: `python coord/durum.py` açık görev ve beklenen ajan eylemi göstermiyor; Python sözdizimi denetimi geçti.
+- Commit: bu commit.
+- Sıradaki: Yeni görev veya teslim oluşana kadar eylem yok.
