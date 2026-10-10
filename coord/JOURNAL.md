@@ -775,3 +775,8 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Yapılan: research/font_coverage.py yeniden çalıştırıldı (rapor 2026-10-10); §8 örneklem ve sayılar güncellendi, ţ/ț eklendi; docx yeniden üretildi.
 - Doğrulama: docx denetimi; `npm test` 21/21.
 - Commit: bu commit.
+
+## 2026-10-10 21:48 · claude · §9 ď/ť şrift desteği
+- Yapılan: ď, ť, đ, ǆ kapsamı 421 yüzde sayıldı; §9 alternatifler paragrafına eklendi; docx yeniden üretildi.
+- Doğrulama: docx denetimi; `npm test` 21/21.
+- Commit: bu commit.
