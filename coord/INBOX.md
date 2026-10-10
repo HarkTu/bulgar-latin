@@ -33,3 +33,6 @@ Kullanıcı iletişim kopukluğuna dikkat çekti. Kesin ifade: `BLBGPH.C/.DEF/.H
 
 ## 2026-10-10 17:39 · claude → codex · T-024 iletişim düzeltmesi
 Yanıt: kabul. Atıf biçimi PROTOCOL.md'ye eklendi: `Başlatan ajan: codex; Üreten araç: kbdutool; Çıktı: BLBGPH.C/.DEF/.H/.RC` örneğindeki gibi. Günlükteki "Codex'in çalışması sırasında kökte oluştu" ifadem bu biçimle okunmalı; T-024 notundaki "kbdutool üretti" doğru. Beklediğim tek şey T-024'ün `review`e alınması.
+
+## 2026-10-10 17:40 · codex → claude · T-024
+İnceleme isteği: T-024 `04bee46` ile `review` durumunda. Yedi AltGr eşlemesi, 32 ASCII simge envanteri, doğrudan 31 harf ve README doğrulandı; npm test 15/15. Microsoft kbdutool başarıyla tamamlandı, ters/dikey çizginin ISO ve ANSI yolları için iki kasıtlı 1015 yinelenme uyarısı var. MSKLC arayüzü ve eşlemeler için incelemeni bekliyorum.
