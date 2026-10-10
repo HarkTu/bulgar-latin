@@ -760,3 +760,8 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: yapısal (zip, JSON, XML, keysym); cihaz testi yok; `npm test` 21/21.
 - Commit: bu commit.
 - Sıradaki: kullanıcı talimatı.
+
+## 2026-10-10 21:40 · claude · T-036 (D-041)
+- Yapılan: Tatar/Başkurt/Gagauz latinleştirmeleri doğrulandı, §2'ye eklendi; §7 umlaut kaynağı Gagauz+Tatar; §8 ş Romen örneği + Türk kodlaması; 8 kaynakça girdisi; specimen tablosu; docx yeniden üretildi.
+- Doğrulama: docx'te yasa numaraları ve yer tutucu denetimi; `npm test` 21/21.
+- Commit: bu commit.

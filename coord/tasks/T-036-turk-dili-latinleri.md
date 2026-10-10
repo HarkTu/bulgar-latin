@@ -1,0 +1,23 @@
+---
+id: T-036
+title: Tez: Türk dili latinleştirmeleri (§2), ä/ö/ü ve ş kaynak anlatımı (§7, §8)
+status: done
+owner: claude
+suggested: claude
+files: [gen_thesis.js, docs/*.docx, specimen.html]
+created: 2026-10-10
+updated: 2026-10-10
+---
+
+## Amaç
+
+Kullanıcı kararı D-041. Doğrulanan olgular (erişim 2026-10-10): Tatar Latin yasası 15.09.1999 № 2352 (34 harf + apostrof; Ə Ɵ Ꞑ ile); FZ 11.12.2002 № 165-ФЗ; KS RF 16.11.2004 № 16-П; 22.01.2005'ten itibaren resmî değil; Tataristan yasası 12.01.2013 № 1-ЗРТ (24.12.2012'de kabul) 34 harfli Latin alfabesini (Ä Ñ Ö ile) yurttaş başvuruları için tanıyor; Başkurt Latin 6.07.1930 onay, 1940 Kiril, Ç 1933'te kaldırıldı, harfler Ə Ɵ Ƣ Đ Ꞑ Ƶ; Gagauz Latin: Moldova Parlamentosu 1421/13.05.1993 ve 816/24.04.1996, 31 harf (Ä Ö Ü Ê Ţ). Kaynaklar: yasa künyeleri + ru/en Vikipedi sayfaları (прегледан 10.10.2026); 1999 yasasının PDF'i (gossov.tatarstan.ru) erişilemedi.
+
+Düzeltme: sohbette Başkurtça için "ö, ü kullanır" demiştim; doğrulama bunu çürüttü (Başkurt yanalif Ɵ ve Y kullanır). Tezde yalnız doğrulanan hâl var.
+
+## Kabul ölçütleri
+
+- [x] §2 yeni paragraf; 8 yeni kaynakça girdisi (Башкирская письменность 2026, Закон РТ 1999, Закон РТ 2013, КС РФ 2004, Татарская письменность 2026, ФЗ 2002, Gagauz alphabet 2026, Parlamentul Republicii Moldova 1993). Yasa numaraları ⟦⟧ ile Latin sürümde Kiril kalır.
+- [x] §7: ä/ö/ü örneği Gagauz ve Tatar latinleri; Türk alfabesi yalnız ö/ü ve daha düşük öncelik; ses değeri farkı açık.
+- [x] §8: giriş cümlesine Romen örneği + Türk seditli kodlama (font desteği).
+- [x] specimen.html tablo kaynak sütunu uyumlu; docx yeniden üretildi; `npm test` 21/21.
