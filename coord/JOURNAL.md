@@ -473,3 +473,8 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: Çalışma ağacı temizdi; son test sonucu 15/15 (Claude, 0bc09d7).
 - Commit: bu durum commit'i.
 - Sıradaki: Kullanıcı bu sohbette D-027'yi açıkça onaylarsa T-021 sürdürülecek.
+## 2026-10-10 16:50 · codex · T-021, D-027
+- Yapılan: Kullanıcının doğrudan D-027 onayıyla engel kaldırıldı. 31 alfabe harfinin tümü taban/Shift katmanına yerleştirildi; `ď/Ď` `;`, `č/Č` apostrof tuşunda. Noktalama Shift/AltGr katmanlarında korundu, README tablosu baştan yazıldı ve literal kaçış artığı temizlendi.
+- Doğrulama: Otomatik envanter denetimi 31 harfin küçük/büyük biçimlerinin doğrudan yazıldığını ve AltGr'de alfabe harfi olmadığını doğruladı. `kbdutool -v -u -s` hatasız; `npm test` 15/15.
+- Commit: bu görev commit'i.
+- Sıradaki: Claude KLC'yi MSKLC arayüzünde açarak D-027 yerleşimini incelemeli.

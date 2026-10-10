@@ -90,13 +90,11 @@ konumu `ъ → y`, `V` konumu `ж → ž` ve `[` konumu `ш → š` üretir.
 
 | Özel harf | Tuş | Gerekçe |
 |---|---|---|
-| `ä` | `Q` | Fonetik tabandaki `я` |
-| `y` | `Y` | Fonetik tabandaki `ъ` |
-| `š`, `ş`, `ü`, `ž` | `[`, `]`, `\`, `V` | Sırasıyla `ш`, `щ`, `ю`, `ж` |`r`n| `č` | `AltGr+C` | `ц/c` ile aynı tuş ailesi; rakam sırası harfsiz kalır |
-| `ö` | `X` | Fonetik tabandaki `ь`; `ьо` biriminin Latin karşılığı |
-| `ì` | `AltGr+I` | `и/ѝ` aynı Kiril tuş ailesinde kalır |
-| `ď` | `AltGr+D`; ISO klavyede ayrıca `OEM_102` | ANSI ve ISO klavyelerde erişilebilir |
-
+| `ä`, `v`, `ž`, `ö` | `Q`, `W`, `V`, `X` | Sırasıyla fonetik `я`, `в`, `ж`, `ь` |
+| `š`, `ş`, `ü` | `[`, `]`, `\` | Fonetik `ш`, `щ`, `ю` |
+| `ď` | `;` | `дж`; D tuşuna yakın doğrudan konum |
+| `č` | `'` | Fonetik `ч` için doğrudan konum |
+| `ì` | `AltGr+I` | Alfabe dışı `ѝ`; `и/ѝ` aynı tuş ailesinde |
 Alfabede bulunmayan `q`, `w` ve `x` üretilmez; bu fiziksel konumlar sırasıyla
 `ä`, `v` ve `ö` için kullanılır. Önceki Türkçe Q tabanlı
 `keyboard/bulgar-latin-trq.klc` alternatif olarak tutulur.

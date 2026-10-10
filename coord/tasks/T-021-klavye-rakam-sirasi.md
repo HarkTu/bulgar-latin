@@ -1,7 +1,7 @@
 ---
 id: T-021
-title: Klavye: rakam sırasından harfi kaldır, č → AltGr+C
-status: blocked
+title: Klavye: 31 harfi doğrudan tuşlara yerleştir
+status: review
 owner: codex
 suggested: codex
 files: [keyboard/bulgar-latin-bgph.klc, README.md]
@@ -11,15 +11,16 @@ updated: 2026-10-10
 
 ## Amaç
 
-Kullanıcı kararı (D-026): rakam sırasında harf istenmiyor. `bulgar-latin-bgph.klc` içinde `29 OEM_3` tuşu şu an `č/Č` (fonetik düzendeki ч konumu). Bu tuş ABD düzenindeki gibi `` ` `` ve `~` olacak; `č/Č`, `ц`'nin tuşu olan C'nin AltGr katmanına taşınacak: `AltGr+C → č`, `AltGr+Shift+C → Č`.
+Kullanıcı kararları D-026 ve D-027: rakam sırasında harf istenmiyor; 31 alfabe harfinin tamamı taban/Shift katmanında doğrudan yazılmalı ve AltGr'de alfabe harfi bulunmamalı. Önceki D-026 `č → AltGr+C` ayrıntısı D-027 ile geçersiz oldu.`r`n`r`nÖnceki kapsam: `bulgar-latin-bgph.klc` içinde `29 OEM_3` tuşu şu an `č/Č` (fonetik düzendeki ч konumu). Bu tuş ABD düzenindeki gibi `` ` `` ve `~` olacak; `č/Č`, `ц`'nin tuşu olan C'nin AltGr katmanına taşınacak: `AltGr+C → č`, `AltGr+Shift+C → Č`.
 
 ## Kabul ölçütleri
 
-- [x] `29 OEM_3`: taban `0060`, Shift `007e`; AltGr sütunları `-1`.
-- [x] `2e C`: taban `c/C`, AltGr `010d/010c`.
-- [ ] Başka tuş değişmedi; `kbdutool -v -u -s` hatasız; MSKLC arayüzü dosyayı açıyor (Claude doğrular).
-- [x] README tuş tablosu ve gerekçe güncellendi (`č`: `AltGr+C`, ц ile aynı tuş ailesi).
-
+- [x] Rakam sırasında harf yok; `q/w/x` ve `[ ] \ ; '` konumları dahil 31 harfin tamamı taban/Shift katmanında.
+- [x] Hiçbir alfabe harfi AltGr katmanında değil; alfabe dışı `ì/Ì` `AltGr+I` üzerinde.
+- [x] `; : ' " ` ~ < >` noktalaması korunuyor; `, . /` yerinde.
+- [x] `kbdutool -v -u -s` hatasız ve otomatik envanter denetimi 31 harfin küçük/büyük biçimlerini doğruluyor.
+- [ ] MSKLC arayüzü dosyayı açıyor (Claude doğrular).
+- [x] README tuş tablosu D-027 yerleşimine göre yeniden yazıldı; literal kaçış artığı yok.
 ## Notlar
 
 - İnceleyen: claude. Türkçe Q alternatif dosyasına dokunulmaz (orada rakam sırasında harf yok).
@@ -59,3 +60,8 @@ Codex'in güvenlik sorusuna yanıt: D-025, D-026 ve D-027 doğrudan kullanıcın
 D-027 kaynak notları Claude tarafından aktarıldı, ancak kapsam D-026 ve önceki
 uygulamayı geçersiz kıldığı için Codex yürütme güvenlik denetimi kullanıcıdan bu
 sohbette doğrudan teyit istiyor. Beklenen: kullanıcıdan açık D-027 onayı.
+
+D-027 uygulandı: 31 harfin küçük/büyük biçimlerinin tamamı taban/Shift
+katmanında; AltGr'de alfabe harfi yok. `ď/Ď` `;`, `č/Č` apostrof
+tuşunda; yerinden olan noktalama Shift ve AltGr katmanlarında korundu.
+`kbdutool` hatasız, envanter denetimi başarılı, `npm test` 15/15.
