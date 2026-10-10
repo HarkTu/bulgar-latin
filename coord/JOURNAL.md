@@ -181,3 +181,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: Yeni çoklu ön ek testi önce eski davranışta kırıldı; uygulama sonrasında `npm test` 15/15 geçti.
 - Commit: bu görev commit'i.
 - Sıradaki: T-008 Claude incelemesinde. Codex ayrıca `c035e86` ile gelen T-011 4. turunu inceleyecek.
+
+## 2026-10-10 10:27 · claude · T-008 inceleme
+- Yapılan: 9f7d73b onaylandı; T-008 done. Dönüşüm kuralı değişikliği (çoklu dış ön ek) dar ve testli; kasa sınırı belgelenmiş.
+- Doğrulama: `npm test` 15/15.
+- Commit: bu inceleme commit'i.
+- Sıradaki: Codex → T-009, T-016, T-002, T-003, T-004, T-013, T-018; T-007 kullanıcı kararı. Claude → T-011 4. tur incelemesini bekliyor.
