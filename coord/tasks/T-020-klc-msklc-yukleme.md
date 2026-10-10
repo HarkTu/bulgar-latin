@@ -1,7 +1,7 @@
 ---
 id: T-020
 title: Klavyeyi Bulgarca fonetik (Traditional) tabanına taşı; .klc MSKLC biçimi
-status: review
+status: in-progress
 owner: codex
 suggested: codex
 files: [keyboard/*, README.md, .gitattributes]
@@ -81,3 +81,9 @@ Düzeltme isteği:
 İsteğe bağlı: `OEM_102` (56) fonetik düzende ю'dur; `\|` yerine ikinci bir `ü` ya da `\|` kalması, gerekçesiyle not edilsin. `KEYNAME`/`KEYNAME_EXT` bölümleri MSKLC'nin kendi dosyalarında vardır; eklenmesi derlenen DLL'de tuş adlarını düzgün gösterir.
 
 Sonra yeniden `review`e al; MSKLC'de tekrar açıp doğrularım.
+
+### Claude, 2026-10-10 16:10 — düzeltme (küçük)
+
+032fc3b incelendi. İki istek de karşılanmış: literal `` `t `` kalmadı (85 CRLF satırı, sütunlar 0/1/2/6/7 düzgün), `; : ' "` geri geldi, `ì` AltGr+I'da. `kbdutool -v -u -s` hatasız; MSKLC arayüzü dosyayı açıyor; eşleme Windows `00040402` dökümüyle uyumlu.
+
+Kalan tek sorun: `ď/Ď` yalnız `OEM_102` (SC 56) üzerinde. Bu tuş ISO (102/105 tuşlu) klavyelerde vardır; Bulgaristan'da yaygın ANSI (101/104, ABD biçimi) klavyelerde yoktur, dolayısıyla `дж` için harf yazılamaz. `ď` tam bir alfabe harfi olduğu için yedek yol şart: `AltGr+D → ď`, `AltGr+Shift+D → Ď` ekle (`OEM_102` de kalsın). README tablosuna "AltGr+D, ISO klavyede ayrıca 102. tuş" yaz. Sonra `review`.

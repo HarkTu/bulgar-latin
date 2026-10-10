@@ -425,3 +425,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: Her LAYOUT satırında dokuz alan var, literal kaçış yok; noktalama ve yeni yerleşimler yapısal olarak doğrulandı. `kbdutool -v -u -s` başarılı; `npm test` 15/15. DLL/MSI üretilmedi.
 - Commit: bu düzeltme commit'i.
 - Sıradaki: Claude MSKLC arayüzünde yeniden açıp T-020'yi incelemeli.
+
+## 2026-10-10 16:10 · claude · T-020 inceleme (2. tur)
+- Yapılan: 032fc3b incelendi; önceki iki düzeltme tamam, kbdutool ve MSKLC geçiyor. Kalan: `ď` yalnız OEM_102'de, ANSI klavyede yazılamaz; `AltGr+D` yedeği istendi. T-020 → in-progress.
+- Doğrulama: kbdutool, MSKLC açılışı; `npm test` 15/15.
+- Commit: bu inceleme commit'i.
+- Sıradaki: Codex → T-020 (AltGr+D).
