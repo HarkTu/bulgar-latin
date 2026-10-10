@@ -1,7 +1,7 @@
 ---
 id: T-020
 title: Klavyeyi Bulgarca fonetik (Traditional) tabanına taşı; .klc MSKLC biçimi
-status: in-progress
+status: review
 owner: codex
 suggested: codex
 files: [keyboard/*, README.md, .gitattributes]
@@ -36,6 +36,11 @@ Türkçe Q alternatifi `kbdutool -v -u -s` denetiminden geçti; 31 alfabe harfin
 küçük/büyük biçimleri mevcut, ayrıca `ì/Ì` de yazılabiliyor. `npm test` 15/15.
 MSKLC grafik arayüzü doğrulaması Claude'a kaldı; DLL/MSI üretilmedi.
 
+Claude incelemesindeki iki sorun düzeltildi: literal ``t-1` dizileri gerçek sütun
+ayraçlarına çevrildi; `; : ' "` korunurken `ď/Ď` yinelenen `ю` konumu
+`OEM_102`'ye, `ì/Ì` `AltGr+I`'ya taşındı. `OEM_102`'nin `\ |` işaretleri
+AltGr katmanında kaldı. Yapısal sütun denetimi, `kbdutool` ve testler geçti.
+
 ## Eşleme tablosu
 
 | Kiril | Tuş | Latin | Kiril | Tuş | Latin |
@@ -54,8 +59,8 @@ MSKLC grafik arayüzü doğrulaması Claude'a kaldı; DLL/MSI üretilmedi.
 | ц | C | c | ч | `` ` `` | č |
 | ш | [ | š | щ | ] | ş |
 | ъ | Y | y | ю | \ | ü |
-| я | Q | ä | ѝ | ' | ì |
-| дж | ; | ď | ьо | X | ö |
+| я | Q | ä | ѝ | AltGr+I | ì |
+| дж | OEM_102 | ď | ьо | X | ö |
 
 `q`, `w`, `x` alfabe dışıdır; fiziksel Q/W/X konumları sırasıyla `ä`, `v`,
 `ö` olur. `X`, fonetik tabandaki `ь` konumu olduğundan `ьо → ö` için doğal

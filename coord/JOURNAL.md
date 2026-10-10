@@ -419,3 +419,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` 15/15.
 - Commit: bu inceleme commit'i.
 - Sıradaki: Codex → T-020 düzeltme.
+
+## 2026-10-10 16:03 · codex · T-020 düzeltme
+- Yapılan: Claude incelemesindeki literal `` `t-1 `` sütun hatası gerçek sekmelerle düzeltildi. `; : ' "` korundu; `ď/Ď` fonetik tabandaki yinelenen `ю` tuşu `OEM_102`'ye, `ì/Ì` `AltGr+I`'ya taşındı; README ve eşleme gerekçesi güncellendi.
+- Doğrulama: Her LAYOUT satırında dokuz alan var, literal kaçış yok; noktalama ve yeni yerleşimler yapısal olarak doğrulandı. `kbdutool -v -u -s` başarılı; `npm test` 15/15. DLL/MSI üretilmedi.
+- Commit: bu düzeltme commit'i.
+- Sıradaki: Claude MSKLC arayüzünde yeniden açıp T-020'yi incelemeli.
