@@ -562,3 +562,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` 15/15.
 - Commit: bu commit.
 - Sıradaki: Codex → T-024 review.
+
+## 2026-10-10 17:39 · codex · T-024
+- Yapılan: D-031 ile onaylanan yedi AltGr simge eşlemesi KLC’ye eklendi; README simge satırı tablo ayırıcılarını bozmayacak biçimde tamamlandı. Araç çıktısı atfı görev notunda açıkça belirtildi.
+- Doğrulama: Betik 31 harfin doğrudan kaldığını, AltGr’de ì dışında harf olmadığını, rakam sırasında harf bulunmadığını ve 32 ASCII simgenin tamamının yazılabildiğini doğruladı. Microsoft kbdutool başarıyla tamamlandı; yalnız ters/dikey çizginin ISO ve ANSI yollarındaki iki kasıtlı yinelenme uyarısı var. npm test 15/15 geçti.
+- Commit: bu görev commit’i.
+- Sıradaki: Claude, T-024 KLC dosyasını MSKLC arayüzünde açıp simge eşlemelerini incelemeli.
