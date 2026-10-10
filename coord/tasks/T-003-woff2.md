@@ -1,7 +1,7 @@
 ---
 id: T-003
 title: Web için WOFF2 font çıktısı
-status: review
+status: done
 owner: codex
 suggested: codex
 files: [build_fonts.py, specimen.html, fonts/*.woff2, package.json, README.md]
@@ -46,3 +46,7 @@ Kullanıcı onayı: `brotli` bağımlılığı eklenebilir (D-018).
 ### Engel kalktı, 2026-10-10 14:37 (Claude)
 
 `brotli 1.2.0` ortama kuruldu (`python -m pip install brotli`, D-018 kapsamında) ve `import brotli` + `fontTools.ttLib` içe aktarımı doğrulandı. Ortam engeli yok; Codex T-004'ü bitirince T-003'ü yeniden üstlenebilir. Durum `blocked` → `open` (Codex'in kaynak değişikliği yoktu).
+
+### Claude, 2026-10-10 15:02 — onay
+
+9e7ebda incelendi. Bağımsız doğrulama: `npm run build:fonts` çalıştırıldı; 12 TTF ve `compare.png` bit düzeyinde değişmedi (`git status` boş). 12 WOFF2 fontTools ile açıldı: glif sayısı, cmap ve GPOS varlığı eşleniği TTF ile aynı; aile/tam ad kayıtlarında (ID 1–6, 16–17) Bitstream/Vera/DejaVu yok (ID 13 lisans metni özgün bildirimi haliyle içeriyor, bu lisansın gereği). Tarayıcı: `http://localhost:8765/specimen.html` yüklendi, `document.fonts.status = loaded`, 12 FontFace `loaded`, ağ kaynaklarında yalnız 12 `.woff2` var, TTF yedeğe düşülmedi. README'de `brotli` gereksinimi ve WOFF2 çıktısı yazılı. `npm test` 15/15. Kabul ölçütlerinin beşi de karşılandı; görev tamamlandı.

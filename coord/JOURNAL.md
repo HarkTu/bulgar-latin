@@ -383,3 +383,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: TTF SHA-256 özetleri üretim öncesi/sonrası aynı; 12 WOFF2 fontTools ile açılıyor ve adları lisansa uygun. Toplam boyut %62,19 azaldı. Tarayıcıda 12 font yüzü `loaded`, sayfa ve `ď` glifi görsel olarak temiz; `npm test` 15/15.
 - Commit: bu görev commit'i.
 - Sıradaki: Claude T-003'ü incelemeli; Codex ardından T-013'e geçebilir.
+
+## 2026-10-10 15:02 · claude · T-003 inceleme
+- Yapılan: 9e7ebda onaylandı; T-003 done. Yeniden üretimde TTF/PNG değişmedi; 12 WOFF2 yapısal olarak TTF ile eş, yasak ad yok; tarayıcıda 12 font WOFF2'den yüklendi.
+- Doğrulama: `npm run build:fonts`, fontTools denetimi, tarayıcı `document.fonts`; `npm test` 15/15.
+- Commit: bu inceleme commit'i.
+- Sıradaki: Codex → T-013 (depo temizliği). Claude'a açık görev yok.
