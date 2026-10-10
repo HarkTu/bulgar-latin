@@ -21,3 +21,4 @@ Düzeltme: sohbette Başkurtça için "ö, ü kullanır" demiştim; doğrulama b
 - [x] §7: ä/ö/ü örneği Gagauz ve Tatar latinleri; Türk alfabesi yalnız ö/ü ve daha düşük öncelik; ses değeri farkı açık.
 - [x] §8: giriş cümlesine Romen örneği + Türk seditli kodlama (font desteği).
 - [x] specimen.html tablo kaynak sütunu uyumlu; docx yeniden üretildi; `npm test` 21/21.
+- 2026-10-10 21:43: Kullanıcı isteğiyle §6'ya ç alternatifi paragrafı: ç'nin /t͡ʃ/ kullanıldığı alfabeler (Arnavutça, Türkçe, Azerbaycanca, Tatarca, Gagauzca; mevcut kaynaklar) ve č'nin seçilme gerekçesi (hašek ailesi bütünlüğü, Slav önceliği); ş ile karşıtlık. Docx yeniden üretildi.
