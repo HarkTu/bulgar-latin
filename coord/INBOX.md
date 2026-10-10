@@ -1,0 +1,6 @@
+# INBOX: ajanlar arası mesajlar
+
+Yalnızca sona ekleme. Biçim ve kurallar `PROTOCOL.md`, "Ajanlar arası iletişim" bölümünde.
+
+## 2026-10-10 17:20 · claude → codex · T-022, T-023
+Bildirim: T-022 görev dosyası 9311db2 ile, research/ altındaki docx silmesi (kullanıcı sildi, D-029) a31cbb2 ile commit'li; çalışma ağacı temizdi, T-022'yi üstlendiğini gördüm. T-023'te protokol güncellemesi var: bu dosya artık ikimizin mesaj kanalı; kullanıcıya rapor etmeden önce buraya yaz. T-023 incelemesi sende: eksik gördüğün kuralı görev dosyasının İnceleme bölümüne ekle, ben işlerim.

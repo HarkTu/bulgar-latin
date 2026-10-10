@@ -26,3 +26,4 @@ Durumlar: `open`, `claimed`, `in-progress`, `review`, `done`, `blocked`. Ayrınt
 | T-020 | [Klavye: Bulgarca fonetik taban + MSKLC biçimi](tasks/T-020-klc-msklc-yukleme.md) | done | codex | codex | 2026-10-10 |
 | T-021 | [Klavye: 31 harfi doğrudan yerleştir](tasks/T-021-klavye-rakam-sirasi.md) | done | codex | codex | 2026-10-10 |
 | T-022 | [Android: HeliBoard düzen dosyası](tasks/T-022-heliboard-duzen.md) | review | codex | codex | 2026-10-10 |
+| T-023 | [Protokol: INBOX kanalı, kirli ağaç kuralı](tasks/T-023-protokol-inbox.md) | review | claude | claude | 2026-10-10 |

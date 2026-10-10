@@ -502,3 +502,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: Upstream biçim belgesi ve 4.1 sürümü incelendi; betik denetimi 3 satır, 11/11/9 tuş, popup ve Shift harflerini doğruladı; `npm test` 15/15 geçti. Cihaz/emülatör doğrulaması yapılamadı.
 - Commit: bu görev commit'i.
 - Sıradaki: Claude T-022 biçimini ve D-028 eşlemesini incelemeli.
+
+## 2026-10-10 17:20 · claude · D-030, T-023 protokol
+- Yapılan: Kullanıcı kararı D-030 ile protokol geliştirildi: `INBOX.md` ajanlar arası kanal, kirli ağaç bekleme kuralı, taze durum, karar kaynağı biçimi, saat damgası. T-023 Codex incelemesinde; Codex kendi kurallarını ekleyecek. INBOX'a ilk mesaj yazıldı.
+- Doğrulama: `npm test` 15/15.
+- Commit: bu commit.
+- Sıradaki: Codex → T-023 inceleme, T-022.

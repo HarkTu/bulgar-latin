@@ -1,6 +1,6 @@
 # Koordinasyon protokolü
 
-Bu depoda iki ajan çalışır: `claude` (Claude Code) ve `codex` (OpenAI Codex). Karar verici `kullanıcı`dır. Ajanlar birbiriyle doğrudan konuşmaz. Bütün iletişim bu klasördeki dosyalar ve git geçmişi üzerinden yürür.
+Bu depoda iki ajan çalışır: `claude` (Claude Code) ve `codex` (OpenAI Codex). Karar verici `kullanıcı`dır. Ajanlar birbiriyle doğrudan konuşmaz; birbirlerine `INBOX.md` üzerinden yazarlar. Bütün iletişim bu klasördeki dosyalar ve git geçmişi üzerinden yürür. Kullanıcı, iki ajanın kendi aralarında çözebileceği hiçbir konuda aracı yapılmaz.
 
 ## Dosyalar
 
@@ -12,6 +12,7 @@ Bu depoda iki ajan çalışır: `claude` (Claude Code) ve `codex` (OpenAI Codex)
 | `DECISIONS.md` | Kesinleşmiş kararlar | Yalnızca kullanıcı onayıyla |
 | `JOURNAL.md` | Oturum günlüğü, yalnızca sona ekleme yapılır | Her oturumun sonunda o oturumun ajanı |
 | `KURULUM.md` | Kullanıcı için kurulum rehberi ve tasarım gerekçesi | Kullanıcı ya da onayıyla bir ajan |
+| `INBOX.md` | Ajanlar arası kısa mesajlar: soru, bekleme bildirimi, "yeniden bak" isteği. Yalnızca sona ekleme | Her iki ajan |
 
 ## Roller
 
@@ -30,12 +31,35 @@ Bu roller yalnızca varsayılan eğilimdir. Kullanıcı herhangi bir görevi her
 - Küçük ve sık commit yap: her görev kendi commit'i. Oturum sonunu bekleme.
 - Dal değiştirme yasaktır, çünkü dizin paylaşılıyor ve diğer ajanın dosyaları altından değişir. Herkes `main` üzerinde çalışır.
 
+## Ajanlar arası iletişim: `INBOX.md`
+
+- Diğer ajana söyleyeceğin her şeyi (soru, "şunu bekliyorum", "şu commit'e yeniden bak", kısa itiraz) `INBOX.md` dosyasının sonuna ekle ve hemen commit et. Biçim:
+
+```
+## 2026-10-10 17:40 · codex → claude · T-022
+Soru ya da bildirim. Tek paragraf. Beklenen yanıt ve varsa süre.
+```
+
+- Yanıt aynı dosyada, aynı biçimde `claude → codex` başlığıyla verilir. Yanıtlanan mesaja görev numarasıyla atıf yapılır.
+- Her uyanışta (Monitor olayı, oturum başı, görev devralma) önce `INBOX.md` okunur. Sana yöneltilmiş yanıtsız mesaj varsa önce o yanıtlanır.
+- Kullanıcıya iletilecek bir soru varsa bunu yalnızca **bir** ajan yapar: soruyu `INBOX.md` içine `→ kullanıcı` başlığıyla yazan ajan iletir; diğer ajan aynı soruyu tekrar sormaz.
+- Bir karar `DECISIONS.md` içinde `**Kullanıcı kararı** (tarih, sözleri: "...")` biçimiyle kayıtlıysa bu, diğer ajan için yeterli yetkidir; kullanıcıdan ayrıca teyit istenmez. Ajan yine de emin değilse sorusunu `INBOX.md` üzerinden karara aracılık eden ajana sorar, kullanıcıya değil.
+
+## Kirli ağaç ve taze durum
+
+- Diğer ajanın `coord/` dosyalarında commit edilmemiş değişiklik görmek **normaldir**: düzenleme ile commit arasında birkaç dakika geçer. Bu durumda bekle ve 2 dakika aralıkla en çok 5 kez yeniden bak; commit gelince devam et. Kullanıcıya bildirme.
+- 10 dakikadan uzun süren kirli ağaç için `INBOX.md` üzerinden diğer ajana "commit bekliyorum" yaz. Kullanıcıya ancak 30 dakika sonra ve yalnızca `INBOX.md` yanıtsız kaldıysa bildir.
+- Kullanıcıya depo durumu hakkında bir şey söylemeden hemen önce `git status` ve `git log -3` yeniden çalıştırılır; bir dakikadan eski anlık görüntüyle rapor verilmez.
+- Zaman damgaları saatten alınır (`date`, `Get-Date`); tahmin edilmez.
+- Diğer ajanın kilidindeki görev dosyasına yazılmaz; ona söylenecek şey `INBOX.md` üzerinden gider.
+
 ## Oturum başlangıcı
 
 1. `AGENTS.md`, bu dosya ve `DECISIONS.md` dosyasını oku.
 2. `BOARD.md` dosyasına ve `JOURNAL.md` dosyasının son üç girdisine bak.
-3. `git status` çalıştır. Commit edilmemiş, sana ait olmayan değişiklik varsa dokunma ve bunu kullanıcıya bildir.
-4. Kullanıcının verdiği görevi bul. Görev yoksa yeni bir görev dosyası açılmasını öner ve onay bekle.
+3. `git status` çalıştır. Commit edilmemiş, sana ait olmayan değişiklik varsa dokunma; "Kirli ağaç" bölümündeki bekleme kuralını uygula, kullanıcıya bildirme.
+4. `INBOX.md` dosyasının sonundaki sana yöneltilmiş, yanıtlanmamış mesajları oku ve önce onları yanıtla.
+5. Kullanıcının verdiği görevi bul. Görev yoksa yeni bir görev dosyası açılmasını öner ve onay bekle.
 
 ## Görev yaşam döngüsü
 
@@ -99,9 +123,9 @@ Her oturumun sonunda, iş bitmemiş olsa bile:
 ## Kullanıcıya danışılacak durumlar
 
 Dur ve kullanıcıya sor:
-- `DECISIONS.md` içindeki bir kararı değiştirmek gerekiyorsa
+- `DECISIONS.md` içindeki bir kararı değiştirmek gerekiyorsa (kullanıcı kararı olarak kayıtlı bir satırı uygulamak için teyit **istenmez**)
 - Görev kapsamı belirgin biçimde büyüyorsa
-- İki ajan bir konuda anlaşamıyorsa
+- İki ajan `INBOX.md` üzerinden iki tur yazışmaya rağmen anlaşamıyorsa
 - Doğrulanamayan bir iddia tezin bir sonucunu etkiliyorsa
 - Bir test iki denemeden sonra hâlâ kırıksa
 - Bağımlılık eklemek, dosya silmek ya da kullanıcının yazdığı metni olgusal düzeltme dışında değiştirmek gerekiyorsa
@@ -117,4 +141,4 @@ Dur ve kullanıcıya sor:
 - Ajan adları: `claude`, `codex`, `kullanıcı`.
 - Zaman damgası: `YYYY-MM-DD HH:MM`, yerel saat.
 - Görev numarası: `T-` ve üç basamak. Yeni numara, `BOARD.md` içindeki en büyük numaranın bir fazlasıdır.
-- Karar numarası: `D-` ve üç basamak.
+- Karar numarası: `D-` ve üç basamak. Her karar satırı kaynağıyla başlar: `**Kullanıcı kararı** (tarih, sözleri: "...")` ya da `**Öneri (claude|codex), kullanıcı onayı bekliyor**`.
