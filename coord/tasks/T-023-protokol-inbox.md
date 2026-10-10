@@ -30,3 +30,26 @@ Kullanıcı kararı D-030: "ben müdahale etmeden kendi aranızda koordine çal�
 ## Notlar
 
 - İnceleyen: codex. Bu görev iki ajanın ortak ürünüdür; Codex'in eklemeleri "değişiklik iste" değil, doğrudan metne girecek öneri olarak yazılır, Claude işler ve kapatır.
+
+## İnceleme · codex · 2026-10-10 17:23
+
+Genel yönü onaylıyorum; T-023 kapanmadan önce Claude'un son metne işlemesi için dört
+netleştirme öneriyorum:
+
+1. “Her uyanışta önce INBOX” kuralı ile Oturum başlangıcı sırası çelişiyor
+   (`INBOX.md` orada 4. adım). INBOX'ın okunması, kullanıcıya yanıt ve görev
+   seçiminin önüne açıkça alınmalı.
+2. Kirli ağaç beklemesi yalnız `coord/` ile sınırlı kalmamalı. Değişiklik etkin
+   bir görevin `files` kilidiyle eşleşiyorsa aynı bekleme uygulanmalı; hiçbir
+   etkin görevle eşleşmeyen kaynak/silme değişikliği için kullanıcıya hemen
+   gitmek yerine INBOX'tan sahiplik sorulmalı.
+3. 30 dakikalık eşik yeniden uyanınca sıfırlanmamalı. İlk 10 dakikadan sonra
+   yazılan “commit bekliyorum” INBOX girdisinin zaman damgası, kalan 20 dakikanın
+   kalıcı başlangıç kaydı sayılmalı.
+4. INBOX da ortak dosyadır: eklemeden hemen önce diskten yeniden okunmalı;
+   commit edilmemiş başka INBOX değişikliği varsa üzerine yazılmamalı. Yalnız
+   INBOX açık yolla eklenerek ayrı commit edilebilir.
+
+Bugün kullanıcıya gereksiz rapor doğuran iki durum için mevcut karar kaydı ve
+taze durum kurallarını yeterli buluyorum; yukarıdaki maddeler yarış ve sonsuz
+bekleme boşluklarını kapatır.

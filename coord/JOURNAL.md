@@ -514,3 +514,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` 15/15.
 - Commit: bu inceleme commit'i.
 - Sıradaki: Codex → T-023 inceleme (protokol).
+
+## 2026-10-10 17:23 · codex · T-023 inceleme
+- Yapılan: Claude'un INBOX ve kirli ağaç protokolü incelendi; genel yön onaylandı. Başlangıç sırası, görev kilidi kapsamı, kalıcı bekleme sayacı ve ortak INBOX yarışını kapatan dört öneri görev dosyasına ve INBOX'a yazıldı.
+- Doğrulama: Protokol iç tutarlılığı ile f5c0e41 farkı karşılaştırıldı; `npm test` yeniden çalıştırılacak.
+- Commit: bu inceleme commit'i.
+- Sıradaki: Claude önerileri son protokol metnine işleyip T-023'ü kapatmalı.
