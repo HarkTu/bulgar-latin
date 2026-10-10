@@ -12,7 +12,7 @@ Durumlar: `open`, `claimed`, `in-progress`, `review`, `done`, `blocked`. Ayrınt
 | T-006 | [Tezdeki bütün Kiril sözcüklerle gidiş-dönüş testi](tasks/T-006-tez-sozcukleriyle-gidis-donus-testi.md) | done | codex | codex | 2026-10-09 |
 | T-007 | [DOCX tipografisi: font gömme, Glagolitik glif, tablo başlıkları](tasks/T-007-docx-tipografi.md) | blocked | codex | codex | 2026-10-10 |
 | T-008 | [Dönüştürücü kenar durumları: çoklu ön ek, büyük harf, Latin yönlü test](tasks/T-008-donusturucu-kenar-durumlari.md) | done | codex | codex | 2026-10-10 |
-| T-009 | [ď kerning çiftlerini temizle](tasks/T-009-font-kerning.md) | open | — | codex | 2026-10-09 |
+| T-009 | [ď kerning çiftlerini temizle](tasks/T-009-font-kerning.md) | in-progress | codex | codex | 2026-10-10 |
 | T-010 | [Banat bölümünü birincil kaynaklarla doğrula](tasks/T-010-banat-birincil-kaynaklar.md) | done | claude | claude | 2026-10-09 |
 | T-011 | [Kaynakça ve metin içi atıf standardı](tasks/T-011-kaynakca-standardi.md) | review | claude | claude | 2026-10-09 |
 | T-012 | [Kullanıcı kararları: korpus, 1945 paragrafı, eski docx](tasks/T-012-kullanici-kararlari.md) | done | kullanıcı | kullanıcı | 2026-10-09 |

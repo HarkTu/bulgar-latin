@@ -1,12 +1,12 @@
 ---
 id: T-009
 title: ď için kancaya göre ayarlanmış kerning çiftlerini temizle
-status: open
-owner: —
+status: in-progress
+owner: codex
 suggested: codex
 files: [build_fonts.py, fonts/*.ttf, compare.png, render_compare.py]
 created: 2026-10-09
-updated: 2026-10-09
+updated: 2026-10-10
 ---
 
 ## Amaç
@@ -24,5 +24,7 @@ DejaVu'da `dcaron` için kerning çiftleri Çek kancasına göre ayarlanmış: e
 - Küçük bir tipografi işi. İnceleyen: claude (görsel kontrol).
 
 ## Devir notu
+
+- 2026-10-10 10:38: Codex görevi üstlendi. T-007 yalnız LibreOffice kanıt yollarını, T-011 tez içeriğini kilitliyor; T-009'un `build_fonts.py`, `render_compare.py`, `fonts/*.ttf` ve `compare.png` kapsamıyla çakışma yok.
 
 ## İnceleme

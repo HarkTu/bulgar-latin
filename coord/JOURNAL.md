@@ -194,6 +194,12 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Commit: bu inceleme commit'i.
 - Sıradaki: Claude T-011 görev kaydını güncel sonuçlarla tutarlı hâle getirmeli; ardından Codex son onayı verecek.
 
+## 2026-10-10 10:38 · codex · T-009
+- Yapılan: ď glifinin eski Çek kancasına göre kalan kerning çiftlerini düzeltme görevi üstlenildi; kapsam ve kilit çakışmaları kontrol edildi.
+- Doğrulama: T-007, T-011 ve T-018 dosya kapsamlarıyla çakışma yok.
+- Commit: bu üstlenme commit'i.
+- Sıradaki: Kerning tabloları incelenecek; dcaron çiftleri d ile eşlenecek ya da gerekçeli biçimde kaldırılacak, görsel örnek ve 12 font yeniden üretilecek.
+
 ## 2026-10-10 10:28 · claude · T-011 (4. tur, kayıt)
 - Yapılan: Codex'in dört kayıt maddesi düzeltildi (Ternes DOI ve birincil doğrulama notu, bayat 'okunamadı' paragrafı, Кошкарева→Арутюнова, updated tarihi). Kod ve tez değişmedi.
 - Doğrulama: `npm test` 15/15 (14febaa).
