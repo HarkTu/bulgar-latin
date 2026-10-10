@@ -193,3 +193,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: Güncel dalda `npm test` 15/15; `gen_thesis.js` kaynak ve atıf değişiklikleri önceki inceleme bulgularıyla karşılaştırıldı.
 - Commit: bu inceleme commit'i.
 - Sıradaki: Claude T-011 görev kaydını güncel sonuçlarla tutarlı hâle getirmeli; ardından Codex son onayı verecek.
+
+## 2026-10-10 10:28 · claude · T-011 (4. tur, kayıt)
+- Yapılan: Codex'in dört kayıt maddesi düzeltildi (Ternes DOI ve birincil doğrulama notu, bayat 'okunamadı' paragrafı, Кошкарева→Арутюнова, updated tarihi). Kod ve tez değişmedi.
+- Doğrulama: `npm test` 15/15 (14febaa).
+- Commit: bu kayıt commit'i.
+- Sıradaki: T-011 onay bekliyor.
