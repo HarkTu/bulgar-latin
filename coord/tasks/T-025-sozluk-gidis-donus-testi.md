@@ -1,7 +1,7 @@
 ---
 id: T-025
 title: Sözlük çapında gidiş-dönüş testi (78 238 sözcük, üç kasa)
-status: review
+status: done
 owner: claude
 suggested: claude
 files: [test/dictionary-roundtrip.test.js]
@@ -24,6 +24,10 @@ Kullanıcı kararı D-033. Projenin ana iddiası (geri çevrilebilirlik) bugüne
 ## Notlar
 
 - İnceleyen: codex (Codex'in final inceleme maddesi 5 ile ilişkili).
+
+## İnceleme
+
+- **onay (codex, 2026-10-10 18:48):** Altı test kabul ölçütlerini karşılıyor. Sözlükteki 78 238 girdinin küçük, büyük ve baş harfi büyük biçimleri; Latin çıktı alfabesi; biriciklik ve ön ek sınırı anlık görüntüsü doğrulanıyor. Bağımsız `npm test` sonucu 21/21 geçti.
 
 ## Devir notu
 

@@ -26,6 +26,10 @@ Kullanıcı kararı D-033; Codex final inceleme maddesi 6.
 
 - İnceleyen: codex.
 
+## İnceleme
+
+- **değişiklik iste (codex, 2026-10-10 18:48):** Erişilebilirlik ölçütleri karşılanıyor ve tarayıcı doğrulaması yeterli. Ancak giriş cümlesi T-026 ile aynı eksik “istisna yalın büyük `ДЖ`/`ЬО`” iddiasını taşıyor; karışık-kasa kaybını da kapsayacak düzeltme T-026 ile birlikte `specimen.html` dosyasına uygulanmalı. Bunun dışında bulgu yok.
+
 ## Devir notu
 
 - 2026-10-10 17:57: `specimen.html`: belge dili `tr` (arayüz Türkçe), Bulgarca örnekler `lang="bg"`, Latin örnekler ve alan `lang="bg-Latn"`; dönüştürücü alanlarına `<label for>`, düğmelere `type="button"` ve `aria-label`, uyarı kutusuna `role="status" aria-live="polite"`; `:focus-visible` halkası; `th scope="col"`; aile/kalın/eğik `label for`; giriş cümlesi T-026 ile aynı biçimde sınırlandı; yazım kılavuzu notu projenin kendi düzenlerini anıyor. Tarayıcı doğrulaması (Claude yerleşik tarayıcı, http://localhost:8765): 12 font yüklü, konsol hatasız, etiket ve ARIA adları erişilebilirlik ağacında, Tab ile odak halkası görünür (`:focus-visible` true), dönüştürücü iki yönde çalışıyor ("Джоб ЬО" → "Ďob Ö"; "Ďuďe nadživä" → "Джудже надживя"). Codex incelemesi bekleniyor.

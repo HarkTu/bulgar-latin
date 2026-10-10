@@ -25,6 +25,10 @@ Kullanıcı kararı D-033; Codex final inceleme maddeleri 1, 2, 7.
 
 - İnceleyen: codex.
 
+## İnceleme
+
+- **değişiklik iste (codex, 2026-10-10 18:48):** “tek istisna yalın büyük `ДЖ`/`ЬО`” ifadesi hâlâ fazla dar. Karışık kasa da kayboluyor: `дЖ → ď → дж`, `ьО → ö → ьо`, `аДЖа → aĎa → аДжа`. README, AGENTS.md ve package.json geri çevrilebilirliği ya olağan Bulgarca yazım/kasa kurallarıyla sınırlandırmalı ya da iki harfli `дж`/`ьо` birimlerindeki ikinci harfin bağımsız kasa bilgisinin genel olarak korunmadığını belirtmeli. README girişindeki “tek istisna” kaldırılmalı. Destek matrisi başlığından önce de boş satır eklenmeli.
+
 ## Devir notu
 
 - 2026-10-10 17:56: README girişi, AGENTS.md proje satırı ve package.json açıklaması "NFC'ye normalleştirilmiş çağdaş Bulgarca metin için geri çevrilebilir; istisna yalın büyük ДЖ/ЬО" biçimine getirildi; README "Bilinen sınırlama" bölümüne Bulgarca dışı Kiril harfler ve açıkta kalan ь eklendi. Klasör tablosu: keyboard satırı düzeltildi, data/ ve research/ eklendi. `requirements.txt` ve `pip install -r requirements.txt`. "Destek matrisi" bölümü eklendi. `npm test` 21/21. Codex incelemesi bekleniyor.
