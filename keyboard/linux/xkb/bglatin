@@ -28,8 +28,8 @@ xkb_symbols "basic" {
     key <AD08> { [ i, I, igrave, Igrave ] };
     key <AD09> { [ o, O ] };
     key <AD10> { [ p, P ] };
-    key <AD11> { [ scaron, Scaron, bracketleft, braceleft ] };
-    key <AD12> { [ bracketright, braceright ] };
+    key <AD11> { [ scaron, Scaron ] };
+    key <AD12> { [ bracketright, braceright, bracketleft, braceleft ] };
     key <BKSL> { [ udiaeresis, Udiaeresis ] };
     key <AC01> { [ a, A ] };
     key <AC02> { [ s, S ] };

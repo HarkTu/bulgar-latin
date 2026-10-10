@@ -25,7 +25,7 @@ z ö c ž b n m ü ď
 ```
 
 Fiziksel klavye (Windows, Linux, macOS): Bulgarian Phonetic Traditional tabanı; `q`→ä, `w`→v,
-`[`→š, `]`→`]` ve `}` (щ konumu; `št` iki tuşla yazılır), `\`→ü, `;`→ď, `'`→č, `x`→ö, `v`→ž; `' "` `` ` `` tuşunda, `; :` Shift+`,`/`.`;
+`[`→š, `]`→`]` `}`, AltGr ile `[` `{` (щ konumu; `št` iki tuşla yazılır), `\`→ü, `;`→ď, `'`→č, `x`→ö, `v`→ž; `' "` `` ` `` tuşunda, `; :` Shift+`,`/`.`;
 `[ { # ^ & \ | ` ~ < >` AltGr (macOS'ta Option) katmanında; `ì` AltGr+i.
 
 ## Linux (XKB)

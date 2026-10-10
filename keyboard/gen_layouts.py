@@ -36,7 +36,7 @@ PHYS = {
     "AD01": ("ä", "Ä", None, None), "AD02": ("v", "V", None, None), "AD03": ("e", "E", None, None),
     "AD04": ("r", "R", None, None), "AD05": ("t", "T", None, None), "AD06": ("y", "Y", None, None),
     "AD07": ("u", "U", None, None), "AD08": ("i", "I", "ì", "Ì"), "AD09": ("o", "O", None, None),
-    "AD10": ("p", "P", None, None), "AD11": ("š", "Š", "[", "{"), "AD12": ("]", "}", None, None),
+    "AD10": ("p", "P", None, None), "AD11": ("š", "Š", None, None), "AD12": ("]", "}", "[", "{"),
     "BKSL": ("ü", "Ü", None, None),
     "AC01": ("a", "A", None, None), "AC02": ("s", "S", None, None), "AC03": ("d", "D", None, None),
     "AC04": ("f", "F", None, None), "AC05": ("g", "G", None, None), "AC06": ("h", "H", None, None),

@@ -23,3 +23,4 @@ Kullanıcı kararı D-042: "klavye layoutu değişecek, yeni bir planlama gerek"
 - `BulgarLatin.iss` 0.2: önce 0.1 MSI'sini kaldırır; `release/BulgarLatin-Setup-0.2.exe` üretildi ve bu makineye kuruldu (exit 0; kayıt a0000402; System32 DLL = dist amd64 DLL).
 - `release/BulgarLatin-Setup-0.1.exe` silinmedi (silme onayı yok); release/README'de "eski" olarak işaretli.
 - 2026-10-10 22:54: Kullanıcı onayıyla (D-044) `release/BulgarLatin-Setup-0.1.exe` silindi; release/README ve SHA256SUMS güncellendi.
+- 2026-10-10 23:00: D-045: `[` ve `{` AltGr+š'den AltGr+`]`'e taşındı (Windows KLC, Linux XKB, macOS). Paket yeniden derlendi (ProductCode BE5366D2-766A-4C81-8834-40DEF1410943), 0.2 kurulum dosyası yenilendi ve kuruldu; DLL'de OEM_6 = ] } [ {.

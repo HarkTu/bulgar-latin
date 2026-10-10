@@ -827,3 +827,8 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Yapılan: eski 0.1 kurulum dosyası silindi; release/README ve özet listesi güncellendi.
 - Doğrulama: `npm test` 22/22.
 - Commit: bu commit.
+
+## 2026-10-10 23:00 · claude · D-045 parantezler
+- Yapılan: dört parantez `]` tuşunda toplandı; paket ve 0.2 kurulum dosyası yeniden üretildi ve kuruldu; belgeler güncellendi.
+- Doğrulama: DLL bayt denetimi, kurulum exit 0, DLL eşleşmesi; `npm test` 22/22.
+- Commit: bu commit.

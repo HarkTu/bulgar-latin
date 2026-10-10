@@ -142,7 +142,7 @@
       <key code="24" output="|"/>
       <key code="26" output="&amp;"/>
       <key code="27" output="\"/>
-      <key code="33" output="["/>
+      <key code="30" output="["/>
       <key code="34" output="ì"/>
       <key code="43" output="&lt;"/>
       <key code="47" output="&gt;"/>
@@ -155,7 +155,7 @@
       <key code="117" output="&#x007F;"/>
     </keyMap>
     <keyMap index="3">
-      <key code="33" output="{"/>
+      <key code="30" output="{"/>
       <key code="34" output="Ì"/>
       <key code="50" output="~"/>
       <key code="36" output="&#x000D;"/>

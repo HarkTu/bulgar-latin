@@ -117,11 +117,11 @@ konumu `ъ → y`, `V` konumu `ж → ž` ve `[` konumu `ш → š` üretir.
 |---|---|---|
 | `ä`, `v`, `ž`, `ö` | `Q`, `W`, `V`, `X` | Sırasıyla fonetik `я`, `в`, `ж`, `ь` |
 | `š`, `ü` | `[`, `\` | Fonetik `ш`, `ю` |
-| `št` | `[` sonra `T` | `щ` alfabede ayrı harf değildir; iki tuşla yazılır. Fonetik düzendeki `щ` konumu (`]`) doğrudan `]` ve `}` verir (D-042, D-043) |
+| `št` | `[` sonra `T` | `щ` alfabede ayrı harf değildir; iki tuşla yazılır. Fonetik düzendeki `щ` konumu (`]`) dört parantezi taşır: `]`, Shift ile `}`, AltGr ile `[`, AltGr+Shift ile `{` (D-042, D-043, D-045) |
 | `ď` | `;` | `дж`; D tuşuna yakın doğrudan konum |
 | `č` | `'` | Fonetik `ч` için doğrudan konum |
 | `ì` | `AltGr+I` | Alfabe dışı `ѝ`; `и/ѝ` aynı tuş ailesinde |
-| Simgeler (AltGr) | `AltGr+š` (`[` `{`), `AltGr+3/6/7`, `AltGr+-/=` | `[ { # ^ &`, ters eğik çizgi ve dikey çizgi; `]` ve `}` doğrudan `]` tuşunda |
+| Simgeler (AltGr) | `AltGr+]` (`[` `{`), `AltGr+3/6/7`, `AltGr+-/=` | `[ { # ^ &`, ters eğik çizgi ve dikey çizgi |
 Alfabede bulunmayan `q`, `w` ve `x` üretilmez; bu fiziksel konumlar sırasıyla
 `ä`, `v` ve `ö` için kullanılır.
 
