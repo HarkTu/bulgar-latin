@@ -1,12 +1,12 @@
 ---
 id: T-002
 title: Ön ek sınırı kuralının kapsamı ve DJ_STEMS istisna listesi
-status: open
-owner: —
+status: in-progress
+owner: codex
 suggested: codex
 files: [src/translit.js, test/translit.test.js]
 created: 2026-10-09
-updated: 2026-10-09
+updated: 2026-10-10
 ---
 
 ## Amaç
@@ -28,6 +28,8 @@ D-003 kuralı, `над-`, `под-` ve `пред-` ön eklerinden sonra gelen `�
 Bir Bulgarca sözcük listesi gerekiyor. Depoya veri dosyası eklemek ve bu dosyanın lisansı kullanıcı onayına bağlı. Kullanıcı bir kaynak onaylayınca görev `open` durumuna geçer.
 
 ## Devir notu
+
+- 2026-10-10 13:43: Codex görevi üstlendi. D-017 kapsamındaki aynı sabitlenmiş `bg_BG` listesi T-016 ile depoya eklendi; kaynak/lisans engeli kalktı. Önce listedeki kurala uyan bütün yalın girdiler ve olası kaçırılan `д+ж` sınırları çıkarılacak; sınıflandırma sonucu kural değişikliği gerektirirse kullanıcıya sorulacak.
 
 ## İnceleme
 

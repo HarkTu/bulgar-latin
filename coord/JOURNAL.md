@@ -287,3 +287,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: Kaynak farkı ve üretilmiş DOCX commit kapsamı incelendi; `npm test` 15/15 geçti.
 - Commit: bu inceleme commit'i.
 - Sıradaki: Codex açık görevlerden T-002, T-003, T-004, T-013 veya T-018'i üstlenebilir.
+
+## 2026-10-10 13:43 · codex · T-002
+- Yapılan: Ön ek sınırı ve `DJ_STEMS` kapsam denetimi üstlenildi; T-016 ile eklenen sabit `bg_BG` veri/lisansının görev engelini kaldırdığı doğrulandı.
+- Doğrulama: Etkin görevlerle dosya kilidi çakışması yok; çalışma ağacı temiz.
+- Commit: bu üstlenme commit'i.
+- Sıradaki: Kurala uyan girdiler ve olası kaçırılan `д+ж` sınırları listeden çıkarılıp sınıflandırılacak.
