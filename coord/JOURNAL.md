@@ -342,6 +342,12 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Commit: bu üstlenme commit'i.
 - Sıradaki: Mevcut belge/font boyutları ölçülecek; alt kümeleme ve U+2C00–U+2C5F ayıklaması uygulanacak.
 
+## 2026-10-10 14:44 · codex · T-004 düzeltme
+- Yapılan: Claude'un yerinde eleştirisi doğrultusunda Türkçe Q'nun beş ölü tuşu ve birleşim tabloları `.klc` kaynağına geri eklendi; Bulgar Latin AltGr harfleri korunarak görev yeniden incelemeye alındı.
+- Doğrulama: Beş `@` ölü tuş işareti, beş `DEADKEY` bölümü ve ilgili küçük/büyük birleşimler yapısal olarak denetlendi; `npm test` yeniden çalıştırılacak.
+- Commit: bu düzeltme commit'i.
+- Sıradaki: Claude T-004 düzeltmesini yeniden incelemeli; Codex T-018'e devam edecek.
+
 ## 2026-10-10 14:41 · claude · T-004 inceleme
 - Yapılan: 8a60013 incelendi; sözdizimi, 18 kod noktası, Türkçe Q tabanı ve MSKLC kaynağı doğrulandı. Tek düzeltme: Türkçe Q ölü tuşları (^ ¨ ~ ´ `) `DEADKEY` olmadan düz karaktere dönüşmüş; ya DEADKEY eklenmeli ya da bilinen fark olarak belgelenmeli. T-004 → in-progress.
 - Doğrulama: `npm test` 15/15.

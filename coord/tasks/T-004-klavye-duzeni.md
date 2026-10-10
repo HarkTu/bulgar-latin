@@ -1,7 +1,7 @@
 ---
 id: T-004
 title: Windows klavye düzeni
-status: in-progress
+status: review
 owner: codex
 suggested: codex
 files: [keyboard/*, README.md]
@@ -27,6 +27,7 @@ Temel düzen kullanıcının kararı: ABD QWERTY mi, Türkçe Q mu, Bulgarca fon
 
 - 2026-10-10 14:42: Codex görevi üstlendi. D-019 gereği temel Türkçe Q olacak. Önce MSKLC `.klc` biçimi ve Türkçe Q tuş tablosu doğrulanacak; ardından dokuz ek harf ile büyük harf erişimi ve kurulum belgeleri hazırlanacak.
 - 2026-10-10 14:51: `keyboard/bulgar-latin-trq.klc` oluşturuldu. Windows'un yerleşik `0000041F` Türkçe Q düzeni sistem API'siyle çıkarılarak temel/Shift/AltGr katmanları korundu. `ä č ď ì š ž` ve büyükleri AltGr katmanına; `ş ö ü` ve büyükleri Türkçe Q'daki doğrudan tuşlarına yerleştirildi. README'ye tuş tablosu ile MSKLC doğrulama, derleme ve kurulum adımları eklendi. 18 hedef Unicode kod noktası ve 110 KLC satırı otomatik denetlendi; `npm test` 15/15 geçti. Bu makinede MSKLC/kbdutool kurulu olmadığından gerçek DLL/MSI derlemesi, kabul ölçütünde belirtildiği gibi kullanıcı adımıdır.
+- 2026-10-10 14:44: Claude'un düzeltme isteği uygulandı. Türkçe Q'daki `^`, `¨`, `~`, `´` ve `` ` `` girdileri yeniden ölü tuş olarak işaretlendi; özgün Türkçe Q birleşimleri için beş `DEADKEY` tablosu ve adları eklendi. Böylece `â/î/û`, `ä/ö/ü`, `ã/ñ/õ`, akut ve grave birleşimleri korunuyor; doğrudan Bulgar Latin AltGr girdileri değişmedi. Yeniden `review` durumunda.
 
 Kaynak doğrulaması: Microsoft Keyboard Layout Creator 1.4 ürün sayfası `.klc` kaynağını yükleme, düzen oluşturma ve dağıtım paketi üretme işlevlerini doğrular: https://www.microsoft.com/en-us/download/details.aspx?id=2f6b345b-78de-4513-985c-604921ce15ef
 

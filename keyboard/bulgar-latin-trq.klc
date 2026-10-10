@@ -26,7 +26,7 @@ LAYOUT
 29	OEM_3	0	0022	00e9	-1	-1	003c	-1	// " e-acute <
 02	1	0	0031	0021	-1	-1	003e	-1	// 1 ! >
 03	2	0	0032	0027	-1	-1	00a3	-1	// 2 ' pound
-04	3	0	0033	005e	-1	-1	0023	-1	// 3 ^ #
+04	3	0	0033	005e@	-1	-1	0023	-1	// 3 ^ (dead) #
 05	4	0	0034	002b	-1	-1	0024	-1	// 4 + $
 06	5	0	0035	0025	-1	-1	00bd	-1	// 5 % one-half
 07	6	0	0036	0026	-1	-1	-1	-1	// 6 &
@@ -47,9 +47,9 @@ LAYOUT
 17	I	1	0131	0049	-1	-1	0069	0130	// dotless-i I i dotted-I
 18	O	1	006f	004f	-1	-1	-1	-1	// o O
 19	P	1	0070	0050	-1	-1	-1	-1	// p P
-1a	OEM_4	1	011f	011e	-1	-1	00a8	-1	// g-breve G-breve diaeresis
-1b	OEM_6	1	00fc	00dc	-1	-1	007e	-1	// u-diaeresis U-diaeresis tilde
-2b	OEM_5	0	002c	003b	-1	-1	0060	-1	// comma semicolon grave
+1a	OEM_4	1	011f	011e	-1	-1	00a8@	-1	// g-breve G-breve diaeresis (dead)
+1b	OEM_6	1	00fc	00dc	-1	-1	007e@	-1	// u-diaeresis U-diaeresis tilde (dead)
+2b	OEM_5	0	002c	003b	-1	-1	0060@	-1	// comma semicolon grave (dead)
 
 1e	A	1	0061	0041	-1	-1	00e4	00c4	// a A a-diaeresis A-diaeresis
 1f	S	1	0073	0053	-1	-1	0161	0160	// s S s-caron S-caron
@@ -60,7 +60,7 @@ LAYOUT
 24	J	1	006a	004a	-1	-1	-1	-1	// j J
 25	K	1	006b	004b	-1	-1	-1	-1	// k K
 26	L	1	006c	004c	-1	-1	-1	-1	// l L
-27	OEM_1	1	015f	015e	-1	-1	00b4	-1	// s-cedilla S-cedilla acute
+27	OEM_1	1	015f	015e	-1	-1	00b4@	-1	// s-cedilla S-cedilla acute (dead)
 28	OEM_7	1	0069	0130	-1	-1	00ec	00cc	// i dotted-I i-grave I-grave
 
 2c	Z	1	007a	005a	-1	-1	017e	017d	// z Z z-caron Z-caron
@@ -75,6 +75,74 @@ LAYOUT
 35	OEM_2	0	002e	003a	-1	-1	-1	-1	// . :
 56	OEM_102	0	003c	003e	-1	-1	007c	-1	// < > |
 39	SPACE	0	0020	0020	-1	-1	-1	-1	// space
+
+DEADKEY	005e
+
+0061	00e2	// a -> a-circumflex
+0065	00ea	// e -> e-circumflex
+0069	00ee	// i -> i-circumflex
+006f	00f4	// o -> o-circumflex
+0075	00fb	// u -> u-circumflex
+0041	00c2	// A -> A-circumflex
+0045	00ca	// E -> E-circumflex
+0049	00ce	// I -> I-circumflex
+004f	00d4	// O -> O-circumflex
+0055	00db	// U -> U-circumflex
+0020	005e	// space -> ^
+
+DEADKEY	00a8
+
+0061	00e4	// a -> a-diaeresis
+0065	00eb	// e -> e-diaeresis
+0069	00ef	// i -> i-diaeresis
+006f	00f6	// o -> o-diaeresis
+0075	00fc	// u -> u-diaeresis
+0079	00ff	// y -> y-diaeresis
+0041	00c4	// A -> A-diaeresis
+0045	00cb	// E -> E-diaeresis
+0049	00cf	// I -> I-diaeresis
+004f	00d6	// O -> O-diaeresis
+0055	00dc	// U -> U-diaeresis
+0059	0178	// Y -> Y-diaeresis
+0020	00a8	// space -> diaeresis
+
+DEADKEY	007e
+
+0061	00e3	// a -> a-tilde
+006e	00f1	// n -> n-tilde
+006f	00f5	// o -> o-tilde
+0041	00c3	// A -> A-tilde
+004e	00d1	// N -> N-tilde
+004f	00d5	// O -> O-tilde
+0020	007e	// space -> ~
+
+DEADKEY	00b4
+
+0061	00e1	// a -> a-acute
+0065	00e9	// e -> e-acute
+0069	00ed	// i -> i-acute
+006f	00f3	// o -> o-acute
+0075	00fa	// u -> u-acute
+0041	00c1	// A -> A-acute
+0045	00c9	// E -> E-acute
+0049	00cd	// I -> I-acute
+004f	00d3	// O -> O-acute
+0055	00da	// U -> U-acute
+0020	00b4	// space -> acute
+
+DEADKEY	0060
+
+0061	00e0	// a -> a-grave
+0065	00e8	// e -> e-grave
+0069	00ec	// i -> i-grave
+006f	00f2	// o -> o-grave
+0075	00f9	// u -> u-grave
+0041	00c0	// A -> A-grave
+0045	00c8	// E -> E-grave
+0049	00cc	// I -> I-grave
+004f	00d2	// O -> O-grave
+0055	00d9	// U -> U-grave
+0020	0060	// space -> `
 
 KEYNAME
 
@@ -142,6 +210,14 @@ KEYNAME_EXT
 5b	"Left Windows"
 5c	"Right Windows"
 5d	Application
+
+KEYNAME_DEAD
+
+005e	"CIRCUMFLEX ACCENT"
+00a8	"DIAERESIS"
+007e	"TILDE"
+00b4	"ACUTE ACCENT"
+0060	"GRAVE ACCENT"
 
 DESCRIPTIONS
 
