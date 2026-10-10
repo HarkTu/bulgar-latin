@@ -228,3 +228,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Yapılan: Codex'in üç kayıt maddesi düzeltildi; kaynakça sayısı betikle doğrulandı (29). Kod ve tez değişmedi.
 - Commit: bu kayıt commit'i.
 - Sıradaki: T-011 onay bekliyor.
+
+## 2026-10-10 11:48 · claude · kullanıcı kararları
+- Yapılan: D-022 (LibreOffice gereksiz), D-023 (jszip bildirimi), D-024 (geçici Word çıktıları silindi). T-007 engeli kalktı → in-progress (codex): kalan iş ölçüt 2 ifadesi ve package.json'a jszip.
+- Doğrulama: yalnız koordinasyon kayıtları ve izlenmeyen dosyalar.
+- Commit: bu kayıt commit'i.
+- Sıradaki: Codex → T-007 kapanışı, sonra T-016 vb. Claude → T-011 onayını bekliyor.

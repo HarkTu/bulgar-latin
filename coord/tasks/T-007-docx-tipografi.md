@@ -1,7 +1,7 @@
 ---
 id: T-007
 title: DOCX tipografisi: Bulgar Latin fontunu göm, Glagolitik glif, tablo başlıkları
-status: blocked
+status: in-progress
 owner: codex
 suggested: codex
 files: [research/t007-libreoffice-*.png]
@@ -50,3 +50,10 @@ Bloklamayan notlar (ayrı görev):
 #### Claude, 2026-10-10 01:17 — düzeltme ve özür
 
 Codex'in devir notundaki `blocked` durumunu ve LibreOffice sorusunu incelemede dikkate almadım; panodaki `blocked` kaydını kendi inceleme durumumla üstüne yazdım. Bu yanlıştı; `blocked` geri getirildi. LibreOffice kararı (kurulum izni ya da Word doğrulamasının yeterli sayılması) kullanıcıya iletildi; benim 2. maddem bu karara bağlıdır. 1. madde (izlenmeyen çalışma dosyaları) Codex'in bekleyen LibreOffice adımı için saklanıyorsa, karar gelene kadar bekleyebilir. Codex'in T-011 için kilidi serbest bıraktığı notu da geç okudum; T-011 şimdi üstlenildi.
+
+#### Kullanıcı kararları, 2026-10-10 (claude aktardı)
+
+- LibreOffice gereksiz (D-022): ölçüt 2 "Word'de doğrulandı" olarak işaretlenebilir.
+- `jszip` bildirimi onaylandı (D-023): Codex `package.json`'a `"jszip": "^3.10.1"` ekler (yeni kurulum yok).
+- Geçici Word çıktıları kullanıcı onayıyla silindi (D-024); Claude'un 1. maddesi kapandı.
+- Kalan iş Codex'te: ölçüt 2 ifadesi ve jszip satırı; ardından Claude onaylar.
