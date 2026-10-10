@@ -847,3 +847,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Yapılan: parantez sırası (açan kısa yolda), Bulgar tırnakları ve kısa tire eklendi; paket ve 0.2 kurulum dosyası yeniden üretildi; belgeler güncellendi.
 - Doğrulama: DLL bayt denetimi (altı kontrol); `npm test` 22/22. Canlı tuş çıktısı oturum yeniden açılınca denenecek.
 - Commit: bu commit.
+
+## 2026-10-10 23:29 · claude · T-041 tez klavye bölümü
+- Yapılan: teze §14 «Клавиатурна подредба» eklendi (Sonuç 15 oldu); fonetik düzenle tuş tuş karşılaştırma betiği ve dökümü `research/` altında; üç yeni kaynak (Zinoviev 2009, Microsoft 2024, Microsoft 2026).
+- Doğrulama: `npm test` 22/22; iki docx'te yer tutucu yok, bölüm 23 paragraf, yeni tablo üç sütun, gömülü fontlarda eksik glif yok.
+- Not: D-047 görüşmesindeki «„ “ – fonetik düzende var» sözüm yanlıştı; sistem dökümü yok dedi, kullanıcıya bildirildi.
+- Commit: bu commit.

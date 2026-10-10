@@ -1,0 +1,67 @@
+{
+ "phonetic_layout": "Bulgarian (Phonetic Traditional), KLID 00040402, KBDBGPH1.DLL",
+ "alphabet_letters": 30,
+ "same_key": 27,
+ "same_key_letters": "abvgdežzijklmnoprstufhcšyäö",
+ "moved": [
+  {
+   "cyr": "ч",
+   "lat": "č",
+   "phonetic_keys": [
+    "`"
+   ],
+   "our_key": "'"
+  },
+  {
+   "cyr": "ю",
+   "lat": "ü",
+   "phonetic_keys": [
+    "\\",
+    "ISO"
+   ],
+   "our_key": "]"
+  }
+ ],
+ "no_single_cyrillic_key": [
+  "ď"
+ ],
+ "phonetic_key_of_shta": [
+  "]"
+ ],
+ "all_letters_direct": true,
+ "letters_on_altgr": [],
+ "letters_on_digit_row": [],
+ "ascii_symbols": 32,
+ "ascii_missing_on_ansi": [],
+ "symbols_only_in_ours": [
+  "#",
+  "&",
+  "[",
+  "\\",
+  "]",
+  "^",
+  "`",
+  "{",
+  "|",
+  "}",
+  "~",
+  "–",
+  "“",
+  "„"
+ ],
+ "symbols_only_in_phonetic": [],
+ "digit_row_shift_same": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "0",
+  "-",
+  "="
+ ]
+}

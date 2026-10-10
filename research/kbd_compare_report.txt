@@ -1,0 +1,60 @@
+Bulgar Latin düzeni ile Windows Bulgarian (Phonetic Traditional) düzeninin karşılaştırması
+tuş | fonetik: taban Shift AltGr AltGr+Shift | Bulgar Latin: taban Shift AltGr AltGr+Shift
+`   | ч Ч · ·      | ' " ` ~
+1   | 1 ! · ·      | 1 ! · ·
+2   | 2 @ · ·      | 2 @ · ·
+3   | 3 № · ·      | 3 № # ·
+4   | 4 $ · ·      | 4 $ · ·
+5   | 5 % · ·      | 5 % · ·
+6   | 6 € · ·      | 6 € ^ ·
+7   | 7 § · ·      | 7 § & ·
+8   | 8 * · ·      | 8 * · ·
+9   | 9 ( · ·      | 9 ( · ·
+0   | 0 ) · ·      | 0 ) · ·
+-   | - _ · ·      | - _ \ –
+=   | = + · ·      | = + | ·
+Q   | я Я · ·      | ä Ä · ·
+W   | в В · ·      | v V · ·
+E   | е Е · ·      | e E · ·
+R   | р Р · ·      | r R · ·
+T   | т Т · ·      | t T · ·
+Y   | ъ Ъ · ·      | y Y · ·
+U   | у У · ·      | u U · ·
+I   | и И · ·      | i I ì Ì
+O   | о О · ·      | o O · ·
+P   | п П · ·      | p P · ·
+[   | ш Ш · Ы      | š Š · ·
+]   | щ Щ · Э      | ü Ü · ·
+A   | а А · ·      | a A · ·
+S   | с С · ·      | s S · ·
+D   | д Д · ·      | d D · ·
+F   | ф Ф · ·      | f F · ·
+G   | г Г · ·      | g G · ·
+H   | х Х · ·      | h H · ·
+J   | й Й · ·      | j J · ·
+K   | к К · ·      | k K · ·
+L   | л Л · ·      | l L · ·
+;   | ; : · ·      | ď Ď · ·
+'   | ' " · ·      | č Č · ·
+\   | ю Ю · ·      | [ ] { }
+Z   | з З · ·      | z Z · ·
+X   | ь ѝ · ·      | ö Ö · ·
+C   | ц Ц · ·      | c C · ·
+V   | ж Ж · ·      | ž Ž · ·
+B   | б Б · ·      | b B · ·
+N   | н Н · ·      | n N · ·
+M   | м М · ·      | m M · ·
+,   | , < · ·      | , ; < „
+.   | . > · ·      | . : > “
+/   | / ? · ·      | / ? · ·
+ISO | ю Ю · ·      | \ | · ·
+
+Kiril karşılığının tuşunda duran harf: 27 / 30 (abvgdežzijklmnoprstufhcšyäö)
+Taşınan: ч → č: ` → '; ю → ü: \/ISO → ]
+Tek Kiril harf karşılığı olmayan: ď (tuş: ;)
+Fonetik düzende щ tuşu: ]
+Bütün harfler taban/Shift katmanında: True; AltGr'de alfabe harfi: yok; rakam sırasında harf: yok
+ANSI klavyede yazılamayan ASCII simgesi (32 içinden): yok
+Yalnız Bulgar Latin düzeninde bulunan işaretler: # & [ \ ] ^ ` { | } ~ – “ „
+Yalnız fonetik düzende bulunan işaretler: yok
+Shift katmanı aynı kalan rakam tuşları: 1 2 3 4 5 6 7 8 9 0 - =

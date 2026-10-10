@@ -24,7 +24,7 @@ const h2 = t => C.push({ k: "h2", t });
 const p  = (t, o) => C.push({ k: "p", t, ...o });
 const li = t => C.push({ k: "li", t });
 const ref = t => C.push({ k: "ref", t });
-const tbl = rows => C.push({ k: "tbl", rows });
+const tbl = (rows, w) => C.push({ k: "tbl", rows, w });   // w: istege bagli sutun genislikleri (toplam 9026)
 
 h1("Латинска азбука за българския език");
 p("Научна обосновка на буквения състав, на новата буква за /d͡ʒ/ и на замяната на буквата ⟦ь⟧", { italic: true, center: true });
@@ -155,8 +155,25 @@ p("Образец. „⟦Шофьорът ядосано счупи ключа �
 h2("13. Кодиране");
 p("Всички букви на азбуката принадлежат на стандартния Unicode и не изискват частни кодове или съчетаващи знаци: Ď ď (U+010E, U+010F), Č č (U+010C, U+010D), Š š (U+0160, U+0161), Ž ž (U+017D, U+017E), Ä ä (U+00C4, U+00E4), Ö ö (U+00D6, U+00F6), Ü ü (U+00DC, U+00FC), Ì ì (U+00CC, U+00EC). Текстът се съхранява в нормализационна форма NFC; разложени последователности (напр. d + U+030C) се нормализират до единичния знак.");
 
-h2("14. Заключение");
-p("Предложената азбука от 30 букви постига обратимост без диграфи за единични фонеми (при условията, уточнени в раздел 12), свежда диакритиката до две прозрачни правила – хачек = посталвеоларност, умлаут = мекост – и отстранява двете структурни особености на кирилската норма: диграфното означение на фонемата /d͡ʒ/ и буквата ⟦ь⟧ без самостоятелна дистрибуция. Основните ѝ решения имат пряк прецедент в банатската българска латиница от 1866 г., от която тя се отличава с последователния отказ от диграфи и с ориентацията към съвременния книжовен език. Всички заемки са документирани по йерархията на източниците: четири от седемте небазови букви (č, š, ž, ď) идват от приоритет 1, а три (ä, ö, ü) – от тюркските латиници на Европа, татарската и гагаузката (приоритети 2 и 4); ⟦щ⟧ не получава отделна буква и се пише št по румънски образец. Кирилицата остава писмеността на българския език; настоящият модел ѝ предлага научно издържано латинско огледало.");
+h2("14. Клавиатурна подредба");
+p("Основа. В България са в употреба два вида кирилски клавиатурни подредби: стандартната, чийто образец БДС 5237-78 е изработен предимно за пишещи машини, и т.нар. фонетична, която е широко разпространена, без да е била стандартизирана по БДС (Zinoviev 2009). Традиционната фонетична подредба е видоизменена латинска подредба QWERTY, в която латинските букви и някои знаци са заменени с кирилски букви (Zinoviev 2009): ⟦а⟧ стои на клавиша A, ⟦б⟧ – на B, ⟦д⟧ – на D и т.н. В Windows тя е налична под името „Bulgarian (Phonetic Traditional)“ (Microsoft 2026). Настоящият проект я взема за основа: всяка буква на латинската азбука стои на клавиша на кирилската буква, на която съответства, така че потребител, свикнал с фонетичната подредба, пише на латиница със същите движения.");
+p("Правила. Подредбата следва три правила. (1) Всичките 30 букви се въвеждат пряко – с един клавиш, а главните с Shift; нито една буква на азбуката не изисква AltGr или мъртъв клавиш. (2) Буквите запазват клавишите на кирилските си съответствия във фонетичната подредба. (3) На цифровия ред няма букви.");
+p("Съответствие с фонетичната подредба. Сравнение клавиш по клавиш с подредбата „Bulgarian (Phonetic Traditional)“ в Windows (⟦research/kbd_compare.py⟧, 10.10.2026) показва, че {{KBDSAME}} от 30-те букви стоят точно на клавиша на кирилското си съответствие. Клавишите на изключените от азбуката q, w и x (раздел 11) носят ä (⟦я⟧), v (⟦в⟧) и ö (на мястото на ⟦ь⟧); ž заема клавиша V (⟦ж⟧), y – клавиша Y (⟦ъ⟧), а š – клавиша на лявата квадратна скоба (⟦ш⟧). Отклоненията са три. Буквата č е преместена от клавиша вляво от цифрата 1, където фонетичната подредба държи ⟦ч⟧, на клавиша на апострофа, за да остане цифровият ред без букви. Клавишът на ⟦щ⟧ се освобождава, защото ⟦щ⟧ не е буква на азбуката и št се въвежда с два клавиша (раздел 8); на него е преместена ü от съседния клавиш на ⟦ю⟧, така че š и ü стоят една до друга, а ъгловият клавиш остава за скобите. Буквата ď няма еднобуквено кирилско съответствие и получава клавиша на точката и запетаята – на основния ред, до l.");
+p("Таблицата показва четирите реда на подредбата; знаците в двете колони следват реда на клавишите отляво надясно.");
+tbl([
+  ["Ред","Пряко","С Shift"],
+  ["цифров","' 1 2 3 4 5 6 7 8 9 0 - =","\" ! @ № $ % € § * ( ) _ +"],
+  ["горен","ä v e r t y u i o p š ü [","Ä V E R T Y U I O P Š Ü ]"],
+  ["среден","a s d f g h j k l ď č","A S D F G H J K L Ď Č"],
+  ["долен","z ö c ž b n m , . /","Z Ö C Ž B N M ; : ?"],
+], [1326, 3850, 3850]);
+p("Препинателни знаци и символи. Буквите š, ü, ď и č заемат клавиши, които в латинската подредба носят препинателни знаци; изместените знаци остават на близки места. Запетаята и точката са на собствените си клавиши, а точката и запетаята и двоеточието се въвеждат с Shift върху тях; апострофът и правите кавички са на клавиша вляво от цифрата 1. Квадратните скоби са на ъгловия клавиш вдясно от ü – отварящата пряко, затварящата с Shift, – а фигурните скоби са на същия клавиш с AltGr. Знаците < и > се въвеждат с AltGr върху клавишите на запетаята и точката, обратният апостроф и тилдата – с AltGr върху клавиша вляво от 1, обратната наклонена черта и вертикалната черта – с AltGr върху клавишите на дефиса и на знака за равенство, а знаците # ^ & – с AltGr върху 3, 6 и 7, където Shift, както във фонетичната подредба, дава № € §. Кавичките „ “ и тирето –, необходими за български текст (Zinoviev 2009), са добавени с AltGr+Shift върху клавишите на запетаята, точката и дефиса. Буквата ì, която не е част от азбуката (раздел 4), се въвежда с AltGr+i. За разлика от сравнената фонетична подредба, която не съдържа знаците # & ^ ` ~, скобите [ ] { } и двете черти, тук са достъпни всичките 32 препинателни и специални знака на ASCII, а AltGr служи само за знаци, никога за букви на азбуката.");
+p("Натовареност. Четирите букви извън буквената зона на клавиатурата (š, ü, ď, č) са сравнително редки: в Лайпцигската извадка (раздел 5) те съставляват общо {{KBD4%}} % от буквите на латинския текст; останалите {{KBD26%}} % се въвеждат от 26-те буквени клавиша.");
+p("Сензорни клавиатури. За телефони и таблети подредбата има три реда с 11, 10 и 9 клавиша: ä v e r t y u i o p č; a s d f g h j k l š; z ö c ž b n m ü ď. Първите десет, девет и седем клавиша на редовете повтарят буквените клавиши на фонетичната подредба, а č, š, ü и ď са добавени в края на редовете; ì се въвежда с продължително натискане на i.");
+p("Реализация и ограничения. Подредбата е описана в изходен файл за Microsoft Keyboard Layout Creator 1.4 (Microsoft 2024), от който е компилиран инсталационният пакет за Windows, и в общ генератор (⟦keyboard/gen_layouts.py⟧), който поражда файловете за Linux (XKB), за macOS и за четири клавиатурни приложения за Android – HeliBoard, FUTO Keyboard, FlorisBoard и AnySoftKeyboard. Към 10.10.2026 г. е компилирана и инсталирана само реализацията за Windows; останалите файлове са проверени само формално, по структурата си, и не са изпитани върху устройства. Подредбата не е оценявана с потребители: скоростта на писане и честотата на грешките подлежат на отделно изследване.");
+
+h2("15. Заключение");
+p("Предложената азбука от 30 букви постига обратимост без диграфи за единични фонеми (при условията, уточнени в раздел 12), свежда диакритиката до две прозрачни правила – хачек = посталвеоларност, умлаут = мекост – и отстранява двете структурни особености на кирилската норма: диграфното означение на фонемата /d͡ʒ/ и буквата ⟦ь⟧ без самостоятелна дистрибуция. Основните ѝ решения имат пряк прецедент в банатската българска латиница от 1866 г., от която тя се отличава с последователния отказ от диграфи и с ориентацията към съвременния книжовен език. Всички заемки са документирани по йерархията на източниците: четири от седемте небазови букви (č, š, ž, ď) идват от приоритет 1, а три (ä, ö, ü) – от тюркските латиници на Европа, татарската и гагаузката (приоритети 2 и 4); ⟦щ⟧ не получава отделна буква и се пише št по румънски образец. Азбуката е придружена от клавиатурна подредба, която запазва навиците на българската фонетична подредба (раздел 14). Кирилицата остава писмеността на българския език; настоящият модел ѝ предлага научно издържано латинско огледало.");
 
 h2("Литература");
 p("Цитира се по модела автор–година; при законови и институционални източници – по кратко име и година. Пълните данни следват.", { italic: true });
@@ -191,6 +208,8 @@ ref("⟦Kirby, J. P. Vietnamese (Hanoi Vietnamese). – Journal of the Internati
 ref("⟦Landau, E., M. Lončarić, D. Horga, I. Škarić. Croatian. – Journal of the International Phonetic Association, 25 (1995), 2, 83–86.⟧");
 ref("⟦Leipzig Corpora Collection 2021, 2022: Bulgarian Wikipedia corpus based on material from 2021 (bul_wikipedia_2021_300K); Bulgarian news corpus based on material from 2022 (bul_news_2022_300K). Leipzig: Wortschatz Leipzig, wortschatz-leipzig.de/en/download/bul; лиценз CC BY; изтеглени на 10.10.2026 (SHA-256 в ⟦research/letter_freq.json⟧).⟧");
 ref("⟦LibreOffice 2026: bg_BG.dic (bgoffice). – In: LibreOffice dictionaries, commit 32b006a2, github.com/LibreOffice/dictionaries/tree/32b006a2/bg_BG; GNU GPL v2; прегледан на 10.10.2026. Копие и SHA-256 в data/bg_BG/.⟧");
+ref("⟦Microsoft 2024: Microsoft Keyboard Layout Creator (MSKLC), Version 1.4. microsoft.com/en-us/download/details.aspx?id=102134 (прегледан на 10.10.2026).⟧");
+ref("⟦Microsoft 2026: Windows keyboard layouts. Microsoft Learn, learn.microsoft.com/en-us/globalization/windows-keyboard-layouts (версия от 28.09.2026, прегледан на 10.10.2026).⟧");
 ref("⟦Moran, S., D. McCloy (eds.). PHOIBLE 2.0. Jena: Max Planck Institute for the Science of Human History, 2019. phoible.org, инвентар Bulgarian (UZ 2163), прегледан на 10.10.2026.⟧");
 ref("⟦Nomachi, M. Whose Literature? Aspects of Banat Bulgarian Literature in Serbia. – In: Abe, K. (ed.). Perspectives on Contemporary East European Literature: Beyond National and Regional Frames (Slavic Eurasian Studies 30). Sapporo: Slavic-Eurasian Research Center, Hokkaido University, 2016, 179–192.⟧");
 ref("⟦Parlamentul Republicii Moldova 1993: Hotărîre nr. 1421 din 13.05.1993 pentru trecerea scrisului limbii găgăuze la grafia latină; изм. Hotărîre nr. 816 din 24.04.1996.⟧");
@@ -204,6 +223,7 @@ ref("⟦Trifonov, T., T. Georgieva-Trifonova. Research on Letter and Word Freque
 ref("⟦Unicode Consortium 2013: L2/13-225. Commas and cedillas. 2013.⟧");
 ref("⟦Unicode Consortium 2026: The Unicode Standard, Version 18.0. Names List, препратки към U+0110. unicode.org/Public/UCD/latest/ucd/NamesList.txt (прегледан на 10.10.2026).⟧");
 ref("⟦United Nations 2012: Romanization System in Bulgaria. E/CONF.101/12. Tenth United Nations Conference on the Standardization of Geographical Names, New York, 2012.⟧");
+ref("⟦Zinoviev, A. Разширени български клавиатурни подредби [Extended Bulgarian keyboard layouts]. arXiv:0905.0484 [cs.HC], 2009.⟧");
 
 // ---------- metin istatistikleri: {{...}} yer tutucularini doldur ----------
 // Sayilar tezin kendi Kiril metninden uretim aninda hesaplanir; metin degistikce guncel kalir.
@@ -220,6 +240,12 @@ ref("⟦United Nations 2012: Romanization System in Bulgaria. E/CONF.101/12. Ten
   Object.assign(V, { "LN": fmtInt(LF.letters), "LS": fmtInt(LF.sentences), "LЪ%": fmtPct2(LF.percent["ъ"]), "LЙ%": fmtPct2(LF.percent["й"]),
     "DIA%": fmtPct2(LF.non_basic_latin_share_percent), "DIA2%": fmtPct2(LF.non_basic_latin_share_if_y_for_j_percent),
     "LЩ": fmtInt(LF.counts["щ"]), "LЩ%": fmtPct2(LF.percent["щ"]), "LШТ": String(LF.bigrams["шт"]) });
+  // Klavye (bolum 14): research/kbd_compare.py ciktisi ve harf-disi tuslardaki dort harfin (š ü ď č) korpus payi.
+  // š = ш + щ (щ = š+t), ü = ю, č = ч, ď = дж eksi on ek sinirindaki d+ž.
+  const KB = JSON.parse(fs.readFileSync(path.join(__dirname, "research", "kbd_compare.json"), "utf8"));
+  const kbd4 = 100 * (LF.counts["ш"] + LF.counts["щ"] + LF.counts["ю"] + LF.counts["ч"]
+    + LF.bigrams["дж"] - LF.bigrams["дж_prefix_boundary"]) / LF.latin_letters;
+  Object.assign(V, { "KBDSAME": String(KB.same_key), "KBD4%": fmtPct2(kbd4), "KBD26%": fmtPct2(100 - kbd4) });
   for (const it of C) if (it.t) it.t = it.t.replace(/\{\{([^}]+)\}\}/g, (m, k) => (k in V ? String(V[k]) : m));
 }
 
@@ -250,12 +276,12 @@ function buildDoc(tf, fonts) {
     if (item.k === "tbl") {
       return new Table({
         width: { size: 9026, type: WidthType.DXA },
-        columnWidths: COLW,
+        columnWidths: item.w || COLW,
         rows: item.rows.map((r, i) => new TableRow({
           tableHeader: i === 0,
           children: r.map((cell, ci) => new TableCell({
             borders,
-            width: { size: COLW[ci], type: WidthType.DXA },
+            width: { size: (item.w || COLW)[ci], type: WidthType.DXA },
             margins: { top: 60, bottom: 60, left: 100, right: 100 },
             shading: i === 0 ? { fill: "E8EDF2", type: ShadingType.CLEAR } : undefined,
             children: [new Paragraph({ children: [new TextRun({ text: docText(tf, cell), bold: i === 0, size: 20 })] })],

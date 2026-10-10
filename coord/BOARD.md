@@ -44,3 +44,4 @@ Durumlar: `open`, `claimed`, `in-progress`, `review`, `done`, `blocked`. Ayrınt
 | T-038 | [Tez: щ = št, §8 yeniden yazıldı; §9 đ](tasks/T-038-sht-tez.md) | done | claude | claude | 2026-10-10 |
 | T-039 | [Klavyeler ve kurulum 0.2: щ tuşu kaldırıldı](tasks/T-039-sht-klavyeler.md) | done | claude | claude | 2026-10-10 |
 | T-040 | [Belgeler: 30 harf, щ = št](tasks/T-040-sht-belgeler.md) | done | claude | claude | 2026-10-10 |
+| T-041 | [Tez: §14 Klavye düzeni bölümü](tasks/T-041-tez-klavye-bolumu.md) | done | claude | claude | 2026-10-10 |

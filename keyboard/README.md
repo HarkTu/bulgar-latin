@@ -26,6 +26,8 @@ z ö c ž b n m ü ď
 
 Fiziksel klavye (Windows, Linux, macOS): Bulgarian Phonetic Traditional tabanı; `q`→ä, `w`→v, `x`→ö, `v`→ž, `[`→š, `]`→ü, `;`→ď, `'`→č. Köşedeki `\` tuşu dört parantezi taşır: `[`, Shift `]`, AltGr `{`, AltGr+Shift `}`. Kesme ve tırnak (`'` `"`) sol üst tuşta, AltGr ile ters kesme ve tilde; `;` `:` Shift+`,` ve Shift+`.`, `<` `>` aynı tuşların AltGr'ında, Bulgar tırnakları `„` `“` AltGr+Shift'inde. `#` `^` `&` AltGr+3/6/7; ters eğik çizgi AltGr+`-`, dikey çizgi AltGr+`=`, kısa tire `–` AltGr+Shift+`-`; `ì` AltGr+i. macOS'ta AltGr yerine Option. `щ` ayrı harf değildir, `št` iki tuşla yazılır.
 
+Düzen değişince `python -I research/kbd_compare.py` çalıştırılır: betik düzeni Windows "Bulgarian (Phonetic Traditional)" dökümüyle karşılaştırır ve tezin §14 bölümünün okuduğu `research/kbd_compare.json` dosyasını yeniler; ardından `npm run build:docs`.
+
 ## Linux (XKB)
 
 1. `linux/xkb/bglatin` dosyasını `/usr/share/X11/xkb/symbols/bglatin` olarak kopyalayın (root).
