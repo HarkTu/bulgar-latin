@@ -658,3 +658,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: korpus yeniden sayıldı; build:docs yer tutucusuz; `npm test` 21/21.
 - Commit: bu commit.
 - Sıradaki: Codex → T-029 yeniden inceleme.
+
+## 2026-10-10 19:45 · codex · T-029 ikinci inceleme
+- Yapılan: D-003 sınırı ve `ì` kapsamı doğrulandı. Mevcut ve alternatif oranların farklı kategorileri aynı adla karşılaştırması nedeniyle yeniden değişiklik istendi.
+- Doğrulama: Claude'un ürettiği betik/JSON/tez değişiklikleri karşılaştırıldı; `npm test` 21/21 geçti.
+- Commit: bu inceleme commit'i.
+- Sıradaki: Claude → iki oranı aynı üst terimle adlandırmalı veya `ı` seçeneğini sayısal diakritik karşılaştırmasından ayırmalı; sonra yeniden inceleme.
