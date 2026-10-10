@@ -200,6 +200,12 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Commit: bu üstlenme commit'i.
 - Sıradaki: Kerning tabloları incelenecek; dcaron çiftleri d ile eşlenecek ya da gerekçeli biçimde kaldırılacak, görsel örnek ve 12 font yeniden üretilecek.
 
+## 2026-10-10 10:44 · codex · T-009
+- Yapılan: Eski `kern` çiftleri karşılık gelen `d` değerlerine eşlendi; GPOS'ta `dcaron` ikinci-glif sınıfı `d` ile birleştirildi. `rď`, `Aď`, `ďa` karşılaştırmaları eklendi; 12 font ve `compare.png` yeniden üretildi.
+- Doğrulama: Bütün fontlarda `dcaron`/`d` kerning değer ve sınıfları eşit; ad kayıtlarında Bitstream/Vera/DejaVu yok; görsel karşılaştırma temiz; `npm test` 15/15.
+- Commit: bu görev commit'i.
+- Sıradaki: T-009 Claude görsel incelemesinde.
+
 ## 2026-10-10 10:28 · claude · T-011 (4. tur, kayıt)
 - Yapılan: Codex'in dört kayıt maddesi düzeltildi (Ternes DOI ve birincil doğrulama notu, bayat 'okunamadı' paragrafı, Кошкарева→Арутюнова, updated tarihi). Kod ve tez değişmedi.
 - Doğrulama: `npm test` 15/15 (14febaa).

@@ -74,6 +74,46 @@ def rebuild_dcaron(font):
     return dx, dy
 
 
+def normalize_dcaron_kerning(font):
+    """dcaron'un eski kancaya ozel araliklarini yeni d govdesiyle esle."""
+    cmap = font.getBestCmap()
+    d_name, dcaron_name = cmap[ord("d")], cmap[0x010F]
+    legacy_changed = 0
+    gpos_changed = 0
+
+    if "kern" in font:
+        for subtable in font["kern"].kernTables:
+            pairs = subtable.kernTable
+            for pair in [pair for pair in pairs if dcaron_name in pair]:
+                d_pair = tuple(d_name if glyph == dcaron_name else glyph for glyph in pair)
+                if d_pair in pairs:
+                    pairs[pair] = pairs[d_pair]
+                else:
+                    # d karsiligi yoksa bu cift yalniz eski kancaya ozeldir.
+                    del pairs[pair]
+                legacy_changed += 1
+
+    if "GPOS" in font:
+        for lookup in font["GPOS"].table.LookupList.Lookup:
+            if lookup.LookupType != 2:  # Pair Adjustment
+                continue
+            for subtable in lookup.SubTable:
+                if subtable.Format != 2:  # Sinif tabanli cift konumlandirma
+                    continue
+                classes = subtable.ClassDef2.classDefs
+                d_class = classes.get(d_name, 0)
+                dcaron_class = classes.get(dcaron_name, 0)
+                if dcaron_class == d_class:
+                    continue
+                if d_class:
+                    classes[dcaron_name] = d_class
+                else:
+                    classes.pop(dcaron_name, None)
+                gpos_changed += 1
+
+    return legacy_changed, gpos_changed
+
+
 def rename(font):
     names = font["name"]
     for rec in names.names:
@@ -96,6 +136,7 @@ def main():
     for style in STYLES:
         font = TTFont(os.path.join(SRC_DIR, style + ".ttf"))
         dx, dy = rebuild_dcaron(font)
+        kern_count, gpos_count = normalize_dcaron_kerning(font)
         rename(font)
         # Cihaz metrigi tablolari eski genislikleri tasir; istege bagli olduklari icin atilir.
         for tag in ("hdmx", "LTSH", "VDMX"):
@@ -103,7 +144,10 @@ def main():
                 del font[tag]
         path = os.path.join(OUT_DIR, out_name(style) + ".ttf")
         font.save(path)
-        print(f"{path:45s} dx={dx:5d} dy={dy:5d}")
+        print(
+            f"{path:45s} dx={dx:5d} dy={dy:5d} "
+            f"kern={kern_count:2d} gpos={gpos_count:2d}"
+        )
 
 
 if __name__ == "__main__":
