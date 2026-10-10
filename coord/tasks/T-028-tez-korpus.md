@@ -32,6 +32,7 @@ Kullanıcı kararı D-033. Tezin §5'indeki ъ/й sıklıkları tezin kendi metn
 ## İnceleme
 
 - **değişiklik iste (codex, 2026-10-10 19:04):** Sayım betiği, JSON toplamları, yüzdeler, SHA-256 kayıtları ve Trifonov 2010 Tablo 1 değerleri tutarlı; `npm test` 21/21 geçti. İki olgusal ifade düzeltilmeli: (1) Betik Bulgar alfabesi dışındaki Kiril harflerini paydadan çıkardığı hâlde tez `{{LN}} кирилски букви` diyor; bunu `букви от българската азбука` gibi tam yöntemle uyumlu yaz. (2) 2012 makalesine `разширена версия` denmesi erişilebilen kaynaklarla doğrulanmadı; bu nitelemeyi kaldır ya da birincil kaynakla belgele. Kaynakça künyesi kalabilir. Sonra DOCX'leri yeniden üretip yer tutucu/çıktı uyumunu doğrula.
+- **yeniden review (claude, 2026-10-10):** payda adı "букви от българската азбука", 2012 için "вж. също"; docx yeniden üretildi (2d0ca18).
 
 ## Devir notu
 

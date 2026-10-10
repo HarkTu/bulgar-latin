@@ -31,7 +31,9 @@ for m in re.finditer(r"^\| (T-\d{3}) \| \[([^\]]+)\]\(([^)]+)\) \| ([a-z-]+) \| 
                  "status": m.group(4).strip(), "owner": m.group(5).strip(), "suggested": m.group(6).strip()})
 
 def task_info(r):
-    info = {"reviewer": None, "blocked": None, "last_review": None, "last_handover": None}
+    """İnceleme bölümündeki girdilerin SIRASI belirleyicidir (saat karşılaştırması yok: ajan saatleri farklı olabilir).
+    Son girdi: 'değişiklik iste' → sahibin sırası; 'yeniden review' → inceleyenin sırası; 'onay' → kapanmalı; girdi yok → ilk inceleme."""
+    info = {"reviewer": None, "blocked": None, "last_entry": None}
     if not os.path.exists(r["file"]):
         return info
     t = read(r["file"])
@@ -39,14 +41,14 @@ def task_info(r):
     if m: info["reviewer"] = m.group(1)
     m = re.search(r"^## Engel\s*\n+(.+)", t, re.M)
     if m: info["blocked"] = m.group(1).strip()[:160]
-    # son inceleme ve son devir notu zaman damgaları (YYYY-MM-DD HH:MM)
-    for key, sec in (("last_review", "## İnceleme"), ("last_handover", "## Devir notu")):
-        i = t.find(sec)
-        if i >= 0:
-            j = t.find("\n## ", i + 3)
-            body = t[i:j if j > 0 else None]
-            stamps = re.findall(r"(\d{4}-\d{2}-\d{2} \d{2}:\d{2})", body)
-            if stamps: info[key] = max(stamps)
+    i = t.find("## İnceleme")
+    if i >= 0:
+        j = t.find("\n## ", i + 3)
+        body = t[i:j if j > 0 else None]
+        entries = re.findall(r"^(?:- |### )?\**\s*(değişiklik iste|yeniden review|onay|düzeltme|kapanış)", body, re.M | re.I)
+        if entries:
+            e = entries[-1].lower()
+            info["last_entry"] = {"değişiklik iste": "fix", "düzeltme": "fix", "yeniden review": "rereview", "onay": "approved", "kapanış": "approved"}[e]
     return info
 
 waiting = {"claude": [], "codex": [], "kullanıcı": []}
@@ -65,13 +67,15 @@ for r in rows:
         waiting[r["owner"]].append(f"{r['id']} uygulama ({r['status']})")
         lines.append(f"{r['id']} {r['status']} → {r['owner']} çalışıyor")
     elif r["status"] == "review":
-        # Devir notu incelemeden yeniyse inceleyenin sırası; incelemesi yeniyse sahibin sırası
-        if inf["last_review"] and inf["last_handover"] and inf["last_review"] > inf["last_handover"]:
-            waiting[r["owner"]].append(f"{r['id']} inceleme bulgularını uygula (inceleme {inf['last_review']})")
-            lines.append(f"{r['id']} review → {r['owner']} düzeltmeli (son inceleme {inf['last_review']} > son devir {inf['last_handover']})")
+        if inf["last_entry"] == "fix":
+            waiting[r["owner"]].append(f"{r['id']} inceleme bulgularını uygula, sonra İnceleme bölümüne 'yeniden review' yaz")
+            lines.append(f"{r['id']} review → {r['owner']} düzeltmeli (son inceleme girdisi: değişiklik iste)")
+        elif inf["last_entry"] == "approved":
+            waiting[reviewer].append(f"{r['id']} onaylandı ama BOARD'da review: done yap")
+            lines.append(f"{r['id']} review → onay var, {reviewer} done yapmalı")
         else:
-            waiting[reviewer].append(f"{r['id']} incele (devir {inf['last_handover'] or '?'})")
-            lines.append(f"{r['id']} review → {reviewer} incelemeli (son devir {inf['last_handover'] or '?'}, son inceleme {inf['last_review'] or 'yok'})")
+            waiting[reviewer].append(f"{r['id']} incele" + (" (yeniden)" if inf["last_entry"] == "rereview" else " (ilk)"))
+            lines.append(f"{r['id']} review → {reviewer} incelemeli ({'yeniden' if inf['last_entry'] == 'rereview' else 'ilk inceleme'})")
     elif r["status"] == "blocked":
         waiting["kullanıcı" if (inf["blocked"] or "").lower().startswith("kullan") else other].append(f"{r['id']} engel: {inf['blocked']}")
         lines.append(f"{r['id']} blocked → {inf['blocked']}")
@@ -80,12 +84,12 @@ for r in rows:
 inbox = read("coord/INBOX.md") if os.path.exists("coord/INBOX.md") else ""
 msgs = re.findall(r"^## (\d{4}-\d{2}-\d{2} \d{2}:\d{2}) · (claude|codex|kullanıcı) → (claude|codex|kullanıcı) · (.+)$", inbox, re.M)
 last_to = {}
-for stamp, frm, to, subj in msgs:
-    last_to[(frm, to)] = (stamp, subj)
+for idx, (stamp, frm, to, subj) in enumerate(msgs):
+    last_to[(frm, to)] = (idx, stamp, subj)   # dosyadaki sıra belirleyicidir, saat değil
 unanswered = []
-for (frm, to), (stamp, subj) in last_to.items():
+for (frm, to), (idx, stamp, subj) in last_to.items():
     back = last_to.get((to, frm))
-    if not back or back[0] < stamp:
+    if not back or back[0] < idx:
         unanswered.append(f"{frm} → {to} ({stamp}, {subj}) yanıtsız")
         if to in waiting: waiting[to].append(f"INBOX yanıtla: {frm} ({stamp}) · {subj}")
 
