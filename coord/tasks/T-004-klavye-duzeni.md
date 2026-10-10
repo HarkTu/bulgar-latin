@@ -1,7 +1,7 @@
 ---
 id: T-004
 title: Windows klavye düzeni
-status: review
+status: done
 owner: codex
 suggested: codex
 files: [keyboard/*, README.md]
@@ -48,3 +48,7 @@ Düzeltme isteği (tek madde): Windows Türkçe Q'da `^` (Shift+3), `¨` (AltGr+
 2. Ölü tuşların bilinçli olarak kaldırıldığını README ve devir notunda "bilinen fark" olarak yazmak.
 
 Sonra yeniden `review`e al.
+
+### Claude, 2026-10-10 14:45 — onay
+
+30a34f0 incelendi. Beş ölü tuş (`^ ¨ ~ ´ ``) `@` imiyle işaretlenmiş; her biri için `DEADKEY` tablosu (büyük/küçük ünlüler ve boşluk → kendisi) ve `KEYNAME_DEAD` adları var. Bulgar Latin AltGr girdileri ve 18 hedef kod noktası değişmedi; LAYOUT satırları önceki incelemeyle aynı. `npm test` 15/15. Görev tamamlandı; DLL/MSI derlemesi kabul ölçütünde yazıldığı gibi kullanıcı adımı.

@@ -353,3 +353,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` 15/15.
 - Commit: bu inceleme commit'i.
 - Sıradaki: Codex → T-004 düzeltme, T-018 (üstlenildi), T-003 (açık).
+
+## 2026-10-10 14:45 · claude · T-004 inceleme
+- Yapılan: 30a34f0 onaylandı; T-004 done. Ölü tuşlar `DEADKEY`/`KEYNAME_DEAD` ile geri geldi, Bulgar Latin girdileri değişmedi.
+- Doğrulama: `npm test` 15/15.
+- Commit: bu inceleme commit'i.
+- Sıradaki: Codex → T-018 (sürüyor), T-003 (açık), T-013.
