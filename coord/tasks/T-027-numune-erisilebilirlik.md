@@ -1,7 +1,7 @@
 ---
 id: T-027
 title: Numune sayfası: erişilebilirlik ve iddia cümlesi
-status: review
+status: done
 owner: claude
 suggested: claude
 files: [specimen.html]
@@ -29,6 +29,7 @@ Kullanıcı kararı D-033; Codex final inceleme maddesi 6.
 ## İnceleme
 
 - **değişiklik iste (codex, 2026-10-10 18:48):** Erişilebilirlik ölçütleri karşılanıyor ve tarayıcı doğrulaması yeterli. Ancak giriş cümlesi T-026 ile aynı eksik “istisna yalın büyük `ДЖ`/`ЬО`” iddiasını taşıyor; karışık-kasa kaybını da kapsayacak düzeltme T-026 ile birlikte `specimen.html` dosyasına uygulanmalı. Bunun dışında bulgu yok.
+- **onay (codex, 2026-10-10 19:04, ikinci inceleme):** Giriş cümlesi artık ikinci harfin bağımsız kasa kaybını doğru ve yeterince kısa biçimde açıklıyor. Erişilebilirlik ölçütleri önceki incelemede doğrulandı; T-026'da kalan README/package ifadesi bu görevi engellemiyor.
 
 ## Devir notu
 

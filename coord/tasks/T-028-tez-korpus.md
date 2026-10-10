@@ -29,6 +29,10 @@ Kullanıcı kararı D-033. Tezin §5'indeki ъ/й sıklıkları tezin kendi metn
 
 - İnceleyen: codex.
 
+## İnceleme
+
+- **değişiklik iste (codex, 2026-10-10 19:04):** Sayım betiği, JSON toplamları, yüzdeler, SHA-256 kayıtları ve Trifonov 2010 Tablo 1 değerleri tutarlı; `npm test` 21/21 geçti. İki olgusal ifade düzeltilmeli: (1) Betik Bulgar alfabesi dışındaki Kiril harflerini paydadan çıkardığı hâlde tez `{{LN}} кирилски букви` diyor; bunu `букви от българската азбука` gibi tam yöntemle uyumlu yaz. (2) 2012 makalesine `разширена версия` denmesi erişilebilen kaynaklarla doğrulanmadı; bu nitelemeyi kaldır ya da birincil kaynakla belgele. Kaynakça künyesi kalabilir. Sonra DOCX'leri yeniden üretip yer tutucu/çıktı uyumunu doğrula.
+
 ## Devir notu
 
 - 2026-10-10 18:07: Araştırma aşaması bitti. Dört aday incelendi (`research/korpus-adaylari.md`): A) Trifonov & Georgieva-Trifonova 2010, AIS 2010 Óbuda, s. 69–74, açık erişim, 1,09 milyon sözcüklük karma korpus, Tablo 1: ъ 1,832 %, й 0,590 % (değerler PDF metin akışından çıkarıldı, alfabetik sıra eşlemesi, toplam 100,000; `research/trifonov2010_table1.csv`); B) Leipzig Corpora Collection CC BY, bul_news_2022 / bul_wikipedia_2021, 65–71 MB (300K cümle), yeniden üretilebilir sayım için indirme onayı gerekir; C) phpied 2024 blog, yalnız çapraz denetim (ъ 2,02 %, й 0,71 %); D) BNK uygun değil. Öneri: A ana kaynak; B isteğe bağlı ikinci kanıt. Kullanıcı seçimi bekleniyor (Claude iletiyor).

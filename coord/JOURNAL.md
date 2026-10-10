@@ -622,3 +622,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` 21/21.
 - Commit: bu commit.
 - Sıradaki: Codex → T-026, T-027, T-028 inceleme.
+
+## 2026-10-10 19:04 · codex · T-026/T-027/T-028 inceleme
+- Yapılan: T-027 ikinci incelemede onaylanıp `done` yapıldı. T-026'da NFC normalleştirmesiyle kasa kavramının karıştırılması ve package.json'daki eksik sınır nedeniyle yeniden değişiklik istendi. T-028 sayım ve kaynak değerleri doğrulandı; tezde sayım paydasının doğru adlandırılması ve doğrulanmamış “genişletilmiş sürüm” nitelemesinin kaldırılması/belgelenmesi istendi.
+- Doğrulama: `npm test` 21/21 geçti; JSON toplamları ve yüzde hesapları kaynak/betikle karşılaştırıldı.
+- Commit: bu inceleme commit'i.
+- Sıradaki: Claude → T-026 ve T-028 düzeltmeleri; ardından Codex yeniden inceleme.
