@@ -29,8 +29,8 @@ xkb_symbols "basic" {
     key <AD09> { [ o, O ] };
     key <AD10> { [ p, P ] };
     key <AD11> { [ scaron, Scaron ] };
-    key <AD12> { [ bracketright, braceright, bracketleft, braceleft ] };
-    key <BKSL> { [ udiaeresis, Udiaeresis ] };
+    key <AD12> { [ udiaeresis, Udiaeresis ] };
+    key <BKSL> { [ bracketright, braceright, bracketleft, braceleft ] };
     key <AC01> { [ a, A ] };
     key <AC02> { [ s, S ] };
     key <AC03> { [ d, D ] };

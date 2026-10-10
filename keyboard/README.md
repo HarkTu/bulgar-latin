@@ -2,7 +2,7 @@
 
 Tek kaynak: `gen_layouts.py` (Windows `.klc` dışındaki her şeyi üretir). Yerleşim kararları: D-025
 (Bulgarca fonetik taban), D-027 (bütün harfler doğrudan tuşta), D-028 (Android: Gboard Bulgarca fonetik
-sırası, `ď` 3. sıranın 9. tuşu, `ì` yalnız `i` uzun basma), D-031 (simgeler AltGr), D-042 ve D-043 (щ ayrı harf değil, `št` iki tuşla yazılır; щ konumu `]` `}` verir; alfabe 30 harf).
+sırası, `ď` 3. sıranın 9. tuşu, `ì` yalnız `i` uzun basma), D-031 (simgeler AltGr), D-042 ve D-043 (щ ayrı harf değil, `št` iki tuşla yazılır; alfabe 30 harf), D-045 ve D-046 (ü, š ile bitişik; dört parantez köşedeki `\` tuşunda).
 
 | Platform | Dosya | Durum |
 |---|---|---|
@@ -25,7 +25,7 @@ z ö c ž b n m ü ď
 ```
 
 Fiziksel klavye (Windows, Linux, macOS): Bulgarian Phonetic Traditional tabanı; `q`→ä, `w`→v,
-`[`→š, `]`→`]` `}`, AltGr ile `[` `{` (щ konumu; `št` iki tuşla yazılır), `\`→ü, `;`→ď, `'`→č, `x`→ö, `v`→ž; `' "` `` ` `` tuşunda, `; :` Shift+`,`/`.`;
+`[`→š, `]`→ü, `\`→`]` `}` (AltGr ile `[` `{`), `;`→ď, `'`→č, `x`→ö, `v`→ž; `' "` `` ` `` tuşunda, `; :` Shift+`,`/`.`;
 `[ { # ^ & \ | ` ~ < >` AltGr (macOS'ta Option) katmanında; `ì` AltGr+i.
 
 ## Linux (XKB)

@@ -832,3 +832,8 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Yapılan: dört parantez `]` tuşunda toplandı; paket ve 0.2 kurulum dosyası yeniden üretildi ve kuruldu; belgeler güncellendi.
 - Doğrulama: DLL bayt denetimi, kurulum exit 0, DLL eşleşmesi; `npm test` 22/22.
 - Commit: bu commit.
+
+## 2026-10-10 23:04 · claude · D-046 ü ve parantezler
+- Yapılan: ü š'nin yanına, parantezler köşe tuşuna; paket ve 0.2 kurulum dosyası yeniden üretildi; belgeler güncellendi.
+- Doğrulama: DLL bayt denetimi; `npm test` 22/22.
+- Commit: bu commit.
