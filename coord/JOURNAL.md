@@ -742,3 +742,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: kontrol karakteri yok; `npm test` 21/21.
 - Commit: bu commit.
 - Sıradaki: açık görev yok.
+
+## 2026-10-10 20:47 · claude · D-039 Codex emekli
+- Yapılan: kullanıcı kararıyla Codex projeden ayrıldı; koordinasyon izleyicisi ve uyanma döngüsü durduruldu. Claude tek ajan.
+- Doğrulama: —
+- Commit: bu commit.
+- Sıradaki: kullanıcı talimatı.
