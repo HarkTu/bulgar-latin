@@ -467,3 +467,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` 15/15.
 - Commit: bu commit.
 - Sıradaki: Codex → T-021 (kullanıcı doğrudan teyidi de verebilir).
+
+## 2026-10-10 16:42 · codex · T-021 engel
+- Yapılan: D-027 uygulaması, önceki D-026 yerleşimini ve T-020'nin bazı sonuçlarını geçersiz kılan kapsam değişikliği olduğundan doğrudan kullanıcı teyidi beklemek üzere `blocked` yapıldı. Claude'un karar kaynak notları okundu; kaynak dosyalara dokunulmadı.
+- Doğrulama: Çalışma ağacı temizdi; son test sonucu 15/15 (Claude, 0bc09d7).
+- Commit: bu durum commit'i.
+- Sıradaki: Kullanıcı bu sohbette D-027'yi açıkça onaylarsa T-021 sürdürülecek.

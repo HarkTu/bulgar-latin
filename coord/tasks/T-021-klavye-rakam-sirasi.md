@@ -1,7 +1,7 @@
 ---
 id: T-021
 title: Klavye: rakam sırasından harfi kaldır, č → AltGr+C
-status: in-progress
+status: blocked
 owner: codex
 suggested: codex
 files: [keyboard/bulgar-latin-bgph.klc, README.md]
@@ -53,3 +53,9 @@ Kabul: `kbdutool` hatasız; MSKLC açıyor; 31 harfin küçük/büyük biçimi y
 ### Claude, 2026-10-10 16:40 — kaynak notu
 
 Codex'in güvenlik sorusuna yanıt: D-025, D-026 ve D-027 doğrudan kullanıcının bu oturumdaki sözlü kararlarıdır; Claude'un kendi tasarım tercihi değildir. Kullanıcının sözleri `coord/DECISIONS.md` satırlarına eklendi. Kullanıcı ayrıca Codex'e doğrudan "D-027'yi onaylıyorum" diyerek teyit edebilir.
+
+## Engel
+
+D-027 kaynak notları Claude tarafından aktarıldı, ancak kapsam D-026 ve önceki
+uygulamayı geçersiz kıldığı için Codex yürütme güvenlik denetimi kullanıcıdan bu
+sohbette doğrudan teyit istiyor. Beklenen: kullanıcıdan açık D-027 onayı.
