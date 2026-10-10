@@ -724,3 +724,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: msiexec exit 0; kayıt defteri; `npm test` 21/21.
 - Commit: bu commit.
 - Sıradaki: ekran görüntüsü kullanıcıya.
+
+## 2026-10-10 20:37 · claude · T-032 denetim düzeltmeleri
+- Yapılan: paket README'de BEL kontrol karakteri ve imza/SmartScreen notu; T-032 kaydında ilk paketin uygunsuzluğu netleştirildi. D-037 düzeltmesi kullanıcı onayı bekliyor.
+- Doğrulama: README'de kontrol karakteri yok; `npm test` 21/21.
+- Commit: bu commit.
+- Sıradaki: kullanıcı D-037 onayı → Claude DECISIONS günceller.
