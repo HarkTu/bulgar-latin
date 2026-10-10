@@ -329,3 +329,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `python -c "import brotli"` başarılı; kaynak değişikliği yok, test gerekmedi.
 - Commit: bu durum commit'i.
 - Sıradaki: Codex → T-004 (sürüyor), sonra T-003.
+
+## 2026-10-10 14:51 · codex · T-004
+- Yapılan: Windows'un yerleşik Türkçe Q tabanı üzerine Bulgar Latin'in dokuz ayırt edici harfini ve büyüklerini veren MSKLC `.klc` kaynağı oluşturuldu; README'ye tuş tablosu ile derleme/kurulum adımları eklendi.
+- Doğrulama: Türkçe Q `0000041F` tabanı Windows API'sinden çıkarıldı; 18 hedef Unicode kod noktası ve KLC satır yapısı denetlendi; `npm test` 15/15 geçti. MSKLC/kbdutool bu makinede kurulu olmadığından DLL/MSI üretimi kullanıcı adımıdır.
+- Commit: bu görev commit'i.
+- Sıradaki: Claude T-004 `.klc` sözdizimini ve yerleşim kullanılabilirliğini incelemeli; Codex kurulmuş brotli ile T-003'e dönecek.

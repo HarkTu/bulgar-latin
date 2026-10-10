@@ -25,6 +25,7 @@ A B V G D Ď E Ž Z I J K L M N O P R S T U F H C Č Š Ş Y Ö Ü Ä
 | `build_fonts.py` | DejaVu kaynaklarından 12 stilli font ailesini `fonts/` klasörüne üretir |
 | `render_compare.py` | Tüm stilleri `compare.png` görselinde karşılaştırır |
 | `specimen.html` | Font numunesi, canlı dönüştürücü, harf tablosu ve yazım kılavuzu |
+| `keyboard/` | MSKLC ile derlenebilen Windows Türkçe Q klavye düzeni |
 | `docs/` | Üretilmiş tez belgeleri |
 
 ## Kullanım
@@ -78,6 +79,35 @@ python -m http.server 8765
 ```
 
 Ardından tarayıcıda `http://localhost:8765/specimen.html` adresini açın.
+
+## Windows klavye düzeni
+
+`keyboard/bulgar-latin-trq.klc`, Windows'un Türkçe Q düzenini korur ve Bulgar
+Latin alfabesinin ek harflerini `AltGr` katmanına yerleştirir. Türkçe Q'da
+zaten doğrudan bulunan `ş`, `ö` ve `ü` harfleri kendi tuşlarındadır.
+
+| Tuş | Küçük harf | Büyük harf |
+|---|---|---|
+| `AltGr+A` | `ä` | `AltGr+Shift+A` → `Ä` |
+| `AltGr+C` | `č` | `AltGr+Shift+C` → `Č` |
+| `AltGr+D` | `ď` | `AltGr+Shift+D` → `Ď` |
+| `AltGr+I` (noktalı `i` tuşu) | `ì` | `AltGr+Shift+I` → `Ì` |
+| `AltGr+S` | `š` | `AltGr+Shift+S` → `Š` |
+| `AltGr+Z` | `ž` | `AltGr+Shift+Z` → `Ž` |
+| Türkçe Q `Ş`, `Ö`, `Ü` tuşları | `ş`, `ö`, `ü` | `Ş`, `Ö`, `Ü` |
+
+Derlemek ve kurmak için:
+
+1. Microsoft Keyboard Layout Creator 1.4'ü kurun.
+2. **File → Load Source File** ile `keyboard/bulgar-latin-trq.klc` dosyasını açın.
+3. **Project → Validate Layout** ile düzeni doğrulayın.
+4. **Project → Build DLL and Setup Package** ile kurulum paketini üretin.
+5. Üretilen klasörde işletim sisteminize uygun `setup.exe` ya da `.msi`
+   paketini çalıştırın; ardından Windows dil/klavye ayarlarından
+   **Bulgar Latin - Türkçe Q** düzenini seçin.
+
+Bu depoda yalnız kaynak `.klc` tutulur; derlenmiş Windows DLL/MSI dosyaları
+kullanıcının kendi MSKLC kurulumunda üretilir.
 
 ## Yapay zekâ ajanlarıyla çalışma
 

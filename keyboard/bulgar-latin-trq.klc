@@ -1,0 +1,154 @@
+KBD	BLTRQ	"Bulgar Latin - Turkce Q"
+
+COPYRIGHT	"Copyright (c) 2026 Bulgar Latin contributors"
+
+COMPANY	"Bulgar Latin"
+
+LOCALENAME	"tr-TR"
+
+LOCALEID	"0000041f"
+
+VERSION	1.0
+
+SHIFTSTATE
+
+0	// Column 4
+1	// Column 5 : Shift
+2	// Column 6 : Ctrl
+3	// Column 7 : Shift+Ctrl
+6	// Column 8 : AltGr
+7	// Column 9 : Shift+AltGr
+
+LAYOUT
+
+//SC	VK_	Cap	0	1	2	3	6	7
+//--	----	----	----	----	----	----	----	----
+29	OEM_3	0	0022	00e9	-1	-1	003c	-1	// " e-acute <
+02	1	0	0031	0021	-1	-1	003e	-1	// 1 ! >
+03	2	0	0032	0027	-1	-1	00a3	-1	// 2 ' pound
+04	3	0	0033	005e	-1	-1	0023	-1	// 3 ^ #
+05	4	0	0034	002b	-1	-1	0024	-1	// 4 + $
+06	5	0	0035	0025	-1	-1	00bd	-1	// 5 % one-half
+07	6	0	0036	0026	-1	-1	-1	-1	// 6 &
+08	7	0	0037	002f	-1	-1	007b	-1	// 7 / {
+09	8	0	0038	0028	-1	-1	005b	-1	// 8 ( [
+0a	9	0	0039	0029	-1	-1	005d	-1	// 9 ) ]
+0b	0	0	0030	003d	-1	-1	007d	-1	// 0 = }
+0c	OEM_MINUS	0	002a	003f	-1	-1	005c	-1	// * ? backslash
+0d	OEM_PLUS	0	002d	005f	-1	-1	007c	-1	// - _ |
+
+10	Q	1	0071	0051	-1	-1	0040	-1	// q Q @
+11	W	1	0077	0057	-1	-1	-1	-1	// w W
+12	E	1	0065	0045	-1	-1	20ac	-1	// e E euro
+13	R	1	0072	0052	-1	-1	-1	-1	// r R
+14	T	1	0074	0054	-1	-1	20ba	-1	// t T lira
+15	Y	1	0079	0059	-1	-1	-1	-1	// y Y
+16	U	1	0075	0055	-1	-1	-1	-1	// u U
+17	I	1	0131	0049	-1	-1	0069	0130	// dotless-i I i dotted-I
+18	O	1	006f	004f	-1	-1	-1	-1	// o O
+19	P	1	0070	0050	-1	-1	-1	-1	// p P
+1a	OEM_4	1	011f	011e	-1	-1	00a8	-1	// g-breve G-breve diaeresis
+1b	OEM_6	1	00fc	00dc	-1	-1	007e	-1	// u-diaeresis U-diaeresis tilde
+2b	OEM_5	0	002c	003b	-1	-1	0060	-1	// comma semicolon grave
+
+1e	A	1	0061	0041	-1	-1	00e4	00c4	// a A a-diaeresis A-diaeresis
+1f	S	1	0073	0053	-1	-1	0161	0160	// s S s-caron S-caron
+20	D	1	0064	0044	-1	-1	010f	010e	// d D d-caron D-caron
+21	F	1	0066	0046	-1	-1	-1	-1	// f F
+22	G	1	0067	0047	-1	-1	-1	-1	// g G
+23	H	1	0068	0048	-1	-1	-1	-1	// h H
+24	J	1	006a	004a	-1	-1	-1	-1	// j J
+25	K	1	006b	004b	-1	-1	-1	-1	// k K
+26	L	1	006c	004c	-1	-1	-1	-1	// l L
+27	OEM_1	1	015f	015e	-1	-1	00b4	-1	// s-cedilla S-cedilla acute
+28	OEM_7	1	0069	0130	-1	-1	00ec	00cc	// i dotted-I i-grave I-grave
+
+2c	Z	1	007a	005a	-1	-1	017e	017d	// z Z z-caron Z-caron
+2d	X	1	0078	0058	-1	-1	-1	-1	// x X
+2e	C	1	0063	0043	-1	-1	010d	010c	// c C c-caron C-caron
+2f	V	1	0076	0056	-1	-1	-1	-1	// v V
+30	B	1	0062	0042	-1	-1	-1	-1	// b B
+31	N	1	006e	004e	-1	-1	-1	-1	// n N
+32	M	1	006d	004d	-1	-1	-1	-1	// m M
+33	OEM_COMMA	1	00f6	00d6	-1	-1	-1	-1	// o-diaeresis O-diaeresis
+34	OEM_PERIOD	1	00e7	00c7	-1	-1	-1	-1	// c-cedilla C-cedilla
+35	OEM_2	0	002e	003a	-1	-1	-1	-1	// . :
+56	OEM_102	0	003c	003e	-1	-1	007c	-1	// < > |
+39	SPACE	0	0020	0020	-1	-1	-1	-1	// space
+
+KEYNAME
+
+01	Esc
+0e	Backspace
+0f	Tab
+1c	Enter
+1d	Ctrl
+2a	Shift
+36	"Right Shift"
+37	"Num *"
+38	Alt
+39	Space
+3a	"Caps Lock"
+3b	F1
+3c	F2
+3d	F3
+3e	F4
+3f	F5
+40	F6
+41	F7
+42	F8
+43	F9
+44	F10
+45	Pause
+46	"Scroll Lock"
+47	"Num 7"
+48	"Num 8"
+49	"Num 9"
+4a	"Num -"
+4b	"Num 4"
+4c	"Num 5"
+4d	"Num 6"
+4e	"Num +"
+4f	"Num 1"
+50	"Num 2"
+51	"Num 3"
+52	"Num 0"
+53	"Num Del"
+54	"Sys Req"
+57	F11
+58	F12
+
+KEYNAME_EXT
+
+1c	"Num Enter"
+1d	"Right Ctrl"
+35	"Num /"
+37	"Prnt Scrn"
+38	"Right Alt"
+45	"Num Lock"
+46	Break
+47	Home
+48	Up
+49	"Page Up"
+4b	Left
+4d	Right
+4f	End
+50	Down
+51	"Page Down"
+52	Insert
+53	Delete
+54	<00>
+56	Help
+5b	"Left Windows"
+5c	"Right Windows"
+5d	Application
+
+DESCRIPTIONS
+
+041f	"Bulgar Latin - Turkce Q"
+
+LANGUAGENAMES
+
+041f	"Turkish"
+
+ENDKBD
