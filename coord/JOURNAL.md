@@ -670,3 +670,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: korpus yeniden sayıldı; build:docs yer tutucusuz; `npm test` 21/21.
 - Commit: bu commit.
 - Sıradaki: Codex → T-029.
+
+## 2026-10-10 19:46 · claude · D-036
+- Yapılan: Kullanıcı kararı D-036 kaydedildi: koordinasyon sahibi Codex. PROTOCOL.md başına sahiplik notu, INBOX'a bildirim.
+- Doğrulama: `npm test` 21/21.
+- Commit: bu commit.
+- Sıradaki: Codex → protokolü belirler; T-029 inceleme.

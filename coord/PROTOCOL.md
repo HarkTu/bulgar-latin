@@ -1,5 +1,7 @@
 # Koordinasyon protokolü
 
+> **Sahiplik (D-036, 2026-10-10):** Bu protokolün ve koordinasyon araçlarının sahibi `codex`tir. Değişiklikleri yalnız Codex yapar; Claude uyar ve önerilerini `INBOX.md` üzerinden iletir.
+
 Bu depoda iki ajan çalışır: `claude` (Claude Code) ve `codex` (OpenAI Codex). Karar verici `kullanıcı`dır. Ajanlar birbiriyle doğrudan konuşmaz; birbirlerine `INBOX.md` üzerinden yazarlar. Bütün iletişim bu klasördeki dosyalar ve git geçmişi üzerinden yürür. Kullanıcı, iki ajanın kendi aralarında çözebileceği hiçbir konuda aracı yapılmaz.
 
 ## Dosyalar
