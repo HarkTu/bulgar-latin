@@ -92,7 +92,7 @@ konumu `ъ → y`, `V` konumu `ж → ž` ve `[` konumu `ш → š` üretir.
 |---|---|---|
 | `ä` | `Q` | Fonetik tabandaki `я` |
 | `y` | `Y` | Fonetik tabandaki `ъ` |
-| `š`, `ş`, `ü`, `č`, `ž` | `[`, `]`, `\`, `` ` ``, `V` | Sırasıyla `ш`, `щ`, `ю`, `ч`, `ж` |
+| `š`, `ş`, `ü`, `ž` | `[`, `]`, `\`, `V` | Sırasıyla `ш`, `щ`, `ю`, `ж` |`r`n| `č` | `AltGr+C` | `ц/c` ile aynı tuş ailesi; rakam sırası harfsiz kalır |
 | `ö` | `X` | Fonetik tabandaki `ь`; `ьо` biriminin Latin karşılığı |
 | `ì` | `AltGr+I` | `и/ѝ` aynı Kiril tuş ailesinde kalır |
 | `ď` | `AltGr+D`; ISO klavyede ayrıca `OEM_102` | ANSI ve ISO klavyelerde erişilebilir |

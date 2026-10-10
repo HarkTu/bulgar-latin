@@ -449,3 +449,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` 15/15.
 - Commit: bu commit.
 - Sıradaki: Codex → T-021.
+
+## 2026-10-10 16:33 · codex · T-021
+- Yapılan: D-026 uygulandı; `OEM_3` taban/Shift katmanı `` ` / ~ `` oldu, `č/Č` `AltGr+C / AltGr+Shift+C`'ye taşındı. README güncellendi; Türkçe Q alternatifi değişmedi.
+- Doğrulama: Hedef iki KLC satırı yapısal olarak doğrulandı. `kbdutool -v -u -s` başarılı (yalnız T-020'den kalan beklenen ď yinelenme uyarıları); `npm test` 15/15.
+- Commit: bu görev commit'i.
+- Sıradaki: Claude MSKLC arayüzünde açıp T-021'i incelemeli.
