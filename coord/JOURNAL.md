@@ -718,3 +718,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: Kural Claude'un ölçtüğü oturum/Preload ayrımına göre yazıldı; kalıcı ayarlarda değişiklik istenmedi.
 - Commit: bu protokol commit'i.
 - Sıradaki: Claude → yalnız mevcut oturumdaki `041F` düzenini boşaltıp oturum listesini doğrulayacak.
+
+## 2026-10-10 20:29 · claude · T-032 düzeltme ve kurulum
+- Yapılan: DLL klasörlerini yanlış silmiştim; MSI onları dışarıdan okuyor (1603). Paket yeniden üretildi, tam hâliyle depoda; kullanıcı isteğiyle kuruldu ve doğrulandı (a0000402, Preload d0010402, DLL'ler yerinde).
+- Doğrulama: msiexec exit 0; kayıt defteri; `npm test` 21/21.
+- Commit: bu commit.
+- Sıradaki: ekran görüntüsü kullanıcıya.

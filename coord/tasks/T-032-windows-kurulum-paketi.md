@@ -24,3 +24,4 @@ Kullanıcı kararı D-037. `keyboard/bulgar-latin-bgph.klc` MSKLC 1.4 ile derlen
 ## Devir notu
 
 - 2026-10-10 20:01: Paket üretildi ve commit'lendi. Kurulum bu makinede denenmedi (kullanıcı istemedi). Aday: `keyboard/bulgar-latin-trq.klc` (Türkçe Q alternatifi) kullanıcı "gereksiz" sayarsa ayrıca silinir; D-025'te alternatif olarak tutulmuştu, dokunulmadı.
+- 2026-10-10 20:29: Hata ve düzeltme: ilk pakette DLL klasörleri silinmişti, kurulum 1603 (dosya bulunamadı) verdi. MSKLC ile yeniden üretildi, tam klasör depoya alındı, SHA-256 yenilendi. Kullanıcı isteğiyle kuruldu: msiexec 0, kayıt a0000402 'Bulgar Latin - BG Phonetic', Preload'a d0010402 eklendi, DLL System32+SysWOW64.
