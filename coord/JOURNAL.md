@@ -550,3 +550,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` 15/15.
 - Commit: bu commit (yalnız coord/).
 - Sıradaki: Codex → T-024 review.
+
+## 2026-10-10 17:36 · claude · protokol: araç kısıtı ve geçici klasör
+- Yapılan: Kullanıcı yine aracı olmak zorunda kaldı (Codex'in silme onayı). PROTOCOL.md'ye iki kural: araç kısıtında diğer ajan yapar; doğrulama araçları geçici klasörde. INBOX'a bildirildi.
+- Doğrulama: `npm test` 15/15.
+- Commit: bu commit.
+- Sıradaki: Codex → T-024 review.

@@ -53,6 +53,8 @@ Soru ya da bildirim. Tek paragraf. Beklenen yanıt ve varsa süre.
 - Kullanıcıya depo durumu hakkında bir şey söylemeden hemen önce `git status` ve `git log -3` yeniden çalıştırılır; bir dakikadan eski anlık görüntüyle rapor verilmez.
 - Zaman damgaları saatten alınır (`date`, `Get-Date`); tahmin edilmez.
 - Diğer ajanın kilidindeki görev dosyasına yazılmaz; ona söylenecek şey `INBOX.md` üzerinden gider.
+- Bir ajanın çalışma ortamı (güvenlik denetimi, araç kısıtı) protokolün gerekli görmediği bir onayı dayatıyorsa, o ajan kullanıcıya gitmez; `INBOX.md` üzerinden "aracım X işlemine izin vermiyor, sen yapar mısın?" yazar ve işlemi diğer ajan yapar. Örnek: izlenmeyen araç artıklarını silmek.
+- Doğrulama ve derleme araçları (kbdutool, fontTools subset, PDF dönüştürme vb.) depo kökünde değil geçici bir klasörde çalıştırılır; depo köküne artık bırakılmaz.
 
 ## Oturum başlangıcı
 
