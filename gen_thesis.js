@@ -203,22 +203,25 @@ const border = { style: BorderStyle.SINGLE, size: 1, color: "BBBBBB" };
 const borders = { top: border, bottom: border, left: border, right: border };
 const COLW = [1200, 1400, 1500, 4926]; // toplam 9026 = A4 icerik genisligi
 const DOC_FONT = "Bulgar Latin";
-const DOC_FONTS = [
+const DOC_FONT_FILES = [
   "BulgarLatin-Regular.ttf",
   "BulgarLatin-Bold.ttf",
   "BulgarLatin-Oblique.ttf",
   "BulgarLatin-BoldOblique.ttf",
-].map(file => ({ name: DOC_FONT, data: fs.readFileSync(path.join(__dirname, "fonts", file)) }));
+];
 
-function buildDoc(tf) {
-  // Bulgar Latin Glagolitik U+2C0B'yi kapsamaz. DOCX'te bos kare yerine
-  // metindeki karakter+ad ikilisini yalniz okunabilir adla goster.
-  const docText = text => tf(text).replace(/Ⱋ \(„(шта|šta)“\)/, "„$1“");
+function docText(tf, text) {
+  // Bulgar Latin Glagolitik blokunu kapsamaz. DOCX'te bos kare gostermek
+  // yerine U+2C00-U+2C5F karakterlerini kaldir; yanindaki okunabilir ad kalir.
+  return tf(text).replace(/[\u2C00-\u2C5F]/gu, "").replace(/[ \t]{2,}/g, " ");
+}
+
+function buildDoc(tf, fonts) {
   const children = C.map(item => {
-    if (item.k === "h1") return new Paragraph({ heading: HeadingLevel.HEADING_1, alignment: AlignmentType.CENTER, children: [new TextRun(docText(item.t))] });
-    if (item.k === "h2") return new Paragraph({ heading: HeadingLevel.HEADING_2, children: [new TextRun(docText(item.t))] });
-    if (item.k === "ref") return new Paragraph({ spacing: { after: 80 }, indent: { left: 360, hanging: 360 }, children: [new TextRun({ text: docText(item.t), size: 20 })] });
-    if (item.k === "li") return new Paragraph({ numbering: { reference: "bullets", level: 0 }, children: [new TextRun(docText(item.t))] });
+    if (item.k === "h1") return new Paragraph({ heading: HeadingLevel.HEADING_1, alignment: AlignmentType.CENTER, children: [new TextRun(docText(tf, item.t))] });
+    if (item.k === "h2") return new Paragraph({ heading: HeadingLevel.HEADING_2, children: [new TextRun(docText(tf, item.t))] });
+    if (item.k === "ref") return new Paragraph({ spacing: { after: 80 }, indent: { left: 360, hanging: 360 }, children: [new TextRun({ text: docText(tf, item.t), size: 20 })] });
+    if (item.k === "li") return new Paragraph({ numbering: { reference: "bullets", level: 0 }, children: [new TextRun(docText(tf, item.t))] });
     if (item.k === "tbl") {
       return new Table({
         width: { size: 9026, type: WidthType.DXA },
@@ -230,7 +233,7 @@ function buildDoc(tf) {
             width: { size: COLW[ci], type: WidthType.DXA },
             margins: { top: 60, bottom: 60, left: 100, right: 100 },
             shading: i === 0 ? { fill: "E8EDF2", type: ShadingType.CLEAR } : undefined,
-            children: [new Paragraph({ children: [new TextRun({ text: docText(cell), bold: i === 0, size: 20 })] })],
+            children: [new Paragraph({ children: [new TextRun({ text: docText(tf, cell), bold: i === 0, size: 20 })] })],
           })),
         })),
       });
@@ -238,12 +241,12 @@ function buildDoc(tf) {
     return new Paragraph({
       alignment: item.center ? AlignmentType.CENTER : AlignmentType.JUSTIFIED,
       spacing: { after: 160 },
-      children: [new TextRun({ text: docText(item.t), italics: !!item.italic })],
+      children: [new TextRun({ text: docText(tf, item.t), italics: !!item.italic })],
     });
   });
 
   return new Document({
-    fonts: DOC_FONTS,
+    fonts,
     styles: {
       default: { document: { run: { font: DOC_FONT, size: 22 } } },
       paragraphStyles: [
@@ -267,8 +270,42 @@ function buildDoc(tf) {
   });
 }
 
+function subsetFonts(tf) {
+  const { execFileSync } = require("child_process");
+  const os = require("os");
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "bulgar-latin-docx-"));
+  const text = C.flatMap(item => item.k === "tbl" ? item.rows.flat() : [item.t])
+    .map(value => docText(tf, value)).join("\n") + "\n•0123456789";
+  const textPath = path.join(tmp, "chars.txt");
+  fs.writeFileSync(textPath, text, "utf8");
+
+  try {
+    return DOC_FONT_FILES.map((file, index) => {
+      const output = path.join(tmp, `${index}.ttf`);
+      execFileSync(process.env.PYTHON || "python", [
+        "-m", "fontTools.subset", path.join(__dirname, "fonts", file),
+        `--output-file=${output}`,
+        `--text-file=${textPath}`,
+        "--layout-features=*",
+        "--glyph-names",
+        "--symbol-cmap",
+        "--legacy-cmap",
+        "--notdef-glyph",
+        "--notdef-outline",
+        "--recommended-glyphs",
+        "--name-IDs=*",
+        "--name-legacy",
+        "--name-languages=*",
+      ], { stdio: "inherit" });
+      return { name: DOC_FONT, data: fs.readFileSync(output) };
+    });
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+}
+
 async function packDoc(tf) {
-  const zip = await JSZip.loadAsync(await Packer.toBuffer(buildDoc(tf)));
+  const zip = await JSZip.loadAsync(await Packer.toBuffer(buildDoc(tf, subsetFonts(tf))));
   const fontTablePath = "word/fontTable.xml";
   const xml = await zip.file(fontTablePath).async("string");
   const fontBlocks = [...xml.matchAll(/<w:font w:name="Bulgar Latin">[\s\S]*?<\/w:font>/g)].map(match => match[0]);

@@ -354,6 +354,12 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Commit: bu inceleme commit'i.
 - Sıradaki: Codex → T-004 düzeltme, T-018 (üstlenildi), T-003 (açık).
 
+## 2026-10-10 14:46 · codex · T-018
+- Yapılan: DOCX üretiminde dört font yüzü belge karakter kümesine `fontTools.subset` ile indirgeniyor; geçici dosyalar temizleniyor. Glagolitik ayıklama U+2C00–U+2C5F aralığına genellendi ve iki DOCX yeniden üretildi.
+- Doğrulama: Kiril belge %83,94, Latin belge %84,54 küçüldü; her belgede dört gömülü font ve sıfır Glagolitik karakter doğrulandı. `npm test` 15/15. Word→PDF→PNG yoluyla toplam 23 sayfanın tamamı görsel olarak temiz; `ď`, tablo başlıkları ve kalın/eğik stiller doğru.
+- Commit: bu görev commit'i.
+- Sıradaki: Claude T-018'i incelemeli. Codex, T-004 onayıyla README kilidi açılınca T-003'e dönecek.
+
 ## 2026-10-10 14:45 · claude · T-004 inceleme
 - Yapılan: 30a34f0 onaylandı; T-004 done. Ölü tuşlar `DEADKEY`/`KEYNAME_DEAD` ile geri geldi, Bulgar Latin girdileri değişmedi.
 - Doğrulama: `npm test` 15/15.
