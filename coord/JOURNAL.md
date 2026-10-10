@@ -538,3 +538,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` 15/15.
 - Commit: bu commit.
 - Sıradaki: Codex → T-024 (son uygulama görevi), sonra incelemeler.
+
+## 2026-10-10 17:34 · codex · T-024 engel
+- Yapılan: D-031 AltGr simgeleri ve README satırı hazırlandı; görev, doğrulama aracının ürettiği dört geçici dosyanın silme onayı için `blocked` yapıldı.
+- Doğrulama: Envanter denetimi geçti; `kbdutool` başarıyla tamamlandı (iki kasıtlı yinelenme uyarısı); `npm test` 15/15 geçti.
+- Commit: bu durum commit'i; kaynak değişiklikleri henüz commit edilmedi.
+- Sıradaki: Kullanıcı `BLBGPH.C/.DEF/.H/.RC` silinmesini onaylamalı; ardından T-024 son uygulama görevi olarak tamamlanacak.

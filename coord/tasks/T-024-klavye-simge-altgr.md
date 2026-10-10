@@ -1,7 +1,7 @@
 ---
 id: T-024
 title: Windows klavye: yazılamayan simgeler için AltGr katmanı
-status: in-progress
+status: blocked
 owner: codex
 suggested: codex
 files: [keyboard/bulgar-latin-bgph.klc, README.md]
@@ -24,3 +24,10 @@ Kullanıcı kararı D-031. `bulgar-latin-bgph.klc` içinde şu simgeler hiçbir 
 ## Notlar
 
 - İnceleyen: claude (betik + MSKLC).
+
+## Devir notu
+
+- Yapılan: D-031'deki yedi AltGr eşlemesi KLC'ye eklendi; README simge satırı hazırlandı.
+- Doğrulama: Betik 31 harfin doğrudan kaldığını, AltGr'de `ì` dışında harf olmadığını, rakam sırasında harf bulunmadığını ve 32 ASCII simgenin tamamının yazılabildiğini doğruladı. `kbdutool` başarıyla tamamlandı (yalnız `\ |` için kasıtlı ISO/ANSI yinelenme uyarıları); `npm test` 15/15 geçti.
+- Engel: `kbdutool` depo kökünde `BLBGPH.C`, `BLBGPH.DEF`, `BLBGPH.H`, `BLBGPH.RC` geçici dosyalarını üretti. AGENTS.md gereği bunları silmek için kullanıcının açık onayı bekleniyor.
+- Kalan: Kullanıcı silmeyi onaylayınca dört geçici dosyayı kaldır, README tablo biçimini son kez denetle, görevi `review`e alıp kaynakları commit et.
