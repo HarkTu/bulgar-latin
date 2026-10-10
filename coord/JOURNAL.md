@@ -817,3 +817,8 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` 22/22; kbdutool; MSKLC derleme; 0.2 kurulumu exit 0, DLL eşleşmesi; numune sayfası tarayıcıda. Eksik: docx (Word'de açık, EBUSY), cihaz testleri.
 - Commit: bu üç commit.
 - Sıradaki: kullanıcı Word'ü kapatınca build:docs.
+
+## 2026-10-10 22:54 · claude · T-038 docx
+- Yapılan: tez belgeleri D-042 kaynağından yeniden üretildi.
+- Doğrulama: docx içerik ve glif denetimi; `npm test` 22/22.
+- Commit: bu commit.
