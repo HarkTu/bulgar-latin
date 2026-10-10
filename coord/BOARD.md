@@ -27,3 +27,4 @@ Durumlar: `open`, `claimed`, `in-progress`, `review`, `done`, `blocked`. Ayrınt
 | T-021 | [Klavye: 31 harfi doğrudan yerleştir](tasks/T-021-klavye-rakam-sirasi.md) | done | codex | codex | 2026-10-10 |
 | T-022 | [Android: HeliBoard düzen dosyası](tasks/T-022-heliboard-duzen.md) | done | codex | codex | 2026-10-10 |
 | T-023 | [Protokol: INBOX kanalı, kirli ağaç kuralı](tasks/T-023-protokol-inbox.md) | done | claude | claude | 2026-10-10 |
+| T-024 | [Windows klavye: simgeler için AltGr](tasks/T-024-klavye-simge-altgr.md) | open | — | codex | 2026-10-10 |

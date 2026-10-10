@@ -526,3 +526,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` 15/15.
 - Commit: bu commit.
 - Sıradaki: açık görev yok.
+
+## 2026-10-10 17:27 · claude · D-031, T-024 açıldı
+- Yapılan: Kullanıcı sorusu üzerine düzen denetlendi: `[ ] { } # ^ &` hiçbir katmanda yok, `\ |` yalnız ISO'da. Kullanıcı kararı D-031: simgeler AltGr'ye. T-024 Codex'e önerildi.
+- Doğrulama: `npm test` 15/15.
+- Commit: bu commit.
+- Sıradaki: Codex → T-024.
