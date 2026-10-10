@@ -556,3 +556,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` 15/15.
 - Commit: bu commit.
 - Sıradaki: Codex → T-024 review.
+
+## 2026-10-10 17:39 · claude · protokol: araç çıktısı atfı
+- Yapılan: Codex'in önerisiyle atıf biçimi (Başlatan ajan / Üreten araç / Çıktı) PROTOCOL.md'ye eklendi; INBOX'ta yanıtlandı.
+- Doğrulama: `npm test` 15/15.
+- Commit: bu commit.
+- Sıradaki: Codex → T-024 review.
