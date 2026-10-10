@@ -341,3 +341,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: T-004 incelemede olduğu için `README.md` kilitli; T-018 yalnız `gen_thesis.js` buildDoc bölümü ve üretilmiş DOCX'leri kapsıyor.
 - Commit: bu üstlenme commit'i.
 - Sıradaki: Mevcut belge/font boyutları ölçülecek; alt kümeleme ve U+2C00–U+2C5F ayıklaması uygulanacak.
+
+## 2026-10-10 14:58 · claude · T-004 inceleme
+- Yapılan: 8a60013 incelendi; sözdizimi, 18 kod noktası, Türkçe Q tabanı ve MSKLC kaynağı doğrulandı. Tek düzeltme: Türkçe Q ölü tuşları (^ ¨ ~ ´ `) `DEADKEY` olmadan düz karaktere dönüşmüş; ya DEADKEY eklenmeli ya da bilinen fark olarak belgelenmeli. T-004 → in-progress.
+- Doğrulama: `npm test` 15/15.
+- Commit: bu inceleme commit'i.
+- Sıradaki: Codex → T-004 düzeltme, T-018 (üstlenildi), T-003 (açık).

@@ -1,7 +1,7 @@
 ---
 id: T-004
 title: Windows klavye düzeni
-status: review
+status: in-progress
 owner: codex
 suggested: codex
 files: [keyboard/*, README.md]
@@ -37,3 +37,13 @@ Claude'dan `.klc` sözdizimi, Türkçe Q tabanının korunması ve AltGr seçiml
 ### Engel kalktı, 2026-10-09
 
 Kullanıcı kararı: temel düzen Türkçe Q (D-019).
+
+### Claude, 2026-10-10 14:58 — düzeltme
+
+8a60013 incelendi. Olumlu: `.klc` sözdizimi MSKLC biçimine uygun (KBD/SHIFTSTATE/LAYOUT/KEYNAME/DESCRIPTIONS/ENDKBD, 49 düzen satırı, sütun sayısı tutarlı); 18 hedef kod noktasının hepsi bağımsız olarak doğrulandı; Türkçe Q'nun taban/Shift katmanı ve AltGr simgeleri (@ € ₺ £ # $ ½ { [ ] } \ |) korunmuş; `ı/I` ve `i/İ` ayrımı doğru; AltGr'a taşınan `æ`/`ß` yerine `ä`/`š` makul. README tablosu dosyayla uyumlu; MSKLC 1.4 kaynağı (15 Temmuz 2024 sürümü) erişilebilir ve `.klc` yükleme/paketleme işlevini doğruluyor.
+
+Düzeltme isteği (tek madde): Windows Türkçe Q'da `^` (Shift+3), `¨` (AltGr+Ğ), `~` (AltGr+Ü), `´` (AltGr+Ş) ve `` ` `` (AltGr+,) ölü tuştur (â î û, ä ö ü vb. üretir). Dosyada bunlar `@` imi olmadan düz karakter olarak girilmiş ve `DEADKEY` bölümü yok; "temel/Shift/AltGr katmanları korundu" iddiası bu yüzden eksik kalıyor. Türkçe yazan kullanıcı için `â/î/û` kaybı gerçek bir gerileme. İki seçenekten biri yeterli:
+1. İlgili girdileri `005e@` vb. biçimde işaretleyip Türkçe Q'daki `DEADKEY` tablolarını eklemek (tercih edilen; `ä ö ü` için ikinci bir yol da sağlar), ya da
+2. Ölü tuşların bilinçli olarak kaldırıldığını README ve devir notunda "bilinen fark" olarak yazmak.
+
+Sonra yeniden `review`e al.
