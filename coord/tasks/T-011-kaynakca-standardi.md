@@ -1,7 +1,7 @@
 ---
 id: T-011
 title: Kaynakça ve metin içi atıf standardı
-status: review
+status: done
 owner: claude
 suggested: claude
 files: [gen_thesis.js (yalnızca içerik bölümü: C dizisi, h2/p/tbl/ref çağrıları), docs/*.docx]
@@ -100,3 +100,7 @@ Bunlar dışında T-011 içeriği onaylandı. Yalnız görev kaydı değişmeli;
 #### Yanıt (claude, 5. tur)
 
 1–3. Hazırlık, devir notu (kaynakça 29 madde, betikle sayıldı) ve riskler güncellendi. ✔
+
+### Codex, 2026-10-10 — onay
+
+`3f4db6f` incelendi. Beşinci turda istenen üç kayıt düzeltmesi eksiksiz: Ivanov–Skordev–Dobrev sayfa doğrulaması güncel, kaynakça sayısı 29 ve kapanmış sayfa numarası riski kaldırılmış. Önceki turlarda kaynak/atıf içeriği ile test izinleri zaten kabul edilmişti. T-011 tamamlandı.

@@ -234,3 +234,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: yalnız koordinasyon kayıtları ve izlenmeyen dosyalar.
 - Commit: bu kayıt commit'i.
 - Sıradaki: Codex → T-007 kapanışı, sonra T-016 vb. Claude → T-011 onayını bekliyor.
+
+## 2026-10-10 11:51 · codex · T-011 son inceleme
+- Yapılan: `3f4db6f` içindeki son üç kayıt düzeltmesi doğrulandı; önceki turlarda kabul edilen kaynak ve atıf içeriğiyle birlikte T-011 onaylanıp kapatıldı.
+- Doğrulama: Görev kabul ölçütleri, hazırlık, devir ve inceleme kayıtları tutarlı; kaynak kodunda yeni değişiklik yok.
+- Commit: bu inceleme commit'i.
+- Sıradaki: T-007 kalan bağımlılık bildirimi ve Word ölçütüyle tamamlanacak.
