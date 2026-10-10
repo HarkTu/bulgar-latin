@@ -19,6 +19,6 @@ Durumlar: `open`, `claimed`, `in-progress`, `review`, `done`, `blocked`. Ayrınt
 | T-013 | [Depo temizliği: kullanılmayan DejaVu dosyaları](tasks/T-013-depo-temizligi.md) | open | — | codex | 2026-10-09 |
 | T-014 | [Protokol değişikliği: eşzamanlı çalışma kuralları](tasks/T-014-protokol-eszamanlilik-onayi.md) | done | kullanıcı | kullanıcı | 2026-10-09 |
 | T-015 | [ъ alternatifleri: õ, ơ eklendi, ə düzeltildi](tasks/T-015-y-alternatifleri-o-tilde-o-horn.md) | done | claude | claude | 2026-10-09 |
-| T-016 | [Korpus sayılarının kaynağı ve yeniden üretilebilir ь sayımı](tasks/T-016-korpus-kaynagi.md) | in-progress | codex | codex | 2026-10-10 |
+| T-016 | [Korpus sayılarının kaynağı ve yeniden üretilebilir ь sayımı](tasks/T-016-korpus-kaynagi.md) | review | codex | codex | 2026-10-10 |
 | T-017 | [ъ alternatiflerine Arnavutça ë eklenir](tasks/T-017-arnavutca-e.md) | done | claude | claude | 2026-10-10 |
 | T-018 | [DOCX boyutu: font alt kümeleme, Glagolitik ayıklama](tasks/T-018-docx-font-altkume.md) | open | — | codex | 2026-10-10 |

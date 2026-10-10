@@ -1,0 +1,24 @@
+Bulgarca Hunspell listesinde ь sayimi
+====================================
+Kaynak: https://github.com/LibreOffice/dictionaries/blob/32b006a2c22a4ac7e8ed3f03346f7b3d85a970a4/bg_BG/bg_BG.dic
+Lisans: GNU GPL v2 (depodaki data/bg_BG/COPYING; https://github.com/LibreOffice/dictionaries/blob/32b006a2c22a4ac7e8ed3f03346f7b3d85a970a4/bg_BG/COPYING)
+Dosya: data/bg_BG/bg_BG.dic
+SHA-256: 416f956a6e8f607565113eafc8bd35a4a5720df28c100b20e023845868b963cb
+
+Toplam birim: 78238
+ь iceren birim: 333 (0.43 %)
+Kucuk harfle baslayan (cins isim yaklasimi): 270
+Buyuk harfle baslayan (ozel isim yaklasimi): 63
+ь harfi ьо disinda kullanilan birimler: 0
+ьо disi ornekler: yok
+
+Ilk taslaktaki iddiayla karsilastirma:
+- 78 238 toplam, 333 birim ve ь'nin yalniz о onunde bulunmasi dogrulandi.
+- 87 cins / 246 ozel isim ayrimi dogrulanmadi. Ilk-harf yontemiyle
+  270 kucuk harf / 63 buyuk harf sonucu elde edildi.
+
+Yontem notu:
+- Hunspell bayraklari '/' karakterinden, morfoloji alani sekmeden sonra atildi.
+- Cins/ozel isim ayrimi yalniz ilk harfin kasasina dayanan yaklasik bir olcumdur.
+- Codex'in ChatGPT sohbet gecmisine erisimi yoktur. 78 238 sayisinin
+  ilk taslakta bu liste kullanilarak mi elde edildigi belirlenememistir.

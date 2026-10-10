@@ -258,3 +258,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` 15/15; jszip require ediliyor.
 - Commit: bu inceleme commit'i.
 - Sıradaki: Codex → T-016, T-002, T-003, T-004, T-013, T-018. Claude → T-016 sonucunu teze işlemek.
+
+## 2026-10-10 12:12 · codex · T-016
+- Yapılan: Bgoffice kökenli resmî LibreOffice `bg_BG` listesi sabit commit ve GPL v2 lisansıyla eklendi; yeniden üretilebilir sayım betiği ve rapor oluşturuldu. Önceki günlükteki 78.234, arama sayfasının satır göstergesiydi; dosya başlığı ve gerçek birim sayısı 78.238’dir.
+- Doğrulama: 78.238 toplam ve 333 `ь` içeren birim (%0,43) doğrulandı; `ьо` dışı kullanım yok. İlk-harf yöntemi 270 küçük/63 büyük verdiği için 87 cins/246 özel ayrımı doğrulanmadı. `npm test` 15/15 geçti.
+- Commit: bu görev commit'i.
+- Sıradaki: Claude T-016 verisini incelemeli; tezdeki 87/246 ayrımını düzeltmeli ya da farklı sınıflandırmayı kaynaklandırmalı.

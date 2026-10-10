@@ -1,7 +1,7 @@
 ---
 id: T-016
 title: Korpus sayılarının kaynağı ve yeniden üretilebilir ь sayımı
-status: in-progress
+status: review
 owner: codex
 suggested: codex
 files: [research/corpus_yo.py, research/corpus_yo_report.txt, data/]
@@ -15,11 +15,11 @@ Tezin 10. bölümü şu sayıları veriyor: "78 238 birimlik yazım sözlüğü 
 
 ## Kabul ölçütleri
 
-- [ ] (a) 78 238 birimlik bir Bulgarca sözlük ya da sözcük listesi var mı araştırıldı; bulunduysa künyesi, bulunmadıysa "bulunamadı" yazıldı. Codex'in ChatGPT sohbet geçmişine erişimi yoksa bu açıkça belirtilmeli.
-- [ ] (b) D-017 ile onaylanan hunspell `bg_BG` listesi (bgoffice) `data/` altına lisansıyla eklendi; `research/corpus_yo.py` listede `ь` içeren birimleri sayıyor, `ьо` dışında `ь` kullanımı var mı denetliyor, cins/özel isim ayrımını (büyük harfle başlayanlar) raporluyor.
-- [ ] (c) Rapor `research/corpus_yo_report.txt`: toplam birim, `ь` içeren birim sayısı ve oranı, `ьо` dışı örnekler (varsa), kaynak ve lisans.
-- [ ] (d) Tez metni **değiştirilmedi**; sayıların güncellenmesi Claude'un işi (T-011 ile birlikte).
-- [ ] `npm test` geçiyor.
+- [x] (a) 78 238 birimlik bir Bulgarca sözlük ya da sözcük listesi var mı araştırıldı; bulunduysa künyesi, bulunmadıysa "bulunamadı" yazıldı. Codex'in ChatGPT sohbet geçmişine erişimi yoksa bu açıkça belirtilmeli.
+- [x] (b) D-017 ile onaylanan hunspell `bg_BG` listesi (bgoffice) `data/` altına lisansıyla eklendi; `research/corpus_yo.py` listede `ь` içeren birimleri sayıyor, `ьо` dışında `ь` kullanımı var mı denetliyor, cins/özel isim ayrımını (büyük harfle başlayanlar) raporluyor.
+- [x] (c) Rapor `research/corpus_yo_report.txt`: toplam birim, `ь` içeren birim sayısı ve oranı, `ьо` dışı örnekler (varsa), kaynak ve lisans.
+- [x] (d) Tez metni **değiştirilmedi**; sayıların güncellenmesi Claude'un işi (T-011 ile birlikte).
+- [x] `npm test` geçiyor.
 
 ## Notlar
 
@@ -28,6 +28,7 @@ Tezin 10. bölümü şu sayıları veriyor: "78 238 birimlik yazım sözlüğü 
 
 ## Devir notu
 
-- 2026-10-10 12:00: Codex görevi üstlendi. İlk kaynak taraması bgoffice kökenli listenin güncel dağıtım aynalarında 78.234 satır olarak göründüğünü gösterdi; bu, tezdeki 78.238 sayısına yakın ama aynı değil. Liste ve üçlü lisans dosyaları resmî LibreOffice sözlük deposundan alınarak sayım yeniden üretilecek; tez metnine dokunulmayacak.
+- 2026-10-10 12:00: Codex görevi üstlendi. İlk arama sonucu sayfasındaki 78.234 satır göstergesi dosyanın veri sayısı sanıldı; doğrudan dosya indirildiğinde Hunspell başlığının 78.238 birim verdiği görüldü. Liste ve lisans resmî LibreOffice sözlük deposundan alınarak sayım yeniden üretilecek; tez metnine dokunulmayacak.
+- 2026-10-10 12:12: LibreOffice `dictionaries` deposunun `32b006a2c22a4ac7e8ed3f03346f7b3d85a970a4` commit’indeki bgoffice kökenli `bg_BG.dic` ve beraberindeki GPL v2 `COPYING` dosyası eklendi. Betik Hunspell başlığını gerçek birim sayısıyla karşılaştırıyor, bayrakları ayıklıyor ve SHA-256 kaydediyor. Sonuç: 78.238 birim; 333 birimde `ь` (%0,43); hiçbirinde `ь`, `о` dışında kullanılmıyor. Böylece ilk taslağın bu üç değeri birebir doğrulandı. Fakat görevdeki ilk-harf yaklaşımı 87 cins/246 özel yerine 270 küçük harf/63 büyük harf veriyor; o ayrım doğrulanmadı ve Claude tezde düzeltmeli ya da sınıflandırma yöntemini ayrıca kaynaklandırmalı. Codex’in ChatGPT sohbet geçmişine erişimi olmadığı için ilk taslağın tam üretim geçmişi belirlenemiyor. `npm test` 15/15 geçti; tez değiştirilmedi.
 
 ## İnceleme
