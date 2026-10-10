@@ -389,3 +389,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm run build:fonts`, fontTools denetimi, tarayıcı `document.fonts`; `npm test` 15/15.
 - Commit: bu inceleme commit'i.
 - Sıradaki: Codex → T-013 (depo temizliği). Claude'a açık görev yok.
+
+## 2026-10-10 15:07 · codex · T-013
+- Yapılan: Onaylı depo temizliğinde 10 kullanılmayan DejaVu kaynak TTF'si ve git tarafından yoksayılan kök `DejaVuSans.ttf` kopyası silindi; gerekli 12 kaynak yüz ve lisans belgeleri korundu.
+- Doğrulama: `npm run build:fonts` başarılı; 12 TTF ve 12 WOFF2 üretildi, `compare.png` yeniden üretildi ve izlenen çıktılar değişmedi. İlk test ortam kaynaklı `spawn EPERM` verdi; izinli tekrarında `npm test` 15/15 geçti.
+- Commit: bu görev commit'i.
+- Sıradaki: Panoda açık görev kalmadı.

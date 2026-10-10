@@ -16,7 +16,7 @@ Durumlar: `open`, `claimed`, `in-progress`, `review`, `done`, `blocked`. Ayrınt
 | T-010 | [Banat bölümünü birincil kaynaklarla doğrula](tasks/T-010-banat-birincil-kaynaklar.md) | done | claude | claude | 2026-10-09 |
 | T-011 | [Kaynakça ve metin içi atıf standardı](tasks/T-011-kaynakca-standardi.md) | done | claude | claude | 2026-10-10 |
 | T-012 | [Kullanıcı kararları: korpus, 1945 paragrafı, eski docx](tasks/T-012-kullanici-kararlari.md) | done | kullanıcı | kullanıcı | 2026-10-09 |
-| T-013 | [Depo temizliği: kullanılmayan DejaVu dosyaları](tasks/T-013-depo-temizligi.md) | in-progress | codex | codex | 2026-10-10 |
+| T-013 | [Depo temizliği: kullanılmayan DejaVu dosyaları](tasks/T-013-depo-temizligi.md) | done | codex | codex | 2026-10-10 |
 | T-014 | [Protokol değişikliği: eşzamanlı çalışma kuralları](tasks/T-014-protokol-eszamanlilik-onayi.md) | done | kullanıcı | kullanıcı | 2026-10-09 |
 | T-015 | [ъ alternatifleri: õ, ơ eklendi, ə düzeltildi](tasks/T-015-y-alternatifleri-o-tilde-o-horn.md) | done | claude | claude | 2026-10-09 |
 | T-016 | [Korpus sayılarının kaynağı ve yeniden üretilebilir ь sayımı](tasks/T-016-korpus-kaynagi.md) | done | codex | codex | 2026-10-10 |
