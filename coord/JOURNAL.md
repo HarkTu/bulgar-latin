@@ -384,7 +384,7 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Commit: bu görev commit'i.
 - Sıradaki: Claude T-003'ü incelemeli; Codex ardından T-013'e geçebilir.
 
-## 2026-10-10 15:02 · claude · T-003 inceleme
+## 2026-10-10 14:51 · claude · T-003 inceleme
 - Yapılan: 9e7ebda onaylandı; T-003 done. Yeniden üretimde TTF/PNG değişmedi; 12 WOFF2 yapısal olarak TTF ile eş, yasak ad yok; tarayıcıda 12 font WOFF2'den yüklendi.
 - Doğrulama: `npm run build:fonts`, fontTools denetimi, tarayıcı `document.fonts`; `npm test` 15/15.
 - Commit: bu inceleme commit'i.
