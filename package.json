@@ -1,7 +1,7 @@
 {
   "name": "bulgar-latin",
   "version": "1.0.0",
-  "description": "Bulgarca için 31 harfli, digrafsız ve tam geri çevrilebilir Latin alfabesi: dönüştürücü, font ailesi ve bilimsel gerekçe",
+  "description": "Bulgarca için 31 harfli, digrafsız ve normalleştirilmiş çağdaş Bulgarca metin için kirilceye geri çevrilebilir Latin alfabesi: dönüştürücü, font ailesi ve bilimsel gerekçe",
   "private": true,
   "main": "src/translit.js",
   "bin": { "bglat": "src/cli.js" },

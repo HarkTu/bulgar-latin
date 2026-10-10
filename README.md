@@ -1,6 +1,6 @@
 # Bulgar Latin
 
-Bulgarca için 31 harfli, digrafsız ve kirilceye tam geri çevrilebilir bir Latin alfabesi önerisi. Proje üç parçadan oluşur: iki yönlü dönüştürücü, `ď` harfini ulusal glifle çizen bir font ailesi ve alfabenin bilimsel gerekçesini anlatan tez.
+Bulgarca için 31 harfli, digrafsız ve kirilceye geri çevrilebilir bir Latin alfabesi önerisi. Geri çevrilebilirlik, NFC'ye normalleştirilmiş çağdaş Bulgarca metin için geçerlidir; tek istisna yalın büyük `ДЖ`/`ЬО` biçimleridir (bkz. [Bilinen sınırlama](#bilinen-sınırlama)). Hunspell `bg_BG` sözlüğünün 78 238 sözcüğü üç kasada testle doğrulanır (`test/dictionary-roundtrip.test.js`). Proje üç parçadan oluşur: iki yönlü dönüştürücü, `ď` harfini ulusal glifle çizen bir font ailesi ve alfabenin bilimsel gerekçesini anlatan tez.
 
 ```
 A B V G D Ď E Ž Z I J K L M N O P R S T U F H C Č Š Ş Y Ö Ü Ä
@@ -25,8 +25,10 @@ A B V G D Ď E Ž Z I J K L M N O P R S T U F H C Č Š Ş Y Ö Ü Ä
 | `build_fonts.py` | DejaVu kaynaklarından 12 stilli font ailesini `fonts/` klasörüne üretir |
 | `render_compare.py` | Tüm stilleri `compare.png` görselinde karşılaştırır |
 | `specimen.html` | Font numunesi, canlı dönüştürücü, harf tablosu ve yazım kılavuzu |
-| `keyboard/` | MSKLC ile derlenebilen Windows Türkçe Q klavye düzeni |
+| `keyboard/` | Windows düzeni (`.klc`, Bulgarian Phonetic Traditional tabanı; MSKLC ile derlenir) ve Android düzeni (`android/heliboard/`) |
 | `docs/` | Üretilmiş tez belgeleri |
+| `data/bg_BG/` | Hunspell `bg_BG` sözlüğü (GPL v2); gidiş-dönüş testi ve korpus sayımları için |
+| `research/` | Karar destek betikleri, raporlar ve görsel kanıtlar |
 
 ## Kullanım
 
@@ -60,14 +62,25 @@ büyük olduğu bilgisi korunamaz: `ДЖ` → `Ď` → `Дж`, `ЬО` → `Ö` �
 Sözcük içindeki tamamı büyük biçimler komşu harflerden anlaşılır; örneğin
 `ДЖОБ` → `ĎOB` → `ДЖОБ` korunur.
 
+Çağdaş Bulgarca alfabesi dışındaki Kiril harfler (`ы`, `э`, `ѣ`, `ѫ`, `ґ`, `є`
+vb.) dönüştürülmez, olduğu gibi geçer; `ьо` dışındaki `ь` de korunur ve
+dönüştürücü uyarı verir. Geri çevrilebilirlik iddiası bu yüzden NFC'ye
+normalleştirilmiş çağdaş Bulgarca metinle sınırlıdır.
+
 Tezi yeniden üretmek için:
 
 ```bash
 npm run build:docs
 ```
 
-Fontları yeniden üretmek için Python ve `fonttools`, `pillow`, `brotli`
-paketleri gerekir. Komut 12 TTF'nin yanında web için 12 WOFF2 dosyası da üretir:
+Fontları yeniden üretmek için Python ve `requirements.txt` içindeki paketler
+(`fonttools`, `pillow`, `brotli`) gerekir:
+
+```bash
+pip install -r requirements.txt
+```
+
+Komut 12 TTF'nin yanında web için 12 WOFF2 dosyası da üretir:
 
 ```bash
 npm run build:fonts
@@ -139,6 +152,17 @@ bir sonraki klavye satırıdır. Shift büyük biçimleri otomatik üretir; `i �
 satırındaki ikinci değer uzun basma seçeneğidir. Android emülatörü veya fiziksel
 HeliBoard kurulumu bu depoda bulunmadığından cihaz üzerinde görsel doğrulama
 yapılmamıştır.
+## Destek matrisi
+
+| Bileşen | Durum | Doğrulama |
+|---|---|---|
+| Dönüştürücü | Node 18+ (yerleşik test koşucusu), tarayıcı (UMD), CLI | 21 test; 78 238 sözcük üç kasada gidiş-dönüş |
+| Fontlar | 12 stil, TTF ve WOFF2; DOCX'e gömülü alt küme | ad ve glif denetimi, `compare.png`, numune sayfası |
+| Windows klavyesi | `.klc` kaynağı, Bulgarian Phonetic Traditional tabanı | `kbdutool` ve MSKLC 1.4 ile doğrulandı; derlenmiş paket yok, kurulum denenmedi |
+| Android klavyesi | HeliBoard 4.1 düzen dosyası | biçim upstream belgeyle doğrulandı; cihazda denenmedi |
+| macOS, Linux, iOS klavyesi | yok | — |
+| Yazım denetimi sözlüğü, sıralama (collation), hece bölme | yok | — |
+
 ## Yapay zekâ ajanlarıyla çalışma
 
 Bu depoda Claude Code ve Codex birlikte çalışır. Ortak kurallar `AGENTS.md` dosyasında. Görevler, kararlar ve devir notları `coord/` klasöründe. Kurulum ve kullanım rehberi `coord/KURULUM.md` dosyasında.

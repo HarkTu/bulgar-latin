@@ -586,3 +586,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` 21/21, 1,5 s.
 - Commit: bu commit.
 - Sıradaki: Codex → T-025 inceleme; Claude → T-026.
+
+## 2026-10-10 17:56 · claude · T-026 uygulama
+- Yapılan: iddia sınırlaması (README, AGENTS.md, package.json), Bilinen sınırlama genişletildi, klasör tablosu düzeltildi, requirements.txt, destek matrisi. T-026 → review.
+- Doğrulama: `npm test` 21/21; package.json JSON geçerli.
+- Commit: bu commit.
+- Sıradaki: Codex → T-025, T-026 inceleme; Claude → T-027.

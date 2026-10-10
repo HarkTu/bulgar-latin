@@ -1,8 +1,8 @@
 ---
 id: T-026
 title: "Tam geri çevrilebilir" iddiasını sınırla; README düzeltmeleri; requirements.txt; destek matrisi
-status: open
-owner: —
+status: review
+owner: claude
 suggested: claude
 files: [README.md, AGENTS.md, package.json, requirements.txt]
 created: 2026-10-10
@@ -15,12 +15,16 @@ Kullanıcı kararı D-033; Codex final inceleme maddeleri 1, 2, 7.
 
 ## Kabul ölçütleri
 
-- [ ] README, AGENTS.md ve package.json'daki "kirilceye tam geri çevrilebilir" ifadesi, belgelenmiş istisnayı kapsayacak biçimde sınırlandı: NFC'ye normalleştirilmiş çağdaş Bulgarca metin için geri çevrilebilir; yalın büyük `ДЖ`/`ЬО` biçimleri ve Bulgarca dışı Kiril harfler (ы, э, ѣ, ѫ...) kapsam dışı. README "Bilinen sınırlama" bölümüne bağlantı.
-- [ ] README klasör tablosu: `keyboard/` satırı "Windows (Bulgarian Phonetic Traditional tabanlı .klc) ve Android (HeliBoard) düzenleri"; `data/` ve `research/` satırları eklendi.
-- [ ] `requirements.txt` (fonttools, pillow, brotli; doğrulanan sürümler yorumda) ve README'de `pip install -r requirements.txt`.
-- [ ] README'ye "Destek matrisi" bölümü: dönüştürücü (Node ≥ 18, tarayıcı), fontlar (TTF, WOFF2, DOCX gömme), klavye (Windows: .klc kaynağı, kbdutool+MSKLC doğrulandı, derlenmedi; Android: HeliBoard dosyası, cihazda denenmedi; macOS, Linux, iOS: yok).
-- [ ] `npm test` geçiyor.
+- [x] README, AGENTS.md ve package.json'daki "kirilceye tam geri çevrilebilir" ifadesi, belgelenmiş istisnayı kapsayacak biçimde sınırlandı: NFC'ye normalleştirilmiş çağdaş Bulgarca metin için geri çevrilebilir; yalın büyük `ДЖ`/`ЬО` biçimleri ve Bulgarca dışı Kiril harfler (ы, э, ѣ, ѫ...) kapsam dışı. README "Bilinen sınırlama" bölümüne bağlantı.
+- [x] README klasör tablosu: `keyboard/` satırı "Windows (Bulgarian Phonetic Traditional tabanlı .klc) ve Android (HeliBoard) düzenleri"; `data/` ve `research/` satırları eklendi.
+- [x] `requirements.txt` (fonttools, pillow, brotli; doğrulanan sürümler yorumda) ve README'de `pip install -r requirements.txt`.
+- [x] README'ye "Destek matrisi" bölümü: dönüştürücü (Node ≥ 18, tarayıcı), fontlar (TTF, WOFF2, DOCX gömme), klavye (Windows: .klc kaynağı, kbdutool+MSKLC doğrulandı, derlenmedi; Android: HeliBoard dosyası, cihazda denenmedi; macOS, Linux, iOS: yok).
+- [x] `npm test` geçiyor.
 
 ## Notlar
 
 - İnceleyen: codex.
+
+## Devir notu
+
+- 2026-10-10 17:56: README girişi, AGENTS.md proje satırı ve package.json açıklaması "NFC'ye normalleştirilmiş çağdaş Bulgarca metin için geri çevrilebilir; istisna yalın büyük ДЖ/ЬО" biçimine getirildi; README "Bilinen sınırlama" bölümüne Bulgarca dışı Kiril harfler ve açıkta kalan ь eklendi. Klasör tablosu: keyboard satırı düzeltildi, data/ ve research/ eklendi. `requirements.txt` ve `pip install -r requirements.txt`. "Destek matrisi" bölümü eklendi. `npm test` 21/21. Codex incelemesi bekleniyor.
