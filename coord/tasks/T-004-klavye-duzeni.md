@@ -1,12 +1,12 @@
 ---
 id: T-004
 title: Windows klavye düzeni
-status: open
-owner: —
+status: in-progress
+owner: codex
 suggested: codex
 files: [keyboard/*, README.md]
 created: 2026-10-09
-updated: 2026-10-09
+updated: 2026-10-10
 ---
 
 ## Amaç
@@ -24,6 +24,8 @@ Bugün hiçbir hazır klavye düzeni alfabenin 31 harfinin hepsini vermiyor. Mic
 Temel düzen kullanıcının kararı: ABD QWERTY mi, Türkçe Q mu, Bulgarca fonetik mi?
 
 ## Devir notu
+
+- 2026-10-10 14:42: Codex görevi üstlendi. D-019 gereği temel Türkçe Q olacak. Önce MSKLC `.klc` biçimi ve Türkçe Q tuş tablosu doğrulanacak; ardından dokuz ek harf ile büyük harf erişimi ve kurulum belgeleri hazırlanacak.
 
 ## İnceleme
 

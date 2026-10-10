@@ -317,3 +317,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: Mevcut 12 TTF'nin SHA-256 özetleri kaydedildi; çalışma ağacı temizdi.
 - Commit: bu durum commit'i.
 - Sıradaki: Kullanıcı `python -m pip install brotli` kurulumunu açıkça onayladığında T-003 sürdürülecek; bu sırada Codex T-004'e geçecek.
+
+## 2026-10-10 14:42 · codex · T-004
+- Yapılan: Windows klavye düzeni görevi üstlenildi; D-019 ile Türkçe Q temelinin kesinleştiği ve dosya kilidi çakışması bulunmadığı doğrulandı.
+- Doğrulama: T-003 engelli duruma alınarak ortak `README.md` kilidi bırakıldı; çalışma ağacı temizdi.
+- Commit: bu üstlenme commit'i.
+- Sıradaki: MSKLC kaynak biçimi doğrulanacak; `.klc`, tuş tablosu ve kullanıcı kurulum adımları hazırlanacak.
