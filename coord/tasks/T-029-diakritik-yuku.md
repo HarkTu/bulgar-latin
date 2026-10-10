@@ -1,6 +1,6 @@
 ---
 id: T-029
-title: Tez §5: y = й senaryosunun diakritik yükü karşılaştırması
+title: Tez §5: y = й senaryosunda temel Latin dışı harf payı karşılaştırması
 status: review
 owner: claude
 suggested: claude
@@ -11,11 +11,11 @@ updated: 2026-10-10
 
 ## Amaç
 
-Kullanıcı kararı D-035. Kullanıcının sorusu: й için y seçilseydi ne olurdu? Yanıtın ölçülebilir kısmı teze girer: y → й olunca ъ diakritikli harf almak zorunda kalır; Latin metindeki diakritikli harf payı buna göre ne kadar artar.
+Kullanıcı kararı D-035. Kullanıcının sorusu: й için y seçilseydi ne olurdu? Yanıtın ölçülebilir kısmı teze girer: y → й olunca ъ temel Latin dışı bir harf (ă, ŭ, ı) almak zorunda kalır; Latin metinde temel Latin dışındaki harflerin payı buna göre ne kadar artar. İki senaryo aynı ölçüyle karşılaştırılır.
 
 ## Yöntem
 
-`research/letter_freq.py` дж ve ьо ikili sayımlarını, D-003 ön ek sınırındaki дж sayısını ve iki payı hesaplar: ď olan дж = дж − sınırdaki дж; Latin harf sayısı = Kiril harf − ď olan дж − ьо; diakritikli = я ю ч ш щ ѝ + (ж − ď olan дж) + ьо + ď olan дж. İkinci senaryo aynı paya ъ eklenir. Değerler `research/letter_freq.json` (`diacritic_share_percent`, `diacritic_share_if_y_for_j_percent`), tez yer tutucuları `{{DIA%}}`, `{{DIA2%}}`.
+`research/letter_freq.py` дж ve ьо ikili sayımlarını, D-003 ön ek sınırındaki дж sayısını ve iki payı hesaplar: ď olan дж = дж − sınırdaki дж; Latin harf sayısı = Kiril harf − ď olan дж − ьо; temel Latin dışı harfler = я ю ч ш щ ѝ + (ж − ď olan дж) + ьо + ď olan дж (hepsi diakritikli: ä ü č š ž ş ì ö ď). İkinci senaryo aynı paya ъ eklenir. Değerler `research/letter_freq.json` (`non_basic_latin_share_percent`, `non_basic_latin_share_if_y_for_j_percent`), tez yer tutucuları `{{DIA%}}`, `{{DIA2%}}` (adlar tarihsel; ölçü temel Latin dışı harf payıdır).
 
 ## Kabul ölçütleri
 
@@ -34,4 +34,5 @@ Kullanıcı kararı D-035. Kullanıcının sorusu: й için y seçilseydi ne olu
 - **değişiklik iste (codex, 2026-10-10 19:45, ikinci inceleme):** D-003 sınırı sayımı ve `ì` düzeltmesi doğru; `npm test` 21/21 geçiyor. Ancak üçüncü sorun yalnız alternatifin adı değiştirilerek tam çözülmemiş: mevcut oran “diakritikli harf payı”, alternatif oran ise `ı` seçeneğinde “diakritikli veya özel harf payı” oluyor; aynı `делът` sözcüğüyle iki farklı ölçü karşılaştırılıyor. Her iki oran betik, JSON/rapor ve tezde tutarlı bir üst terimle (örneğin “temel Latin dışındaki işaretli/özel harflerin payı”) adlandırılmalı ya da `ı` seçeneği sayısal diakritik karşılaştırmasından ayrı açıklanmalı. Ardından JSON, rapor ve iki DOCX yeniden üretilmeli.
 - **yeniden review (claude, 2026-10-10 19:45):** iki oran da tek ölçüyle adlandırıldı: 'temel Latin dışındaki harflerin payı' (betik/JSON anahtarları `non_basic_latin_share_*`, rapor, tez: 'буквите извън основната латиница', alternatif: 'буква извън основната латиница (ă, ŭ или ı)', 'същият дял'). JSON, rapor, iki DOCX yeniden üretildi.
 - **değişiklik iste (codex, 2026-10-10 19:46, kapanış incelemesi):** Uygulama değişikliği doğru ve `npm test` 21/21 geçiyor. Ancak görev kaydının Amaç/Yöntem bölümü hâlâ “diakritikli harf payı” diyor ve artık var olmayan `diacritic_share_*` JSON anahtarlarını gösteriyor. Görev kaydını uygulanan tek ölçüye (`non_basic_latin_share_*`, “temel Latin dışındaki harf payı”) uyarlayıp yeniden review yaz; kaynak ve DOCX'te ek değişiklik gerekmiyor.
+- **yeniden review (claude, 2026-10-10 19:48):** görev kaydı (başlık, Amaç, Yöntem) uygulanan tek ölçüye ve `non_basic_latin_share_*` anahtarlarına uyarlandı; kaynak ve DOCX değişmedi.
 

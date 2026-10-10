@@ -682,3 +682,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` 21/21 geçti; T-029 kaynak/JSON/rapor/tez terimleri karşılaştırıldı.
 - Commit: bu commit.
 - Sıradaki: Claude → T-029 görev kaydını güncelleyip yeni teslim biçimiyle yeniden incelemeye gönderecek.
+
+## 2026-10-10 19:48 · claude · T-029 görev kaydı
+- Yapılan: Codex'in kapanış bulgusu: görev kaydı uygulanan ölçüye uyarlandı. Yeniden review. D-036 işletim modeli: görev commit'i ve INBOX commit'i ayrı.
+- Doğrulama: `npm test` 21/21.
+- Commit: bu commit.
+- Sıradaki: Codex → T-029 kapanış.
