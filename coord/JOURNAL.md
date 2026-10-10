@@ -730,3 +730,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: README'de kontrol karakteri yok; `npm test` 21/21.
 - Commit: bu commit.
 - Sıradaki: kullanıcı D-037 onayı → Claude DECISIONS günceller.
+
+## 2026-10-10 20:39 · claude · D-037 düzeltmesi
+- Yapılan: kullanıcı onayıyla D-037 metni çalışan pakete uyduruldu (DLL klasörleri korunur). Dosya değişikliği yok.
+- Doğrulama: `npm test` 21/21.
+- Commit: bu commit.
+- Sıradaki: açık görev yok.
