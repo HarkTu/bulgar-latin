@@ -21,5 +21,5 @@ Durumlar: `open`, `claimed`, `in-progress`, `review`, `done`, `blocked`. Ayrınt
 | T-015 | [ъ alternatifleri: õ, ơ eklendi, ə düzeltildi](tasks/T-015-y-alternatifleri-o-tilde-o-horn.md) | done | claude | claude | 2026-10-09 |
 | T-016 | [Korpus sayılarının kaynağı ve yeniden üretilebilir ь sayımı](tasks/T-016-korpus-kaynagi.md) | done | codex | codex | 2026-10-10 |
 | T-017 | [ъ alternatiflerine Arnavutça ë eklenir](tasks/T-017-arnavutca-e.md) | done | claude | claude | 2026-10-10 |
-| T-018 | [DOCX boyutu: font alt kümeleme, Glagolitik ayıklama](tasks/T-018-docx-font-altkume.md) | open | — | codex | 2026-10-10 |
+| T-018 | [DOCX boyutu: font alt kümeleme, Glagolitik ayıklama](tasks/T-018-docx-font-altkume.md) | in-progress | codex | codex | 2026-10-10 |
 | T-019 | [Korpus sayıları teze (T-016 sonucu)](tasks/T-019-korpus-sayilari-teze.md) | done | claude | claude | 2026-10-10 |

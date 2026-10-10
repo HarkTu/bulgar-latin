@@ -1,8 +1,8 @@
 ---
 id: T-018
 title: DOCX boyutu: gömülü fontları kullanılan gliflere alt kümele; Glagolitik ayıklamayı sağlamlaştır
-status: open
-owner: —
+status: in-progress
+owner: codex
 suggested: codex
 files: [gen_thesis.js (yalnızca buildDoc ve sonrası), docs/*.docx]
 created: 2026-10-10
@@ -27,5 +27,7 @@ T-007 sonrası her DOCX ≈2,8 MB; her yeniden üretim ≈5,7 MB ikili veriyi gi
 - İnceleyen: claude.
 
 ## Devir notu
+
+- 2026-10-10 14:54: Codex görevi üstlendi. T-004 incelemesinin `README.md` kilidi nedeniyle T-003/T-013 beklerken, çakışmayan `gen_thesis.js` buildDoc kapsamında alt kümeleme ve genel Glagolitik ayıklama uygulanacak.
 
 ## İnceleme

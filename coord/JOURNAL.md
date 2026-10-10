@@ -335,3 +335,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: Türkçe Q `0000041F` tabanı Windows API'sinden çıkarıldı; 18 hedef Unicode kod noktası ve KLC satır yapısı denetlendi; `npm test` 15/15 geçti. MSKLC/kbdutool bu makinede kurulu olmadığından DLL/MSI üretimi kullanıcı adımıdır.
 - Commit: bu görev commit'i.
 - Sıradaki: Claude T-004 `.klc` sözdizimini ve yerleşim kullanılabilirliğini incelemeli; Codex kurulmuş brotli ile T-003'e dönecek.
+
+## 2026-10-10 14:54 · codex · T-018
+- Yapılan: DOCX font alt kümeleme ve Glagolitik ayıklama görevi üstlenildi; etkin görevlerle dosya kilidi çakışmadığı doğrulandı.
+- Doğrulama: T-004 incelemede olduğu için `README.md` kilitli; T-018 yalnız `gen_thesis.js` buildDoc bölümü ve üretilmiş DOCX'leri kapsıyor.
+- Commit: bu üstlenme commit'i.
+- Sıradaki: Mevcut belge/font boyutları ölçülecek; alt kümeleme ve U+2C00–U+2C5F ayıklaması uygulanacak.
