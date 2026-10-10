@@ -1,16 +1,16 @@
 # Bulgar Latin
 
-Bulgarca için 31 harfli, digrafsız ve kirilceye geri çevrilebilir bir Latin alfabesi önerisi. Geri çevrilebilirlik, NFC'ye normalleştirilmiş çağdaş Bulgarca metin için geçerlidir. Tek sınırlama iki harfli birimlerdir: `дж` ve `ьо` tek Latin harfe (`ď`, `ö`) indiği için ikinci Kiril harfin bağımsız kasa bilgisi korunmaz; olağan metinde (tamamı küçük, baş harfi büyük ya da tamamı büyük sözcükler) bu yalnız yalın `ДЖ`/`ЬО` biçimlerinde görülür (bkz. [Bilinen sınırlama](#bilinen-sınırlama)). Hunspell `bg_BG` sözlüğünün 78 238 sözcüğü üç kasada testle doğrulanır (`test/dictionary-roundtrip.test.js`). Proje üç parçadan oluşur: iki yönlü dönüştürücü, `ď` harfini ulusal glifle çizen bir font ailesi ve alfabenin bilimsel gerekçesini anlatan tez.
+Bulgarca için 30 harfli, tek fonem için digraf kullanmayan ve kirilceye geri çevrilebilir bir Latin alfabesi önerisi. Geri çevrilebilirlik, NFC'ye normalleştirilmiş çağdaş Bulgarca metin için geçerlidir. Tek sınırlama iki harfli birimlerdir: `дж` ve `ьо` tek Latin harfe (`ď`, `ö`) indiği için ikinci Kiril harfin bağımsız kasa bilgisi korunmaz; olağan metinde (tamamı küçük, baş harfi büyük ya da tamamı büyük sözcükler) bu yalnız yalın `ДЖ`/`ЬО` biçimlerinde görülür (bkz. [Bilinen sınırlama](#bilinen-sınırlama)). Hunspell `bg_BG` sözlüğünün 78 238 sözcüğü üç kasada testle doğrulanır (`test/dictionary-roundtrip.test.js`). Proje üç parçadan oluşur: iki yönlü dönüştürücü, `ď` harfini ulusal glifle çizen bir font ailesi ve alfabenin bilimsel gerekçesini anlatan tez.
 
 ```
-A B V G D Ď E Ž Z I J K L M N O P R S T U F H C Č Š Ş Y Ö Ü Ä
+A B V G D Ď E Ž Z I J K L M N O P R S T U F H C Č Š Y Ö Ü Ä
 ```
 
 ## Alfabenin özü
 
 - **Hašek ailesi:** `č š ž ď`. Hašek, harfi art-diş eti karşılığına çevirir. `ď` = `дж` /d͡ʒ/, `č` ile sessiz-sesli ayna çifti kurar.
 - **Umlaut ailesi:** `ä ö ü`. İki nokta yumuşaklığı ya da y-kaymasını gösterir. `ä` = `я`, `ü` = `ю`, `ö` = `ьо`.
-- **`ş` = `щ` /ʃt/.** Harf Tatar ve Gagauz Latin alfabelerinden alınmıştır (seditli, U+015F); Romen `ș` (`șt`) yalnız ses emsalidir, ayrı bir harftir. Romen `ș` (U+0219) girdide kabul edilir ve `ş`'ye çevrilir.
+- **`щ` = `št`.** `щ` ayrı bir fonem değil, `ш`+`т` dizisidir; Romen `șt` modeliyle iki harf yazılır ve alfabeye harf eklemez (30 harf). Ters yönde `št` daima `щ`; tek Bulgarca istisna `ш` ile biten dişil ad + `-та` (`пустошта`). Yabancı adlardaki `шт` (`Кшиштоф`) bilinen sınırlamadır. Eski `ş`/`ș` girdide `щ` olarak kabul edilir.
 - **`y` = `ъ` /ɤ/.** Temel Latin harfi, Leh ve Belarus Latin normlarına dayanır.
 - **Ön ek sınırı:** `над-/под-/пред-` + `ж` iki ayrı sestir, `d+ž` yazılır. Örnek: `надживея` → `nadživeä`, ama `джудже` → `ďuďe`.
 

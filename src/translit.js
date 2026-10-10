@@ -6,8 +6,9 @@
  *  - Bir Kiril harf -> bir Latin harf; "дж" (/d͡ʒ/) -> ď, "ьо" -> ö.
  *  - Onek siniri: над-/под-/пред- + ж (ör. надживея) iki ayri ses /d/+/ʒ/
  *    oldugundan d+ž yazilir, ď yazilmaz. Ters yonde "dž" daima д+ж olur.
- *  - Latin "Ş" Turk harfidir (U+015E/U+015F). Romen "Ș" (U+0218/U+0219)
- *    girdide esdeger kabul edilir, ciktida daima U+015E/U+015F uretilir.
+ *  - "щ" = /ʃt/ iki fonemdir ve "št" yazilir (D-042, Romen "șt" modeli); ters yonde "št"
+ *    daima щ'dir, ST_STEMS istisnalari (пустош-та) haric. Yabanci adlardaki шт (Кшиштоф)
+ *    bilinen sinirlamadir. Eski ş / ș girdide щ olarak kabul edilir, ciktida uretilmez.
  *  - Bilinen kasa siniri: tek basina tamami buyuk iki harfli "ДЖ" ve "ЬО",
  *    tek Latin harfte ikinci harfin buyukluk bilgisini tasiyamaz (Ď -> Дж, Ö -> Ьо).
  */
@@ -21,13 +22,19 @@
     "а": "a", "б": "b", "в": "v", "г": "g", "д": "d", "е": "e", "ж": "ž", "з": "z",
     "и": "i", "й": "j", "к": "k", "л": "l", "м": "m", "н": "n", "о": "o", "п": "p",
     "р": "r", "с": "s", "т": "t", "у": "u", "ф": "f", "х": "h", "ц": "c", "ч": "č",
-    "ш": "š", "щ": "ş", "ъ": "y", "ю": "ü", "я": "ä", "ѝ": "ì",
+    "ш": "š", "щ": "št", "ъ": "y", "ю": "ü", "я": "ä", "ѝ": "ì",
   };
   const LAT2CYR = {};
-  for (const [c, l] of Object.entries(CYR2LAT)) LAT2CYR[l] = c;
+  for (const [c, l] of Object.entries(CYR2LAT)) if (l.length === 1) LAT2CYR[l] = c;
   LAT2CYR["ď"] = "дж";
   LAT2CYR["ö"] = "ьо";
-  LAT2CYR["ș"] = "щ"; // Romen virgullu varyant -> ayni harf
+  // Eski bicimler (D-042 oncesi): ş / ș girdide hala щ olarak kabul edilir, ciktida uretilmez.
+  LAT2CYR["ş"] = "щ";
+  LAT2CYR["ș"] = "щ";
+
+  // "št" ters yonde varsayilan olarak щ'dir (sozlukte шт dizisi yok). Gercek ш+т: ш ile biten
+  // disil ad + belirli clen -та (пустош-та). Yabanci adlardaki шт (Кшиштоф) bilinen sinirlama.
+  const ST_STEMS = ["pustoš"];
 
   // over-prefix + над/под/пред + ж  => sinir
   const BOUNDARY_RE = /^((?:не|пре|по|за|из|раз|без|въз)*(?:над|под|пред))(ж)/i;
@@ -46,6 +53,14 @@
       const al = a.toLowerCase(), bl = b && b.toLowerCase();
       if (al === "д" && bl === "ж") { out += caseOf2(a, "ď"); i++; continue; }
       if (al === "ь" && bl === "о") { out += caseOf2(a, "ö"); i++; continue; }
+      if (al === "щ") {
+        // Щ -> "ŠT" tumu buyuk baglamda (ЩЪРКЕЛ), aksi halde "Št" (Щъркел)
+        if (!isUpper(a)) { out += "št"; continue; }
+        const prev = w[i - 1];
+        const allCaps = isUpper(b) || (isUpper(prev) && !isLower(b));
+        out += allCaps ? "ŠT" : "Št";
+        continue;
+      }
       if (al === "ь") { warn && warn(`açıkta kalan ь: "${w}"`); out += a; continue; }
       const m = CYR2LAT[al];
       out += m ? applyCase(a, m) : a;
@@ -71,11 +86,22 @@
     });
   }
 
-  function toCyrillic(text) {
-    const s = text.normalize("NFC");
+  function toCyrillic(text, opts = {}) {
+    const stems = ST_STEMS.concat(opts.stStems || []);
+    return text.normalize("NFC").replace(/\p{L}+/gu, w => {
+      const lw = w.toLowerCase();
+      return wordToCyrillic(w, stems.some(st => lw.startsWith(st)));
+    });
+  }
+
+  function wordToCyrillic(s, keepSt) {
     let out = "";
     for (let i = 0; i < s.length; i++) {
       const ch = s[i], low = ch.toLowerCase();
+      // "št" -> щ (kasa: Š ise Щ), istisna koklerde ш+т
+      if (low === "š" && s[i + 1] && s[i + 1].toLowerCase() === "t" && !keepSt) {
+        out += isUpper(ch) ? "Щ" : "щ"; i++; continue;
+      }
       const cyr = LAT2CYR[low];
       if (!cyr) { out += ch; continue; }
       if (!isUpper(ch)) { out += cyr; continue; }
@@ -88,6 +114,6 @@
     return out;
   }
 
-  const ALPHABET = "A B V G D Ď E Ž Z I J K L M N O P R S T U F H C Č Š Ş Y Ö Ü Ä".split(" ");
-  return { toLatin, toCyrillic, ALPHABET, BOUNDARY_RE, DJ_STEMS };
+  const ALPHABET = "A B V G D Ď E Ž Z I J K L M N O P R S T U F H C Č Š Y Ö Ü Ä".split(" ");
+  return { toLatin, toCyrillic, ALPHABET, BOUNDARY_RE, DJ_STEMS, ST_STEMS };
 });

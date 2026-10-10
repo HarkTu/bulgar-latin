@@ -11,9 +11,10 @@ const PAIRS = [
   // ьо / йо ayrimi
   ["актьор", "aktör"], ["синьо", "sinö"], ["Кольо", "Kolö"], ["АКТЬОР", "AKTÖR"],
   ["Йордан", "Jordan"], ["майор", "major"],
-  ["щастлива", "şastliva"], ["България", "Bylgariä"], ["ѝ", "ì"],
+  ["щастлива", "štastliva"], ["Щъркел", "Štyrkel"], ["ЩАСТИЕ", "ŠTASTIE"], ["пустошта", "pustošta"],
+  ["България", "Bylgariä"], ["ѝ", "ì"],
   ["Жълтата дюля беше щастлива, че пухът, който цъфна, замръзна като гьон.",
-   "Žyltata dülä beše şastliva, če puhyt, kojto cyfna, zamryzna kato gön."],
+   "Žyltata dülä beše štastliva, če puhyt, kojto cyfna, zamryzna kato gön."],
 ];
 
 test("Kiril -> Latin", () => {
@@ -47,13 +48,25 @@ test("Kiril -> Latin -> Kiril gidis-donus", () => {
 });
 
 test("Latin -> Kiril -> Latin gidis-donus", () => {
-  const text = "Ďuďe ďobove nadživeä, aktörite pödat? Şastie, Üli, ÄBYLKA, ĎOB.";
+  const text = "Ďuďe ďobove nadživeä, aktörite pödat? Štastie, Üli, ÄBYLKA, ĎOB, ŠTYRKEL, pustošta.";
   assert.equal(toLatin(toCyrillic(text)), text);
 });
 
-test("Romen ș girdisi Turk ş ile esdeger", () => {
-  assert.equal(toCyrillic("șastie Șo"), "щастие Що");
-  assert.equal(toLatin(toCyrillic("ș")), "ş");
+test("eski ş ve Romen ș girdisi щ olarak kabul edilir, cikti št", () => {
+  assert.equal(toCyrillic("șastie Șo şo"), "щастие Що що");
+  assert.equal(toLatin(toCyrillic("ș")), "št");
+});
+
+test("щ = št: ters yon ve istisnalar (D-042)", () => {
+  assert.equal(toCyrillic("štastie Štyrkel ŠTASTIE"), "щастие Щъркел ЩАСТИЕ");
+  // ш ile biten disil ad + -та: ST_STEMS istisnasi
+  assert.equal(toCyrillic("pustošta"), "пустошта");
+  assert.equal(toCyrillic(toLatin("пустошта")), "пустошта");
+  // bilinen sinirlama: yabanci adlardaki шт dizisi
+  assert.equal(toLatin("Кшиштоф"), "Kšištof");
+  assert.equal(toCyrillic("Kšištof"), "Кшищоф");
+  // opts.stStems ile genisletilebilir
+  assert.equal(toCyrillic("Kšištof", { stStems: ["kšišt"] }), "Кшиштоф");
 });
 
 test("ayrik (decomposed) girdi NFC'ye normalize edilir", () => {

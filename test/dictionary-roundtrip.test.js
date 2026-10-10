@@ -68,7 +68,7 @@ test("iki farkli Kiril sozcuk ayni Latin bicime dusmez", () => {
   assert.deepEqual(collisions, []);
 });
 
-test("Latin ciktida 31 harf ve ì disinda harf yok", () => {
+test("Latin ciktida 30 harf ve ì disinda harf yok", () => {
   const foreign = new Set();
   for (const w of WORDS) for (const ch of toLatin(w)) if (!LATIN_LETTERS.has(ch)) foreign.add(ch);
   assert.deepEqual([...foreign], []);

@@ -805,3 +805,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Yapılan: kullanıcı kararı D-042 (щ kaldırılır, št). Ölçüm: sözlükte шт 0, korpusta 74/288 918. Plan: T-037 dönüştürücü, T-038 tez, T-039 klavye+kurulum 0.2, T-040 belgeler. T-037 başladı.
 - Doğrulama: —
 - Commit: bu commit.
+
+## 2026-10-10 22:23 · claude · T-037
+- Yapılan: dönüştürücü щ ↔ št, istisnalar, testler, README alfabe satırı. done.
+- Doğrulama: `npm test` 22/22.
+- Commit: bu commit.
+- Sıradaki: T-038 tez.

@@ -1,7 +1,7 @@
 ---
 id: T-037
 title: щ kaldırılır: dönüştürücü щ ↔ št, kasa, istisnalar, testler
-status: in-progress
+status: done
 owner: claude
 suggested: claude
 files: [src/translit.js, test/*.js, README.md]
@@ -15,6 +15,10 @@ Kullanıcı kararı D-042. Dönüştürücü: щ → št (Щ → Št ya da ŠT b
 
 ## Kabul ölçütleri
 
-- [ ] Testler önce güncellenir: щ→št, Щ→Št/ŠT, št→щ, пустошта istisnası, mevcut gidiş-dönüş testleri (tez, sözlük 78 238 × 3 kasa) geçer.
-- [ ] `ALPHABET` 30 harf; ş girişte yine kabul edilir (ş → щ, eski metinler için) ama üretilmez.
-- [ ] README: alfabe satırı, bilinen sınırlama (yabancı adlardaki шт).
+- [x] Testler önce güncellenir: щ→št, Щ→Št/ŠT, št→щ, пустошта istisnası, mevcut gidiş-dönüş testleri (tez, sözlük 78 238 × 3 kasa) geçer.
+- [x] `ALPHABET` 30 harf; ş girişte yine kabul edilir (ş → щ, eski metinler için) ama üretilmez.
+- [x] README: alfabe satırı, bilinen sınırlama (yabancı adlardaki шт).
+
+## Devir notu
+
+- 2026-10-10 22:23: Önce testler güncellendi (щ→št, Щ→Št/ŠT, št→щ, пустошта istisnası, Кшиштоф sınırlaması, opts.stStems, eski ş/ș girdisi), sonra kod: CYR2LAT щ→"št", kasa bağlamı; toCyrillic sözcük bazlı, ST_STEMS. 22/22 test; sözlük 78 238 × 3 kasa sıfır hata. README alfabe ve açıklama; AGENTS/package 31 ifadeleri T-040'ta.
