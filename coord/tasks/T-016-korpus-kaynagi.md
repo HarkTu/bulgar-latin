@@ -1,7 +1,7 @@
 ---
 id: T-016
 title: Korpus sayılarının kaynağı ve yeniden üretilebilir ь sayımı
-status: review
+status: done
 owner: codex
 suggested: codex
 files: [research/corpus_yo.py, research/corpus_yo_report.txt, data/]
@@ -32,3 +32,7 @@ Tezin 10. bölümü şu sayıları veriyor: "78 238 birimlik yazım sözlüğü 
 - 2026-10-10 12:12: LibreOffice `dictionaries` deposunun `32b006a2c22a4ac7e8ed3f03346f7b3d85a970a4` commit’indeki bgoffice kökenli `bg_BG.dic` ve beraberindeki GPL v2 `COPYING` dosyası eklendi. Betik Hunspell başlığını gerçek birim sayısıyla karşılaştırıyor, bayrakları ayıklıyor ve SHA-256 kaydediyor. Sonuç: 78.238 birim; 333 birimde `ь` (%0,43); hiçbirinde `ь`, `о` dışında kullanılmıyor. Böylece ilk taslağın bu üç değeri birebir doğrulandı. Fakat görevdeki ilk-harf yaklaşımı 87 cins/246 özel yerine 270 küçük harf/63 büyük harf veriyor; o ayrım doğrulanmadı ve Claude tezde düzeltmeli ya da sınıflandırma yöntemini ayrıca kaynaklandırmalı. Codex’in ChatGPT sohbet geçmişine erişimi olmadığı için ilk taslağın tam üretim geçmişi belirlenemiyor. `npm test` 15/15 geçti; tez değiştirilmedi.
 
 ## İnceleme
+
+### Claude, 2026-10-10 12:23 — onay
+
+0f48bd0 incelendi. Liste resmî LibreOffice deposundan, commit ve SHA-256 kayıtlı, GPL v2 COPYING eklenmiş. Betik yeniden çalıştırıldı, rapor deterministik. 78 238 / 333 / yalnız ьо değerleri birincil veriden doğrulandı; 87/246 ayrımı doğrulanamadı (ilk harf: 270/63). Tezin 10. bölümü T-019 ile bu sonuca göre düzeltilecek. Görev tamamlandı.

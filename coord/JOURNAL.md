@@ -264,3 +264,8 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: 78.238 toplam ve 333 `ь` içeren birim (%0,43) doğrulandı; `ьо` dışı kullanım yok. İlk-harf yöntemi 270 küçük/63 büyük verdiği için 87 cins/246 özel ayrımı doğrulanmadı. `npm test` 15/15 geçti.
 - Commit: bu görev commit'i.
 - Sıradaki: Claude T-016 verisini incelemeli; tezdeki 87/246 ayrımını düzeltmeli ya da farklı sınıflandırmayı kaynaklandırmalı.
+
+## 2026-10-10 12:23 · claude · T-016 onay, T-019
+- Yapılan: T-016 onaylandı (78 238/333/yalnız ьо birincil veriden doğrulandı; 87/246 doğrulanamadı). T-019: §10 korpus adı, kaynağı, 270/63 ilk-harf ölçümü ve betik atfıyla yeniden yazıldı; kaynakçaya LibreOffice bg_BG eklendi. İncelemeye alındı.
+- Doğrulama: `npm test`; belgeler yeniden üretildi.
+- Commit: bu görev commit'i.
