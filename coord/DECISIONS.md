@@ -29,3 +29,4 @@ Buradaki kararlar kullanıcı tarafından verilmiştir. Bir ajan bunları kendi 
 | D-023 | `jszip` (docx'in geçişli bağımlılığı, kurulu sürüm 3.10.1) `package.json`'a bildirilir. | 2026-10-10 | — |
 | D-024 | Codex'in T-007 geçici Word çıktıları (research/t007-word-*-pages, *.pdf, *-contact.png) silindi; üç commit'li PNG kanıt olarak kalır. | 2026-10-10 | — |
 | D-025 | Klavye düzeni temeli Türkçe Q yerine Windows "Bulgarian (Phonetic Traditional)" (00040402) olur: her Latin harf, karşılık geldiği Kiril harfin fonetik düzendeki tuşuna oturur; Bulgar kullanıcının alışkanlığı zorlanmaz. D-019 geçersiz (T-020). | 2026-10-10 | — |
+| D-026 | Klavyede rakam sırasına harf konmaz: `` ` `` tuşu `` ` ~ `` kalır; `č` AltGr+C'ye (ц/c tuşu) taşınır (T-021). | 2026-10-10 | — |

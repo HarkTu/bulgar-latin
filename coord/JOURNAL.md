@@ -443,3 +443,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: kbdutool (yalnız beklenen 1015 uyarısı), MSKLC açılışı; `npm test` 15/15.
 - Commit: bu inceleme commit'i.
 - Sıradaki: açık görev yok.
+
+## 2026-10-10 16:28 · claude · D-026, T-021 açıldı
+- Yapılan: Kullanıcı kararı: rakam sırasında harf olmayacak; `` ` `` tuşu `` ` ~ `` kalır, `č` AltGr+C'ye gider. D-026 eklendi, T-021 Codex'e önerildi.
+- Doğrulama: `npm test` 15/15.
+- Commit: bu commit.
+- Sıradaki: Codex → T-021.

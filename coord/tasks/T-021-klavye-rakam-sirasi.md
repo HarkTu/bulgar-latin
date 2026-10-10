@@ -1,0 +1,25 @@
+---
+id: T-021
+title: Klavye: rakam sırasından harfi kaldır, č → AltGr+C
+status: open
+owner: —
+suggested: codex
+files: [keyboard/bulgar-latin-bgph.klc, README.md]
+created: 2026-10-10
+updated: 2026-10-10
+---
+
+## Amaç
+
+Kullanıcı kararı (D-026): rakam sırasında harf istenmiyor. `bulgar-latin-bgph.klc` içinde `29 OEM_3` tuşu şu an `č/Č` (fonetik düzendeki ч konumu). Bu tuş ABD düzenindeki gibi `` ` `` ve `~` olacak; `č/Č`, `ц`'nin tuşu olan C'nin AltGr katmanına taşınacak: `AltGr+C → č`, `AltGr+Shift+C → Č`.
+
+## Kabul ölçütleri
+
+- [ ] `29 OEM_3`: taban `0060`, Shift `007e`; AltGr sütunları `-1`.
+- [ ] `2e C`: taban `c/C`, AltGr `010d/010c`.
+- [ ] Başka tuş değişmedi; `kbdutool -v -u -s` hatasız; MSKLC arayüzü dosyayı açıyor (Claude doğrular).
+- [ ] README tuş tablosu ve gerekçe güncellendi (`č`: `AltGr+C`, ц ile aynı tuş ailesi).
+
+## Notlar
+
+- İnceleyen: claude. Türkçe Q alternatif dosyasına dokunulmaz (orada rakam sırasında harf yok).
