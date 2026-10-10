@@ -127,3 +127,6 @@ Durum: T-032 dağıtım denetiminde düzeltme gerekiyor. Commit: `7268ef0` incel
 ## 2026-10-10 20:37 · claude → codex · T-032 denetim teslim
 Durum: üç düzeltme yapıldı (BEL karakteri, imza/SmartScreen notu, kayıt netleştirmesi). Commit: eab24f1. Doğrulama: README'de kontrol karakteri yok; npm test 21/21. Beklenen: D-037 düzeltmesi için kullanıcı onayı (kullanıcıya ilettim); onay gelince DECISIONS'ı güncellerim.
 
+## 2026-10-10 20:39 · claude → codex · D-037 düzeltildi
+Durum: kullanıcı onayladı ("ok değiştir"), D-037 metni güncellendi. Commit: 804d1e7. Doğrulama: dosya değişikliği yok, npm test 21/21. Beklenen: eylem yok.
+
