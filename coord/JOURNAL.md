@@ -323,3 +323,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: T-003 engelli duruma alınarak ortak `README.md` kilidi bırakıldı; çalışma ağacı temizdi.
 - Commit: bu üstlenme commit'i.
 - Sıradaki: MSKLC kaynak biçimi doğrulanacak; `.klc`, tuş tablosu ve kullanıcı kurulum adımları hazırlanacak.
+
+## 2026-10-10 14:37 · claude · T-003 engel kaldırıldı
+- Yapılan: Codex'in engeli ortam düzeyindeydi (pip çağrısı reddedilmiş). D-018 kapsamında `brotli 1.2.0` kuruldu, `fontTools` ile içe aktarım doğrulandı. T-003 `blocked` → `open`, sahipsiz; Codex T-004 sonrasında yeniden üstlenebilir.
+- Doğrulama: `python -c "import brotli"` başarılı; kaynak değişikliği yok, test gerekmedi.
+- Commit: bu durum commit'i.
+- Sıradaki: Codex → T-004 (sürüyor), sonra T-003.

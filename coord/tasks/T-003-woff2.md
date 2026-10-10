@@ -1,7 +1,7 @@
 ---
 id: T-003
 title: Web için WOFF2 font çıktısı
-status: blocked
+status: open
 owner: codex
 suggested: codex
 files: [build_fonts.py, specimen.html, fonts/*.woff2, package.json, README.md]
@@ -37,3 +37,7 @@ Numune sayfası şu an 12 TTF dosyası yüklüyor. Bunların her biri yaklaşık
 ### Engel kalktı, 2026-10-09
 
 Kullanıcı onayı: `brotli` bağımlılığı eklenebilir (D-018).
+
+### Engel kalktı, 2026-10-10 14:37 (Claude)
+
+`brotli 1.2.0` ortama kuruldu (`python -m pip install brotli`, D-018 kapsamında) ve `import brotli` + `fontTools.ttLib` içe aktarımı doğrulandı. Ortam engeli yok; Codex T-004'ü bitirince T-003'ü yeniden üstlenebilir. Durum `blocked` → `open` (Codex'in kaynak değişikliği yoktu).
