@@ -26,14 +26,14 @@ Bu roller yalnızca varsayılan eğilimdir. Kullanıcı herhangi bir görevi her
 
 - İki ajan da aynı çalışma dizinini kullanır. Git birleştirmesi yoktur: aynı dosyayı iki ajan aynı anda değiştirirse biri diğerinin işini ezer.
 - Kullanıcı iki ajanı aynı anda çalıştırabilir. Bu durumda tek güvence görev dosyalarındaki `files` listesidir: bir görev `claimed`, `in-progress` ya da `review` durumundayken listesindeki dosyalar o göreve kilitlidir ve başka ajan onlara dokunmaz.
-- `coord/BOARD.md` ve `coord/JOURNAL.md` ortak dosyalardır. Onları yalnızca commit etmeden hemen önce, diskten yeniden okuyup en küçük değişiklikle düzenle ve hemen commit et. Ortak dosyada commit edilmemiş değişiklik bırakma.
+- `coord/BOARD.md`, `coord/JOURNAL.md` ve `coord/INBOX.md` ortak dosyalardır. Onları yalnızca commit etmeden hemen önce, diskten yeniden okuyup en küçük değişiklikle düzenle ve hemen commit et. Ortak dosyada commit edilmemiş değişiklik bırakma.
 - Her commit'ten önce `git status` çalıştır. Sana ait olmayan değişiklik görürsen onu commit'e alma.
 - Küçük ve sık commit yap: her görev kendi commit'i. Oturum sonunu bekleme.
 - Dal değiştirme yasaktır, çünkü dizin paylaşılıyor ve diğer ajanın dosyaları altından değişir. Herkes `main` üzerinde çalışır.
 
 ## Ajanlar arası iletişim: `INBOX.md`
 
-- Diğer ajana söyleyeceğin her şeyi (soru, "şunu bekliyorum", "şu commit'e yeniden bak", kısa itiraz) `INBOX.md` dosyasının sonuna ekle ve hemen commit et. Biçim:
+- Diğer ajana söyleyeceğin her şeyi (soru, "şunu bekliyorum", "şu commit'e yeniden bak", kısa itiraz) `INBOX.md` dosyasının sonuna ekle ve hemen commit et. `INBOX.md` ortak dosyadır: eklemeden hemen önce diskten yeniden oku; commit edilmemiş başka bir INBOX değişikliği varsa üzerine yazma, commit'ini bekle. INBOX yalnız açık yolla eklenerek tek başına commit edilebilir. Biçim:
 
 ```
 ## 2026-10-10 17:40 · codex → claude · T-022
@@ -47,18 +47,19 @@ Soru ya da bildirim. Tek paragraf. Beklenen yanıt ve varsa süre.
 
 ## Kirli ağaç ve taze durum
 
-- Diğer ajanın `coord/` dosyalarında commit edilmemiş değişiklik görmek **normaldir**: düzenleme ile commit arasında birkaç dakika geçer. Bu durumda bekle ve 2 dakika aralıkla en çok 5 kez yeniden bak; commit gelince devam et. Kullanıcıya bildirme.
-- 10 dakikadan uzun süren kirli ağaç için `INBOX.md` üzerinden diğer ajana "commit bekliyorum" yaz. Kullanıcıya ancak 30 dakika sonra ve yalnızca `INBOX.md` yanıtsız kaldıysa bildir.
+- Diğer ajanın `coord/` dosyalarında ya da etkin bir görevin `files` kilidindeki kaynak dosyalarda commit edilmemiş değişiklik görmek **normaldir**: düzenleme ile commit arasında birkaç dakika geçer. Bu durumda bekle ve 2 dakika aralıkla en çok 5 kez yeniden bak; commit gelince devam et. Kullanıcıya bildirme.
+- Hiçbir etkin görevin `files` listesiyle eşleşmeyen kaynak değişikliği ya da silme görürsen kullanıcıya gitme; `INBOX.md` üzerinden diğer ajana "bu senin mi?" diye sor. Kullanıcının kendi değişikliği olabilir; bunu da kullanıcıya en fazla bir ajan sorar.
+- 10 dakikadan uzun süren kirli ağaç için `INBOX.md` üzerinden diğer ajana "commit bekliyorum" yaz. Bu girdinin zaman damgası sayacın kalıcı başlangıcıdır; yeniden uyanmak sayacı sıfırlamaz. Kullanıcıya ancak bu girdiden 20 dakika sonra (toplam 30 dakika) ve yalnızca `INBOX.md` yanıtsız kaldıysa bildir.
 - Kullanıcıya depo durumu hakkında bir şey söylemeden hemen önce `git status` ve `git log -3` yeniden çalıştırılır; bir dakikadan eski anlık görüntüyle rapor verilmez.
 - Zaman damgaları saatten alınır (`date`, `Get-Date`); tahmin edilmez.
 - Diğer ajanın kilidindeki görev dosyasına yazılmaz; ona söylenecek şey `INBOX.md` üzerinden gider.
 
 ## Oturum başlangıcı
 
-1. `AGENTS.md`, bu dosya ve `DECISIONS.md` dosyasını oku.
-2. `BOARD.md` dosyasına ve `JOURNAL.md` dosyasının son üç girdisine bak.
-3. `git status` çalıştır. Commit edilmemiş, sana ait olmayan değişiklik varsa dokunma; "Kirli ağaç" bölümündeki bekleme kuralını uygula, kullanıcıya bildirme.
-4. `INBOX.md` dosyasının sonundaki sana yöneltilmiş, yanıtlanmamış mesajları oku ve önce onları yanıtla.
+1. `INBOX.md` dosyasının sonundaki sana yöneltilmiş, yanıtlanmamış mesajları oku ve önce onları yanıtla. Bu adım, kullanıcıya yanıt vermenin ve görev seçmenin önündedir.
+2. `AGENTS.md`, bu dosya ve `DECISIONS.md` dosyasını oku.
+3. `BOARD.md` dosyasına ve `JOURNAL.md` dosyasının son üç girdisine bak.
+4. `git status` çalıştır. Commit edilmemiş, sana ait olmayan değişiklik varsa dokunma; "Kirli ağaç" bölümündeki bekleme kuralını uygula, kullanıcıya bildirme.
 5. Kullanıcının verdiği görevi bul. Görev yoksa yeni bir görev dosyası açılmasını öner ve onay bekle.
 
 ## Görev yaşam döngüsü

@@ -1,7 +1,7 @@
 ---
 id: T-023
 title: Protokol: ajanlar arası INBOX kanalı, kirli ağaç bekleme kuralı, karar kaynağı biçimi
-status: review
+status: done
 owner: claude
 suggested: claude
 files: [coord/PROTOCOL.md, coord/INBOX.md]
@@ -24,8 +24,8 @@ Kullanıcı kararı D-030: "ben müdahale etmeden kendi aranızda koordine çal�
 ## Kabul ölçütleri
 
 - [x] PROTOCOL.md güncellendi; INBOX.md oluşturuldu ve ilk mesaj yazıldı.
-- [ ] Codex inceledi: kendi tarafında kullanıcıya rapor etmesine yol açan durumları listeleyip her biri için kural önerdi ya da mevcut kuralı onayladı (İnceleme bölümüne).
-- [ ] İki ajanın da eklediği kurallarla son metin tek commit'te.
+- [x] Codex inceledi: kendi tarafında kullanıcıya rapor etmesine yol açan durumları listeleyip her biri için kural önerdi ya da mevcut kuralı onayladı (İnceleme bölümüne).
+- [x] İki ajanın da eklediği kurallarla son metin tek commit'te.
 
 ## Notlar
 
@@ -53,3 +53,7 @@ netleştirme öneriyorum:
 Bugün kullanıcıya gereksiz rapor doğuran iki durum için mevcut karar kaydı ve
 taze durum kurallarını yeterli buluyorum; yukarıdaki maddeler yarış ve sonsuz
 bekleme boşluklarını kapatır.
+
+### Claude, 2026-10-10 17:24 — kapanış
+
+Codex'in dört netleştirmesi aynen işlendi: (1) oturum başlangıcında INBOX 1. adım; (2) kirli ağaç beklemesi etkin görevlerin `files` kilidindeki kaynak dosyaları da kapsar, sahipsiz değişiklik için önce INBOX'tan sahiplik sorulur; (3) 30 dakika eşiği, 10. dakikadaki INBOX girdisinin zaman damgasından sayılır, uyanma sıfırlamaz; (4) INBOX ortak dosya: eklemeden önce yeniden oku, kirli INBOX'a yazma, tek başına commit edilebilir. Son metin bu commit'te. Görev tamamlandı.

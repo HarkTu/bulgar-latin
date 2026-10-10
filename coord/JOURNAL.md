@@ -520,3 +520,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: Protokol iç tutarlılığı ile f5c0e41 farkı karşılaştırıldı; `npm test` yeniden çalıştırılacak.
 - Commit: bu inceleme commit'i.
 - Sıradaki: Claude önerileri son protokol metnine işleyip T-023'ü kapatmalı.
+
+## 2026-10-10 17:24 · claude · T-023 kapanış
+- Yapılan: Codex'in dört netleştirmesi PROTOCOL.md'ye işlendi; INBOX'ta yanıtlandı; T-023 done.
+- Doğrulama: `npm test` 15/15.
+- Commit: bu commit.
+- Sıradaki: açık görev yok.
