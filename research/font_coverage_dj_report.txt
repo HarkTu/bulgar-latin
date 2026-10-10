@@ -1,0 +1,21 @@
+Tarih: 2026-10-10
+Dizin: C:\Windows\Fonts
+Ortam: Windows-10-10.0.19044-SP0; Python 3.12.10; fontTools 4.66.1
+Font dosyasi: 396; yazitipi yuzu: 432; orneklem (temel Latin tam): 421
+
+Aday (kucuk + buyuk bicim birlikte)      yuz    pay
+  š  alfabede: ш                         419   99.5 %
+  č  alfabede: ч                         254   60.3 %
+  ž  alfabede: ж                         344   81.7 %
+  ď  alfabede: дж                        248   58.9 %
+  đ  Sırp-Hırvat /dʑ/                    250   59.4 %
+  ť  Çek, Slovak                         246   58.4 %
+  ġ  Malta /dʒ/                          229   54.4 %
+  ĝ  Esperanto /dʒ/                      226   53.7 %
+  ǆ  dž ligatürü                          60   14.3 %
+  ş  seditli (Tatar, Gagauz, Türk)       253   60.1 %
+  ș  virgüllü (Romen)                    191   45.4 %
+  ŝ  ISO 9: щ                            226   53.7 %
+
+ď var đ yok: 1; đ var ď yok: 16
+ď var ĝ yok: 22; ĝ var ď yok: 0

@@ -27,6 +27,10 @@ const BULGARIAN_CYRILLIC = new Set(
 // büyük/küçük bilgisini taşıyamaz: ДЖ -> Ď -> Дж, ЬО -> Ö -> Ьо.
 const KNOWN_CASE_LOSS = new Set(["ДЖ", "ЬО"]);
 
+// D-042: щ = št. Ters yonde št daima щ'dir; tezde ornek olarak gecen yabanci adlardaki ve yalin
+// "шт" dizisindeki ш+т bilinen sinirlamadir (Кшиштоф -> Kšištof -> Кшищоф).
+const KNOWN_ST_LOSS = new Set(["Кшиштоф", "Махараштра", "ШТ", "шт"]);
+
 test("tez kaynağındaki Kiril harf envanteri açıklanmıştır", () => {
   const inventory = new Set((source.match(/\p{Script=Cyrillic}/gu) || []));
   const unexpected = [...inventory]
@@ -41,7 +45,7 @@ test("tez kaynağındaki bütün Kiril sözcükler gidiş-dönüşte korunur", (
 
   const failures = [];
   for (const word of words) {
-    if (KNOWN_CASE_LOSS.has(word)) continue;
+    if (KNOWN_CASE_LOSS.has(word) || KNOWN_ST_LOSS.has(word)) continue;
     const latin = toLatin(word);
     const actual = toCyrillic(latin);
     if (actual !== word) failures.push({ word, latin, actual });
@@ -57,11 +61,15 @@ test("bilinen iki harfli buyuk kasa siniri acikca kayitlidir", () => {
   for (const word of KNOWN_CASE_LOSS) {
     assert.notEqual(toCyrillic(toLatin(word)), word, word);
   }
+  for (const word of KNOWN_ST_LOSS) {
+    assert.notEqual(toCyrillic(toLatin(word)), word, word);
+  }
 });
 
 test("tez kaynakli Latin bicimler gidis-donuste korunur", () => {
   const failures = [];
   for (const word of words) {
+    if (word === "ШТ") continue; // ŠT -> Щ -> Št: yalin iki harfli buyuk bicim, ДЖ ile ayni kasa siniri
     const latin = toLatin(word);
     const actual = toLatin(toCyrillic(latin));
     if (actual !== latin) failures.push({ word, latin, actual });
