@@ -5,7 +5,7 @@ default partial alphanumeric_keys
 xkb_symbols "basic" {
     name[Group1]= "Bulgarian (Bulgar Latin, phonetic)";
 
-    key <TLDE> { [ apostrophe, quotedbl, grave, asciitilde ] };
+    key <TLDE> { [ bracketleft, bracketright, braceleft, braceright ] };
     key <AE01> { [ 1, exclam ] };
     key <AE02> { [ 2, at ] };
     key <AE03> { [ 3, numerosign, numbersign, NoSymbol ] };
@@ -30,7 +30,7 @@ xkb_symbols "basic" {
     key <AD10> { [ p, P ] };
     key <AD11> { [ scaron, Scaron ] };
     key <AD12> { [ udiaeresis, Udiaeresis ] };
-    key <BKSL> { [ bracketleft, bracketright, braceleft, braceright ] };
+    key <BKSL> { [ apostrophe, quotedbl, grave, asciitilde ] };
     key <AC01> { [ a, A ] };
     key <AC02> { [ s, S ] };
     key <AC03> { [ d, D ] };
@@ -42,7 +42,7 @@ xkb_symbols "basic" {
     key <AC09> { [ l, L ] };
     key <AC10> { [ dcaron, Dcaron ] };
     key <AC11> { [ ccaron, Ccaron ] };
-    key <LSGT> { [ backslash, bar ] };
+    key <LSGT> { [ less, greater, backslash, bar ] };
     key <AB01> { [ z, Z ] };
     key <AB02> { [ odiaeresis, Odiaeresis ] };
     key <AB03> { [ c, C ] };

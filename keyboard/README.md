@@ -2,7 +2,7 @@
 
 Tek kaynak: `gen_layouts.py` (Windows `.klc` dışındaki her şeyi üretir). Yerleşim kararları: D-025
 (Bulgarca fonetik taban), D-027 (bütün harfler doğrudan tuşta), D-028 (Android: Gboard Bulgarca fonetik
-sırası, `ď` 3. sıranın 9. tuşu, `ì` yalnız `i` uzun basma), D-031 (simgeler AltGr), D-042 ve D-043 (щ ayrı harf değil, `št` iki tuşla yazılır; alfabe 30 harf), D-045 ve D-046 (ü, š ile bitişik; dört parantez köşedeki `\` tuşunda).
+sırası, `ď` 3. sıranın 9. tuşu, `ì` yalnız `i` uzun basma), D-031 (simgeler AltGr), D-042 ve D-043 (щ ayrı harf değil, `št` iki tuşla yazılır; alfabe 30 harf), D-046 (ü, š ile bitişik), D-047 ve D-048 (sık işaretler tek tuş ya da Shift ile; parantezler sol üstte).
 
 | Platform | Dosya | Durum |
 |---|---|---|
@@ -24,7 +24,7 @@ a s d f g h j k l š
 z ö c ž b n m ü ď
 ```
 
-Fiziksel klavye (Windows, Linux, macOS): Bulgarian Phonetic Traditional tabanı; `q`→ä, `w`→v, `x`→ö, `v`→ž, `[`→š, `]`→ü, `;`→ď, `'`→č. Köşedeki `\` tuşu dört parantezi taşır: `[`, Shift `]`, AltGr `{`, AltGr+Shift `}`. Kesme ve tırnak (`'` `"`) sol üst tuşta, AltGr ile ters kesme ve tilde; `;` `:` Shift+`,` ve Shift+`.`, `<` `>` aynı tuşların AltGr'ında, Bulgar tırnakları `„` `“` AltGr+Shift'inde. `#` `^` `&` AltGr+3/6/7; ters eğik çizgi AltGr+`-`, dikey çizgi AltGr+`=`, kısa tire `–` AltGr+Shift+`-`; `ì` AltGr+i. macOS'ta AltGr yerine Option. `щ` ayrı harf değildir, `št` iki tuşla yazılır.
+Fiziksel klavye (Windows, Linux, macOS): Bulgarian Phonetic Traditional tabanı; `q`→ä, `w`→v, `x`→ö, `v`→ž, `[`→š, `]`→ü, `;`→ď, `'`→č. Sık kullanılan işaretler tek tuş ya da Shift ile yazılır (D-048): `,` `.` yerinde, `;` `:` Shift ile aynı tuşlarda, `?` Shift+`/`; `'` `"` harflerin hemen sağındaki tuşta (ABD tipi klavyede `\` tuşu, Avrupa tipinde `č`'nin yanı). `<` `>` Avrupa tipi klavyede Z'nin solundaki ek tuşta doğrudan, her klavyede ayrıca AltGr+`,` ve AltGr+`.` ile; ek tuşun AltGr'si ters eğik çizgi ve dikey çizgi. Parantezler 1'in solundaki tuşta: `[`, Shift `]`, AltGr `{`, AltGr+Shift `}`. Ters kesme ve `~` kesme tuşunun AltGr'sinde; `#` `^` `&` AltGr+3/6/7; ters eğik çizgi AltGr+`-`, dikey çizgi AltGr+`=`; Bulgar tırnakları `„` `“` AltGr+Shift+`,` ve `.`, kısa tire `–` AltGr+Shift+`-`; `ì` AltGr+i. macOS'ta AltGr yerine Option. `щ` ayrı harf değildir, `št` iki tuşla yazılır.
 
 Düzen değişince `python -I research/kbd_compare.py` çalıştırılır: betik düzeni Windows "Bulgarian (Phonetic Traditional)" dökümüyle karşılaştırır ve tezin §14 bölümünün okuduğu `research/kbd_compare.json` dosyasını yeniler; ardından `npm run build:docs`.
 
@@ -50,7 +50,7 @@ Düzen değişince `python -I research/kbd_compare.py` çalıştırılır: betik
 3. Sistem Ayarları → Klavye → Giriş Kaynakları → `+` → listede "Diğer" altında
    "Bulgar Latin - BG Phonetic".
 4. Dosya Ukelele biçimidir; Ukelele ile açılıp düzenlenebilir. Option tuşu Windows'taki AltGr'ın
-   karşılığıdır. ISO (Avrupa) Mac klavyelerinde Z'nin solundaki tuş `\ |` verir.
+   karşılığıdır. ISO (Avrupa) Mac klavyelerinde Z'nin solundaki tuş `< >` verir.
 
 ## Android: HeliBoard
 

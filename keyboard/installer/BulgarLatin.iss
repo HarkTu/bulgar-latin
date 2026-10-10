@@ -4,7 +4,7 @@
 
 #define AppName "Bulgar Latin"
 #define AppVersion "0.2"
-#define KbdProductCode "{{65B39CF7-430C-4152-BB7F-84E637A08B67}"
+#define KbdProductCode "{{A2FD4C9F-23E2-416A-876C-371B9EC240DF}"
 ; 0.1 sürümünün (ş harfli eski düzen) MSI ürün kodu: yükseltmede önce kaldırılır.
 #define OldKbdProductCode "{{9F53282A-A775-4CAD-A66B-BE57FB5869B9}"
 

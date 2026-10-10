@@ -28,7 +28,7 @@ TOUCH_POPUPS = {"i": ["ì"]}   # ѝ alfabe dışı: yalnız uzun basma
 # ---------------- Fiziksel klavye: Windows .klc ile aynı yerleşim (taban, Shift, AltGr, Shift+AltGr)
 # Anahtar: XKB tuş adı. Değer: (taban, shift, altgr, shift+altgr); None = tanımsız.
 PHYS = {
-    "TLDE": ("'", '"', "`", "~"),
+    "TLDE": ("[", "]", "{", "}"),
     "AE01": ("1", "!", None, None), "AE02": ("2", "@", None, None), "AE03": ("3", "№", "#", None),
     "AE04": ("4", "$", None, None), "AE05": ("5", "%", None, None), "AE06": ("6", "€", "^", None),
     "AE07": ("7", "§", "&", None), "AE08": ("8", "*", None, None), "AE09": ("9", "(", None, None),
@@ -37,12 +37,12 @@ PHYS = {
     "AD04": ("r", "R", None, None), "AD05": ("t", "T", None, None), "AD06": ("y", "Y", None, None),
     "AD07": ("u", "U", None, None), "AD08": ("i", "I", "ì", "Ì"), "AD09": ("o", "O", None, None),
     "AD10": ("p", "P", None, None), "AD11": ("š", "Š", None, None), "AD12": ("ü", "Ü", None, None),
-    "BKSL": ("[", "]", "{", "}"),
+    "BKSL": ("'", '"', "`", "~"),
     "AC01": ("a", "A", None, None), "AC02": ("s", "S", None, None), "AC03": ("d", "D", None, None),
     "AC04": ("f", "F", None, None), "AC05": ("g", "G", None, None), "AC06": ("h", "H", None, None),
     "AC07": ("j", "J", None, None), "AC08": ("k", "K", None, None), "AC09": ("l", "L", None, None),
     "AC10": ("ď", "Ď", None, None), "AC11": ("č", "Č", None, None),
-    "LSGT": ("\\", "|", None, None),
+    "LSGT": ("<", ">", "\\", "|"),
     "AB01": ("z", "Z", None, None), "AB02": ("ö", "Ö", None, None), "AB03": ("c", "C", None, None),
     "AB04": ("ž", "Ž", None, None), "AB05": ("b", "B", None, None), "AB06": ("n", "N", None, None),
     "AB07": ("m", "M", None, None), "AB08": (",", ";", "<", "„"), "AB09": (".", ":", ">", "“"),

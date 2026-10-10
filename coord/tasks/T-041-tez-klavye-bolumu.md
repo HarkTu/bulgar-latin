@@ -39,3 +39,4 @@ Claude, D-047 görüşmesinde kullanıcıya „ “ ve – işaretlerinin "fonet
 
 - Düzen değişirse `python -I research/kbd_compare.py` yeniden çalıştırılmalı ve tez yeniden üretilmeli (`keyboard/README.md`'ye not düşüldü).
 - Linux, macOS, Android düzenleri cihazda denenmedi; kullanıcı testi yok. Tez bunu "Реализация и ограничения" paragrafında açıkça yazıyor.
+- 2026-10-11 00:01: D-048 sonrası §14 güncellendi: «Препинателни знаци и символи» paragrafı yeniden yazıldı (sık işaretler doğrudan ya da Shift ile; Amerikan ve Avrupa tuş yerleşimi farkı), tablonun ilk iki satırı ve karşılaştırma paragrafındaki köşe tuşu cümlesi uyarlandı.

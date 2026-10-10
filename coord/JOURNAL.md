@@ -858,3 +858,8 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Yapılan: щ = št için «шт dizisi sözlükte yok» gerekçesi özete ve sonuca eklendi; docx yeniden üretildi. D-048 denemesi (ISO tuşuna < >) kullanıcı vazgeçtiği için geri alındı, karar kaydı açılmadı.
 - Doğrulama: `npm test` 22/22; docx'te yer tutucu yok.
 - Commit: bu commit.
+
+## 2026-10-11 00:01 · claude · D-048 sık işaretler
+- Yapılan: kesme/tırnak, küçüktür/büyüktür ve parantez tuşları yeniden atandı; paket ve 0.2 kurulum dosyası yenilendi; tez §14 ve belgeler güncellendi; karşılaştırma betiği yeniden çalıştırıldı.
+- Doğrulama: DLL bayt denetimi (altı kontrol); `npm test`; docx denetimi. Canlı tuş çıktısı oturum yeniden açılınca denenecek.
+- Commit: bu commit.

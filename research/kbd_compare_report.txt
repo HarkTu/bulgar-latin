@@ -1,6 +1,6 @@
 Bulgar Latin düzeni ile Windows Bulgarian (Phonetic Traditional) düzeninin karşılaştırması
 tuş | fonetik: taban Shift AltGr AltGr+Shift | Bulgar Latin: taban Shift AltGr AltGr+Shift
-`   | ч Ч · ·      | ' " ` ~
+`   | ч Ч · ·      | [ ] { }
 1   | 1 ! · ·      | 1 ! · ·
 2   | 2 @ · ·      | 2 @ · ·
 3   | 3 № · ·      | 3 № # ·
@@ -36,7 +36,7 @@ K   | к К · ·      | k K · ·
 L   | л Л · ·      | l L · ·
 ;   | ; : · ·      | ď Ď · ·
 '   | ' " · ·      | č Č · ·
-\   | ю Ю · ·      | [ ] { }
+\   | ю Ю · ·      | ' " ` ~
 Z   | з З · ·      | z Z · ·
 X   | ь ѝ · ·      | ö Ö · ·
 C   | ц Ц · ·      | c C · ·
@@ -47,7 +47,7 @@ M   | м М · ·      | m M · ·
 ,   | , < · ·      | , ; < „
 .   | . > · ·      | . : > “
 /   | / ? · ·      | / ? · ·
-ISO | ю Ю · ·      | \ | · ·
+ISO | ю Ю · ·      | < > \ |
 
 Kiril karşılığının tuşunda duran harf: 27 / 30 (abvgdežzijklmnoprstufhcšyäö)
 Taşınan: ч → č: ` → '; ю → ü: \/ISO → ]

@@ -121,7 +121,10 @@ konumu `ъ → y`, `V` konumu `ж → ž` ve `[` konumu `ш → š` üretir.
 | `ď` | `;` | `дж`; D tuşuna yakın doğrudan konum |
 | `č` | `'` | Fonetik `ч` için doğrudan konum |
 | `ì` | `AltGr+I` | Alfabe dışı `ѝ`; `и/ѝ` aynı tuş ailesinde |
-| Parantezler | `\` tuşu | `[`, Shift ile `]`, AltGr ile `{`, AltGr+Shift ile `}`: açan parantez hep kısa yolda (D-045, D-046, D-047) |
+| Noktalı virgül, iki nokta, soru işareti | Shift+`,`, Shift+`.`, Shift+`/` | `;` `:` `?`; virgül, nokta ve `/` kendi tuşlarında |
+| Kesme ve tırnak | harflerin hemen sağındaki tuş (ABD tipinde `\`, Avrupa tipinde `č`'nin yanı) | `'`, Shift ile `"`; AltGr ile ters kesme ve `~` (D-048) |
+| Parantezler | 1'in solundaki tuş | `[`, Shift ile `]`, AltGr ile `{`, AltGr+Shift ile `}` (D-047, D-048) |
+| Küçüktür, büyüktür | Avrupa tipinde Z'nin solundaki tuş; her klavyede AltGr+`,` ve AltGr+`.` | `<` `>`; ek tuşun AltGr'si ters eğik çizgi ve dikey çizgi (D-048) |
 | Simgeler (AltGr) | `AltGr+3/6/7`, `AltGr+-/=` | `# ^ &`, ters eğik çizgi ve dikey çizgi |
 | Bulgar tırnakları ve tire | `AltGr+Shift+,` `AltGr+Shift+.` `AltGr+Shift+-` | `„` `“` `–` (D-047) |
 Alfabede bulunmayan `q`, `w` ve `x` üretilmez; bu fiziksel konumlar sırasıyla

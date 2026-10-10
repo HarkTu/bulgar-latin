@@ -21,7 +21,7 @@ hatasıyla durur (2026-10-10'da denendi ve görüldü).
    "Bulgar Latin - BG Phonetic" olur.
 5. Düzen Bulgarca dilinin klavyeleri arasına eklenir; o bilgisayarda Bulgarca dil yoksa kurulum
    ekler. Tepside BG etiketiyle görünür, Win+Boşluk ile seçilir.
-6. Deneme: düzeni seçip bir metin alanında `q w [ ] ; '` tuşlarına basın; `ä v š ü ď č` çıkmalı. Köşedeki `\` tuşu `[`, Shift ile `]`, AltGr ile `{`, AltGr+Shift ile `}` verir; AltGr+Shift+`,` ve `.` Bulgar tırnaklarını (`„` `“`), AltGr+Shift+`-` kısa tireyi (`–`) yazar.
+6. Deneme: düzeni seçip bir metin alanında `q w [ ] ; '` tuşlarına basın; `ä v š ü ď č` çıkmalı. Harflerin hemen sağındaki tuş `'` ve Shift ile `"` verir; 1'in solundaki tuş `[` `]`, AltGr ile `{` `}`; Avrupa tipi klavyede Z'nin solundaki tuş `<` `>`.
 
 Kurulumun yaptıkları: `BLBGPH.dll` dosyasını `System32` (64 bit sistemde ayrıca `SysWOW64`)
 altına kopyalar; düzeni `HKLM\SYSTEM\CurrentControlSet\Control\Keyboard Layouts\a0000402`
