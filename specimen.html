@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="bg">
+<html lang="tr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -31,13 +31,15 @@
   .controls label { display: inline-flex; gap: .35rem; align-items: center; cursor: pointer; }
   select, button { font: inherit; padding: .3rem .6rem; border: 1px solid #bbb; border-radius: 4px; background: #fff; cursor: pointer; }
   button:hover { border-color: var(--accent); }
+  button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .mid button { font-size: 1.3rem; line-height: 1; }
   .styles-grid { display: grid; grid-template-columns: 9rem 1fr; gap: .2rem 1rem; align-items: baseline; }
   .styles-grid .name { font-family: sans-serif; color: var(--mute); font-size: .85rem; }
   .styles-grid .smp { font-size: 1.6rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .conv { display: grid; grid-template-columns: 1fr auto 1fr; gap: .8rem; align-items: stretch; }
   .conv textarea { width: 100%; min-height: 11rem; font: inherit; font-size: 1.15rem; padding: .7rem; border: 1px solid #bbb; border-radius: 6px; resize: vertical; }
   .conv .mid { display: flex; flex-direction: column; justify-content: center; gap: .5rem; }
-  .conv .lbl { font-family: sans-serif; font-size: .85rem; color: var(--mute); margin-bottom: .25rem; }
+  .conv .lbl { display: block; font-family: sans-serif; font-size: .85rem; color: var(--mute); margin-bottom: .25rem; }
   #warn { font-size: .85rem; color: #a35a00; min-height: 1.2em; margin-top: .4rem; }
   table { border-collapse: collapse; width: 100%; font-size: 1rem; }
   th, td { border: 1px solid var(--line); padding: .35rem .6rem; text-align: left; vertical-align: top; }
@@ -67,66 +69,65 @@
 <body>
 <main>
   <h1>Bulgar Latin</h1>
-  <p class="sub">Bulgarca için 31 harfli, digrafsız ve kirilceye tam geri çevrilebilir Latin alfabesi önerisi. Font numunesi, canlı dönüştürücü ve başvuru tablosu.</p>
+  <p class="sub">Bulgarca için 31 harfli, digrafsız ve kirilceye geri çevrilebilir Latin alfabesi önerisi (NFC'ye normalleştirilmiş çağdaş Bulgarca metin için; istisna yalın büyük ДЖ/ЬО). Font numunesi, canlı dönüştürücü ve başvuru tablosu.</p>
 
   <h2>Alfabe</h2>
   <div class="controls">
-    <label>Aile
+    <label for="family">Aile</label>
       <select id="family">
         <option value='"Bulgar Latin", sans-serif'>Bulgar Latin</option>
         <option value='"Bulgar Latin Serif", serif'>Bulgar Latin Serif</option>
         <option value='"Bulgar Latin Mono", monospace'>Bulgar Latin Mono</option>
       </select>
-    </label>
-    <label><input type="checkbox" id="bold"> Kalın</label>
-    <label><input type="checkbox" id="italic"> Eğik</label>
+    <input type="checkbox" id="bold"> <label for="bold">Kalın</label>
+    <input type="checkbox" id="italic"> <label for="italic">Eğik</label>
   </div>
-  <div id="specimen">
+  <div id="specimen" lang="bg-Latn">
     <p class="alphabet">A B V G D Ď E Ž Z I J K L M N O P R S T U F H C Č Š Ş Y Ö Ü Ä</p>
     <p class="alphabet">a b v g d ď e ž z i j k l m n o p r s t u f h c č š ş y ö ü ä</p>
     <p class="big">ďuďe · Ďob</p>
     <p class="pangram">Šoföryt ädosano sčupi klüča na şanda, zaşoto mu dadoha grešen ygyl.
-      <span class="cyr">Шофьорът ядосано счупи ключа на щанда, защото му дадоха грешен ъгъл.</span></p>
+      <span class="cyr" lang="bg">Шофьорът ядосано счупи ключа на щанда, защото му дадоха грешен ъгъл.</span></p>
     <p class="pangram">Žyltata dülä beše şastliva, če puhyt, kojto cyfna, zamryzna kato gön.
-      <span class="cyr">Жълтата дюля беше щастлива, че пухът, който цъфна, замръзна като гьон.</span></p>
+      <span class="cyr" lang="bg">Жълтата дюля беше щастлива, че пухът, който цъфна, замръзна като гьон.</span></p>
     <p class="pangram">Gorda Stara planina, do nej Dunava sinej.
-      <span class="cyr">Горда Стара планина, до ней Дунава синей.</span></p>
+      <span class="cyr" lang="bg">Горда Стара планина, до ней Дунава синей.</span></p>
   </div>
   <p class="note">ď (U+010F) bu fontlarda Çek kancası yerine üstte hašek ile çizilir. Kod noktası standarttır, yalnızca glif ulusaldır.</p>
 
   <h2>Tüm stiller</h2>
-  <div class="styles-grid" id="styles"></div>
+  <div class="styles-grid" id="styles" lang="bg-Latn"></div>
 
   <h2 id="converter-h">Dönüştürücü</h2>
   <div id="converter">
     <div class="conv">
       <div>
-        <div class="lbl">Kiril</div>
-        <textarea id="cyr" spellcheck="false">Джуджето надживя джоба си. Актьорът и шофьорът пият чай с щастие.</textarea>
+        <label class="lbl" for="cyr">Kiril</label>
+        <textarea id="cyr" lang="bg" spellcheck="false">Джуджето надживя джоба си. Актьорът и шофьорът пият чай с щастие.</textarea>
       </div>
       <div class="mid">
-        <button id="toLat" title="Kiril → Latin">→</button>
-        <button id="toCyr" title="Latin → Kiril">←</button>
+        <button id="toLat" type="button" aria-label="Kiril'den Latin'e çevir" title="Kiril'den Latin'e çevir">→</button>
+        <button id="toCyr" type="button" aria-label="Latin'den Kiril'e çevir" title="Latin'den Kiril'e çevir">←</button>
       </div>
       <div>
-        <div class="lbl">Latin</div>
-        <textarea id="lat" spellcheck="false"></textarea>
+        <label class="lbl" for="lat">Latin</label>
+        <textarea id="lat" lang="bg-Latn" spellcheck="false"></textarea>
       </div>
     </div>
-    <div id="warn"></div>
+    <div id="warn" role="status" aria-live="polite"></div>
     <p class="note">Yazdıkça soldan sağa dönüşür. Ön ek sınırı kuralı uygulanır: <em>надживя</em> → nadživä (d+ž), <em>джоб</em> → ďob. Romen ș girdisi Türk ş'ye normalize edilir.</p>
   </div>
 
   <h2>Harf tablosu</h2>
   <table>
-    <thead><tr><th>Kiril</th><th>Latin</th><th>Ses</th><th>Unicode</th><th>Kaynak (öncelik)</th></tr></thead>
+    <thead><tr><th scope="col">Kiril</th><th scope="col">Latin</th><th scope="col">Ses</th><th scope="col">Unicode</th><th scope="col">Kaynak (öncelik)</th></tr></thead>
     <tbody id="letters"></tbody>
   </table>
   <p class="note">Mavi harfler temel Latin alfabesi dışındaki harflerdir. Öncelikler: 1 Slav, 2 Balkan, 3 Türkiye, 4 diğer Avrupa, 5 diğer. <em>ѝ</em> ayrı bir harf değildir, ì ile yazılır.</p>
 
   <h2>Yazım kılavuzu</h2>
   <table>
-    <thead><tr><th>Harf</th><th>Windows (Word, WordPad)</th><th>macOS (ABD düzeni)</th><th>Hazır klavye düzeni</th></tr></thead>
+    <thead><tr><th scope="col">Harf</th><th scope="col">Windows (Word, WordPad)</th><th scope="col">macOS (ABD düzeni)</th><th scope="col">Hazır klavye düzeni</th></tr></thead>
     <tbody>
       <tr><td class="l">ď Ď</td><td><kbd>010F</kbd> / <kbd>010E</kbd> sonra <kbd>Alt</kbd>+<kbd>X</kbd></td><td>Karakter Görüntüleyici</td><td>Çekçe, Slovakça (ölü tuş ˇ + d)</td></tr>
       <tr><td class="l">č š ž</td><td><kbd>010D</kbd> <kbd>0161</kbd> <kbd>017E</kbd> + <kbd>Alt</kbd>+<kbd>X</kbd></td><td>Karakter Görüntüleyici</td><td>Çekçe, Slovakça, Hırvatça, Slovence</td></tr>
@@ -135,7 +136,7 @@
       <tr><td class="l">ä</td><td>ABD-Uluslararası: <kbd>"</kbd> sonra <kbd>a</kbd></td><td><kbd>⌥</kbd>+<kbd>U</kbd>, sonra <kbd>a</kbd></td><td>Almanca, Slovakça</td></tr>
     </tbody>
   </table>
-  <p class="note">Tek düzende 31 harfin hepsi yoktur. Kısa yol olarak yukarıdaki dönüştürücü kullanılabilir: Kiril yazıp Latin metni kopyalamak yeterlidir.</p>
+  <p class="note">Hazır sistem düzenlerinin hiçbirinde 31 harfin hepsi yoktur. Projenin kendi düzenleri (<code>keyboard/</code>: Windows için MSKLC kaynağı, Android için HeliBoard dosyası) 31 harfin tamamını doğrudan tuşta verir. Kısa yol olarak yukarıdaki dönüştürücü de kullanılabilir: Kiril yazıp Latin metni kopyalamak yeterlidir.</p>
 </main>
 
 <script src="src/translit.js"></script>
@@ -217,7 +218,7 @@
   for (const [c, l, ipa, code, src, isNew] of L) {
     const tr = document.createElement("tr");
     if (isNew) tr.className = "new";
-    tr.innerHTML = `<td class="c">${c}</td><td class="l">${l}</td><td>${ipa}</td><td class="code">U+${code.replace(" ", " U+")}</td><td class="src">${src}</td>`;
+    tr.innerHTML = `<td class="c" lang="bg">${c}</td><td class="l" lang="bg-Latn">${l}</td><td>${ipa}</td><td class="code">U+${code.replace(" ", " U+")}</td><td class="src">${src}</td>`;
     tb.append(tr);
   }
 })();

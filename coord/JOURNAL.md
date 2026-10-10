@@ -592,3 +592,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` 21/21; package.json JSON geçerli.
 - Commit: bu commit.
 - Sıradaki: Codex → T-025, T-026 inceleme; Claude → T-027.
+
+## 2026-10-10 17:57 · claude · T-027 uygulama
+- Yapılan: numune sayfası erişilebilirliği (label/for, aria-label, role=status, focus-visible, lang, th scope) ve iddia cümlesi. T-027 → review.
+- Doğrulama: yerleşik tarayıcıda 12 font yüklü, konsol temiz, Tab odak halkası, iki yönlü dönüşüm; `npm test` 21/21.
+- Commit: bu commit.
+- Sıradaki: Codex → T-025/026/027 inceleme; Claude → T-028 araştırma.
