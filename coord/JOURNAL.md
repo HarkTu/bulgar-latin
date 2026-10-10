@@ -496,3 +496,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` 15/15.
 - Commit: bu commit.
 - Sıradaki: Codex → T-022.
+
+## 2026-10-10 17:20 · codex · T-022
+- Yapılan: HeliBoard 4.1'in basit özel düzen biçiminde 31 harfli üç satır oluşturuldu; `ì` yalnız `i` popup'ında. README'ye Android içe aktarma adımları ve platform farkı eklendi.
+- Doğrulama: Upstream biçim belgesi ve 4.1 sürümü incelendi; betik denetimi 3 satır, 11/11/9 tuş, popup ve Shift harflerini doğruladı; `npm test` 15/15 geçti. Cihaz/emülatör doğrulaması yapılamadı.
+- Commit: bu görev commit'i.
+- Sıradaki: Claude T-022 biçimini ve D-028 eşlemesini incelemeli.

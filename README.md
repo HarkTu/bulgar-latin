@@ -115,6 +115,29 @@ kullanıcının kendi MSKLC kurulumunda üretilir.
 `.klc` kaynakları MSKLC grafik arayüzüyle uyum için UTF-16 LE BOM ve CRLF
 biçimindedir. Git bu dosyaları metin dönüşümü uygulamadan saklar.
 
+## Android (HeliBoard)
+
+`keyboard/android/heliboard/bulgar-latin-bgph.txt`, HeliBoard için üç satırlı
+Bulgar Latin ana düzenidir. Android düzeni Gboard Bulgarca fonetik alışkanlığını
+izler; bu yüzden `š`, `ş`, `ü` ve `č` gibi bazı harflerin yeri Windows
+düzeninden bilinçli olarak farklıdır. `ì`, `i` tuşuna uzun basılarak seçilir;
+rakam sırası dosyaya gömülü değildir ve HeliBoard ayarından açılır.
+
+Kurmak için (HeliBoard 4.1 kararlı sürümünün güncel düzen biçimiyle doğrulandı):
+
+1. `bulgar-latin-bgph.txt` dosyasını telefona kopyalayın.
+2. HeliBoard'da **Ayarlar → Diller ve düzenler** bölümüne gidin; sistem dillerini
+   kullanma seçeneği açıksa kapatın.
+3. Kullanacağınız dile dokunun, **Düzen** yanındaki `+` düğmesini seçin ve
+   **Özel düzen ekle / dosyadan yükle** yoluyla dosyayı içe aktarın.
+4. **Bulgar Latin BG Phonetic** adını verip düzeni seçin. İsterseniz rakam
+   sırasını HeliBoard tercihlerinden ayrıca etkinleştirin.
+
+Dosya HeliBoard'un basit metin biçimini kullanır: her satır bir tuş, boş satır
+bir sonraki klavye satırıdır. Shift büyük biçimleri otomatik üretir; `i ì`
+satırındaki ikinci değer uzun basma seçeneğidir. Android emülatörü veya fiziksel
+HeliBoard kurulumu bu depoda bulunmadığından cihaz üzerinde görsel doğrulama
+yapılmamıştır.
 ## Yapay zekâ ajanlarıyla çalışma
 
 Bu depoda Claude Code ve Codex birlikte çalışır. Ortak kurallar `AGENTS.md` dosyasında. Görevler, kararlar ve devir notları `coord/` klasöründe. Kurulum ve kullanım rehberi `coord/KURULUM.md` dosyasında.

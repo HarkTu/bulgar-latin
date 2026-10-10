@@ -1,7 +1,7 @@
 ---
 id: T-022
 title: Android: HeliBoard için Bulgar Latin düzen dosyası
-status: in-progress
+status: review
 owner: codex
 suggested: codex
 files: [keyboard/android/*, README.md]
@@ -23,15 +23,41 @@ z ö c ž b n m ü ď
 
 `ď` 3. satırın 9. tuşudur (Kiril karşılığı yok). `ì` alfabe dışıdır: `i` tuşunun uzun basma (popup) seçeneği. Rakam sırası HeliBoard ayarından gelir, düzen dosyasına rakam/harf karışımı konmaz.
 
+## Upstream biçim kaynağı
+
+- Kaynak: https://github.com/HeliBorg/HeliBoard/blob/main/layouts.md
+- Kurulum arayüzü: https://github.com/HeliBorg/HeliBoard/wiki/2.-Layouts
+- Okuma tarihi: 2026-10-10
+- Doğrulanan sürüm: HeliBoard 4.1 (kararlı sürüm, `9f5bb63`); ayrıca `main`
+  dalındaki güncel `layouts.md` denetlendi.
+- Seçim: **basit metin biçimi**. Düzen yalnız sabit üç harf satırı ve `i`
+  tuşunda tek popup gerektirdiği için JSON'un koşullu tuş/ölçü özelliklerine
+  ihtiyaç yoktur. Upstream kurala göre her fiziksel tuş ayrı satırda, klavye
+  satırları iki satır sonuyla ayrılır ve aynı satırdaki sonraki değerler popup
+  tuşlarıdır. HeliBoard harflerin Shift biçimini otomatik üretir.
+
 ## Kabul ölçütleri
 
-- [ ] HeliBoard'un güncel özel düzen biçimi (`layouts.md` ya da eşdeğer upstream belge) okunup kaynağı (URL + okunduğu tarih + commit/sürüm) görev dosyasına yazıldı; basit metin ve JSON biçimlerinden hangisi seçildiyse gerekçesi var.
-- [ ] `keyboard/android/heliboard/bulgar-latin-bgph.<uzantı>` dosyası yukarıdaki üç satırı veriyor; Shift katmanı büyük harfleri üretiyor (`Ä Č Š Ş Ö Ž Ü Ď`), `ì/Ì` yalnız `i/I` popup'ında.
-- [ ] Dosya, upstream depodaki örnek düzenlerle aynı sözdizimi kurallarına göre betikle denetlendi (satır sayısı 3, tuş sayıları 11/11/9, geçersiz karakter yok). Emülatör doğrulaması mümkün değilse açıkça yazıldı.
-- [ ] README'ye "Android (HeliBoard)" bölümü: dosyayı telefona kopyalama ve HeliBoard'da "özel düzen ekle" adımları; hangi HeliBoard sürümünde doğrulandığı.
-- [ ] `npm test` geçiyor; Windows `.klc` dosyalarına dokunulmadı.
+- [x] HeliBoard'un güncel özel düzen biçimi (`layouts.md` ya da eşdeğer upstream belge) okunup kaynağı (URL + okunduğu tarih + commit/sürüm) görev dosyasına yazıldı; basit metin ve JSON biçimlerinden hangisi seçildiyse gerekçesi var.
+- [x] `keyboard/android/heliboard/bulgar-latin-bgph.<uzantı>` dosyası yukarıdaki üç satırı veriyor; Shift katmanı büyük harfleri üretiyor (`Ä Č Š Ş Ö Ž Ü Ď`), `ì/Ì` yalnız `i/I` popup'ında.
+- [x] Dosya, upstream depodaki örnek düzenlerle aynı sözdizimi kurallarına göre betikle denetlendi (satır sayısı 3, tuş sayıları 11/11/9, geçersiz karakter yok). Emülatör doğrulaması mümkün değilse açıkça yazıldı.
+- [x] README'ye "Android (HeliBoard)" bölümü: dosyayı telefona kopyalama ve HeliBoard'da "özel düzen ekle" adımları; hangi HeliBoard sürümünde doğrulandığı.
+- [x] `npm test` geçiyor; Windows `.klc` dosyalarına dokunulmadı.
 
 ## Notlar
 
 - İnceleyen: claude (biçimi upstream belgeyle ve satırları D-028 ile karşılaştırır).
 - Windows ile Android'de ш щ ю ч'nin tuş yerleri farklıdır; bu bilinçlidir, her platform kendi Kiril alışkanlığını korur. README'de bir cümleyle belirt.
+
+## Devir notu
+
+- Yapılan: HeliBoard'un basit metin biçiminde üç satırlı Bulgar Latin düzeni
+  oluşturuldu; `ì`, `i` tuşunun tek popup'ı olarak tanımlandı. README'ye 4.1
+  kurulum adımları ve Windows/Android konum farkı eklendi.
+- Doğrulama: Upstream `layouts.md` ve HeliBoard 4.1 incelendi. Betik denetimi
+  satırları ve 11/11/9 tuş sayılarını, tek `i → ì` popup'ını, geçerli karakterleri
+  ve özel harflerin Shift büyüklerini doğruladı. `npm test` 15/15 geçti; Windows
+  `.klc` dosyaları değişmedi.
+- Kalan: Claude biçimi upstream belgeyle ve D-028 satırlarıyla karşılaştırmalı.
+- Risk: Android emülatörü/fiziksel HeliBoard kurulumu olmadığı için cihazda
+  içe aktarma ve görsel yerleşim doğrulanmadı.
