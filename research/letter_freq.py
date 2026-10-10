@@ -62,9 +62,9 @@ def count_file(path):
     return c, other, sentences
 
 def diacritic_shares(c):
-    """Latin metindeki diakritikli harflerin payı (ä ü č š ž ş ö ď ì). Dönüştürücü kuralları uygulanır:
+    """Latin metinde temel Latin dışındaki harflerin payı (ä ü č š ž ş ö ď ì; hepsi diakritikli). Dönüştürücü kuralları uygulanır:
     дж → ď, ama D-003 ön ek sınırındaki дж → d+ž (ď sayılmaz, ж → ž sayılır); ьо → ö; ѝ → ì.
-    Latin harf sayısı = Kiril harf − (ď olan дж) − ьо. İkinci değer: ъ da diakritikli/özel harf alsaydı (й = y senaryosu)."""
+    Latin harf sayısı = Kiril harf − (ď olan дж) − ьо. İkinci değer: ъ da temel Latin dışı bir harf alsaydı (ă, ŭ, ı; й = y senaryosu) — aynı ölçü."""
     dj_eff = c.get('дж', 0) - c.get('дж_sınır', 0); yo = c.get('ьо', 0)
     latin_total = sum(c[ch] for ch in BG) + c.get('ѝ', 0) - dj_eff - yo
     dia = c['я'] + c['ю'] + c['ч'] + c['ш'] + c['щ'] + (c['ж'] - dj_eff) + yo + dj_eff + c.get('ѝ', 0)
@@ -107,8 +107,8 @@ def main():
                       "percent": {ch: round(v, 3) for ch, v in pct.items()},
                       "ratio_y_to_j": round(combined["ъ"] / combined["й"], 2) if combined["й"] else None,
                       "bigrams": {"дж": combined.get("дж", 0), "дж_prefix_boundary": combined.get("дж_sınır", 0), "ьо": combined.get("ьо", 0)},
-                      "diacritic_share_percent": diacritic_shares(combined)[0],
-                      "diacritic_share_if_y_for_j_percent": diacritic_shares(combined)[1],
+                      "non_basic_latin_share_percent": diacritic_shares(combined)[0],
+                      "non_basic_latin_share_if_y_for_j_percent": diacritic_shares(combined)[1],
                       "latin_letters": diacritic_shares(combined)[2],
                       "other_cyrillic": dict(combined_other.most_common(10))},
     }
@@ -128,7 +128,7 @@ def main():
     lines.append(f"birleşik: {fmt(combined_sent)} cümle, {fmt(total)} harf; ъ/й oranı {out['combined']['ratio_y_to_j']}")
     cur, alt, lt = diacritic_shares(combined)
     lines.append(f"дж {combined.get('дж',0):,} (D-003 ön ek sınırında, d+ž: {combined.get('дж_sınır',0):,}) · ьо {combined.get('ьо',0):,} · Latin harf sayısı {lt:,}".replace(",", " "))
-    lines.append(f"Latin metinde diakritikli harf payı (ä ü č š ž ş ö ď ì): {cur} % · ъ da diakritikli/özel harf alsaydı (й = y): {alt} %")
+    lines.append(f"Latin metinde temel Latin dışı harf payı (ä ü č š ž ş ö ď ì): {cur} % · ъ da temel Latin dışı harf alsaydı (ă/ŭ/ı; й = y): {alt} %")
     lines.append("")
     head = "harf | " + " | ".join(cp["id"] for cp in corpora) + " | birleşik | Trifonov 2010"
     lines.append(head); lines.append("-" * len(head))

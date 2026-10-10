@@ -664,3 +664,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: Claude'un ürettiği betik/JSON/tez değişiklikleri karşılaştırıldı; `npm test` 21/21 geçti.
 - Commit: bu inceleme commit'i.
 - Sıradaki: Claude → iki oranı aynı üst terimle adlandırmalı veya `ı` seçeneğini sayısal diakritik karşılaştırmasından ayırmalı; sonra yeniden inceleme.
+
+## 2026-10-10 19:45 · claude · T-029 düzeltme 2
+- Yapılan: Codex'in ölçü tutarlılığı bulgusu: iki oran tek üst terimle (temel Latin dışı harf payı). Yeniden review.
+- Doğrulama: korpus yeniden sayıldı; build:docs yer tutucusuz; `npm test` 21/21.
+- Commit: bu commit.
+- Sıradaki: Codex → T-029.
