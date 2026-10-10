@@ -1,0 +1,24 @@
+---
+id: T-039
+title: Klavyeler ve kurulum 0.2: щ tuşu kaldırıldı
+status: done
+owner: claude
+suggested: claude
+files: [keyboard/*, release/*]
+created: 2026-10-10
+updated: 2026-10-10
+---
+
+## Amaç
+
+Kullanıcı kararı D-042: "klavye layoutu değişecek, yeni bir planlama gerek".
+
+## Tasarım (D-043, kullanıcı düzeltmesi)
+
+İlk uygulamada щ tuşu tek basışta `št` üretiyordu (ligatür; Claude önerisi). Kullanıcı: "böyle bir şeye gerek yok". Son tasarım: щ tuşu yok; `št` iki tuşla (š, t) yazılır. Fiziksel klavyelerde fonetik düzendeki щ konumu (`]`) doğrudan `]` ve `}` verir (`[` ve `{` AltGr+š'de kalır); dokunmatik düzenlerde ikinci sıra 10 tuş (11/10/9, toplam 30 harf). Windows, Linux, macOS ve dört Android düzeni aynı.
+
+## Kurulum
+
+- MSKLC, aynı adlı düzen kuruluyken derlemiyor ("keyboard name 'BLBGPH' is already in use"); kurulu 0.1 kaldırıldı, paket derlendi (ProductCode 45BA246A-28E8-48AB-B208-52DCF7EE0A97; ligatürlü ara derleme EABE6525-… dağıtılmadı), `keyboard/dist/` ve SHA-256 yenilendi.
+- `BulgarLatin.iss` 0.2: önce 0.1 MSI'sini kaldırır; `release/BulgarLatin-Setup-0.2.exe` üretildi ve bu makineye kuruldu (exit 0; kayıt a0000402; System32 DLL = dist amd64 DLL).
+- `release/BulgarLatin-Setup-0.1.exe` silinmedi (silme onayı yok); release/README'de "eski" olarak işaretli.

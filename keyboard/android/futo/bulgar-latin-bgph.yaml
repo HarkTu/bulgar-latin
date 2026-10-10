@@ -2,7 +2,7 @@
 # Ekleme: Help & Feedback → sürüm koduna 8 kez dokun → Developer Settings → Custom layouts → Create new layout →
 # bu metni yapıştır → Save. Dil listesinden seç (boşluk tuşuna uzun bas).
 name: Bulgar Latin
-description: Bulgarca fonetik dizilimde 31 harfli Latin alfabesi
+description: Bulgarca fonetik dizilimde 30 harfli Latin alfabesi
 languages: [bg]
 attributes: {moreKeyMode: OnlyExplicit}
 rows:
@@ -29,7 +29,6 @@ rows:
       - k
       - l
       - š
-      - ş
   - letters:
       - z
       - ö

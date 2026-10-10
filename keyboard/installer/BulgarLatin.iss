@@ -3,8 +3,10 @@
 ; Çıktı: release\BulgarLatin-Setup-<sürüm>.exe (imzasız)
 
 #define AppName "Bulgar Latin"
-#define AppVersion "0.1"
-#define KbdProductCode "{{9F53282A-A775-4CAD-A66B-BE57FB5869B9}"
+#define AppVersion "0.2"
+#define KbdProductCode "{{45BA246A-28E8-48AB-B208-52DCF7EE0A97}"
+; 0.1 sürümünün (ş harfli eski düzen) MSI ürün kodu: yükseltmede önce kaldırılır.
+#define OldKbdProductCode "{{9F53282A-A775-4CAD-A66B-BE57FB5869B9}"
 
 [Setup]
 AppId={{B7C3D1E0-5A2F-4C7E-9B1D-2F0E6A8C4D11}
@@ -32,7 +34,7 @@ Name: "bg"; MessagesFile: "compiler:Languages\Bulgarian.isl"
 Name: "en"; MessagesFile: "compiler:Default.isl"
 
 [Messages]
-tr.FinishedLabel=Kurulum tamamlandı. 12 Bulgar Latin fontu kuruldu ve "Bulgar Latin - BG Phonetic" klavye düzeni Bulgarca dilinin altına eklendi.%n%nKlavye düzeninin Ayarlar'da adıyla görünmesi için oturumu kapatıp yeniden açın; sonra Win+Boşluk ile seçebilirsiniz.
+tr.FinishedLabel=Kurulum tamamlandı. 12 Bulgar Latin fontu kuruldu ve "Bulgar Latin - BG Phonetic" klavye düzeni (30 harf) Bulgarca dilinin altına eklendi.%n%nKlavye düzeninin Ayarlar'da adıyla görünmesi için oturumu kapatıp yeniden açın; sonra Win+Boşluk ile seçebilirsiniz.
 bg.FinishedLabel=Инсталацията завърши. Инсталирани са 12 шрифта Bulgar Latin и клавиатурната подредба „Bulgar Latin - BG Phonetic“ е добавена към българския език.%n%nЗа да се покаже името ѝ в Настройки, излезте от профила си и влезте отново; след това я изберете с Win+Space.
 en.FinishedLabel=Setup is complete. The 12 Bulgar Latin fonts are installed and the "Bulgar Latin - BG Phonetic" keyboard layout has been added under Bulgarian.%n%nSign out and back in so the layout shows its name in Settings; then pick it with Win+Space.
 
@@ -55,6 +57,7 @@ Source: "..\..\fonts\LICENSE-DejaVu.txt";               DestDir: "{app}";       
 Source: "..\dist\bulgar-latin-bgph\*"; DestDir: "{app}\keyboard"; Excludes: "README.md,SHA256SUMS.txt"; Flags: recursesubdirs ignoreversion
 
 [Run]
+Filename: "msiexec.exe"; Parameters: "/x {#OldKbdProductCode} /qn /norestart"; StatusMsg: "Eski klavye düzeni kaldırılıyor..."; Flags: waituntilterminated
 Filename: "msiexec.exe"; Parameters: "/i ""{app}\keyboard\BLBGPH_amd64.msi"" /qn /norestart"; StatusMsg: "Klavye düzeni kuruluyor (64 bit)..."; Flags: waituntilterminated; Check: Is64BitInstallMode
 Filename: "msiexec.exe"; Parameters: "/i ""{app}\keyboard\BLBGPH_i386.msi"" /qn /norestart";  StatusMsg: "Klavye düzeni kuruluyor (32 bit)..."; Flags: waituntilterminated; Check: not Is64BitInstallMode
 

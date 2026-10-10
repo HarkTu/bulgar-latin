@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE keyboard SYSTEM "file://localhost/System/Library/DTDs/KeyboardLayout.dtd">
 <!-- Bulgar Latin - BG Phonetic: macOS düzeni (keyboard/gen_layouts.py üretti). Kurulum: README.md -->
-<keyboard group="126" id="-19181" name="Bulgar Latin - BG Phonetic" maxout="1">
+<keyboard group="126" id="-19181" name="Bulgar Latin - BG Phonetic" maxout="2">
   <layouts>
     <layout first="0" last="17" mapSet="ANSI" modifiers="commonModifiers"/>
     <layout first="18" last="18" mapSet="ANSI" modifiers="commonModifiers"/>
@@ -53,7 +53,7 @@
       <key code="27" output="-"/>
       <key code="28" output="8"/>
       <key code="29" output="0"/>
-      <key code="30" output="ş"/>
+      <key code="30" output="]"/>
       <key code="31" output="o"/>
       <key code="32" output="u"/>
       <key code="33" output="š"/>
@@ -110,7 +110,7 @@
       <key code="27" output="_"/>
       <key code="28" output="*"/>
       <key code="29" output=")"/>
-      <key code="30" output="Ş"/>
+      <key code="30" output="}"/>
       <key code="31" output="O"/>
       <key code="32" output="U"/>
       <key code="33" output="Š"/>
@@ -142,7 +142,6 @@
       <key code="24" output="|"/>
       <key code="26" output="&amp;"/>
       <key code="27" output="\"/>
-      <key code="30" output="]"/>
       <key code="33" output="["/>
       <key code="34" output="ì"/>
       <key code="43" output="&lt;"/>
@@ -156,7 +155,6 @@
       <key code="117" output="&#x007F;"/>
     </keyMap>
     <keyMap index="3">
-      <key code="30" output="}"/>
       <key code="33" output="{"/>
       <key code="34" output="Ì"/>
       <key code="50" output="~"/>
@@ -198,7 +196,7 @@
       <key code="27" output="-"/>
       <key code="28" output="8"/>
       <key code="29" output="0"/>
-      <key code="30" output="Ş"/>
+      <key code="30" output="]"/>
       <key code="31" output="O"/>
       <key code="32" output="U"/>
       <key code="33" output="Š"/>

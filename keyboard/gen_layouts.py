@@ -20,7 +20,7 @@ os.chdir(ROOT)
 # ---------------- Dokunmatik (Android) dizilim: Gboard Bulgarca fonetik sırası, Kiril → Latin (D-028)
 TOUCH_ROWS = [
     ["ä", "v", "e", "r", "t", "y", "u", "i", "o", "p", "č"],
-    ["a", "s", "d", "f", "g", "h", "j", "k", "l", "š", "ş"],
+    ["a", "s", "d", "f", "g", "h", "j", "k", "l", "š"],   # щ tuşu yok: št iki tuşla yazılır (D-042, D-043)
     ["z", "ö", "c", "ž", "b", "n", "m", "ü", "ď"],
 ]
 TOUCH_POPUPS = {"i": ["ì"]}   # ѝ alfabe dışı: yalnız uzun basma
@@ -36,7 +36,7 @@ PHYS = {
     "AD01": ("ä", "Ä", None, None), "AD02": ("v", "V", None, None), "AD03": ("e", "E", None, None),
     "AD04": ("r", "R", None, None), "AD05": ("t", "T", None, None), "AD06": ("y", "Y", None, None),
     "AD07": ("u", "U", None, None), "AD08": ("i", "I", "ì", "Ì"), "AD09": ("o", "O", None, None),
-    "AD10": ("p", "P", None, None), "AD11": ("š", "Š", "[", "{"), "AD12": ("ş", "Ş", "]", "}"),
+    "AD10": ("p", "P", None, None), "AD11": ("š", "Š", "[", "{"), "AD12": ("]", "}", None, None),
     "BKSL": ("ü", "Ü", None, None),
     "AC01": ("a", "A", None, None), "AC02": ("s", "S", None, None), "AC03": ("d", "D", None, None),
     "AC04": ("f", "F", None, None), "AC05": ("g", "G", None, None), "AC06": ("h", "H", None, None),
@@ -59,7 +59,7 @@ KEYSYM = {
     "{": "braceleft", "]": "bracketright", "}": "braceright", ",": "comma", ";": "semicolon", "<": "less",
     ".": "period", ":": "colon", ">": "greater", "/": "slash", "?": "question", " ": "space",
     "ä": "adiaeresis", "Ä": "Adiaeresis", "ö": "odiaeresis", "Ö": "Odiaeresis", "ü": "udiaeresis", "Ü": "Udiaeresis",
-    "š": "scaron", "Š": "Scaron", "ş": "scedilla", "Ş": "Scedilla", "ž": "zcaron", "Ž": "Zcaron",
+    "š": "scaron", "Š": "Scaron", "ž": "zcaron", "Ž": "Zcaron",
     "č": "ccaron", "Č": "Ccaron", "ď": "dcaron", "Ď": "Dcaron", "ì": "igrave", "Ì": "Igrave",
 }
 def keysym(ch):
@@ -94,7 +94,7 @@ def gen_futo():
          "# Ekleme: Help & Feedback → sürüm koduna 8 kez dokun → Developer Settings → Custom layouts → Create new layout →\n"
          "# bu metni yapıştır → Save. Dil listesinden seç (boşluk tuşuna uzun bas).\n"
          "name: Bulgar Latin\n"
-         "description: Bulgarca fonetik dizilimde 31 harfli Latin alfabesi\n"
+         "description: Bulgarca fonetik dizilimde 30 harfli Latin alfabesi\n"
          "languages: [bg]\n"
          "attributes: {moreKeyMode: OnlyExplicit}\n"
          "rows:\n" + "".join(rows))
@@ -102,13 +102,16 @@ def gen_futo():
 
 # ---------------- FlorisBoard (.flex = zip)
 def gen_floris():
-    layout = [[{"$": "auto_text_key", "code": ord(ch), "label": ch,
+    def fkey(ch):
+        if len(ch) > 1:   # щ = š+t: tek tuş, iki kod noktası
+            return {"$": "multi_text_key", "codePoints": [ord(c) for c in ch], "label": ch}
+        return {"$": "auto_text_key", "code": ord(ch), "label": ch,
                 **({"popup": {"relevant": [{"label": p} for p in TOUCH_POPUPS[ch]]}} if ch in TOUCH_POPUPS else {})}
-               for ch in r] for r in TOUCH_ROWS]
+    layout = [[fkey(ch) for ch in r] for r in TOUCH_ROWS]
     ext = {
         "$": "ime.extension.keyboard",
-        "meta": {"id": "org.bulgarlatin.layouts", "version": "0.1.0", "title": "Bulgar Latin layouts",
-                 "description": "Bulgar Latin: 31-letter digraph-free Latin alphabet for Bulgarian, Bulgarian phonetic key order.",
+        "meta": {"id": "org.bulgarlatin.layouts", "version": "0.2.0", "title": "Bulgar Latin layouts",
+                 "description": "Bulgar Latin: 30-letter Latin alphabet for Bulgarian, Bulgarian phonetic key order; щ is written št with two keys.",
                  "maintainers": ["Bulgar Latin"], "license": "mit"},
         "layouts": {"characters": [{"id": "bulgar_latin_bgph", "label": "Bulgar Latin (BG Phonetic)",
                                     "authors": ["Bulgar Latin"], "direction": "ltr"}]},
@@ -132,7 +135,10 @@ def gen_ask():
         lines.append("    <Row>")
         n = len(r)
         for ki, ch in enumerate(r):
-            attrs = [f'android:codes="{ord(ch)}"', f'android:keyLabel="{sx.escape(ch)}"']
+            if len(ch) > 1:   # щ = š+t
+                attrs = [f'android:keyOutputText="{sx.escape(ch)}"', f'android:keyLabel="{sx.escape(ch)}"']
+            else:
+                attrs = [f'android:codes="{ord(ch)}"', f'android:keyLabel="{sx.escape(ch)}"']
             if ch in TOUCH_POPUPS: attrs.append(f'android:popupCharacters="{sx.escape("".join(TOUCH_POPUPS[ch]))}"')
             if ri == 1 and ki == 0: attrs.insert(0, 'android:horizontalGap="0%p"')
             if ri == 2 and ki == 0: attrs.insert(0, 'android:horizontalGap="4.5%p"')
@@ -146,13 +152,15 @@ def gen_ask():
 # ---------------- Linux XKB
 def gen_xkb():
     out = ['// Bulgar Latin - BG Phonetic: XKB symbols (keyboard/gen_layouts.py üretti)',
-           '// Yerleşim keyboard/bulgar-latin-bgph.klc ile aynı: Bulgarian Phonetic Traditional tabanı, 31 harf doğrudan tuşta,',
+           '// Yerleşim keyboard/bulgar-latin-bgph.klc ile aynı: Bulgarian Phonetic Traditional tabanı, 30 harf doğrudan tuşta; щ ayrı harf değil, št iki tuşla yazılır; щ konumu ] } verir,',
            '// simgeler AltGr (level3). Kurulum: README.md',
            'default partial alphanumeric_keys',
            'xkb_symbols "basic" {',
            '    name[Group1]= "Bulgarian (Bulgar Latin, phonetic)";', '']
     for k, (b, s, a, sa) in PHYS.items():
         if k == "SPCE": continue
+        if len(b) > 1:   # XKB bir tuştan iki karakter üretemez: щ tuşu ] } verir, št iki tuşla yazılır
+            b, s, a, sa = a, sa, None, None
         syms = [keysym(b), keysym(s)]
         if a is not None or sa is not None: syms += [keysym(a), keysym(sa)]
         out.append(f'    key <{k}> {{ [ {", ".join(syms)} ] }};')
@@ -168,12 +176,12 @@ def gen_mac():
         maps[0][vk] = b; maps[1][vk] = s
         if a is not None: maps[2][vk] = a
         if sa is not None: maps[3][vk] = sa
-        maps[4][vk] = s if (len(b) == 1 and b.isalpha()) else b
+        maps[4][vk] = s if (len(b) == 1 and b.isalpha()) else (b.upper() if len(b) > 1 else b)
     # Harf olmayan ortak tuşlar (Apple sanal kodları): return 36, tab 48, delete 51, escape 53, oklar vb. eşlenmez (sistem)
     x = ['<?xml version="1.0" encoding="UTF-8"?>',
          '<!DOCTYPE keyboard SYSTEM "file://localhost/System/Library/DTDs/KeyboardLayout.dtd">',
          '<!-- Bulgar Latin - BG Phonetic: macOS düzeni (keyboard/gen_layouts.py üretti). Kurulum: README.md -->',
-         '<keyboard group="126" id="-19181" name="Bulgar Latin - BG Phonetic" maxout="1">',
+         '<keyboard group="126" id="-19181" name="Bulgar Latin - BG Phonetic" maxout="2">',
          '  <layouts>',
          '    <layout first="0" last="17" mapSet="ANSI" modifiers="commonModifiers"/>',
          '    <layout first="18" last="18" mapSet="ANSI" modifiers="commonModifiers"/>',

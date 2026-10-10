@@ -1,7 +1,7 @@
 # Bulgar Latin - BG Phonetic: Windows kurulum paketi
 
 Kaynak: `keyboard/bulgar-latin-bgph.klc`. Üretim: Microsoft Keyboard Layout Creator 1.4
-(Project → Build DLL and Setup Package), 2026-10-10. Doğrulama uyarıları yalnız "karakter 1251
+(Project → Build DLL and Setup Package), 2026-10-10; sürüm 0.2 (щ = št, D-042). Doğrulama uyarıları yalnız "karakter 1251
 kod sayfasında yok" türünden (Unicode olmayan eski uygulamalar için not), hata yok.
 
 **Klasör yapısı değiştirilmemelidir.** MSI dosyaları DLL'leri içlerine gömmez; yanlarındaki
@@ -21,7 +21,7 @@ hatasıyla durur (2026-10-10'da denendi ve görüldü).
    "Bulgar Latin - BG Phonetic" olur.
 5. Düzen Bulgarca dilinin klavyeleri arasına eklenir; o bilgisayarda Bulgarca dil yoksa kurulum
    ekler. Tepside BG etiketiyle görünür, Win+Boşluk ile seçilir.
-6. Deneme: düzeni seçip bir metin alanında `q w [ ] ; '` tuşlarına basın; `ä v š ş ď č` çıkmalı.
+6. Deneme: düzeni seçip bir metin alanında `q w [ ] ; '` tuşlarına basın; `ä v š ] ď č` çıkmalı (`щ` ayrı harf değildir; `št` için `[` sonra `t`).
 
 Kurulumun yaptıkları: `BLBGPH.dll` dosyasını `System32` (64 bit sistemde ayrıca `SysWOW64`)
 altına kopyalar; düzeni `HKLM\SYSTEM\CurrentControlSet\Control\Keyboard Layouts\a0000402`
@@ -38,4 +38,4 @@ Yükle). Font kurulmazsa metin yine doğrudur, yalnız `ď` Çek biçiminde (kan
 ya da UAC "bilinmeyen yayıncı" uyarısı gösterebilir; bütünlük için `SHA256SUMS.txt` içindeki
 özetleri karşılaştırın.
 
-Geliştirici makinesinde 2026-10-10'da kurulup doğrulandı (msiexec 0, kayıt a0000402, DLL'ler yerinde).
+Geliştirici makinesinde 2026-10-10'da kuruldu (kayıt a0000402; System32'deki DLL bu paketteki amd64 DLL ile bayt bayt aynı). Eski sürümün üzerine kurulduysa yeni tuş davranışı oturum yeniden açılınca etkinleşir. Aynı adlı eski sürüm kuruluyken MSKLC yeni paketi derlemez ("keyboard name already in use"); önce eskisi kaldırılır.
