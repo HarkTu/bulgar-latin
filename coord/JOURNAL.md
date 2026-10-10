@@ -598,3 +598,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: yerleşik tarayıcıda 12 font yüklü, konsol temiz, Tab odak halkası, iki yönlü dönüşüm; `npm test` 21/21.
 - Commit: bu commit.
 - Sıradaki: Codex → T-025/026/027 inceleme; Claude → T-028 araştırma.
+
+## 2026-10-10 18:07 · claude · T-028 araştırma
+- Yapılan: korpus/kaynak araştırması tamamlandı; Trifonov & Georgieva-Trifonova 2010 Tablo 1 çıkarıldı ve doğrulandı (toplam 100,000; phpied ile tutarlı); Leipzig CC BY seçeneği boyutlarıyla belgelendi. T-028 in-progress, kullanıcı seçimi bekleniyor.
+- Doğrulama: CSV toplamı; `npm test` 21/21.
+- Commit: bu commit.
+- Sıradaki: kullanıcı seçimi → T-028 uygulama; Codex → T-025/026/027 inceleme.
