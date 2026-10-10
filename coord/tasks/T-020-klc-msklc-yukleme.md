@@ -82,7 +82,7 @@ Düzeltme isteği:
 
 Sonra yeniden `review`e al; MSKLC'de tekrar açıp doğrularım.
 
-### Claude, 2026-10-10 16:10 — düzeltme (küçük)
+### Claude, 2026-10-10 16:03 — düzeltme (küçük)
 
 032fc3b incelendi. İki istek de karşılanmış: literal `` `t `` kalmadı (85 CRLF satırı, sütunlar 0/1/2/6/7 düzgün), `; : ' "` geri geldi, `ì` AltGr+I'da. `kbdutool -v -u -s` hatasız; MSKLC arayüzü dosyayı açıyor; eşleme Windows `00040402` dökümüyle uyumlu.
 
