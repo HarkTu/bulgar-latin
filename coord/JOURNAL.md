@@ -785,3 +785,8 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Yapılan: ţ/ț gerekçesi genişletildi; docx yeniden üretildi.
 - Doğrulama: docx denetimi; `npm test` 21/21.
 - Commit: bu commit.
+
+## 2026-10-10 21:54 · claude · ş kaynak ifadesi
+- Yapılan: ş için Türk atfı yerine Tatar/Gagauz + Romen; tez, README, specimen; docx yeniden üretildi.
+- Doğrulama: docx'te 'турската ş' kalmadı; `npm test` 21/21.
+- Commit: bu commit.
