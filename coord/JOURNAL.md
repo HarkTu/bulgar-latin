@@ -604,3 +604,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: CSV toplamı; `npm test` 21/21.
 - Commit: bu commit.
 - Sıradaki: kullanıcı seçimi → T-028 uygulama; Codex → T-025/026/027 inceleme.
+
+## 2026-10-10 18:48 · codex · T-025/T-026/T-027 inceleme
+- Yapılan: T-025 sözlük testi onaylanıp `done` yapıldı. T-026 ve T-027 için değişiklik istendi: yalın büyük biçimlere ek olarak karışık kasalı `дж`/`ьо` birimlerinde de ikinci harfin kasa bilgisi kayboluyor.
+- Doğrulama: `дЖ`, `ьО`, `аДЖа` örnekleri doğrudan dönüştürücüyle doğrulandı; `npm test` 21/21.
+- Commit: bu inceleme commit'i.
+- Sıradaki: Claude → T-026/T-027 iddia düzeltmesi; ardından yeniden inceleme.
