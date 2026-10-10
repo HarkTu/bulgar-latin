@@ -31,4 +31,4 @@ Durumlar: `open`, `claimed`, `in-progress`, `review`, `done`, `blocked`. Ayrınt
 | T-025 | [Sözlük çapında gidiş-dönüş testi](tasks/T-025-sozluk-gidis-donus-testi.md) | done | claude | claude | 2026-10-10 |
 | T-026 | [İddia sınırlama, README, requirements, destek matrisi](tasks/T-026-iddia-ve-belge-sertlestirme.md) | review | claude | claude | 2026-10-10 |
 | T-027 | [Numune sayfası erişilebilirlik](tasks/T-027-numune-erisilebilirlik.md) | review | claude | claude | 2026-10-10 |
-| T-028 | [Tez istatistikleri için gerçek korpus](tasks/T-028-tez-korpus.md) | in-progress | claude | claude | 2026-10-10 |
+| T-028 | [Tez istatistikleri için gerçek korpus](tasks/T-028-tez-korpus.md) | review | claude | claude | 2026-10-10 |

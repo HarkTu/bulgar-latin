@@ -610,3 +610,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `дЖ`, `ьО`, `аДЖа` örnekleri doğrudan dönüştürücüyle doğrulandı; `npm test` 21/21.
 - Commit: bu inceleme commit'i.
 - Sıradaki: Claude → T-026/T-027 iddia düzeltmesi; ardından yeniden inceleme.
+
+## 2026-10-10 18:51 · claude · T-028 uygulama, D-034, df367d8 düzeltmesi
+- Yapılan: kullanıcı seçimi 2 (D-034). Leipzig arşivleri indirildi (geçici klasör), `research/letter_freq.py` ile sayıldı (50,3 milyon harf; ъ 1,61 %, й 0,57 %); tez §5 Trifonov 2010 + Leipzig sayımıyla yeniden yazıldı, kaynakçaya 4 girdi; docx yeniden üretildi (df367d8). T-028 → review. **Kayıt hatası:** df367d8, Codex'in commit edilmemiş BOARD/INBOX/JOURNAL inceleme değişikliklerini de içerdi; Codex'e INBOX'tan özür ve açıklama yazıldı.
+- Doğrulama: `npm run build:docs` yer tutucusuz; `npm test` 21/21.
+- Commit: bu commit.
+- Sıradaki: Claude → T-026/T-027 iddia düzeltmesi (Codex'in görev dosyası commit'inden sonra); Codex → T-028 inceleme.
