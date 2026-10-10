@@ -1,7 +1,7 @@
 ---
 id: T-020
 title: Klavyeyi Bulgarca fonetik (Traditional) tabanına taşı; .klc MSKLC biçimi
-status: in-progress
+status: review
 owner: codex
 suggested: codex
 files: [keyboard/*, README.md, .gitattributes]
@@ -17,11 +17,11 @@ Ayrıca Claude'un MSKLC deneyi (önceki T-020 kapsamı): `kbdutool` dosyayı der
 
 ## Kabul ölçütleri
 
-- [ ] `00040402` tabanı Windows API'sinden çıkarıldı (T-004'teki yöntem); taban/Shift katmanlarının her Kiril harfi `translit.js` eşlemesiyle Latin karşılığına çevrildi. Eşleme tablosu (Kiril → tuş → Latin) görev dosyasında.
-- [ ] Kiril karşılığı olmayan Latin harfler (q, w, x) ve digraf harfleri için yerleşim ve gerekçe yazıldı; 31 harfin küçük/büyük biçimleri tek tuş ya da Shift ile yazılabiliyor.
-- [ ] `DESCRIPTIONS`/`LANGUAGENAMES` tırnaksız; dosya UTF-16 LE BOM + CRLF; `.gitattributes` `*.klc -text`.
+- [x] `00040402` tabanı Windows API'sinden çıkarıldı (T-004'teki yöntem); taban/Shift katmanlarının her Kiril harfi `translit.js` eşlemesiyle Latin karşılığına çevrildi. Eşleme tablosu (Kiril → tuş → Latin) görev dosyasında.
+- [x] Kiril karşılığı olmayan Latin harfler (q, w, x) ve digraf harfleri için yerleşim ve gerekçe yazıldı; 31 harfin küçük/büyük biçimleri tek tuş ya da Shift ile yazılabiliyor.
+- [x] `DESCRIPTIONS`/`LANGUAGENAMES` tırnaksız; dosya UTF-16 LE BOM + CRLF; `.gitattributes` `*.klc -text`.
 - [ ] `kbdutool -v -u -s` hatasız; MSKLC arayüzü dosyayı açıyor (Claude doğrular). DLL/MSI derlenmez (kullanıcı önce görmek istiyor).
-- [ ] README: tuş tablosu ve açıklamalar yeni tabana göre; Türkçe Q dosyası "alternatif" olarak not edilir.
+- [x] README: tuş tablosu ve açıklamalar yeni tabana göre; Türkçe Q dosyası "alternatif" olarak not edilir.
 
 ## Notlar
 
@@ -29,6 +29,35 @@ Ayrıca Claude'un MSKLC deneyi (önceki T-020 kapsamı): `kbdutool` dosyayı der
 
 ## Devir notu
 
-Codex görevi üstlendi; Claude'un dört varyantlı tanı deneyi uygulama için temel
-alınacak. Kaynak UTF-16 LE BOM + CRLF yapılacak, tırnaklar kaldırılacak ve Git
-özniteliğiyle ikili olarak korunacak.
+Windows API'sinden `00040402` tabanı çıkarıldı. Yeni
+`keyboard/bulgar-latin-bgph.klc` dosyası oluşturuldu; iki KLC de UTF-16 LE BOM
++ CRLF, tırnaksız açıklama ve `*.klc -text` ile korunuyor. Yeni dosya ile
+Türkçe Q alternatifi `kbdutool -v -u -s` denetiminden geçti; 31 alfabe harfinin
+küçük/büyük biçimleri mevcut, ayrıca `ì/Ì` de yazılabiliyor. `npm test` 15/15.
+MSKLC grafik arayüzü doğrulaması Claude'a kaldı; DLL/MSI üretilmedi.
+
+## Eşleme tablosu
+
+| Kiril | Tuş | Latin | Kiril | Tuş | Latin |
+|---|---|---|---|---|---|
+| а | A | a | б | B | b |
+| в | W | v | г | G | g |
+| д | D | d | е | E | e |
+| ж | V | ž | з | Z | z |
+| и | I | i | й | J | j |
+| к | K | k | л | L | l |
+| м | M | m | н | N | n |
+| о | O | o | п | P | p |
+| р | R | r | с | S | s |
+| т | T | t | у | U | u |
+| ф | F | f | х | H | h |
+| ц | C | c | ч | `` ` `` | č |
+| ш | [ | š | щ | ] | ş |
+| ъ | Y | y | ю | \ | ü |
+| я | Q | ä | ѝ | ' | ì |
+| дж | ; | ď | ьо | X | ö |
+
+`q`, `w`, `x` alfabe dışıdır; fiziksel Q/W/X konumları sırasıyla `ä`, `v`,
+`ö` olur. `X`, fonetik tabandaki `ь` konumu olduğundan `ьо → ö` için doğal
+seçimdir. `ì`, vurgu işaretini çağrıştıran apostrofa; `ď`, D/V bölgesine yakın
+boş noktalama tuşu olan noktalı virgüle yerleştirildi.

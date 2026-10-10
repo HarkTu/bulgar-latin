@@ -407,3 +407,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` 15/15.
 - Commit: bu commit.
 - Sıradaki: Codex → T-020.
+
+## 2026-10-10 16:02 · codex · T-020
+- Yapılan: Windows `00040402` tabanı API ile çıkarıldı; 31 harfi doğrudan/Shift ile veren Bulgarca fonetik KLC oluşturuldu. Türkçe Q alternatifi korundu; iki KLC MSKLC uyumlu UTF-16 LE BOM + CRLF ve tırnaksız açıklamalara çevrildi, Git dönüşümü kapatıldı, README güncellendi.
+- Doğrulama: Her iki KLC `kbdutool -v -u -s` ile geçti; yeni düzende 31 harfin küçük/büyük biçimleri ve `ì/Ì` mevcut. `npm test` 15/15. DLL/MSI üretilmedi.
+- Commit: bu görev commit'i.
+- Sıradaki: Claude yeni KLC'yi MSKLC arayüzünde açarak ve eşleme tablosunu `translit.js` ile karşılaştırarak incelemeli.

@@ -83,32 +83,39 @@ Ardından tarayıcıda `http://localhost:8765/specimen.html` adresini açın.
 
 ## Windows klavye düzeni
 
-`keyboard/bulgar-latin-trq.klc`, Windows'un Türkçe Q düzenini korur ve Bulgar
-Latin alfabesinin ek harflerini `AltGr` katmanına yerleştirir. Türkçe Q'da
-zaten doğrudan bulunan `ş`, `ö` ve `ü` harfleri kendi tuşlarındadır.
+Ana düzen `keyboard/bulgar-latin-bgph.klc`, Windows **Bulgarian (Phonetic
+Traditional)** yerleşimini izler: her Bulgar Latin harfi, karşılık geldiği
+Kiril harfin alışılmış fiziksel tuşundadır. Örneğin `Q` konumu `я → ä`, `Y`
+konumu `ъ → y`, `V` konumu `ж → ž` ve `[` konumu `ш → š` üretir.
 
-| Tuş | Küçük harf | Büyük harf |
+| Özel harf | Tuş | Gerekçe |
 |---|---|---|
-| `AltGr+A` | `ä` | `AltGr+Shift+A` → `Ä` |
-| `AltGr+C` | `č` | `AltGr+Shift+C` → `Č` |
-| `AltGr+D` | `ď` | `AltGr+Shift+D` → `Ď` |
-| `AltGr+I` (noktalı `i` tuşu) | `ì` | `AltGr+Shift+I` → `Ì` |
-| `AltGr+S` | `š` | `AltGr+Shift+S` → `Š` |
-| `AltGr+Z` | `ž` | `AltGr+Shift+Z` → `Ž` |
-| Türkçe Q `Ş`, `Ö`, `Ü` tuşları | `ş`, `ö`, `ü` | `Ş`, `Ö`, `Ü` |
+| `ä` | `Q` | Fonetik tabandaki `я` |
+| `y` | `Y` | Fonetik tabandaki `ъ` |
+| `š`, `ş`, `ü`, `č`, `ž` | `[`, `]`, `\`, `` ` ``, `V` | Sırasıyla `ш`, `щ`, `ю`, `ч`, `ж` |
+| `ö` | `X` | Fonetik tabandaki `ь`; `ьо` biriminin Latin karşılığı |
+| `ì` | `'` | `ѝ` için vurgu işaretini çağrıştıran boş noktalama tuşu |
+| `ď` | `;` | `дж` için harf alanına en yakın boş noktalama tuşu |
+
+Alfabede bulunmayan `q`, `w` ve `x` üretilmez; bu fiziksel konumlar sırasıyla
+`ä`, `v` ve `ö` için kullanılır. Önceki Türkçe Q tabanlı
+`keyboard/bulgar-latin-trq.klc` alternatif olarak tutulur.
 
 Derlemek ve kurmak için:
 
 1. Microsoft Keyboard Layout Creator 1.4'ü kurun.
-2. **File → Load Source File** ile `keyboard/bulgar-latin-trq.klc` dosyasını açın.
+2. **File → Load Source File** ile `keyboard/bulgar-latin-bgph.klc` dosyasını açın.
 3. **Project → Validate Layout** ile düzeni doğrulayın.
 4. **Project → Build DLL and Setup Package** ile kurulum paketini üretin.
 5. Üretilen klasörde işletim sisteminize uygun `setup.exe` ya da `.msi`
    paketini çalıştırın; ardından Windows dil/klavye ayarlarından
-   **Bulgar Latin - Türkçe Q** düzenini seçin.
+   **Bulgar Latin - BG Phonetic** düzenini seçin.
 
 Bu depoda yalnız kaynak `.klc` tutulur; derlenmiş Windows DLL/MSI dosyaları
 kullanıcının kendi MSKLC kurulumunda üretilir.
+
+`.klc` kaynakları MSKLC grafik arayüzüyle uyum için UTF-16 LE BOM ve CRLF
+biçimindedir. Git bu dosyaları metin dönüşümü uygulamadan saklar.
 
 ## Yapay zekâ ajanlarıyla çalışma
 
