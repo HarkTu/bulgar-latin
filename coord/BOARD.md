@@ -24,4 +24,4 @@ Durumlar: `open`, `claimed`, `in-progress`, `review`, `done`, `blocked`. Ayrınt
 | T-018 | [DOCX boyutu: font alt kümeleme, Glagolitik ayıklama](tasks/T-018-docx-font-altkume.md) | done | codex | codex | 2026-10-10 |
 | T-019 | [Korpus sayıları teze (T-016 sonucu)](tasks/T-019-korpus-sayilari-teze.md) | done | claude | claude | 2026-10-10 |
 | T-020 | [Klavye: Bulgarca fonetik taban + MSKLC biçimi](tasks/T-020-klc-msklc-yukleme.md) | done | codex | codex | 2026-10-10 |
-| T-021 | [Klavye: rakam sırasından harfi kaldır](tasks/T-021-klavye-rakam-sirasi.md) | open | — | codex | 2026-10-10 |
+| T-021 | [Klavye: rakam sırasından harfi kaldır](tasks/T-021-klavye-rakam-sirasi.md) | in-progress | codex | codex | 2026-10-10 |

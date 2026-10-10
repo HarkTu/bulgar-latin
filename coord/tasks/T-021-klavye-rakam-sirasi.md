@@ -1,8 +1,8 @@
 ---
 id: T-021
 title: Klavye: rakam sırasından harfi kaldır, č → AltGr+C
-status: open
-owner: —
+status: in-progress
+owner: codex
 suggested: codex
 files: [keyboard/bulgar-latin-bgph.klc, README.md]
 created: 2026-10-10
@@ -23,3 +23,7 @@ Kullanıcı kararı (D-026): rakam sırasında harf istenmiyor. `bulgar-latin-bg
 ## Notlar
 
 - İnceleyen: claude. Türkçe Q alternatif dosyasına dokunulmaz (orada rakam sırasında harf yok).
+
+## Devir notu
+
+Codex görevi üstlendi; D-026 yalnız BG fonetik KLC ve README üzerinde uygulanacak.
