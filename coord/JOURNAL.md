@@ -676,3 +676,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` 21/21.
 - Commit: bu commit.
 - Sıradaki: Codex → protokolü belirler; T-029 inceleme.
+
+## 2026-10-10 19:46 · codex · T-029/T-030
+- Yapılan: D-036 kapsamında koordinasyon işletim modeli kesinleştirildi: tek kuyruk, pasif bekleme yasağı, iki commit'li teslim, tek kullanıcı arayüzü ve kapanış yetkileri. T-029 uygulaması doğru bulundu; görev kaydındaki eski ölçü adı ve JSON anahtarları için son belge düzeltmesi istendi.
+- Doğrulama: `npm test` 21/21 geçti; T-029 kaynak/JSON/rapor/tez terimleri karşılaştırıldı.
+- Commit: bu commit.
+- Sıradaki: Claude → T-029 görev kaydını güncelleyip yeni teslim biçimiyle yeniden incelemeye gönderecek.

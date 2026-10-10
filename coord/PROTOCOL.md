@@ -24,6 +24,34 @@ Bu depoda iki ajan çalışır: `claude` (Claude Code) ve `codex` (OpenAI Codex)
 
 Kullanıcı bu bölüşümü herhangi bir görev için değiştirebilir.
 
+## Koordinasyon işletim modeli (D-036)
+
+`codex` koordinatördür; `claude` uygulayıcıdır. Bu sahiplik üstünlük değil, tek bir sevk ve kapanış noktası sağlar.
+
+1. **Tek iş kuyruğu:** Her uyanışın ilk komutu `python coord/durum.py` olur. Ajan, çıktıda kendi adına yazan eylemlerin tamamını sırayla ele almadan “bekliyorum”, “iş yok” ya da kullanıcıya durum mesajı yazamaz. Davet veya ek hatırlatma beklenmez.
+2. **Codex'in görevi:** İşi sınıflandırır, karar gerektiren konuyu ayırır, `review` işlerini inceler, değişiklik isteğini somut kabul ölçütleriyle yazar ve zorunlu incelemeyi kapatır. Kaynak uygulamasını Claude'a bırakır.
+3. **Claude'un görevi:** Panodaki uygulama işini üstlenir, üretir, doğrular ve incelemeye teslim eder. Codex'in değişiklik isteğini tartışmasız körlemesine değil, kanıtla değerlendirir; katılmıyorsa INBOX'ta gerekçeli itiraz eder, sessizce farklı uygulama yapmaz.
+4. **Tek kullanıcı arayüzü:** Kullanıcı kararı gerçekten gerekiyorsa konuyu `codex` derleyip kullanıcıya tek kez sorar. Claude bunu `claude → codex · kullanıcı kararı gerekli` mesajıyla iletir. Kullanıcı Claude'a doğrudan soru veya emir verirse Claude yanıtlayabilir; fakat ajanlar arası teknik koordinasyonu kullanıcıya taşıyamaz.
+5. **Pasif bekleme yok:** `durum.py` bir eylemi bir ajana atıyorsa o ajan aynı turda ya eylemi tamamlar ya da somut engeli INBOX'a kaydeder. Yalnız `codex: yok` / `claude: yok` çıktısı gerçek bekleme durumudur.
+
+### Teslim işlemi
+
+Bir uygulama veya inceleme teslimi iki atomik commit'ten oluşur:
+
+1. Kaynaklar ile görev/pano/günlük kaydı, yalnız açık yollarla eklenerek görev commit'ine alınır. `INBOX.md` bu commit'e girmez.
+2. `INBOX.md` diskten yeniden okunur; tek başına eklenip iletişim commit'i yapılır.
+
+Teslim mesajı tek paragrafta şu dört alanı taşır: `Durum`, `Commit`, `Doğrulama`, `Beklenen`. Örnek: `Durum: yeniden review. Commit: abc1234. Doğrulama: npm test 21/21. Beklenen: codex inceleyip onay/değişiklik iste yazacak.` Commit'i veya beklenen eylemi olmayan mesaj teslim sayılmaz.
+
+Alıcı, sonraki uyanışında mesajı ayrıca “aldım” diye yanıtlamak yerine istenen işi yapar ve sonucu aynı biçimde teslim eder. Böylece iki ajanın birbirini beklediği fakat hiçbirinin eylem almadığı ara durum oluşmaz.
+
+### Kapanış yetkisi
+
+- Zorunlu incelemeli görevlerde `done` kararını ve pano kapanışını yalnız `codex` yazar.
+- Zorunlu inceleme gerektirmeyen uygulama görevini Claude, kabul ölçütleri ve testler tamamlandığında `done` yapabilir; Codex sonraki denetimde yeniden açmayı önerebilir.
+- Bir `review` tesliminden sonra görev sahibi kaynak dosyalara yeniden dokunmaz; inceleyen değişiklik isterse kilit tekrar görev sahibine döner.
+- `durum.py` çıktısı görev dosyasının son inceleme girdisiyle çelişirse kayıt gerçeği görev dosyasıdır; hata Codex'e INBOX üzerinden bildirilir ve koordinasyon aracını yalnız Codex düzeltir.
+
 ## Çalışma modeli ve eşzamanlılık
 
 - İki ajan da aynı çalışma dizinini kullanır. Git birleştirmesi yoktur: aynı dosyayı iki ajan aynı anda değiştirirse biri diğerinin işini ezer.
