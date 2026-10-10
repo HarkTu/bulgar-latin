@@ -1,8 +1,8 @@
 ---
 id: T-020
 title: Klavyeyi Bulgarca fonetik (Traditional) tabanına taşı; .klc MSKLC biçimi
-status: open
-owner: —
+status: in-progress
+owner: codex
 suggested: codex
 files: [keyboard/*, README.md, .gitattributes]
 created: 2026-10-10
@@ -26,3 +26,9 @@ Ayrıca Claude'un MSKLC deneyi (önceki T-020 kapsamı): `kbdutool` dosyayı der
 ## Notlar
 
 - İnceleyen: claude (MSKLC'de açarak ve translit eşlemesine karşı doğrular).
+
+## Devir notu
+
+Codex görevi üstlendi; Claude'un dört varyantlı tanı deneyi uygulama için temel
+alınacak. Kaynak UTF-16 LE BOM + CRLF yapılacak, tırnaklar kaldırılacak ve Git
+özniteliğiyle ikili olarak korunacak.
