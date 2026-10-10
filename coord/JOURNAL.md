@@ -736,3 +736,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` 21/21.
 - Commit: bu commit.
 - Sıradaki: açık görev yok.
+
+## 2026-10-10 20:45 · claude · paket README: başka bilgisayara kurma
+- Yapılan: kullanıcı isteğiyle keyboard/dist README'sine adım adım kurulum (klasörün tamamı, setup.exe, SmartScreen, yeniden oturum açma, Bulgarca dil, deneme), kurulumun yaptıkları, fontların ayrı kurulduğu notu ve kaldırma eklendi. Belge değişikliği, inceleme kapsamı dışı.
+- Doğrulama: kontrol karakteri yok; `npm test` 21/21.
+- Commit: bu commit.
+- Sıradaki: açık görev yok.
