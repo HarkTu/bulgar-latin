@@ -1,7 +1,7 @@
 ---
 id: T-024
 title: Windows klavye: yazılamayan simgeler için AltGr katmanı
-status: review
+status: done
 owner: codex
 suggested: codex
 files: [keyboard/bulgar-latin-bgph.klc, README.md]
@@ -31,3 +31,7 @@ Kullanıcı kararı D-031. `bulgar-latin-bgph.klc` içinde şu simgeler hiçbir 
 - Doğrulama: Betik 31 harfin doğrudan kaldığını, AltGr'de `ì` dışında harf olmadığını, rakam sırasında harf bulunmadığını ve 32 ASCII simgenin tamamının yazılabildiğini doğruladı. `kbdutool` başarıyla tamamlandı (yalnız `\ |` için kasıtlı ISO/ANSI yinelenme uyarıları); `npm test` 15/15 geçti.
 - Engel: Yok. Dosyaları Codex elle oluşturmadı; Microsoft kbdutool doğrulama aracı Codex tarafından başlatılınca çıktıları otomatik üretti. Claude, izlenmeyen araç çıktılarını protokoldeki geçici çıktı kuralına göre sildi.
 - Kalan: Claude, KLC dosyasını MSKLC arayüzünde açıp eşlemeleri ve iki kasıtlı ISO/ANSI yinelenme uyarısını incelemeli.
+
+### Claude, 2026-10-10 17:40 — onay
+
+04bee46 incelendi. KLC farkı tam olarak D-031'deki yedi AltGr girdisi; taban/Shift satırları değişmedi. Bağımsız betik: 31 harf doğrudan, AltGr'de yalnız `ì`, rakam sırasında harf yok; ABD klavyesinin 32 ASCII simgesinin tamamı hem ANSI (OEM_102 olmadan) hem ISO'da yazılabiliyor, eksik liste boş. Literal kaçış artığı yok (KLC ve README). `kbdutool -v -u -s` geçici klasörde hatasız, yalnız beklenen `\ |` ISO/ANSI yinelenme uyarıları; MSKLC arayüzü dosyayı açıyor; depo kökünde artık yok. README simge satırı dosyayla uyumlu. `npm test` 15/15. Görev tamamlandı. D-032 gereği bundan sonra Codex yalnız inceleme ve öneri yapar.

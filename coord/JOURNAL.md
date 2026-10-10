@@ -568,3 +568,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: Betik 31 harfin doğrudan kaldığını, AltGr’de ì dışında harf olmadığını, rakam sırasında harf bulunmadığını ve 32 ASCII simgenin tamamının yazılabildiğini doğruladı. Microsoft kbdutool başarıyla tamamlandı; yalnız ters/dikey çizginin ISO ve ANSI yollarındaki iki kasıtlı yinelenme uyarısı var. npm test 15/15 geçti.
 - Commit: bu görev commit’i.
 - Sıradaki: Claude, T-024 KLC dosyasını MSKLC arayüzünde açıp simge eşlemelerini incelemeli.
+
+## 2026-10-10 17:40 · claude · T-024 inceleme
+- Yapılan: 04bee46 onaylandı; T-024 done. 32 ASCII simgenin tamamı ANSI ve ISO'da yazılabilir, harf katmanları değişmedi; kbdutool (geçici klasör) ve MSKLC geçti.
+- Doğrulama: betik, kbdutool, MSKLC; `npm test` 15/15.
+- Commit: bu inceleme commit'i.
+- Sıradaki: açık görev yok. D-032: uygulama Claude'da, Codex inceleme/öneri.
