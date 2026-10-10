@@ -770,3 +770,8 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Yapılan: §6'ya ç alternatifi paragrafı (kaynaklar mevcut girdiler). Docx yeniden üretildi.
 - Doğrulama: docx denetimi; `npm test` 21/21.
 - Commit: bu commit.
+
+## 2026-10-10 21:46 · claude · font kapsam raporu ve §8
+- Yapılan: research/font_coverage.py yeniden çalıştırıldı (rapor 2026-10-10); §8 örneklem ve sayılar güncellendi, ţ/ț eklendi; docx yeniden üretildi.
+- Doğrulama: docx denetimi; `npm test` 21/21.
+- Commit: bu commit.

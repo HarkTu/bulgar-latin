@@ -1,18 +1,18 @@
-Tarih: 2026-10-09
+Tarih: 2026-10-10
 Dizin: C:\Windows\Fonts
 Ortam: Windows-10-10.0.19044-SP0; Python 3.12.10; fontTools 4.66.1
-Okunabilen font dosyasi: 383; yazitipi yuzu: 420; orneklem (s-disi harflerin tamami var): 234
+Okunabilen font dosyasi: 395; yazitipi yuzu: 432; orneklem (s-disi harflerin tamami var): 246
 
 Aday harf kapsami (orneklemdeki yuz sayisi):
-  ś (Leh)                 234  (%100.0)
-  ť (Çek)                 234  (%100.0)
-  ć (Hırvat)              234  (%100.0)
-  ş (Türk, U+015F)        233  (%99.6)
-  ţ (çengelli t)          233  (%99.6)
-  ŝ (ISO 9)               214  (%91.5)
-  ŧ (çizgili t)           214  (%91.5)
-  ș (Romen, U+0219)       179  (%76.5)
-  ț (Romen t)             171  (%73.1)
+  ś (Leh)                 246  (%100.0)
+  ť (Çek)                 246  (%100.0)
+  ć (Hırvat)              246  (%100.0)
+  ş (Türk, U+015F)        245  (%99.6)
+  ţ (çengelli t)          245  (%99.6)
+  ŝ (ISO 9)               226  (%91.9)
+  ŧ (çizgili t)           226  (%91.9)
+  ș (Romen, U+0219)       191  (%77.6)
+  ț (Romen t)             183  (%74.4)
 
 dosya	yuz	ad	orneklem	aday_harfler
 AGENCYB.TTF	0	Agency FB Bold	-	
@@ -56,6 +56,18 @@ BRLNSR.TTF	0	Berlin Sans FB	-
 BROADW.TTF	0	Broadway	-	
 BRUSHSCI.TTF	0	Brush Script MT Italic	-	
 BSSYM7.TTF	0	Bookshelf Symbol 7	-	
+BulgarLatin-Bold.ttf	0	Bulgar Latin Bold	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+BulgarLatin-BoldOblique.ttf	0	Bulgar Latin Bold Oblique	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+BulgarLatin-Oblique.ttf	0	Bulgar Latin Oblique	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+BulgarLatin-Regular.ttf	0	Bulgar Latin	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+BulgarLatinMono-Bold.ttf	0	Bulgar Latin Mono Bold	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+BulgarLatinMono-BoldOblique.ttf	0	Bulgar Latin Mono Bold Oblique	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+BulgarLatinMono-Oblique.ttf	0	Bulgar Latin Mono Oblique	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+BulgarLatinMono-Regular.ttf	0	Bulgar Latin Mono	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+BulgarLatinSerif-Bold.ttf	0	Bulgar Latin Serif Bold	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+BulgarLatinSerif-BoldItalic.ttf	0	Bulgar Latin Serif Bold Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+BulgarLatinSerif-Italic.ttf	0	Bulgar Latin Serif Italic	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
+BulgarLatinSerif-Regular.ttf	0	Bulgar Latin Serif	orneklem	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
 CALIFB.TTF	0	Californian FB Bold	-	
 CALIFI.TTF	0	Californian FB Italic	-	
 CALIFR.TTF	0	Californian FB	-	

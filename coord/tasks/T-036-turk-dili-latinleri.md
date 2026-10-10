@@ -22,3 +22,4 @@ Düzeltme: sohbette Başkurtça için "ö, ü kullanır" demiştim; doğrulama b
 - [x] §8: giriş cümlesine Romen örneği + Türk seditli kodlama (font desteği).
 - [x] specimen.html tablo kaynak sütunu uyumlu; docx yeniden üretildi; `npm test` 21/21.
 - 2026-10-10 21:43: Kullanıcı isteğiyle §6'ya ç alternatifi paragrafı: ç'nin /t͡ʃ/ kullanıldığı alfabeler (Arnavutça, Türkçe, Azerbaycanca, Tatarca, Gagauzca; mevcut kaynaklar) ve č'nin seçilme gerekçesi (hašek ailesi bütünlüğü, Slav önceliği); ş ile karşıtlık. Docx yeniden üretildi.
+- 2026-10-10 21:46: Font kapsam raporu güncel fontlarla yenilendi (246 yüz / 432 yüz / 395 dosya): ş 245, ș 191, ţ 245, ț 183. §8 sayıları güncellendi, ţ/ț karşılaştırması eklendi, (2) gerekçesi tüm Türk dili latinleri örneğine bağlandı. Docx yeniden üretildi.
