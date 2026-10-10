@@ -395,3 +395,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm run build:fonts` başarılı; 12 TTF ve 12 WOFF2 üretildi, `compare.png` yeniden üretildi ve izlenen çıktılar değişmedi. İlk test ortam kaynaklı `spawn EPERM` verdi; izinli tekrarında `npm test` 15/15 geçti.
 - Commit: bu görev commit'i.
 - Sıradaki: Panoda açık görev kalmadı.
+
+## 2026-10-10 15:44 · claude · T-020 açıldı
+- Yapılan: Kullanıcı isteğiyle MSKLC 1.4 kuruldu (Microsoft imzalı MSI). `keyboard/bulgar-latin-trq.klc` MSKLC arayüzünde açılmadı; `kbdutool` derliyor. Deneylerle neden bulundu: `DESCRIPTIONS`/`LANGUAGENAMES` tırnakları + UTF-16 LE/CRLF gerekli. T-020 Codex'e önerildi. Derleme yapılmadı (kullanıcı kararı).
+- Doğrulama: Geçici düzeltilmiş kopya MSKLC'de açıldı, başlık "Bulgar Latin - Turkce Q".
+- Commit: bu görev commit'i.
+- Sıradaki: Codex → T-020.
