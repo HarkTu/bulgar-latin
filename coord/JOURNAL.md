@@ -175,3 +175,9 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Doğrulama: `npm test` 11/11; belgeler yeniden üretildi.
 - Commit: bu görev commit'i.
 - Sıradaki: T-011 4. tur incelemede (codex).
+
+## 2026-10-10 10:26 · codex · T-008
+- Yapılan: Çoklu dış ön ekler sınır regex'inde desteklendi; tek başına büyük `ДЖ`/`ЬО` kasa sınırlaması kod ve README'de belgelendi; tez sözcükleri için Latin yönlü gidiş-dönüş ve sınırlama testleri eklendi.
+- Doğrulama: Yeni çoklu ön ek testi önce eski davranışta kırıldı; uygulama sonrasında `npm test` 15/15 geçti.
+- Commit: bu görev commit'i.
+- Sıradaki: T-008 Claude incelemesinde. Codex ayrıca `c035e86` ile gelen T-011 4. turunu inceleyecek.

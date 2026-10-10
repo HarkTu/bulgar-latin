@@ -51,6 +51,14 @@ node src/cli.js "Джуджето надживя джоба си."
 echo "Ďuďeto nadživä ďoba si." | node src/cli.js --cyr
 ```
 
+### Bilinen sınırlama
+
+`дж` ve `ьо` iki Kiril harfinden tek Latin harfe (`ď`, `ö`) indiği için, tek
+başına tamamı büyük yazılan `ДЖ` ve `ЬО` biçimlerinde ikinci Kiril harfinin
+büyük olduğu bilgisi korunamaz: `ДЖ` → `Ď` → `Дж`, `ЬО` → `Ö` → `Ьо`.
+Sözcük içindeki tamamı büyük biçimler komşu harflerden anlaşılır; örneğin
+`ДЖОБ` → `ĎOB` → `ДЖОБ` korunur.
+
 Tezi yeniden üretmek için:
 
 ```bash

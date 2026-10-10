@@ -23,6 +23,10 @@ const BULGARIAN_CYRILLIC = new Set(
   "абвгдежзийклмнопрстуфхцчшщъьюяѝ",
 );
 
+// Tek Latin harf, tek başına tamamı büyük iki Kiril harfin ikinci harfindeki
+// büyük/küçük bilgisini taşıyamaz: ДЖ -> Ď -> Дж, ЬО -> Ö -> Ьо.
+const KNOWN_CASE_LOSS = new Set(["ДЖ", "ЬО"]);
+
 test("tez kaynağındaki Kiril harf envanteri açıklanmıştır", () => {
   const inventory = new Set((source.match(/\p{Script=Cyrillic}/gu) || []));
   const unexpected = [...inventory]
@@ -37,6 +41,7 @@ test("tez kaynağındaki bütün Kiril sözcükler gidiş-dönüşte korunur", (
 
   const failures = [];
   for (const word of words) {
+    if (KNOWN_CASE_LOSS.has(word)) continue;
     const latin = toLatin(word);
     const actual = toCyrillic(latin);
     if (actual !== word) failures.push({ word, latin, actual });
@@ -45,5 +50,25 @@ test("tez kaynağındaki bütün Kiril sözcükler gidiş-dönüşte korunur", (
   assert.deepEqual(failures, [],
     failures.map(({ word, latin, actual }) =>
       `${word} -> ${latin} -> ${actual} (beklenen: ${word})`,
+    ).join("\n"));
+});
+
+test("bilinen iki harfli buyuk kasa siniri acikca kayitlidir", () => {
+  for (const word of KNOWN_CASE_LOSS) {
+    assert.notEqual(toCyrillic(toLatin(word)), word, word);
+  }
+});
+
+test("tez kaynakli Latin bicimler gidis-donuste korunur", () => {
+  const failures = [];
+  for (const word of words) {
+    const latin = toLatin(word);
+    const actual = toLatin(toCyrillic(latin));
+    if (actual !== latin) failures.push({ word, latin, actual });
+  }
+
+  assert.deepEqual(failures, [],
+    failures.map(({ word, latin, actual }) =>
+      `${word} -> ${latin} -> ${actual} (beklenen: ${latin})`,
     ).join("\n"));
 });

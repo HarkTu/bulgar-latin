@@ -26,6 +26,16 @@ test("sinir kurali istisna kokleriyle asilir", () => {
   assert.equal(toLatin("преджобен", { djStems: ["преджоб"] }), "preďoben");
 });
 
+test("sinir kurali birden cok dis on eki kabul eder", () => {
+  assert.equal(toLatin("непренадживея"), "neprenadživeä");
+  assert.equal(toLatin("безпреподживявам"), "bezprepodživävam");
+});
+
+test("yalin buyuk iki harfli birimlerde ikinci Kiril harfinin kasasi korunamaz", () => {
+  assert.equal(toLatin("ДЖ ЬО"), "Ď Ö");
+  assert.equal(toCyrillic("Ď Ö"), "Дж Ьо");
+});
+
 test("Latin -> Kiril", () => {
   for (const [c, l] of PAIRS) assert.equal(toCyrillic(l), c, l);
 });

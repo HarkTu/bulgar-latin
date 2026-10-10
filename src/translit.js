@@ -8,6 +8,8 @@
  *    oldugundan d+ž yazilir, ď yazilmaz. Ters yonde "dž" daima д+ж olur.
  *  - Latin "Ş" Turk harfidir (U+015E/U+015F). Romen "Ș" (U+0218/U+0219)
  *    girdide esdeger kabul edilir, ciktida daima U+015E/U+015F uretilir.
+ *  - Bilinen kasa siniri: tek basina tamami buyuk iki harfli "ДЖ" ve "ЬО",
+ *    tek Latin harfte ikinci harfin buyukluk bilgisini tasiyamaz (Ď -> Дж, Ö -> Ьо).
  */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory();
@@ -28,7 +30,7 @@
   LAT2CYR["ș"] = "щ"; // Romen virgullu varyant -> ayni harf
 
   // over-prefix + над/под/пред + ж  => sinir
-  const BOUNDARY_RE = /^((?:не|пре|по|за|из|раз|без|въз)?(?:над|под|пред))(ж)/i;
+  const BOUNDARY_RE = /^((?:не|пре|по|за|из|раз|без|въз)*(?:над|под|пред))(ж)/i;
 
   const isUpper = ch => !!ch && ch !== ch.toLowerCase() && ch === ch.toUpperCase();
   const isLower = ch => !!ch && ch !== ch.toUpperCase() && ch === ch.toLowerCase();
