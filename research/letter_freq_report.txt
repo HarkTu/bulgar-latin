@@ -1,10 +1,14 @@
-Kiril harf sıklığı (Leipzig Corpora Collection, CC BY), üretim: 2026-10-10
+Kiril harf sıklığı (Leipzig Corpora Collection, CC BY), üretim: 2026-10-11
 
 bul_news_2022_300K: 300 000 cümle, 26 330 599 harf, sha256 9d87f092deb42d53e2bdf5b8fc48eb869be7c1323fa037b6073b5714161e6c9e, 71 275 796 bayt
 bul_wikipedia_2021_300K: 300 000 cümle, 23 978 069 harf, sha256 404d1ba4a4c77c11a8aab3d4c848394288a71b9792524ec4dc201301dbacb68a, 64 504 888 bayt
 birleşik: 600 000 cümle, 50 308 668 harf; ъ/й oranı 2.85
-дж 22 847 (D-003 ön ek sınırında  d+ž: 70) · ьо 12 919 · Latin harf sayısı 50 561 890
-Latin metinde temel Latin dışı harf payı (ä ü č š ž ö ď ì; щ = št): 4.77 % · ъ da temel Latin dışı harf alsaydı (ă/ŭ/ı; й = y): 6.38 %
+дж 22 847 (D-003 ön ek sınırında  d+ž: 70) · ьо 12 919 · Latin harf sayısı 51 102 510
+Latin metinde temel Latin dışı harf payı (ä ü č š ž ö ď ì; щ = št; я/ю yalnız ünsüzden sonra ä/ü): 3.66 % · ъ da temel Latin dışı harf alsaydı (ă/ŭ/ı; й = y): 5.25 %
+D-049 öncesi kuralla (я/ю her konumda ä/ü) pay: 4.77 %
+я: sözcük başı 24 827 · ünlüden sonra 493 211 · ünsüzden sonra 369 332 · öteki (й  ь sonrası) 65
+ю: sözcük başı 17 036 · ünlüden sonra 5 462 · ünsüzden sonra 51 638 · öteki (й  ь sonrası) 19
+йа 53 · йу 59 (ters yönde ja/ju ile karışan diziler)
 
 harf | bul_news_2022_300K | bul_wikipedia_2021_300K | birleşik | Trifonov 2010
 ------------------------------------------------------------------------------

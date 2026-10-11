@@ -4,7 +4,7 @@ import os
 
 from PIL import Image, ImageDraw, ImageFont
 
-SAMPLE = "Ďď rď Aď ďa ďuďe Ďob nadživeä štastie Öö Üü Ää Yy"
+SAMPLE = "Ďď rď Aď ďa ďuďe Ďob nadživeja štastie Sofija näma Öö Üü Ää Yy"
 SRC = os.path.join("dejavu-fonts-ttf-2.37", "ttf")
 paths = [os.path.join(SRC, "DejaVuSans.ttf")] + sorted(glob.glob("fonts/*.ttf"))
 ROW = 92

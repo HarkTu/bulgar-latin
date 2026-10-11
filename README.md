@@ -10,10 +10,11 @@ A B V G D Ď E Ž Z I J K L M N O P R S T U F H C Č Š Y Ö Ü Ä
 
 - **30 harf, iki işaret.** Hašek ve umlaut dışında diakritik yok; `щ` iki harfle (`št`) yazılır.
 - **Hašek ailesi:** `č š ž ď`. Hašek, harfi art-diş eti karşılığına çevirir. `ď` = `дж` /d͡ʒ/, `č` ile sessiz-sesli ayna çifti kurar.
-- **Umlaut ailesi:** `ä ö ü`. İki nokta yumuşaklığı ya da y-kaymasını gösterir. `ä` = `я`, `ü` = `ю`, `ö` = `ьо`.
+- **Umlaut ailesi:** `ä ö ü`. İki nokta yalnız önceki ünsüzün yumuşaklığını gösterir: `няма` → `näma`, `дюля` → `dülä`, `синьо` → `sinö`.
+- **`я` ve `ю` konuma göre yazılır (D-049).** Ünsüzden sonra tek ünlüdür: `ä`, `ü`. Sözcük başında ve ünlüden sonra iki sestir: `ja`, `ju` (`ябълка` → `jabylka`, `София` → `Sofija`, `юли` → `juli`). Kiril'in `ьо`/`йо` ayrımının `а` ve `у` için karşılığıdır. Ters yönde `ja` → `я`, `ju` → `ю`; sözlükte `йа` ve `йу` dizisi yoktur. Yabancı adlardaki `йа`/`йу` (`Кайафа`) bilinen sınırlamadır. Eski yazım (`äbylka`) girdide kabul edilir.
 - **`щ` = `št`.** `щ` ayrı bir fonem değil, `ш`+`т` dizisidir; Romen `șt` modeliyle iki harf yazılır ve alfabeye harf eklemez (30 harf). Ters yönde `št` daima `щ`; tek Bulgarca istisna `ш` ile biten dişil ad + `-та` (`пустошта`). Yabancı adlardaki `шт` (`Кшиштоф`) bilinen sınırlamadır. Eski `ş`/`ș` girdide `щ` olarak kabul edilir.
 - **`y` = `ъ` /ɤ/.** Temel Latin harfi, Leh ve Belarus Latin normlarına dayanır.
-- **Ön ek sınırı:** `над-/под-/пред-` + `ж` iki ayrı sestir, `d+ž` yazılır. Örnek: `надживея` → `nadživeä`, ama `джудже` → `ďuďe`.
+- **Ön ek sınırı:** `над-/под-/пред-` + `ж` iki ayrı sestir, `d+ž` yazılır. Örnek: `надживея` → `nadživeja`, ama `джудже` → `ďuďe`.
 
 ## Klasörler
 
@@ -175,7 +176,7 @@ yapılmamıştır.
 
 | Bileşen | Durum | Doğrulama |
 |---|---|---|
-| Dönüştürücü | Node 18+ (yerleşik test koşucusu), tarayıcı (UMD), CLI | 22 test; 78 238 sözcük üç kasada gidiş-dönüş |
+| Dönüştürücü | Node 18+ (yerleşik test koşucusu), tarayıcı (UMD), CLI | 24 test; 78 238 sözcük üç kasada gidiş-dönüş |
 | Fontlar | 12 stil, TTF ve WOFF2; DOCX'e gömülü alt küme | ad ve glif denetimi, `compare.png`, numune sayfası |
 | Windows klavyesi | `.klc` kaynağı, MSKLC paketi (`keyboard/dist/`) ve tek kurulum dosyası (`release/`) | MSKLC 1.4 ile derlendi; geliştirici makinesinde kuruldu ve doğrulandı (2026-10-10) |
 | Android klavyesi | HeliBoard, FUTO, FlorisBoard (.flex), AnySoftKeyboard (düzen XML; APK derlenmedi) | biçimler upstream belgelerle doğrulandı; cihazda denenmedi. Gboard, SwiftKey, Typewise özel düzen almaz |

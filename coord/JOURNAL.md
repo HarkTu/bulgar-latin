@@ -863,3 +863,8 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Yapılan: kesme/tırnak, küçüktür/büyüktür ve parantez tuşları yeniden atandı; paket ve 0.2 kurulum dosyası yenilendi; tez §14 ve belgeler güncellendi; karşılaştırma betiği yeniden çalıştırıldı.
 - Doğrulama: DLL bayt denetimi (altı kontrol); `npm test`; docx denetimi. Canlı tuş çıktısı oturum yeniden açılınca denenecek.
 - Commit: bu commit.
+
+## 2026-10-11 10:29 · claude · T-042 (D-049)
+- Yapılan: я/ю konum kuralı (ja/ju ve ä/ü) dönüştürücüde, testlerde, korpus sayımında, tezde ve belgelerde; Latin tez dosyasının adı kurala uyduruldu.
+- Doğrulama: `npm test` 24/24 (sözlük 78 238 × 3 kasa); docx'te yer tutucu, eksik glif ve eski kuraldan kalan Latin biçim yok; numune sayfası tarayıcıda.
+- Commit: 0e46eaa ve bu commit.

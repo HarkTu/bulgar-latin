@@ -31,6 +31,10 @@ const KNOWN_CASE_LOSS = new Set(["ДЖ", "ЬО"]);
 // "шт" dizisindeki ш+т bilinen sinirlamadir (Кшиштоф -> Kšištof -> Кшищоф).
 const KNOWN_ST_LOSS = new Set(["Кшиштоф", "Махараштра", "ШТ", "шт"]);
 
+// D-049: я/ю iki ses konumunda ja/ju yazilir; ters yonde ja/ju daima я/ю'dur. Tezde ornek olarak gecen
+// yabanci adlardaki ve yalin "йа"/"йу" dizilerindeki й+а, й+у bilinen sinirlamadir (Кайафа -> Kajafa -> Каяфа).
+const KNOWN_JA_LOSS = new Set(["Кайафа", "Скайуокър", "йа", "йу"]);
+
 test("tez kaynağındaki Kiril harf envanteri açıklanmıştır", () => {
   const inventory = new Set((source.match(/\p{Script=Cyrillic}/gu) || []));
   const unexpected = [...inventory]
@@ -45,7 +49,7 @@ test("tez kaynağındaki bütün Kiril sözcükler gidiş-dönüşte korunur", (
 
   const failures = [];
   for (const word of words) {
-    if (KNOWN_CASE_LOSS.has(word) || KNOWN_ST_LOSS.has(word)) continue;
+    if (KNOWN_CASE_LOSS.has(word) || KNOWN_ST_LOSS.has(word) || KNOWN_JA_LOSS.has(word)) continue;
     const latin = toLatin(word);
     const actual = toCyrillic(latin);
     if (actual !== word) failures.push({ word, latin, actual });
@@ -62,6 +66,9 @@ test("bilinen iki harfli buyuk kasa siniri acikca kayitlidir", () => {
     assert.notEqual(toCyrillic(toLatin(word)), word, word);
   }
   for (const word of KNOWN_ST_LOSS) {
+    assert.notEqual(toCyrillic(toLatin(word)), word, word);
+  }
+  for (const word of KNOWN_JA_LOSS) {
     assert.notEqual(toCyrillic(toLatin(word)), word, word);
   }
 });

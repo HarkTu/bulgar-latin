@@ -43,6 +43,11 @@ def iter_sentences(path):
             for line in fh:
                 yield line
 
+# D-049 / src/translit.js CONSONANTS ile aynı: bu harflerden sonra я/ю tek ünlüdür (ä/ü); aksi hâlde iki ses (ja/ju).
+CONSONANTS = set("бвгджзклмнпрстфхцчшщ")
+VOWELS = set("аъоуеиюяѝ")
+POS_KEYS = ["я_baş", "я_ünlü", "я_ünsüz", "я_diğer", "ю_baş", "ю_ünlü", "ю_ünsüz", "ю_diğer", "йа", "йу"]
+
 def count_file(path):
     c = Counter(); other = Counter(); sentences = 0
     bg = Counter()  # дж, ьо (Latin'de tek harf: ď, ö)
@@ -51,26 +56,40 @@ def count_file(path):
         text = parts[1] if len(parts) == 2 else parts[0]
         sentences += 1
         low = text.lower(); bg['дж'] += low.count('дж'); bg['ьо'] += low.count('ьо'); bg['шт'] += low.count('шт')
+        bg['йа'] += low.count('йа'); bg['йу'] += low.count('йу')
         for w in WORD_RE.findall(low):
             if 'дж' in w and BOUNDARY_RE.match(w): bg['дж_sınır'] += 1
+            if 'я' in w or 'ю' in w:
+                for i, ch in enumerate(w):
+                    if ch == 'я' or ch == 'ю':
+                        p = w[i - 1] if i else ''
+                        bg[ch + ('_baş' if not p else '_ünsüz' if p in CONSONANTS else '_ünlü' if p in VOWELS else '_diğer')] += 1
         for ch in low:
             if ch in BG_SET:
                 c[ch] += 1
             elif "Ѐ" <= ch <= "ӿ":
                 other[ch] += 1
     c['дж'] = bg['дж']; c['ьо'] = bg['ьо']; c['дж_sınır'] = bg['дж_sınır']; c['шт'] = bg['шт']
+    for k in POS_KEYS: c[k] = bg[k]
     return c, other, sentences
 
 def diacritic_shares(c):
-    """Latin metinde temel Latin dışındaki harflerin payı (ä ü č š ž ö ď ì; hepsi diakritikli). D-042 sonrası:
-    щ → š+t (iki harf; š diakritikli, t değil), ş yok. Dönüştürücü kuralları: дж → ď (D-003 sınırı hariç), ьо → ö, ѝ → ì.
-    Latin harf sayısı = Kiril harf − (ď olan дж) − ьо + щ. İkinci değer: ъ da temel Latin dışı bir harf alsaydı (й = y senaryosu)."""
+    """Latin metinde temel Latin dışındaki harflerin payı (ä ü č š ž ö ď ì; hepsi diakritikli).
+    D-042: щ → š+t (iki harf; yalnız š diakritikli). D-049: я/ю yalnız ünsüzden sonra ä/ü olur; öteki konumlarda
+    ja/ju (iki temel Latin harf). Öteki kurallar: дж → ď (D-003 sınırı hariç), ьо → ö, ѝ → ì.
+    Latin harf sayısı = Kiril harf − (ď olan дж) − ьо + щ + (ja/ju olan я/ю).
+    İkinci değer: ъ da temel Latin dışı bir harf alsaydı (й = y senaryosu). Üçüncü: Latin harf sayısı.
+    Dördüncü: D-049 öncesi kuralla (я/ю her konumda ä/ü) pay; karşılaştırma için."""
     dj_eff = c.get('дж', 0) - c.get('дж_sınır', 0); yo = c.get('ьо', 0); sht = c.get('щ', 0)
-    latin_total = sum(c[ch] for ch in BG) + c.get('ѝ', 0) - dj_eff - yo + sht
-    dia = c['я'] + c['ю'] + c['ч'] + c['ш'] + sht + (c['ж'] - dj_eff) + yo + dj_eff + c.get('ѝ', 0)
-    cur = 100.0 * dia / latin_total
-    alt = 100.0 * (dia + c['ъ']) / latin_total
-    return round(cur, 2), round(alt, 2), latin_total
+    soft = c.get('я_ünsüz', 0) + c.get('ю_ünsüz', 0)
+    two = c['я'] + c['ю'] - soft
+    rest = c['ч'] + c['ш'] + sht + (c['ж'] - dj_eff) + yo + dj_eff + c.get('ѝ', 0)
+    base_total = sum(c[ch] for ch in BG) + c.get('ѝ', 0) - dj_eff - yo + sht
+    latin_total = base_total + two
+    cur = 100.0 * (soft + rest) / latin_total
+    alt = 100.0 * (soft + rest + c['ъ']) / latin_total
+    old = 100.0 * (c['я'] + c['ю'] + rest) / base_total
+    return round(cur, 2), round(alt, 2), latin_total, round(old, 2)
 
 def pct_table(c):
     total = sum(c[ch] for ch in BG) + c.get("ѝ", 0)
@@ -110,6 +129,10 @@ def main():
                       "non_basic_latin_share_percent": diacritic_shares(combined)[0],
                       "non_basic_latin_share_if_y_for_j_percent": diacritic_shares(combined)[1],
                       "latin_letters": diacritic_shares(combined)[2],
+                      "non_basic_latin_share_all_positions_percent": diacritic_shares(combined)[3],
+                      "ja_ju": {"я": {"initial": combined.get("я_baş", 0), "after_vowel": combined.get("я_ünlü", 0), "after_consonant": combined.get("я_ünsüz", 0), "other": combined.get("я_diğer", 0)},
+                                "ю": {"initial": combined.get("ю_baş", 0), "after_vowel": combined.get("ю_ünlü", 0), "after_consonant": combined.get("ю_ünsüz", 0), "other": combined.get("ю_diğer", 0)},
+                                "йа": combined.get("йа", 0), "йу": combined.get("йу", 0)},
                       "other_cyrillic": dict(combined_other.most_common(10))},
     }
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
@@ -126,9 +149,13 @@ def main():
     for cp in corpora:
         lines.append(f"{cp['id']}: {fmt(cp['sentences'])} cümle, {fmt(cp['letters'])} harf, sha256 {cp['sha256']}, {fmt(cp['bytes'])} bayt")
     lines.append(f"birleşik: {fmt(combined_sent)} cümle, {fmt(total)} harf; ъ/й oranı {out['combined']['ratio_y_to_j']}")
-    cur, alt, lt = diacritic_shares(combined)
+    cur, alt, lt, old = diacritic_shares(combined)
     lines.append(f"дж {combined.get('дж',0):,} (D-003 ön ek sınırında, d+ž: {combined.get('дж_sınır',0):,}) · ьо {combined.get('ьо',0):,} · Latin harf sayısı {lt:,}".replace(",", " "))
-    lines.append(f"Latin metinde temel Latin dışı harf payı (ä ü č š ž ö ď ì; щ = št): {cur} % · ъ da temel Latin dışı harf alsaydı (ă/ŭ/ı; й = y): {alt} %")
+    lines.append(f"Latin metinde temel Latin dışı harf payı (ä ü č š ž ö ď ì; щ = št; я/ю yalnız ünsüzden sonra ä/ü): {cur} % · ъ da temel Latin dışı harf alsaydı (ă/ŭ/ı; й = y): {alt} %")
+    lines.append(f"D-049 öncesi kuralla (я/ю her konumda ä/ü) pay: {old} %")
+    for ch in "яю":
+        lines.append(f"{ch}: sözcük başı {combined.get(ch+'_baş',0):,} · ünlüden sonra {combined.get(ch+'_ünlü',0):,} · ünsüzden sonra {combined.get(ch+'_ünsüz',0):,} · öteki (й, ь sonrası) {combined.get(ch+'_diğer',0):,}".replace(",", " "))
+    lines.append(f"йа {combined.get('йа',0)} · йу {combined.get('йу',0)} (ters yönde ja/ju ile karışan diziler)")
     lines.append("")
     head = "harf | " + " | ".join(cp["id"] for cp in corpora) + " | birleşik | Trifonov 2010"
     lines.append(head); lines.append("-" * len(head))

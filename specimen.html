@@ -86,7 +86,7 @@
     <p class="alphabet">A B V G D Ď E Ž Z I J K L M N O P R S T U F H C Č Š Y Ö Ü Ä</p>
     <p class="alphabet">a b v g d ď e ž z i j k l m n o p r s t u f h c č š y ö ü ä</p>
     <p class="big">ďuďe · Ďob</p>
-    <p class="pangram">Šoföryt ädosano sčupi klüča na štanda, zaštoto mu dadoha grešen ygyl.
+    <p class="pangram">Šoföryt jadosano sčupi klüča na štanda, zaštoto mu dadoha grešen ygyl.
       <span class="cyr" lang="bg">Шофьорът ядосано счупи ключа на щанда, защото му дадоха грешен ъгъл.</span></p>
     <p class="pangram">Žyltata dülä beše štastliva, če puhyt, kojto cyfna, zamryzna kato gön.
       <span class="cyr" lang="bg">Жълтата дюля беше щастлива, че пухът, който цъфна, замръзна като гьон.</span></p>
@@ -115,7 +115,7 @@
       </div>
     </div>
     <div id="warn" role="status" aria-live="polite"></div>
-    <p class="note">Yazdıkça soldan sağa dönüşür. Ön ek sınırı kuralı uygulanır: <em>надживя</em> → nadživä (d+ž), <em>джоб</em> → ďob. <em>щ</em> iki harfle yazılır: <em>щастие</em> → štastie; ters yönde št → щ. Eski ş / ș girdisi щ olarak kabul edilir.</p>
+    <p class="note">Yazdıkça soldan sağa dönüşür. Ön ek sınırı kuralı uygulanır: <em>надживя</em> → nadživä (d+ž), <em>джоб</em> → ďob. <em>щ</em> iki harfle yazılır: <em>щастие</em> → štastie; ters yönde št → щ. Eski ş / ș girdisi щ olarak kabul edilir. <em>я</em> ve <em>ю</em> ünsüzden sonra ä, ü; sözcük başında ve ünlüden sonra ja, ju yazılır: <em>няма</em> → näma, <em>София</em> → Sofija, <em>юли</em> → juli.</p>
   </div>
 
   <h2>Harf tablosu</h2>
@@ -161,7 +161,7 @@
     const n = document.createElement("div"); n.className = "name"; n.textContent = `${short} ${label}`;
     const t = document.createElement("div"); t.className = "smp";
     t.style.cssText = `font-family:"${fam}";font-weight:${w};font-style:${s}`;
-    t.textContent = "Ďď ďuďe Šoföryt ädosano sčupi klüča na štanda — 0123456789";
+    t.textContent = "Ďď ďuďe Šoföryt jadosano sčupi klüča na štanda — 0123456789";
     grid.append(n, t);
   }
 
@@ -210,8 +210,8 @@
     ["Щ щ","Št št","/ʃt/","0160 0074","iki ses, iki harf: š + t; Romen șt modeli (2); alfabede ayrı harf değil"],
     ["Ъ ъ","Y y","/ɤ/","0059 0079","Leh ve Belarus normu /ɨ/ (1)"],
     ["Ьо ьо","Ö ö","/ʲɔ/","00D6 00F6","Gagauz ve Tatar Latin alfabeleri (2, 4), yeni değer",1],
-    ["Ю ю","Ü ü","/ju/","00DC 00FC","Gagauz ve Tatar Latin alfabeleri (2, 4), yeni değer",1],
-    ["Я я","Ä ä","/ja/","00C4 00E4","Gagauz ve Tatar Latin alfabeleri (2, 4); Slovak etimolojik paralel (1); yeni değer",1],
+    ["Ю ю","Ü ü; ju","/ʲu/; /ju/","00DC 00FC","ünsüzden sonra ü: Gagauz ve Tatar Latin alfabeleri (2, 4), yeni değer; sözcük başında ve ünlüden sonra ju",1],
+    ["Я я","Ä ä; ja","/ʲa/; /ja/","00C4 00E4","ünsüzden sonra ä: Gagauz ve Tatar Latin alfabeleri (2, 4); Slovak etimolojik paralel (1); yeni değer; sözcük başında ve ünlüden sonra ja",1],
   ];
   const tb = $("letters");
   for (const [c, l, ipa, code, src, isNew] of L) {

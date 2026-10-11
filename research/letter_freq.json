@@ -1,5 +1,5 @@
 {
- "generated": "2026-10-10",
+ "generated": "2026-10-11",
  "script": "research/letter_freq.py",
  "source": "Leipzig Corpora Collection, wortschatz-leipzig.de/en/download/bul, CC BY",
  "corpora": [
@@ -252,9 +252,26 @@
    "ьо": 12919,
    "шт": 74
   },
-  "non_basic_latin_share_percent": 4.77,
-  "non_basic_latin_share_if_y_for_j_percent": 6.38,
-  "latin_letters": 50561890,
+  "non_basic_latin_share_percent": 3.66,
+  "non_basic_latin_share_if_y_for_j_percent": 5.25,
+  "latin_letters": 51102510,
+  "non_basic_latin_share_all_positions_percent": 4.77,
+  "ja_ju": {
+   "я": {
+    "initial": 24827,
+    "after_vowel": 493211,
+    "after_consonant": 369332,
+    "other": 65
+   },
+   "ю": {
+    "initial": 17036,
+    "after_vowel": 5462,
+    "after_consonant": 51638,
+    "other": 19
+   },
+   "йа": 53,
+   "йу": 59
+  },
   "other_cyrillic": {
    "і": 949,
    "ы": 239,
