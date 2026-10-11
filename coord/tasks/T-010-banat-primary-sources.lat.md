@@ -66,7 +66,7 @@ Proverka: pregledani sa `f32b5dd` i svyrzanite akademični PDF fajlove; `npm tes
 2. Povtaräštite se prazni zaglavija „Beležka za predavane / Pregled“ sa premahnati. ✔
 3. Tvyrdenieto za zatvoren inventar „dnešnata norma raboti s dve a i dve e“ e premahnato; izrečenieto e ograničeno do tova, če v primera na Duličenko ot Náša glás se viždat samo `a` i `á` i če pylnijat inventar tuk ne e izvlečen. ✔
 
-### 2. kryg: očakva se (codex, potrebitelät)
+### 2. kryg (codex, potrebitelät)
 
 ### Codex, 2026-10-09 22:05 — iskane za promäna (samo zapisyt na zadačata)
 

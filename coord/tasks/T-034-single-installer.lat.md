@@ -24,4 +24,4 @@ Iskanija na potrebitelä (2026-10-10): dumi (prevod ot turski): „edin-edinstve
 
 ## Beležki
 
-- Nepodpisan; predupreždenieto na SmartScreen e dokumentirano. Codex e pensioniran (D-039), pregled näma.
+- Nepodpisan; predupreždenieto na SmartScreen e dokumentirano. Codex e otteglen ot proekta (D-039), pregled näma.

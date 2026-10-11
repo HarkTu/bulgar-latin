@@ -1,7 +1,7 @@
 ---
 id: T-048
 title: Popravki sled okončatelnija pregled na proekta
-status: in-progress
+status: done
 owner: claude
 suggested: потребител
 files: [src/translit.js, src/cli.js, src/sample-text.js, gen_spell.js, gen_thesis.js, gen_latn_docs.js, research/*.py, test/*.test.js, data/bg_Latn/hunspell/*, coord/*, README.md, AGENTS.md, keyboard/installer/*, release/*]
@@ -20,10 +20,10 @@ Potrebitelät poiska pregled na okončatelnoto systojanie na proekta ot vsički 
 - [x] Partija 1: preobrazuvatel, rečnik, testove, komanden red
 - [x] Partija 2: tekst i generator na razrabotkata; statističeskite skriptove
 - [x] Partija 3: generator na kopijata na latinica
-- [ ] Partija 4: zapisi i dokumenti; adresyt v GitHub e premahnat
-- [ ] Partija 5: iztrivane na odobrenite fajlove
-- [ ] Partija 6: vsičko e porodeno otnovo; instalacionen paket 0.3.1
-- [ ] `npm test` minava sled vsäka partija
+- [x] Partija 4: zapisi i dokumenti; adresyt v GitHub e premahnat
+- [x] Partija 5: iztrivane na odobrenite fajlove
+- [x] Partija 6: vsičko e porodeno otnovo; instalacionen paket 0.3.1
+- [x] `npm test` minava sled vsäka partija
 
 ## Napraveno
 
@@ -50,11 +50,31 @@ Potrebitelät poiska pregled na okončatelnoto systojanie na proekta ot vsički 
 - Kotvite `](#…)` se preobrazuvat kato zaglavijata; proverka: 0 myrtvi kotvi v kopijata. Ogradite na blokovete s kod se sledät po dylžina; HTML komentarite se pazät; `title:` minava prez syštata zaštita kato redovete; `lang='bg'` i praznite elementi v HTML sa dopylneni; beležkata v `specimen.lat.html` sledva kraja na reda na iztočnika.
 - Bez kopija ostavat `keyboard/dist/` (sydyržanieto na instalacionnija paket) i `coord/tasks/_TEMPLATE.md`; kopie bez izhoden fajl se iztriva avtomatično (iztriti: `keyboard/dist/bulgar-latin-bgph/README.lat.md`, `coord/tasks/_TEMPLATE.lat.md`).
 
+### Partii 4 i 5: zapisi, dokumenti, iztrivanija
+
+- README: izvestnite ograničenija sa dve (registyryt na дж/ьо; čuždite imena s шт/йа/йу); tablicata na papkite vklüčva generatorite, `coord/`, `dejavu-fonts-ttf-2.37/`, zavisimostite i licenza; opisanieto na `test/`; obosnovkata na klaviša za `č` (D-026, D-048); prazen red sled tablicata na klavišite; datite na paketa (2026-10-11, sled D-048) i na instaliraneto; „otteglen ot proekta“ vmesto „pensioniran“; rykovodstvoto za instalirane soči `release/README.md`.
+- `AGENTS.md`, `CLAUDE.md`: pylna tablica na fajlovete; komandite `build:lat`, `build:spell`, `build:wordlist`; `brotli` pri šriftovete; pylen spisyk na generiranite fajlove; beležka za režima s edin agent.
+- `coord/DECISIONS.md`: 18 otmeneni ili utočneni rešenija nosät udebelena beležka s nomera na po-novoto rešenie (D-001, D-003, D-004, D-007, D-013, D-026, D-027, D-028, D-030, D-031, D-032, D-036, D-041, D-042, D-043, D-045, D-046, D-047); kolonata „Mästo v razrabotkata“ e popylnena za D-042–D-050; D-048 veče ne soči snimka, kojato ne e v hranilišteto. Tekstyt na rešenijata ne e promenän.
+- Arhivni beležki v `coord/SETUP.md`, `coord/INBOX.md` i `coord/status.py`; terminologija: „heš“, „commit“, „startirane“ vmesto „sybuždane“, „izpylnenie“ vmesto „hod“; procentite i čislata nad hiläda sa v bylgarskija vid (0,43 %, 78 238) v 15 reda ot zapisite; popraveni fakti: „devette rešenija“ (D-013..D-021), kavičkite v KLC (bez kavički), T-001 (časyt), T-010 (zaglavie na kryga), T-020 (rešeno v T-039), T-028 (pregledyt e otbeläzan), T-045 (iztrivaneto na 0.2), T-047 (izvynreden pregled).
+- Instalacionen fajl 0.3.1 (`keyboard/installer/BulgarLatin.iss`): bez `AppPublisherURL`; syobštenijata na instalatora sa na bylgarski i anglijski (`[CustomMessages]`); `README.lat.md` se izklüčva ot paketa; `dictionary-README.txt` bez adres v GitHub. `data/bg_BG/SOURCE.md`: koj čete rečnika; `research/corpus-candidates.md`: korpusyt stoi izvyn hranilišteto; `.gitignore` bez ostarelija red.
+- Iztriti s odobrenieto na potrebitelä: `research/shta-adaylari.png`, `research/t007-word-glagolitic-name.png`, `research/t007-word-table-header.png`, `release/BulgarLatin-Setup-0.2.exe`; premahnati sa praznite papki `research/t007-lo-cyr`, `research/t007-lo-lat`.
+
+### Partija 6: porodeno otnovo, instalacionen fajl 0.3.1
+
+- Porodeni otnovo (partii 2 i 3): otčetite i JSON fajlovete v `research/`, dvata docx fajla, `.flex`, kopijata na latinica. Šriftovete i rečnikyt ne sa promenäni sled partija 1.
+- `BulgarLatin-Setup-0.3.1.exe` e kompiliran (ISCC, bez greški) i instaliran tiho na mašinata na razrabotčika: `DisplayVersion` 0.3.1, podredbata `a0000402` „Bulgar Latin - BG Phonetic“ i rečnikyt v `C:\ProgramData\BulgarLatin\hunspell` sa na mästo. `release/SHA256SUMS.txt` e obnoven.
+
 ## Proverka
 
-- `npm test`: 38 ot 38 sled partija 1; 39 ot 39 sled partii 2 i 3.
+- `npm test`: 38 ot 38 sled partija 1; 39 ot 39 sled partii 2–6.
+- `git diff --check` e čist; skaniraneto za turski ezik v hranilišteto (izvyn kopijata na latinica) ne namira ništo.
 - Partija 3: kopijata sa porodeni otnovo (62 dokumenta i mostrenata stranica); proverka za samostojatelni я/ѝ v kopijata (ostavat samo bukvi) i za myrtvi kotvi (0).
 - Partija 2: dve poredni generiranija na dvata docx fajla i na `.flex` davat ednakvi SHA-256.
+
+## Ostava otvoreno
+
+- `release/BulgarLatin-Setup-0.3.exe` e zamenen ot 0.3.1 i se pazi do odobrenie na potrebitelä za iztrivane.
+- Proba s klavišite na instaliranata podredba sled D-048 ne e pravena (samo zapisite v registyra i fajlovete sa provereni).
 
 ## Beležki
 

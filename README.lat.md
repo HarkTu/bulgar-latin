@@ -2,7 +2,7 @@
 
 # Bulgar Latin
 
-Predloženie za latinska azbuka za bylgarskija ezik s 30 bukvi, bez digrafi za edinična fonema i obratima kym kirilicata. Obratimostta važi za syvremenen bylgarski tekst, normaliziran do NFC. Edinstvenoto ograničenie sa dvubukvenite edinici: tyj kato `дж` i `ьо` se sveždat do edna latinska bukva (`ď`, `ö`), nezavisimijat registyr na vtorata kirilska bukva ne se zapazva; v običaen tekst (dumi izcälo s malki bukvi, s glavna pyrva bukva ili izcälo s glavni) tova se projaväva samo pri samostojatelnite formi `ДЖ`/`ЬО` (vž. [Izvestno ograničenie](#izvestno-ograničenie)). 78 238-te dumi ot rečnika Hunspell `bg_BG` se proverävat s test v tri registyra (`test/dictionary-roundtrip.test.js`). Proektyt se systoi ot tri časti: dvuposočen preobrazuvatel, šriftovo semejstvo, koeto izčertava bukvata `ď` s nacionalen glif, i razrabotka, kojato izlaga naučnata obosnovka na azbukata.
+Predloženie za latinska azbuka za bylgarskija ezik s 30 bukvi, bez digrafi za edinična fonema i obratima kym kirilicata. Obratimostta važi za syvremenen bylgarski tekst, normaliziran do NFC. Izvestni ograničenija: tyj kato `дж` i `ьо` se sveždat do edna latinska bukva (`ď`, `ö`), nezavisimijat registyr na vtorata kirilska bukva ne se zapazva; v običaen tekst (dumi izcälo s malki bukvi, s glavna pyrva bukva ili izcälo s glavni) tova se projaväva samo pri samostojatelnite formi `ДЖ`/`ЬО` (vž. [Izvestno ograničenie](#izvestno-ograničenie)). 78 238-te dumi ot rečnika Hunspell `bg_BG` se proverävat s test v tri registyra (`test/dictionary-roundtrip.test.js`). Proektyt se systoi ot tri časti: dvuposočen preobrazuvatel, šriftovo semejstvo, koeto izčertava bukvata `ď` s nacionalen glif, i razrabotka, kojato izlaga naučnata obosnovka na azbukata. Čuždite imena s `шт`, `йа` ili `йу` (`Кшиштоф`, `Кайафа`) se vryštat kato `щ`, `я`, `ю` (vž. razdel 12 na razrabotkata).
 
 ```
 A B V G D Ď E Ž Z I J K L M N O P R S T U F H C Č Š Y Ö Ü Ä
@@ -24,17 +24,23 @@ A B V G D Ď E Ž Z I J K L M N O P R S T U F H C Č Š Y Ö Ü Ä
 |---|---|
 | `src/translit.js` | Dvuposočen preobrazuvatel. Raboti v Node i v brauzyr. |
 | `src/cli.js` | Instrument za komandnija red |
-| `test/` | Testove za dvuposočno preobrazuvane |
+| `test/` | Testove: preobrazuvatel, komanden red, razrabotka (dvuposočno preobrazuvane na celija ì tekst), rečnik |
 | `gen_thesis.js` | Generira razrabotkata na kirilica i na latinica v papkata `docs/` |
+| `gen_spell.js`, `gen_wordlist.js` | Generirat pravopisnija rečnik (Hunspell) i spisyka s dumi v `data/bg_Latn/` |
+| `gen_latn_docs.js` | Generira kopijata na latinica na dokumentite (`*.lat.md`, `specimen.lat.html`) |
 | `build_fonts.py` | Generira ot izhodnite fajlove na DejaVu šriftovo semejstvo s 12 stila v papkata `fonts/` |
 | `render_compare.py` | Sravnäva vsički stilove v izobraženieto `compare.png` |
 | `specimen.html` | Mostra na šrifta, preobrazuvatel na živo, tablica na bukvite i pravopisno rykovodstvo |
 | `keyboard/` | Klaviaturni podredbi: Windows (`.klc`, paket na MSKLC), Linux (XKB), macOS (`.keylayout`), Android (HeliBoard, FUTO, FlorisBoard, AnySoftKeyboard); generator `gen_layouts.py`; rykovodstvo po platformi `keyboard/README.md` |
 | `docs/` | Generirani dokumenti na razrabotkata |
-| `release/` | Edinen instalacionen fajl: šriftove + klaviatura za Windows (`BulgarLatin-Setup-0.3.exe`, Inno Setup; izhoden fajl v `keyboard/installer/`) |
+| `release/` | Edinen instalacionen fajl: šriftove + klaviatura za Windows (`BulgarLatin-Setup-0.3.1.exe`, Inno Setup; izhoden fajl v `keyboard/installer/`) |
 | `data/bg_BG/` | Rečnik Hunspell `bg_BG` (GPL v2); za testa za dvuposočno preobrazuvane i za korpusnite prebrojavanija |
 | `data/bg_Latn/` | Syštijat rečnik, izpisan na Bulgar Latin (GPL v2): spisyk s dumi (78 238 dumi; `npm run build:wordlist`) i pravopisen rečnik za Hunspell `hunspell/bg_Latn.dic` + `.aff` (867 136 slovoformi; `npm run build:spell`). Vž. `data/bg_Latn/SOURCE.md` |
 | `research/` | Skriptove, dokladi i vizualni dokazatelstva v podkrepa na rešenijata |
+| `coord/` | Zapisi na rabotata: zadači, rešenija, dnevnik (arhiv na koordinacijata meždu agentite, D-039) |
+| `dejavu-fonts-ttf-2.37/` | Izhodnite šriftove DejaVu, ot koito se generira semejstvoto (licenz v `fonts/LICENSE-DejaVu.txt`) |
+| `requirements.txt`, `package.json` | Zavisimosti za Python (`fonttools`, `pillow`, `brotli`) i za Node (`docx`, `jszip`) |
+| `LICENSE` | Licenzyt MIT za koda |
 
 ## Upotreba
 
@@ -105,7 +111,7 @@ Sled tova otvorete v brauzyra adresa `http://localhost:8765/specimen.html`.
 
 ## Edinen instalacionen fajl (Windows)
 
-`release/BulgarLatin-Setup-0.3.exe` kopira i pravopisnija rečnik v `C:\ProgramData\BulgarLatin\hunspell\` (ne promenä nastrojki; za upotrebata vž. `README.txt` tam). Osven tova instalira 12-te šrifta za cälata sistema i sled tova tiho instalira
+`release/BulgarLatin-Setup-0.3.1.exe` kopira i pravopisnija rečnik v `C:\ProgramData\BulgarLatin\hunspell\` (ne promenä nastrojki; za upotrebata vž. `README.txt` tam). Osven tova instalira 12-te šrifta za cälata sistema i sled tova tiho instalira
 MSI paketa na klaviaturnata podredba; v „Programi i komponenti“ se pojaväva edin-edinstven zapis. Izhodnijat skript
 `keyboard/installer/BulgarLatin.iss` se kompilira s Inno Setup 6. Paketyt ne e podpisan (vyzmožno e predupreždenie
 ot SmartScreen); kontrolnata suma e v `release/SHA256SUMS.txt`. Sled instaliraneto izlezte ot profila si i vlezte otnovo.
@@ -123,7 +129,7 @@ syotvetnata ì kirilska bukva. Naprimer pozicijata `Q` dava `я → ä`, pozicij
 | `š`, `ü` | `[`, `]` | Na mästoto na fonetičnoto `ш`; `ю` e premesteno s edin klaviš nalävo, taka če `p š ü` sa sysedni (D-046) |
 | `št` | `[`, posle `T` | `щ` ne e otdelna bukva v azbukata; piše se s dva klaviša (D-042, D-043) |
 | `ď` | `;` | `дж`; direktna pozicija blizo do klaviša D |
-| `č` | `'` | Direktna pozicija za fonetičnoto `ч` |
+| `č` | `'` | Vyv fonetičnata podredba `ч` e na klaviša `` ` ``, no po D-026 na cifrovija red näma bukvi; `'` e naj-blizkijat svoboden klaviš do bukvite (D-048) |
 | `ì` | `AltGr+I` | `ѝ`, izvyn azbukata; `и/ѝ` sa v edno klavišno semejstvo |
 | Točka i zapetaja, dvoetočie, vyprositelen znak | Shift+`,`, Shift+`.`, Shift+`/` | `;` `:` `?`; zapetajata, točkata i `/` sa na sobstvenite si klaviši |
 | Apostrof i kavički | klavišyt neposredstveno vdäsno ot bukvite (`\` pri amerikanski tip, do `č` pri evropejski tip) | `'`, s Shift `"`; s AltGr gravis i `~` (D-048) |
@@ -131,6 +137,7 @@ syotvetnata ì kirilska bukva. Naprimer pozicijata `Q` dava `я → ä`, pozicij
 | Po-malko, po-golämo | pri evropejski tip klavišyt vlävo ot Z; na vsäka klaviatura AltGr+`,` i AltGr+`.` | `<` `>`; s AltGr dopylnitelnijat klaviš dava obratna naklonena čerta i vertikalna čerta (D-048) |
 | Simvoli (AltGr) | `AltGr+3/6/7`, `AltGr+-/=` | `# ^ &`, obratna naklonena čerta i vertikalna čerta |
 | Bylgarski kavički i tire | `AltGr+Shift+,` `AltGr+Shift+.` `AltGr+Shift+-` | `„` `“` `–` (D-047) |
+
 Lipsvaštite v azbukata `q`, `w` i `x` ne se izveždat; tezi fizičeski pozicii se izpolzvat syotvetno
 za `ä`, `v` i `ö`.
 
@@ -146,7 +153,7 @@ Za kompilirane i instalirane:
 
 Kompiliranijat instalacionen paket e v `keyboard/dist/bulgar-latin-bgph/`
 (`setup.exe`, `BLBGPH_amd64.msi`, `BLBGPH_i386.msi`, `SHA256SUMS.txt`; generiran s MSKLC 1.4
-na 2026-10-10). Gornite stypki sa za tezi, koito iskat da generirat paketa otnovo.
+na 2026-10-11, sled D-048). Gornite stypki sa za tezi, koito iskat da generirat paketa otnovo.
 
 Izhodnite fajlove `.klc` sa vyv format UTF-16 LE s BOM i CRLF za syvmestimost s grafičnija interfejs
 na MSKLC. Git syhranäva tezi fajlove, bez da prilaga tekstovo preobrazuvane.
@@ -181,7 +188,7 @@ pravena.
 |---|---|---|
 | Preobrazuvatel | Node 18+ (vgraden izpylnitel na testove), brauzyr (UMD), CLI | 38 testa; dvuposočno preobrazuvane na 78 238 dumi v tri registyra |
 | Šriftove | 12 stila, TTF i WOFF2; podmnožestvo, vgradeno v DOCX | proverka na imenata i glifovete, `compare.png`, mostrena stranica |
-| Klaviatura za Windows | izhoden fajl `.klc`, paket na MSKLC (`keyboard/dist/`) i edinen instalacionen fajl (`release/`) | kompilirana s MSKLC 1.4; instalirana i proverena na mašinata na razrabotčika (2026-10-10) |
+| Klaviatura za Windows | izhoden fajl `.klc`, paket na MSKLC (`keyboard/dist/`) i edinen instalacionen fajl (`release/`) | kompilirana s MSKLC 1.4 (2026-10-11, sled D-048); edinnijat instalacionen fajl 0.3.1 e instaliran tiho na mašinata na razrabotčika na 2026-10-11 (provereni sa zapisyt v registyra i fajlovete); proba s klavišite sled D-048 ne e zapisana |
 | Klaviatura za Android | HeliBoard, FUTO, FlorisBoard (.flex), AnySoftKeyboard (XML na podredbata; APK ne e kompiliran) | formatite sa provereni po dokumentacijata na upstream; ne e izprobvano na ustrojstvo. Gboard, SwiftKey, Typewise ne priemat personalizirana podredba |
 | Klaviatura za Linux | XKB symbols (`keyboard/linux/xkb/bglatin`) | generirana; ne e izprobvana na mašina s Linux |
 | Klaviatura za macOS | `.keylayout` (format na Ukelele) | generirana; ne e izprobvana na Mac |
@@ -191,7 +198,7 @@ pravena.
 
 ## Rabota s agenti s izkustven intelekt
 
-V tova hranilište raboti Claude Code; Codex e pensioniran (D-039) i zapisite mu ostavat kato arhiv. Obštite pravila sa vyv fajla `AGENTS.md`. Zadačite, rešenijata i beležkite za predavane sa v papkata `coord/`. Rykovodstvoto za instalirane i upotreba e vyv fajla `coord/SETUP.md`.
+V tova hranilište raboti Claude Code; Codex e otteglen ot proekta (D-039) i zapisite mu ostavat kato arhiv. Obštite pravila sa vyv fajla `AGENTS.md`. Zadačite, rešenijata i beležkite za predavane sa v papkata `coord/`. Rykovodstvoto za instalirane na paketa za Windows e vyv fajla `release/README.md`; `coord/SETUP.md` e arhivnijat dokument za rabotata s dva agenta.
 
 ## Pri rabota po razrabotkata
 

@@ -6,10 +6,10 @@
 
 | Платформа | Файл | Състояние |
 |---|---|---|
-| Windows | `bulgar-latin-bgph.klc`, `dist/` (пакет на MSKLC), `../release/BulgarLatin-Setup-0.3.exe` | компилирана, инсталирана, проверена |
+| Windows | `bulgar-latin-bgph.klc`, `dist/` (пакет на MSKLC), `../release/BulgarLatin-Setup-0.3.1.exe` | компилирана, инсталирана, проверена |
 | Linux (X11/Wayland, XKB) | `linux/xkb/bglatin` | генерирана; не е изпробвана на машина с Linux |
 | macOS | `macos/Bulgar Latin - BG Phonetic.keylayout` | генерирана; не е изпробвана на Mac |
-| Android: HeliBoard | `android/heliboard/bulgar-latin-bgph.txt` | форматът е проверен по документацията на upstream; не е изпробвано на устройство |
+| Android: HeliBoard | `android/heliboard/bulgar-latin-bgph.txt` (написан на ръка; не се поражда от `gen_layouts.py`) | форматът е проверен по документацията на upstream; не е изпробвано на устройство |
 | Android: FUTO Keyboard | `android/futo/bulgar-latin-bgph.yaml` | форматът е проверен по LayoutSpec.md; не е изпробвано на устройство |
 | Android: FlorisBoard | `android/florisboard/bulgar-latin-bgph.flex` | структурата е същата като на вградената папка с разширения; полето `popup` и импортирането не са изпробвани на устройство |
 | Android: AnySoftKeyboard | `android/anysoftkeyboard/bulgar_latin_bgph.xml` | XML файлът на подредбата е готов; APK на езиковия пакет не е компилиран (вж. по-долу) |

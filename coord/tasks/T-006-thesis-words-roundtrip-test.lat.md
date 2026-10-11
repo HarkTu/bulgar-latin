@@ -30,7 +30,7 @@ Osnovnoto tvyrdenie na preobrazuvatelä e obratimostta. Segašnite testove izpol
 
 ## Beležka za predavane
 
-- `test/thesis-roundtrip.test.js` čete izhodnija tekst na `gen_thesis.js`, bez da izpylnäva fajla, i izvliča 1.287 unikalni kirilski dumi.
+- `test/thesis-roundtrip.test.js` čete izhodnija tekst na `gen_thesis.js`, bez da izpylnäva fajla, i izvliča 1 287 unikalni kirilski dumi.
 - Za vsäka duma e provereno ravenstvoto `toCyrillic(toLatin(word)) === word`; ne e namerena duma, pri kojato da se provalä.
 - Istoričeskite i čuždite kirilski bukvi izvyn bylgarskata azbuka, kakto i samostojatelnoto `ь`, se dyržat v obosnovan spisyk s pozvoleni. Ako v inventara vleze nova neobjasnena bukva, testyt dava otdelna greška.
 - Pravilata na preobrazuvatelä i zavisimostite ne sa promenäni.

@@ -25,7 +25,7 @@ Rešenie na potrebitelä D-033. Čestotite na ъ/й v §5 na razrabotkata se iz�
 - [x] Otčet ot proučvaneto `research/corpus-candidates.md` (iztočnik, licenz, razmer, data na dostyp) i rezüme za potrebitelä.
 - [x] Izboryt na potrebitelä e zapisan kato D-034.
 - [x] Skript za prebrojavane i otčetyt mu; izrečenieto v razrabotkata e s iztočnik; `npm test` i testyt za dvuposočno preobrazuvane minavat; docx e generiran otnovo.
-- [ ] Pregled ot Codex (faktičeska promäna v razrabotkata).
+- [x] Pregled ot Codex (faktičeska promäna v razrabotkata): odobrenie na 2026-10-10 19:07.
 
 ## Beležki
 

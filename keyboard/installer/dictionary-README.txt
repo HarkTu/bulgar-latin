@@ -36,4 +36,4 @@ LibreOffice и Microsoft Word
 ------
 Речникът е производен на българския правописен речник на bgOffice (речниковата дистрибуция на LibreOffice) и
 се разпространява с GNU GPL v2; текстът на лиценза е във файла COPYING в същата папка.
-Източник и скрипт за генериране: github.com/HarkTu/bulgar-latin-font (gen_spell.js).
+Източник и скрипт за генериране: хранилището на проекта Bulgar Latin (скриптът gen_spell.js).

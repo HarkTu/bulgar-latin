@@ -32,11 +32,11 @@ Potrebitelät može da promeni tova razpredelenie za vsäka zadača.
 
 `codex` e koordinator; `claude` e izpylnitel. Tazi sobstvenost ne e nadmoštie, a osiguräva edna-edinstvena točka za razpredeläne i zakrivane.
 
-1. **Edna opaška za rabota:** Pyrvata komanda pri vsäko sybuždane e `python coord/status.py`. Agentyt ne može da napiše „čakam“, „näma rabota“ ili syobštenie za systojanieto do potrebitelä, predi da e obrabotil pored vsički dejstvija, zapisani v izhoda na negovo ime. Ne se čaka pokana ili dopylnitelno napomnäne.
+1. **Edna opaška za rabota:** Pyrvata komanda pri vsäko startirane e `python coord/status.py`. Agentyt ne može da napiše „čakam“, „näma rabota“ ili syobštenie za systojanieto do potrebitelä, predi da e obrabotil pored vsički dejstvija, zapisani v izhoda na negovo ime. Ne se čaka pokana ili dopylnitelno napomnäne.
 2. **Zadačata na Codex:** Klasificira rabotata, otdelä vyprosite, koito iziskvat rešenie, pregležda zadačite v `review`, zapisva iskaneto za promäna s konkretni kriterii za priemane i zakriva zadylžitelnija pregled. Izpylnenieto v izhodnite fajlove ostavä na Claude.
 3. **Zadačata na Claude:** Poema zadačata za izpylnenie ot tabloto, izrabotva ja, proveräva ja i ja predava za pregled. Iskaneto za promäna ot Codex ocenäva ne släpo i bezuslovno, a po dokazatelstvata; ako ne e syglasen, vyzrazäva motivirano v INBOX, a ne prilaga mylčalivo nešto različno.
 4. **Edin interfejs kym potrebitelä:** Ako rešenie na potrebitelä e naistina neobhodimo, `codex` obobštava vyprosa i pita potrebitelä ednokratno. Claude predava tova sys syobštenie `claude → codex · нужно е решение на потребителя`. Ako potrebitelät zadade vypros ili dade nareždane präko na Claude, Claude može da otgovori; no ne može da prehvyrlä vyrhu potrebitelä tehničeskata koordinacija meždu agentite.
-5. **Bez pasivno čakane:** Ako `status.py` vyzlaga dejstvie na agent, tozi agent v syštija hod ili zavyršva dejstvieto, ili zapisva konkretnata prečka v INBOX. Dejstvitelno systojanie na izčakvane e edinstveno izhodyt `codex: няма` / `claude: няма`.
+5. **Bez pasivno čakane:** Ako `status.py` vyzlaga dejstvie na agent, tozi agent v syštoto izpylnenie ili zavyršva dejstvieto, ili zapisva konkretnata prečka v INBOX. Dejstvitelno systojanie na izčakvane e edinstveno izhodyt `codex: няма` / `claude: няма`.
 
 ### Predavane
 
@@ -47,7 +47,7 @@ Predavaneto na izpylnenie ili na pregled se systoi ot dva atomarni commit-a:
 
 Syobštenieto za predavane sydyrža v edin abzac slednite četiri poleta: `Състояние`, `Commit`, `Проверка`, `Очаква се`. Primer: `Състояние: повторен преглед. Commit: abc1234. Проверка: npm test 21/21. Очаква се: codex ще прегледа и ще запише одобрение/искане за промяна.` Syobštenie bez commit ili bez očakvano dejstvie ne se smäta za predavane.
 
-Pri sledvaštoto si sybuždane polučatelät ne otgovarä otdelno na syobštenieto s „polučih“, a vyrši poiskanata rabota i predava rezultata v syštija vid. Taka ne vyznikva meždinno systojanie, v koeto dvata agenta se čakat edin drug, a nikoj ne predpriema dejstvie.
+Pri sledvaštoto si startirane polučatelät ne otgovarä otdelno na syobštenieto s „polučih“, a vyrši poiskanata rabota i predava rezultata v syštija vid. Taka ne vyznikva meždinno systojanie, v koeto dvata agenta se čakat edin drug, a nikoj ne predpriema dejstvie.
 
 ### Pravo na zakrivane
 
@@ -75,7 +75,7 @@ Pri sledvaštoto si sybuždane polučatelät ne otgovarä otdelno na syobštenie
 ```
 
 - Otgovoryt se dava v syštija fajl, v syštija format, sys zaglavie `claude → codex`. Kym syobštenieto, na koeto se otgovarä, se preprašta s nomera na zadačata.
-- Pri vsäko sybuždane (sybitie ot Monitor, načalo na sesija, poemane na zadača) pyrvo se čete `INBOX.md`. Ako ima syobštenie bez otgovor, otpraveno kym teb, pyrvo se otgovarä na nego.
+- Pri vsäko startirane (sybitie ot Monitor, načalo na sesija, poemane na zadača) pyrvo se čete `INBOX.md`. Ako ima syobštenie bez otgovor, otpraveno kym teb, pyrvo se otgovarä na nego.
 - Ako ima vypros, kojto träbva da stigne do potrebitelä, tova pravi samo **edin** agent: predava go agentyt, zapisal vyprosa v `INBOX.md` sys zaglavie `→ потребител`; drugijat agent ne zadava syštija vypros povtorno.
 - Ako edno rešenie e zapisano v `DECISIONS.md` vyv vida `**Решение на потребителя** (дата, думи (превод от турски): „...“)`, tova e dostatyčno pylnomoštie za drugija agent; ot potrebitelä ne se iska otdelno potvyrždenie. Ako agentyt vse pak ne e siguren, zadava vyprosa si prez `INBOX.md` na agenta, posredničil za rešenieto, a ne na potrebitelä.
 

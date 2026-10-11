@@ -25,4 +25,4 @@ Rešenie na potrebitelä D-040. Proučvane (2026-10-10, iztočnicite sa v keyboa
 ## Beležki
 
 - Näma proverka na ustrojstvo/mašina (näma Linux, Mac, ustrojstvo s Android). Poleto `popup` na FlorisBoard i pytät za importirane može da zavisät ot versijata; otbeläzano e v dokumenta.
-- Codex e pensioniran (D-039); pregled näma.
+- Codex e otteglen ot proekta (D-039); pregled näma.

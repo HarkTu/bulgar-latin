@@ -13,7 +13,7 @@ updated: 2026-10-11
 
 ## Cel
 
-Potrebitelät predade doklad ot pregled na proekta, napraven ot Codex. Dokladyt odobräva funkcionalnoto jadro i posočva tri zabeležki; trite sa provereni v hranilišteto i sa potvyrdeni.
+Potrebitelät predade doklad ot pregled na proekta, napraven ot Codex. Pregledyt e izvynreden: Codex e otteglen ot proekta (D-039), a potrebitelät predade doklada mu po svoe želanie. Dokladyt odobräva funkcionalnoto jadro i posočva tri zabeležki; trite sa provereni v hranilišteto i sa potvyrdeni.
 
 ## Napraveno
 

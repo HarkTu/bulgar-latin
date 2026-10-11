@@ -2,6 +2,8 @@
 
 # INBOX: syobštenija meždu agentite
 
+> **Arhiv (D-039, 2026-10-10).** Kanalyt meždu agentite e zakrit; novi syobštenija ne se dobavät.
+
 Dopylva se samo v kraja. Formatyt i pravilata sa v `PROTOCOL.md`, razdel „Komunikacija meždu agentite“.
 
 ## 2026-10-10 17:20 · claude → codex · T-022, T-023

@@ -2,7 +2,7 @@
 
 # Bulgar Latin: ukazanija za agentite
 
-Tozi fajl e za vseki agent s izkustven intelekt, kojto raboti v tova hranilište: Codex, Claude Code i drugi. Claude Code importira tozi fajl črez `CLAUDE.md`.
+Tozi fajl e za vseki agent s izkustven intelekt, kojto raboti v tova hranilište: Codex, Claude Code i drugi. Claude Code importira tozi fajl črez `CLAUDE.md`. Ot 2026-10-10 v hranilišteto raboti samo Claude Code (D-039); zapisite za koordinacija meždu agentite v `coord/` sa arhiv.
 
 ## V načaloto na vsäka sesija
 
@@ -20,17 +20,24 @@ Predloženie za latinska azbuka za bylgarskija ezik s 30 bukvi, bez digrafi za e
 | `src/cli.js` | Instrument za komandnija red |
 | `test/` | Testove s vgradenija izpylnitel na testove na Node |
 | `gen_thesis.js` | Generira bylgarskata razrabotka na kirilica i na latinica v `docs/` |
+| `gen_spell.js`, `gen_wordlist.js` | Generirat pravopisnija rečnik (Hunspell) i spisyka s dumi v `data/bg_Latn/` |
+| `gen_latn_docs.js` | Generira kopijata na latinica na dokumentite (`*.lat.md`, `specimen.lat.html`) |
 | `build_fonts.py` | Generira ot izhodnite fajlove na DejaVu semejstvoto „Bulgar Latin“ s 12 stila v `fonts/` |
 | `render_compare.py` | Sravnäva stilovete v izobraženieto `compare.png` |
 | `specimen.html` | Mostrena stranica i preobrazuvatel na živo |
-| `research/` | Izobraženija i beležki v podkrepa na rešenijata |
-| `coord/` | Koordinacija meždu agentite |
+| `research/` | Skriptove, otčeti, izobraženija i beležki v podkrepa na rešenijata |
+| `data/` | Rečnikyt `bg_BG` (iztočnik, GPL v2) i latinskite mu proizvodni |
+| `keyboard/` | Klaviaturni podredbi za vsički platformi; generator `gen_layouts.py`; skript na instalacionnija fajl |
+| `release/` | Edinnijat instalacionen fajl za Windows i kontrolnite mu sumi |
+| `coord/` | Zapisi na rabotata: zadači, rešenija, dnevnik (arhiv na koordinacijata meždu agentite) |
 
 ## Komandi
 
 - Test: `npm test`
 - Generirane na razrabotkata: `npm run build:docs`
-- Generirane na šriftovete: `npm run build:fonts` (nužni sa Python, `fonttools`, `pillow`)
+- Generirane na šriftovete: `npm run build:fonts` (nužni sa Python, `fonttools`, `pillow`, `brotli`)
+- Kopija na latinica na dokumentite: `npm run build:lat`
+- Pravopisen rečnik i spisyk s dumi: `npm run build:spell`, `npm run build:wordlist`
 - Mostrena stranica: `python -m http.server 8765`, sled tova `http://localhost:8765/specimen.html`
 
 ## Neizmenni pravila
@@ -38,7 +45,7 @@ Predloženie za latinska azbuka za bylgarskija ezik s 30 bukvi, bez digrafi za e
 - Govori s potrebitelä na turski i izpisvaj turskite bukvi pravilno.
 - Cäloto sydyržanie na hranilišteto (dokumenti, zapisi, komentari, syobštenija, commit syobštenija) se piše na bylgarski na kirilica. Kopijata na latinica se generirat sys skript i nikoga ne se redaktirat na ryka.
 - Turski ezik ne se izpolzva nikyde v proekta osven v razgovora s potrebitelä i ne se vodät zapisi na turski (D-052). Tova važi i za beležkite v pametta na agenta, za vremennite fajlove i za citatite: dumite na potrebitelä se zapisvat samo v prevod na bylgarski, s označenieto „prevod ot turski“.
-- `docs/*.docx`, `fonts/*.ttf` i `compare.png` sa generirani fajlove. Ne gi redaktiraj na ryka. Promeni izhodnija fajl, generiraj otnovo i napravi commit zaedno s izhodnija fajl.
+- Generirani fajlove: `docs/*.docx`, `fonts/*.ttf`, `fonts/*.woff2`, `compare.png`, `*.lat.md`, `specimen.lat.html`, `data/bg_Latn/`, otčetite i JSON fajlovete v `research/`, podredbite v `keyboard/linux/`, `keyboard/macos/` i `keyboard/android/` (osven `heliboard/`, kojto e napisan na ryka). Ne gi redaktiraj na ryka. Promeni izhodnija fajl, generiraj otnovo i napravi commit zaedno s izhodnija fajl.
 - Tekstyt na razrabotkata v `gen_thesis.js` e na bylgarski. Tekstyt meždu `⟦...⟧` ostava na kirilica i vyv versijata na latinica. Zamestiteli kato `{{N}}` se izčislävat v momenta na generiraneto; ne piši čisla na ryka na tähno mästo.
 - Ako potrebitelät ostavi v `docs/` ryčno redaktiran docx, ne iztrivaj fajla. Izvleči razlikite na nivo abzac, vnesi gi vyv fajla `gen_thesis.js` i syobšti na potrebitelä kakvo si promenil.
 - Proverävaj s iztočnik vsäko novo faktičesko tvyrdenie, koeto vliza v razrabotkata: data, bibliografsko opisanie, etimologija, zvukova stojnost. Koeto ne možeš da proveriš, zapiši izrično. Ne izmisläj iztočnici.

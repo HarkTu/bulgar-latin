@@ -4,7 +4,7 @@ title: Proverka na tvyrdenijata v razrabotkata, koito ne možaha da bydat potvyr
 status: done
 owner: claude
 suggested: claude
-files: []  # заключването е свалено 2026-10-09 23:1x: всички промени са в commit, остава само решение на потребителя (T-012)
+files: []  # заключването е свалено 2026-10-09 около 23:10: всички промени са в commit, остава само решение на потребителя (T-012)
 created: 2026-10-09
 updated: 2026-10-09
 ---
@@ -74,7 +74,7 @@ Näkoi tvyrdenija, vlezli v razrabotkata v predišni sesii, ne možaha da bydat 
 
 Osnovnata nasoka na predišnite šest točki e popravena; ostavat slednite dve nesyotvetstvija:
 
-1. Tyj kato `research/font_coverage.py` zakryglä procenta do nula desetični znaka, stojnostta 233/234 se pokazva kato `%100` (red `summary`). Tova e matematičeski podveždašto; v otčeta `ş` i `ţ` se viždat ednovremenno kato 233 broja i `%100`. Träbva da se izpolzva pone edin desetičen znak ili procentyt da se premahne; otčetyt träbva da se generira otnovo.
+1. Tyj kato `research/font_coverage.py` zakryglä procenta do nula desetični znaka, stojnostta 233/234 se pokazva kato `100 %` (red `summary`). Tova e matematičeski podveždašto; v otčeta `ş` i `ţ` se viždat ednovremenno kato 233 broja i `100 %`. Träbva da se izpolzva pone edin desetičen znak ili procentyt da se premahne; otčetyt träbva da se generira otnovo.
 2. Nedokazanijat obhvat na obratimostta e stesnen samo v razdel 12. Rezümeto vse ošte kazva “napylno obratima”, a zaklüčenieto — “pylna obratimost”. Tyj kato syštijat tekst priznava, če pylnotata na praviloto sprämo celija rečnik ne e dokazana i če pri näkoi vhodni dumi, izpisani izcälo s glavni bukvi, registyryt na bukvata se gubi, tezi bezuslovni izrazi si protivorečat vytrešno. Rezümeto i zaklüčenieto syšto träbva da se syglasuvat s obhvata „pri dejstvaštoto pravilo i spisyka s izklüčenija“.
 
 Proverka: pregledan e commit `4c57ca9` na Claude; `npm test` mina 11/11. Točkite za iztočnik/URL, rusko posredničestvo, načertanijata ot TTC i otdelnata zadača za protokola sa izpylneni v dostatyčna stepen v tozi kryg.

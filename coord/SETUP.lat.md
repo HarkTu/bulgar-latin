@@ -2,6 +2,8 @@
 
 # Syvmestna rabota s Codex: instalirane i proekt na rešenieto
 
+> **Arhiv (D-039, 2026-10-10).** Dokumentyt opisva rabotata s dva agenta. Codex e otteglen ot proekta i opisanite stypki veče ne se prilagat; pazi se kato zapis.
+
 Tozi dokument e napisan za teb. Agentite četat fajlovete `AGENTS.md` i `PROTOCOL.md` pri vsäka sesija. Ne e nužno da četat tozi dokument.
 
 ## 1. Obobštenie

@@ -43,7 +43,7 @@ Problem: v razdel 5 na razrabotkata čestotite na ⟦ъ⟧ i ⟦й⟧ se izčisl
 - Metod: skript, kojto broi kirilskite bukvi vyv fajla `*-sentences.txt` (`research/letter_freq.py`);
   spored izsledvane na BAN ot 2017 g. dori izvadka ot 4 000 bukvi dava ustojčiva ocenka
   (https://www.math.bas.bg/smb/2017_PK/tom_2017/pdf/178-180.pdf), taka če 300K izrečenija sa predostatyčni.
-- Iziskva: iztegläne na 65–71 MB s odobrenie ot potrebitelä; korpusyt ne se dobavä v hranilišteto (.gitignore),
+- Iziskva: iztegläne na 65–71 MB s odobrenie ot potrebitelä; korpusyt ne se dobavä v hranilišteto (stoi izvyn nego, vyv vremenna papka),
   dobavät se samo skriptyt i dokladyt.
 
 ## C. phpied.com 2024 (blog, krystosana proverka; ne se preporyčva citirane v razrabotkata)

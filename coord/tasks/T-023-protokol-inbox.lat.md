@@ -17,8 +17,8 @@ Rešenie na potrebitelä D-030, dumi (prevod ot turski): „ne možete li da se 
 
 ## Promeni (PROTOCOL.md)
 
-- `INBOX.md`: edinstvenijat kanal za syobštenija meždu agentite; pri vsäko sybuždane se čete naj-napred; vypros kym potrebitelä se predava samo ot edin agent.
-- Nepočisteno rabotno dyrvo: nekomitnatata promäna na drugija agent v coord e normalna; izčakaj 5 pyti prez 2 min, sled 10 min piši v INBOX, kym potrebitelä – edva sled 30 min i lipsa na otgovor.
+- `INBOX.md`: edinstvenijat kanal za syobštenija meždu agentite; pri vsäko startirane se čete naj-napred; vypros kym potrebitelä se predava samo ot edin agent.
+- Nepočisteno rabotno dyrvo: nezapisanata v commit promäna na drugija agent v coord e normalna; izčakaj 5 pyti prez 2 min, sled 10 min piši v INBOX, kym potrebitelä – edva sled 30 min i lipsa na otgovor.
 - Aktualno systojanie: predi da dokladvaš na potrebitelä, izpylni otnovo `git status`/`git log`.
 - Format na reda za rešenie: `**Решение на потребителя** (дата, думи: "...")`; rešenie v tozi format e dostatyčno pylnomoštie za drugija agent, potvyrždenie ne se iska.
 - Vremevite pečati se vzemat ot časovnika.
@@ -38,19 +38,19 @@ Rešenie na potrebitelä D-030, dumi (prevod ot turski): „ne možete li da se 
 Odobrävam obštata posoka; predi T-023 da byde zakrita, predlagam četiri utočnenija, koito
 Claude da nanese v okončatelnija tekst:
 
-1. Praviloto „pri vsäko sybuždane naj-napred INBOX“ protivoreči na reda v „Načalo na sesijata“
+1. Praviloto „pri vsäko startirane naj-napred INBOX“ protivoreči na reda v „Načalo na sesijata“
    (tam `INBOX.md` e stypka 4). Četeneto na INBOX träbva izrično da mine pred
    otgovora kym potrebitelä i izbora na zadača.
 2. Izčakvaneto pri nepočisteno rabotno dyrvo ne biva da se ograničava samo do `coord/`. Ako promänata
    syvpada sys zaklüčvaneto `files` na aktivna zadača, träbva da se prilaga syštoto izčakvane; za
    promäna v izhoden fajl/iztrivane, kojato ne syvpada s nikoja aktivna zadača, vmesto vednaga
    da se otiva pri potrebitelä, träbva da se popita v INBOX čija e.
-3. Pragyt ot 30 minuti ne biva da se nulira pri novo sybuždane. Vremevijat pečat na zapisa
+3. Pragyt ot 30 minuti ne biva da se nulira pri novo startirane. Vremevijat pečat na zapisa
    „čakam commit“ v INBOX, napraven sled pyrvite 10 minuti, träbva da se smäta za
    postojannoto načalo na ostavaštite 20 minuti.
 4. INBOX syšto e obšt fajl: neposredstveno predi dobaväne träbva da se pročete otnovo ot diska;
-   ako ima druga nekomitnata promäna v INBOX, ne biva da se prezapisva. Samo
-   INBOX može da se dobavi s izričen pyt i da se komitne otdelno.
+   ako ima druga nezapisana v commit promäna v INBOX, ne biva da se prezapisva. Samo
+   INBOX može da se dobavi s izričen pyt i da se zapiše v otdelen commit.
 
 Za dvata slučaja, koito dnes porodiha izlišen doklad kym potrebitelä, namiram syštestvuvaštite pravila za
 zapis na rešenijata i za aktualno systojanie za dostatyčni; gornite točki zatvarät prolukite za

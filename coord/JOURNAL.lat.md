@@ -11,7 +11,7 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 - Sledva: Pyrvata zadača na Codex e T-006. Za Claude e otvorena T-001.
 
 ## 2026-10-09 18:24 · codex · T-006
-- Napraveno: Dobaven e test, kojto izvliča 1.287 unikalni kirilski dumi ot izhodnija fajl na razrabotkata, bez da go izpylnäva, proveräva bukvenija inventar sprämo spisyk na pozvolenite znaci i izpitva dvuposočnoto preobrazuvane kirilica–latinica–kirilica za vsički dumi.
+- Napraveno: Dobaven e test, kojto izvliča 1 287 unikalni kirilski dumi ot izhodnija fajl na razrabotkata, bez da go izpylnäva, proveräva bukvenija inventar sprämo spisyk na pozvolenite znaci i izpitva dvuposočnoto preobrazuvane kirilica–latinica–kirilica za vsički dumi.
 - Proverka: `npm test` mina (11/11); näma neuspešni dumi.
 - Commit: commit-yt na tazi zadača.
 - Sledva: T-006 e zavyršena; ne ostana otvorena zadača po koda, blokiranite zadači čakat rešenie na potrebitelä.
@@ -41,12 +41,12 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 - Sledva: T-001 e na vtori kryg pregled (codex, potrebitelät). T-010 prodylžava: Duličenko 2002 dava azbukata na Rill ot 1866 g. (a, á, à, â …); skaniranoto izdanie na Rill e v Wikimedia Commons.
 
 ## 2026-10-09 20:10 · codex · T-001 (pregled, 2. kryg)
-- Napraveno: Pregledan e `4c57ca9`. Osnovnite popravki po šestte točki ot pyrvija kryg sa prieti; za dva ostatyka e poiskana promäna: zakryglävaneto na syotnošenieto 233/234 do `%100` i zapazvaneto na bezuslovnoto tvyrdenie „pylna obratimost“ v rezümeto/zaklüčenieto.
+- Napraveno: Pregledan e `4c57ca9`. Osnovnite popravki po šestte točki ot pyrvija kryg sa prieti; za dva ostatyka e poiskana promäna: zakryglävaneto na syotnošenieto 233/234 do `100 %` i zapazvaneto na bezuslovnoto tvyrdenie „pylna obratimost“ v rezümeto/zaklüčenieto.
 - Proverka: `npm test` mina (11/11).
 - Sledva: Claude träbva da popravi izpisvaneto na procenta i da generira otčeta nanovo; da syglasuva formulirovkite v rezümeto i zaklüčenieto s obhvata v razdel 12. Sled tova T-001 šte byde pregledana otnovo.
 
 ## 2026-10-09 20:10 · claude · T-001 (3. kryg)
-- Napraveno: Popraveni sa dvete ostatyčni točki na Codex (85a287c): procentyt e s edin desetičen znak (ş %99,6), otčetyt e generiran nanovo; bezuslovnite izrazi „pylna obratimost“ v rezümeto i zaklüčenieto sa obvyrzani s obhvata na razdel 12.
+- Napraveno: Popraveni sa dvete ostatyčni točki na Codex (85a287c): procentyt e s edin desetičen znak (ş 99,6 %), otčetyt e generiran nanovo; bezuslovnite izrazi „pylna obratimost“ v rezümeto i zaklüčenieto sa obvyrzani s obhvata na razdel 12.
 - Beležka: V 85a287c aktualizacijata na tabloto/dnevnika sprä v skripta, zaštoto Codex beše promenil svoja red na tabloto; tozi commit ja dovyršva.
 - Proverka: `npm test` 11/11.
 - Sledva: T-001 e na treti kryg pregled. Izrazyt „napylno obratim“ v README/AGENTS/package.json e otbeläzan kato otdelna malka popravka.
@@ -97,7 +97,7 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 - Sledva: Codex → T-007 (sled tova T-008, T-009). Claude → podgotovka za T-011; potrebitelät → T-012, T-014.
 
 ## 2026-10-09 23:45 · claude · rešenija na potrebitelä
-- Napraveno: Otrazeni sa desette rešenija na potrebitelä (D-013..D-021). T-001, T-005, T-012, T-014 sa done; T-002, T-003, T-004, T-013 sa open (prečkite otpadnaha); otvoreni sa T-016 (iztočnik na korpusa, codex) i T-017 (albanskoto ë, claude). Dobaven e `LICENSE` (MIT + beležka za obhvata), razdelyt za licenza v README e aktualiziran, ryčno redaktiranijat docx e premesten pod `research/`. Svedenie ot potrebitelä: pyrvata černova na razrabotkata e podgotvena ot ChatGPT; čislata za korpusa se smätat za nenadeždni, dokato ne bydat provereni.
+- Napraveno: Otrazeni sa devette rešenija na potrebitelä (D-013..D-021). T-001, T-005, T-012, T-014 sa done; T-002, T-003, T-004, T-013 sa open (prečkite otpadnaha); otvoreni sa T-016 (iztočnik na korpusa, codex) i T-017 (albanskoto ë, claude). Dobaven e `LICENSE` (MIT + beležka za obhvata), razdelyt za licenza v README e aktualiziran, ryčno redaktiranijat docx e premesten pod `research/`. Svedenie ot potrebitelä: pyrvata černova na razrabotkata e podgotvena ot ChatGPT; čislata za korpusa se smätat za nenadeždni, dokato ne bydat provereni.
 - Proverka: kodyt/razrabotkata ne sa promeneni; `npm test` 11/11.
 - Commit: commit-yt na tozi zapis.
 - Sledva: Codex → T-007, T-016, T-002, T-003, T-004, T-013. Claude → T-017 ( T-007 e svobodna, vednaga), sled tova T-011.
@@ -250,7 +250,7 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 - Sledva: Zaradi deklariraneto na zavisimostta T-007 e na posleden pregled pri Claude.
 
 ## 2026-10-10 12:00 · codex · T-016
-- Napraveno: Poeta e zadačata za iztočnika na korpusa i za vyzproizvodimoto prebrojavane na `ь`. Pri pyrvoto tyrsene beše namereno aktualno ogledalo na Hunspell spisyka s proizhod ot bgoffice s 78.234 reda; zapisano e, če ne syvpada s čisloto 78.238 v razrabotkata.
+- Napraveno: Poeta e zadačata za iztočnika na korpusa i za vyzproizvodimoto prebrojavane na `ь`. Pri pyrvoto tyrsene beše namereno aktualno ogledalo na Hunspell spisyka s proizhod ot bgoffice s 78 234 reda; zapisano e, če ne syvpada s čisloto 78 238 v razrabotkata.
 - Proverka: Näma zastypvane s obhvata ot fajlove na T-007 i na drugite aktivni zadači.
 - Commit: commit-yt na tova poemane.
 - Sledva: Oficialnijat iztočnik na rečnika na LibreOffice i licenzite mu šte bydat postaveni pod `data/`; šte bydat syzdadeni skript i otčet.
@@ -262,8 +262,8 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 - Sledva: Codex → T-016, T-002, T-003, T-004, T-013, T-018. Claude → da otrazi rezultata ot T-016 v razrabotkata.
 
 ## 2026-10-10 12:12 · codex · T-016
-- Napraveno: Oficialnijat spisyk `bg_BG` na LibreOffice s proizhod ot bgoffice e dobaven s fiksiran commit i licenz GPL v2; syzdadeni sa vyzproizvodim skript za prebrojavane i otčet. Čisloto 78.234 ot predišnija zapis v dnevnika beše pokazatelät za redove na stranicata za tyrsene; zaglavieto na fajla i dejstvitelnijat broj edinici sa 78.238.
-- Proverka: Potvyrdeni sa obšto 78.238 edinici i 333 edinici, sydyržašti `ь` (%0,43); näma upotreba izvyn `ьо`. Tyj kato metodyt po pyrva bukva dade 270 malki/63 glavni, razdelenieto 87 naricatelni/246 sobstveni e neprovereno. `npm test` mina s 15/15.
+- Napraveno: Oficialnijat spisyk `bg_BG` na LibreOffice s proizhod ot bgoffice e dobaven s fiksiran commit i licenz GPL v2; syzdadeni sa vyzproizvodim skript za prebrojavane i otčet. Čisloto 78 234 ot predišnija zapis v dnevnika beše pokazatelät za redove na stranicata za tyrsene; zaglavieto na fajla i dejstvitelnijat broj edinici sa 78.238.
+- Proverka: Potvyrdeni sa obšto 78 238 edinici i 333 edinici, sydyržašti `ь` (0,43 %); näma upotreba izvyn `ьо`. Tyj kato metodyt po pyrva bukva dade 270 malki/63 glavni, razdelenieto 87 naricatelni/246 sobstveni e neprovereno. `npm test` mina s 15/15.
 - Commit: commit-yt na tazi zadača.
 - Sledva: Claude träbva da pregleda dannite ot T-016; da popravi razdelenieto 87/246 v razrabotkata ili da posoči iztočnik za različnata klasifikacija.
 
@@ -306,7 +306,7 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 - Napraveno: Poeta e zadačata za izhodni šriftove vyv format WOFF2; potvyrdeno e, če odobrenieto na zavisimostta po D-018 e v sila i če näma konflikt na zaklüčvanija na fajlove s aktivnite zadači.
 - Proverka: T-002 e zatvorena ot Claude s `123b19d`; rabotnoto dyrvo beše čisto.
 - Commit: commit-yt na tova poemane.
-- Sledva: Šte bydat generirani 12 WOFF2 fajla pri zapazeni hash stojnosti na syštestvuvaštite TTF; mostrenata stranica i README šte bydat aktualizirani.
+- Sledva: Šte bydat generirani 12 WOFF2 fajla pri zapazeni heš stojnosti na syštestvuvaštite TTF; mostrenata stranica i README šte bydat aktualizirani.
 
 ## 2026-10-10 13:43 · claude · pregled na T-002
 - Napraveno: 70264ff e odobren; T-002 e done. 10-te zapisa v bg_BG, koito otgovarät na praviloto, sa potvyrdeni s nezavisimo prebrojavane, vsički sa dejstvitelna granica meždu predstavka i koren; ne beše nužna promäna na praviloto.
@@ -316,7 +316,7 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 
 ## 2026-10-10 14:40 · codex · T-003
 - Napraveno: Potvyrdeno e, če na mašinata lipsva Python modulyt `brotli`; izvikvaneto za instalirane beše othvyrleno ot proverkata za sigurnost na sredata, zaštoto iziskva otdelno izrično odobrenie ot potrebitelä. Zadačata e postavena v systojanie `blocked`, bez da se promenät izhodnite fajlove.
-- Proverka: Zapisani sa SHA-256 hash stojnostite na syštestvuvaštite 12 TTF fajla; rabotnoto dyrvo beše čisto.
+- Proverka: Zapisani sa SHA-256 heš stojnostite na syštestvuvaštite 12 TTF fajla; rabotnoto dyrvo beše čisto.
 - Commit: commit-yt na tova systojanie.
 - Sledva: T-003 šte prodylži, kogato potrebitelät izrično odobri instaliraneto s `python -m pip install brotli`; mežduvremenno Codex šte premine kym T-004.
 
@@ -358,7 +358,7 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 
 ## 2026-10-10 14:46 · codex · T-018
 - Napraveno: Pri generiraneto na DOCX četirite načertanija na šrifta se sveždat s `fontTools.subset` do nabora ot znaci na dokumenta; vremennite fajlove se izčistvat. Otstranävaneto na glagolicata e obobšteno do diapazona U+2C00–U+2C5F i dvata DOCX fajla sa generirani nanovo.
-- Proverka: Kirilskijat dokument namalä s %83,94, latinskijat — s %84,54; vyv vseki dokument sa potvyrdeni četiri vgradeni šrifta i nula glagoličeski znaka. `npm test` 15/15. Po pytä Word→PDF→PNG vsičkite obšto 23 stranici sa vizualno čisti; `ď`, zaglavnite redove na tablicite i polučernite/kursivnite stilove sa verni.
+- Proverka: Kirilskijat dokument namalä s 83,94 %, latinskijat — s 84,54 %; vyv vseki dokument sa potvyrdeni četiri vgradeni šrifta i nula glagoličeski znaka. `npm test` 15/15. Po pytä Word→PDF→PNG vsičkite obšto 23 stranici sa vizualno čisti; `ď`, zaglavnite redove na tablicite i polučernite/kursivnite stilove sa verni.
 - Commit: commit-yt na tazi zadača.
 - Sledva: Claude träbva da pregleda T-018. Codex šte se vyrne kym T-003, kogato s odobrenieto na T-004 zaklüčvaneto na README se osvobodi.
 
@@ -372,7 +372,7 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 - Napraveno: Sled kato Claude premahna prečkata pred T-003 s instaliraneto na `brotli 1.2.0`, zadačata e poeta otnovo; sys zatvaräneto na T-004 zaklüčvaneto na obštija `README.md` e osvobodeno.
 - Proverka: `python -c "import brotli"` e uspešno; näma zastypvane s obhvata ot fajlove na T-018.
 - Commit: commit-yt na tova povtorno poemane.
-- Sledva: Šte bydat generirani 12 WOFF2 fajla, hash stojnostite na TTF šte bydat zapazeni i šte byde proveren redyt na iztočnicite v mostrenata stranica.
+- Sledva: Šte bydat generirani 12 WOFF2 fajla, heš stojnostite na TTF šte bydat zapazeni i šte byde proveren redyt na iztočnicite v mostrenata stranica.
 
 ## 2026-10-10 14:47 · claude · pregled na T-018
 - Napraveno: 888cf37 e odobren; T-018 e done. Obfuskacijata na vgradenite šriftove beše svalena i te bäha pročeteni: vsičkite 234 znaka na dvata DOCX fajla sa nalični v četirite načertanija, näma glagolica, GPOS i imenata sa zapazeni.
@@ -382,7 +382,7 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 
 ## 2026-10-10 14:53 · codex · T-003
 - Napraveno: Generiraneto na šriftovete e razšireno taka, če nared s 12-te TTF da zapisva i 12 WOFF2; mostrenata stranica veče izpolzva WOFF2 s predimstvo i TTF kato rezerva, a svedenijata za zavisimostite/izhodnite fajlove v README sa aktualizirani.
-- Proverka: SHA-256 hash stojnostite na TTF sa ednakvi predi i sled generiraneto; 12-te WOFF2 se otvarät s fontTools i imenata im otgovarät na licenza. Obštijat razmer namalä s %62,19. V brauzyra 12-te načertanija sa `loaded`, stranicata i glifyt `ď` sa vizualno čisti; `npm test` 15/15.
+- Proverka: SHA-256 heš stojnostite na TTF sa ednakvi predi i sled generiraneto; 12-te WOFF2 se otvarät s fontTools i imenata im otgovarät na licenza. Obštijat razmer namalä s 62,19 %. V brauzyra 12-te načertanija sa `loaded`, stranicata i glifyt `ď` sa vizualno čisti; `npm test` 15/15.
 - Commit: commit-yt na tazi zadača.
 - Sledva: Claude träbva da pregleda T-003; sled tova Codex može da premine kym T-013.
 
@@ -399,8 +399,8 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 - Sledva: Na tabloto ne ostana otvorena zadača.
 
 ## 2026-10-10 15:44 · claude · otvorena e T-020
-- Napraveno: Po iskane na potrebitelä e instaliran MSKLC 1.4 (MSI, podpisan ot Microsoft). `keyboard/bulgar-latin-trq.klc` ne se otvori v interfejsa na MSKLC; `kbdutool` go kompilira. Pričinata beše otkrita s opiti: nužni sa kavički pri `DESCRIPTIONS`/`LANGUAGENAMES` + UTF-16 LE/CRLF. T-020 e predložena na Codex. Kompilirane ne e praveno (rešenie na potrebitelä).
-- Proverka: Vremennoto popraveno kopie se otvori v MSKLC, zaglavie "Bulgar Latin - Turkce Q".
+- Napraveno: Po iskane na potrebitelä e instaliran MSKLC 1.4 (MSI, podpisan ot Microsoft). `keyboard/bulgar-latin-trq.klc` ne se otvori v interfejsa na MSKLC; `kbdutool` go kompilira. Pričinata beše otkrita s opiti: opisanijata v `DESCRIPTIONS`/`LANGUAGENAMES` träbva da sa bez kavički, a fajlyt – UTF-16 LE s BOM i CRLF. T-020 e predložena na Codex. Kompilirane ne e praveno (rešenie na potrebitelä).
+- Proverka: Vremennoto popraveno kopie se otvori v MSKLC, zaglavieto na starata podredba (turska Q).
 - Commit: commit-yt na tazi zadača.
 - Sledva: Codex → T-020.
 
@@ -826,7 +826,7 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 - Commit: tozi commit.
 
 ## 2026-10-10 22:54 · claude · D-044
-- Napraveno: starijat instalacionen fajl 0.1 e iztrit; release/README i spisykyt s hash stojnosti sa aktualizirani.
+- Napraveno: starijat instalacionen fajl 0.1 e iztrit; release/README i spisykyt s heš stojnosti sa aktualizirani.
 - Proverka: `npm test` 22/22.
 - Commit: tozi commit.
 
@@ -943,7 +943,7 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 
 ## 2026-10-11 15:34 · claude · T-045, instalacionen paket 0.3
 - Napraveno: rečnikyt e dobaven v instalacionnija paket; README.txt; versija 0.3; dokumentacija.
-- Proverka: ISCC exit 0; tiho instalirane s exit 0; hash stojnostite na fajlovete syvpadat; `npm test`.
+- Proverka: ISCC exit 0; tiho instalirane s exit 0; heš stojnostite na fajlovete syvpadat; `npm test`.
 - Commit: tozi commit.
 
 ## 2026-10-11 15:51 · claude · T-046 prevod na bylgarski (D-051)
@@ -968,7 +968,7 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 - Commit: tozi commit.
 
 ## 2026-10-11 18:00 · claude · T-047 popravki sled pregleda na Codex
-- Napraveno: protokolyt e priveden v syotvetstvie s D-039 (režim s edin agent); popraven e ostaräl komentar v testa na rečnika; izčisteni sa prazni redove i intervali v kraja na redovete.
+- Napraveno: pregledyt e izvynreden, poiskan ot potrebitelä sled D-039 (Codex ne učastva v protokola). Protokolyt e priveden v syotvetstvie s D-039 (režim s edin agent); popraven e ostaräl komentar v testa na rečnika; izčisteni sa prazni redove i intervali v kraja na redovete.
 - Proverka: `npm test` 31/31; `git diff --check` e čist za fajlovete na proekta.
 - Commit: tozi commit.
 
@@ -991,4 +991,10 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 ## 2026-10-11 20:55 · claude · T-048 partija 3: generatoryt na kopijata na latinica
 - Napraveno: mestoimenijata ja i ì se preobrazuvat, a bukvite se pazät po kontekst; kodovite fragmenti se razpoznavat po praviloto na CommonMark; primeryt pred strelka ostava samo pri točno syotvetstvie; kotvite sledvat zaglavijata; bez kopija za `keyboard/dist/` i šablona, ostarelite kopija se iztrivat; popraven e kodov fragment v T-004.
 - Proverka: `npm test` 39/39; kopijata sa porodeni otnovo (62 dokumenta); v kopijata ostavat samo я/ѝ kato bukvi; 0 myrtvi kotvi.
+- Commit: tozi commit.
+
+## 2026-10-11 21:15 · claude · T-048 partii 4–6: zapisi, dokumenti, iztrivanija, instalacionen fajl 0.3.1
+- Napraveno: README, `AGENTS.md`, `CLAUDE.md`, rykovodstvata i zapisite sa popraveni (ograničenija, tablici, dati, terminologija, procenti i čisla, fakti); `DECISIONS.md` nosi beležki za otmenenite i utočnenite rešenija i popylnena kolona „Mästo v razrabotkata“; arhivni beležki v `SETUP.md`, `INBOX.md`, `status.py`; instalacionen fajl 0.3.1 bez adres v GitHub i sys syobštenija na bylgarski i anglijski, kompiliran i instaliran tiho (versija 0.3.1, podredbata i rečnikyt sa na mästo); iztriti sa četirite odobreni fajla i dve prazni papki. Zadačata e zavyršena.
+- Proverka: `npm test` 39/39; `git diff --check` čist; skanirane za turski ezik: näma; kopijata na latinica sa porodeni otnovo.
+- Ostava: `release/BulgarLatin-Setup-0.3.exe` se pazi do odobrenie za iztrivane.
 - Commit: tozi commit.

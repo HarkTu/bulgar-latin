@@ -8,10 +8,10 @@ podredba na Gboard, `ď` e 9-ijat klaviš na 3-tija red, `ì` samo s prodylžite
 
 | Platforma | Fajl | Systojanie |
 |---|---|---|
-| Windows | `bulgar-latin-bgph.klc`, `dist/` (paket na MSKLC), `../release/BulgarLatin-Setup-0.3.exe` | kompilirana, instalirana, proverena |
+| Windows | `bulgar-latin-bgph.klc`, `dist/` (paket na MSKLC), `../release/BulgarLatin-Setup-0.3.1.exe` | kompilirana, instalirana, proverena |
 | Linux (X11/Wayland, XKB) | `linux/xkb/bglatin` | generirana; ne e izprobvana na mašina s Linux |
 | macOS | `macos/Bulgar Latin - BG Phonetic.keylayout` | generirana; ne e izprobvana na Mac |
-| Android: HeliBoard | `android/heliboard/bulgar-latin-bgph.txt` | formatyt e proveren po dokumentacijata na upstream; ne e izprobvano na ustrojstvo |
+| Android: HeliBoard | `android/heliboard/bulgar-latin-bgph.txt` (napisan na ryka; ne se poražda ot `gen_layouts.py`) | formatyt e proveren po dokumentacijata na upstream; ne e izprobvano na ustrojstvo |
 | Android: FUTO Keyboard | `android/futo/bulgar-latin-bgph.yaml` | formatyt e proveren po LayoutSpec.md; ne e izprobvano na ustrojstvo |
 | Android: FlorisBoard | `android/florisboard/bulgar-latin-bgph.flex` | strukturata e syštata kato na vgradenata papka s razširenija; poleto `popup` i importiraneto ne sa izprobvani na ustrojstvo |
 | Android: AnySoftKeyboard | `android/anysoftkeyboard/bulgar_latin_bgph.xml` | XML fajlyt na podredbata e gotov; APK na ezikovija paket ne e kompiliran (vž. po-dolu) |

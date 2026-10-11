@@ -28,7 +28,7 @@ Iztrivaneto na fajlove iziskva odobrenie ot potrebitelä (AGENTS.md). Štom potr
 ## Beležka za predavane
 
 Premahnati sa 10 neizpolzvani izhodni šrifta (MathTeXGyre, ExtraLight i osem
-načertanija Condensed); hranilišteto namalä s 4.859.248 bajta. Zapazeni sa 12-te
+načertanija Condensed); hranilišteto namalä s 4 859 248 bajta. Zapazeni sa 12-te
 izhodni TTF fajla, nužni za generiraneto, kakto i `LICENSE`, `AUTHORS` i `README.md`.
 Iztrito e i kopieto `DejaVuSans.ttf` v korena, koeto Git ignorira. `npm run build:fonts`
 generira 12 TTF i 12 WOFF2; `compare.png` e generiran otnovo ot izhodnite fajlove i v

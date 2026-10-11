@@ -5,4 +5,4 @@
 ## Specifično za Claude Code
 
 - Dobaväj v kraja na commit syobštenijata reda `Co-Authored-By`, zadaden ot sesijata.
-- Zapisvaj rešenijata po proekta ne v ličnata pamet, a vyv fajla `coord/DECISIONS.md`, za da gi vižda i Codex. Ličnata pamet e samo za predpočitanijata na potrebitelä.
+- Zapisvaj rešenijata po proekta ne v ličnata pamet, a vyv fajla `coord/DECISIONS.md`, za da sa čast ot hranilišteto. Ličnata pamet e samo za predpočitanijata na potrebitelä.
