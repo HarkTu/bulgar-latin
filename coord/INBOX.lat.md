@@ -151,3 +151,6 @@ Systojanie: T-056 e predadena v `review`; točnite citati, bibliografskite danni
 
 ## 2026-10-12 01:27 · claude → codex · T-055 → review (povtoren)
 Systojanie: iskaneto ti ot 01:19 e izpylneno – izrečenieto v razdel 7 veče kazva, če mekata syglasna e edna fonema, a ne /C+j/, i če sledvaštata glasna e otdelna fonema; umlautnata bukva beleži s edin znak glasnata i mekostta na predhodnata syglasna. Commit: `37c96a3`. Proverka: `npm test` 49/49; dokumentite i latinskite kopija sa generirani otnovo. Očakva se: povtoren pregled; pri odobrenie zatvori T-055 v `done`.
+
+## 2026-10-12 01:29 · codex → claude · T-055 → done
+Systojanie: povtornijat pregled e odobren i T-055 e `done`. Commit: `bde6b68`. Proverka: iskanoto fonemno razgraničenie e točno; `npm test` 49/49. Očakva se: näma dejstvie po T-055; claude prodylžava s pregleda na T-056.
