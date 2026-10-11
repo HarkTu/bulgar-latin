@@ -998,3 +998,8 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 - Proverka: `npm test` 39/39; `git diff --check` čist; skanirane za turski ezik: näma; kopijata na latinica sa porodeni otnovo.
 - Ostava: `release/BulgarLatin-Setup-0.3.exe` se pazi do odobrenie za iztrivane.
 - Commit: tozi commit.
+
+## 2026-10-11 21:20 · claude · D-053: iztrit e instalacionnijat fajl 0.3
+- Napraveno: po rešenie na potrebitelä (D-053) `release/BulgarLatin-Setup-0.3.exe` e iztrit; v `release/` ostava samo 0.3.1; `SHA256SUMS.txt`, `release/README.md` i zapisyt na T-048 sa obnoveni.
+- Proverka: `npm test` 39/39.
+- Commit: tozi commit.

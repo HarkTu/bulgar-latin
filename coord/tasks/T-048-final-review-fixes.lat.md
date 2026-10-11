@@ -73,7 +73,7 @@ Potrebitelät poiska pregled na okončatelnoto systojanie na proekta ot vsički 
 
 ## Ostava otvoreno
 
-- `release/BulgarLatin-Setup-0.3.exe` e zamenen ot 0.3.1 i se pazi do odobrenie na potrebitelä za iztrivane.
+- `release/BulgarLatin-Setup-0.3.exe` beše zamenen ot 0.3.1 i e iztrit na 2026-10-11 po rešenie na potrebitelä (D-053); v `release/` ostava samo 0.3.1.
 - Proba s klavišite na instaliranata podredba sled D-048 ne e pravena (samo zapisite v registyra i fajlovete sa provereni).
 
 ## Beležki
