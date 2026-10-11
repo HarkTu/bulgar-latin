@@ -107,8 +107,6 @@ def gen_futo():
 # ---------------- FlorisBoard (.flex = zip)
 def gen_floris():
     def fkey(ch):
-        if len(ch) > 1:   # щ = š+t: един клавиш, две кодови точки
-            return {"$": "multi_text_key", "codePoints": [ord(c) for c in ch], "label": ch}
         return {"$": "auto_text_key", "code": ord(ch), "label": ch,
                 **({"popup": {"relevant": [{"label": p} for p in TOUCH_POPUPS[ch]]}} if ch in TOUCH_POPUPS else {})}
     layout = [[fkey(ch) for ch in r] for r in TOUCH_ROWS]
@@ -143,10 +141,7 @@ def gen_ask():
         lines.append("    <Row>")
         n = len(r)
         for ki, ch in enumerate(r):
-            if len(ch) > 1:   # щ = š+t
-                attrs = [f'android:keyOutputText="{sx.escape(ch)}"', f'android:keyLabel="{sx.escape(ch)}"']
-            else:
-                attrs = [f'android:codes="{ord(ch)}"', f'android:keyLabel="{sx.escape(ch)}"']
+            attrs = [f'android:codes="{ord(ch)}"', f'android:keyLabel="{sx.escape(ch)}"']
             if ch in TOUCH_POPUPS: attrs.append(f'android:popupCharacters="{sx.escape("".join(TOUCH_POPUPS[ch]))}"')
             if ri == 1 and ki == 0: attrs.insert(0, 'android:horizontalGap="0%p"')
             if ri == 2 and ki == 0: attrs.insert(0, 'android:horizontalGap="4.5%p"')
@@ -160,15 +155,13 @@ def gen_ask():
 # ---------------- Linux XKB
 def gen_xkb():
     out = ['// Bulgar Latin - BG Phonetic: XKB symbols (генерирано от keyboard/gen_layouts.py)',
-           '// Разположението е същото като в keyboard/bulgar-latin-bgph.klc: на основата на Bulgarian Phonetic Traditional, 30 букви направо на клавишите; щ не е отделна буква, št се въвежда с два клавиша; позицията на щ дава ] },',
+           '// Разположението е същото като в keyboard/bulgar-latin-bgph.klc: на основата на Bulgarian Phonetic Traditional, 30 букви направо на клавишите; щ не е отделна буква, št се въвежда с два клавиша (š, после t); на клавиша на щ във фонетичната подредба стои ü, скобите са на клавиша вляво от 1;',
            '// символите са на AltGr (level3). Инсталиране: README.md',
            'default partial alphanumeric_keys',
            'xkb_symbols "basic" {',
            '    name[Group1]= "Bulgarian (Bulgar Latin, phonetic)";', '']
     for k, (b, s, a, sa) in PHYS.items():
         if k == "SPCE": continue
-        if len(b) > 1:   # XKB не може да изведе два знака от един клавиш: клавишът щ дава ] }, št се въвежда с два клавиша
-            b, s, a, sa = a, sa, None, None
         syms = [keysym(b), keysym(s)]
         if a is not None or sa is not None: syms += [keysym(a), keysym(sa)]
         out.append(f'    key <{k}> {{ [ {", ".join(syms)} ] }};')
@@ -184,7 +177,7 @@ def gen_mac():
         maps[0][vk] = b; maps[1][vk] = s
         if a is not None: maps[2][vk] = a
         if sa is not None: maps[3][vk] = sa
-        maps[4][vk] = s if (len(b) == 1 and b.isalpha()) else (b.upper() if len(b) > 1 else b)
+        maps[4][vk] = s if b.isalpha() else b
     # Общи небуквени клавиши (виртуални кодове на Apple): return 36, tab 48, delete 51, escape 53, стрелките и др. не се съпоставят (системни)
     x = ['<?xml version="1.0" encoding="UTF-8"?>',
          '<!DOCTYPE keyboard SYSTEM "file://localhost/System/Library/DTDs/KeyboardLayout.dtd">',

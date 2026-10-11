@@ -29,3 +29,17 @@ test("--help дава справка с код 0, непозната опция 
   assert.match(bad.stderr, /Непозната опция/);
   assert.equal(bad.stdout, "");
 });
+
+test("знакът BOM в началото на stdin не попада в изхода", () => {
+  // Windows PowerShell 5.1 добавя U+FEFF пред входа, подаден през канал
+  const r = run([], "﻿﻿ябълка\n");
+  assert.equal(r.status, 0);
+  assert.equal(r.stdout, "jabylka\n");
+});
+
+test("след -- всичко е текст, дори да започва с тире", () => {
+  const a = run(["--cyr", "--", "-ta", "--help"]);
+  assert.equal(a.status, 0); assert.equal(a.stdout, "-та --хелп\n");
+  const b = run(["--cyr", "-ta"]);
+  assert.equal(b.status, 2);
+});

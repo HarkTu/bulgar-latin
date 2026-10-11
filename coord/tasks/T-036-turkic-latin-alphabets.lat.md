@@ -13,13 +13,13 @@ updated: 2026-10-10
 
 ## Cel
 
-Rešenie na potrebitelä D-041. Provereni fakti (dostyp 2026-10-10): zakon za tatarskata latinica ot 15.09.1999 № 2352 (34 bukvi + apostrof; s Ə Ɵ Ꞑ); FZ ot 11.12.2002 № 165-FZ; KS na RF ot 16.11.2004 № 16-P; ot 22.01.2005 ne e oficialna; zakonyt na Tatarstan ot 12.01.2013 № 1-ZRT (priet na 24.12.2012) priznava 34-bukvenata latinska azbuka (s Ä Ñ Ö) za obryštenija na graždani; baškirskata latinica: utvyrdena na 6.07.1930, kirilica ot 1940, Ç e premahnata prez 1933, bukvi Ə Ɵ Ƣ Đ Ꞑ Ƶ; gagauzkata latinica: Parlamentyt na Moldova 1421/13.05.1993 i 816/24.04.1996, 31 bukvi (Ä Ö Ü Ê Ţ). Iztočnici: bibliografskite danni na zakonite + stranicite v Uikipedija na ru/en (pregledan 10.10.2026); PDF fajlyt na zakona ot 1999 g. (gossov.tatarstan.ru) ne beše dostypen.
+Rešenie na potrebitelä D-041. Provereni fakti (dostyp 2026-10-10): zakon za tatarskata latinica ot 15.09.1999 № 2352 (34 bukvi + apostrof; s Ə Ɵ Ꞑ); FZ ot 11.12.2002 <span lang="ru">№ 165-ФЗ</span>; KS na RF ot 16.11.2004 <span lang="ru">№ 16-П</span>; ot 22.01.2005 ne e oficialna; zakonyt na Tatarstan ot 12.01.2013 <span lang="ru">№ 1-ЗРТ</span> (priet na 24.12.2012) priznava 34-bukvenata latinska azbuka (s Ä Ñ Ö) za obryštenija na graždani; baškirskata latinica: utvyrdena na 6.07.1930, kirilica ot 1940, Ç e premahnata prez 1933, bukvi Ə Ɵ Ƣ Đ Ꞑ Ƶ; gagauzkata latinica: Parlamentyt na Moldova 1421/13.05.1993 i 816/24.04.1996, 31 bukvi (Ä Ö Ü Ê Ţ). Iztočnici: bibliografskite danni na zakonite + stranicite v Uikipedija na ru/en (pregledan 10.10.2026); PDF fajlyt na zakona ot 1999 g. (gossov.tatarstan.ru) ne beše dostypen.
 
 Popravka: v razgovora bäh kazal za baškirskija „izpolzva ö, ü“; proverkata go oproverga (baškirskijat janalif izpolzva Ɵ i Y). V razrabotkata e samo proverenoto položenie.
 
 ## Kriterii za priemane
 
-- [x] Nov abzac v §2; 8 novi zapisa v literaturata (Baškirskaja pisьmennostь 2026, Zakon RT 1999, Zakon RT 2013, KS RF 2004, Tatarskaja pisьmennostь 2026, FZ 2002, Gagauz alphabet 2026, Parlamentul Republicii Moldova 1993). Nomerata na zakonite ostavat na kirilica v latinskata versija črez ⟦⟧.
+- [x] Nov abzac v §2; 8 novi zapisa v literaturata (<span lang="ru">Башкирская письменность</span> 2026, Zakon RT 1999, Zakon RT 2013, KS RF 2004, <span lang="ru">Татарская письменность</span> 2026, FZ 2002, Gagauz alphabet 2026, Parlamentul Republicii Moldova 1993). Nomerata na zakonite ostavat na kirilica v latinskata versija črez ⟦⟧.
 - [x] §7: primer za ä/ö/ü sa gagauzkata i tatarskata latinica; turskata azbuka ima samo ö/ü i e s po-nisyk prioritet; razlikata v zvukovata stojnost e izrična.
 - [x] §8: kym uvodnoto izrečenie — rumynskijat primer + turskoto kodirane sys sedila (šriftova poddryžka).
 - [x] Kolonata za iztočnik v tablicata na specimen.html e syglasuvana; docx fajlovete sa generirani otnovo; `npm test` 21/21.

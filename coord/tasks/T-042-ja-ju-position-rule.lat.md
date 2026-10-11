@@ -30,7 +30,7 @@ V korpusa я: v načaloto na dumata 24 832, sled glasna 493 211, sled syglasna 3
 ## Pravilo
 
 - Kirilica → latinica: я/ю, ako predhodnata bukva e syglasna (б в г д ж з к л м н п р с т ф х ц ч ш щ), se pišat `ä`/`ü`; v ostanalite slučai `ja`/`ju`. Glavna bukva: `Ja`, v kontekst samo s glavni bukvi `JA`.
-- Latinica → kirilica: `j` + `a`/`u` → я/ю; `ä`/`ü` → я/ю (vyv vsäka pozicija). S `opts.jaStems` mogat da se zapazät osnovite s dejstvitelno й+a.
+- Latinica → kirilica: `j` + `a`/`u` → я/ю; `ä`/`ü` → я/ю (vyv vsäka pozicija). S `opts.jaStems` mogat da se zapazät osnovite s dejstvitelno й+а.
 - Izvestni ograničenija: йа/йу v čuždi imena (Kajafa, Skajuokyr); samostojatelni glavni Я/Ю (`JA` → Я → `Ja`); я sled syglasna na granicata meždu predstavka i koren (objava) po pravilo se piše `ä`, makar če zvukovo e /ja/.
 
 ## Beležka za predavane

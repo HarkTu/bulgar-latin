@@ -29,7 +29,7 @@ Iskane na potrebitelä (2026-10-10, dumi (prevod ot turski): „dobavi v razrabo
 | BDS 5237-78 e predimno za pišešta mašina; fonetičnata podredba e razprostranena, no ne e standartizirana s BDS; tradicionnata fonetična podredba e variant na QWERTY sys zameneni kirilski bukvi; za bylgarski tekst sa nužni „ “ i – | Zinoviev, A. «Razšireni bylgarski klaviaturni podredbi», arXiv:0905.0484 [cs.HC], 2009 (rezüme, §3.1, §3.2; pročeteno prez ar5iv) |
 | Imeto na podredbata v Windows e "Bulgarian (Phonetic Traditional)", KLID 00040402 | Microsoft Learn, "Windows keyboard layouts" (ms.date 28.09.2026) |
 | MSKLC 1.4 | Stranicata za iztegläne na Microsoft (publikuvana na 15.07.2024) |
-| 27 ot 30-te bukvi sa na klaviša na kirilskoto si syotvetstvie; premesteni sa č i ü; ď e nova; Shift+3/6/7 = № € §; vyv fonetičnata podredba näma # & ^ ` ~ [ ] { } \ \|; 32-та ASCII символа могат да се въведат; няма мъртви клавиши и няма букви на AltGr | `research/kbd_compare.py` (sistemna razpečatka, Windows 10.0.19044) |
+| 27 ot 30-te bukvi sa na klaviša na kirilskoto si syotvetstvie; premesteni sa č i ü; ď e nova; Shift+3/6/7 = № € §; vyv fonetičnata podredba näma `` # & ^ ` ~ [ ] { } \ `` i `\|`; 32-ta ASCII simvola mogat da se vyvedat; näma myrtvi klaviši i näma bukvi na AltGr | `research/kbd_compare.py` (sistemna razpečatka, Windows 10.0.19044) |
 
 **Nevklüčeno** v razrabotkata (ne moža da se proveri ili iztočnicite si protivorečat): statutyt na priemane na BDS 5237:2006 (Zinoviev kazva „priet prez dekemvri 2006 g.“, a syobštenie v poštenski spisyk na Ubuntu kazva, če ne e priet); če Gboard/SwiftKey/iOS ne priemat potrebitelska podredba; če priloženijata za Android sa s otvoren kod.
 

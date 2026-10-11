@@ -9,7 +9,10 @@
 //  - самостоятелни букви и съчетания, споменати като знаци (щ, ь, дж, ьо, шт …), и редици от единични букви (клавиатурни
 //    подредби); я и ѝ са и думи (местоимения), затова се пазят само в контекст на буква (буквата я, я/ю, ä → я, за я, я и ю,
 //    клетка на таблица), а иначе се преобразуват;
-//  - текстове на други езици (преобразувателят не пипа небългарски кирилски букви).
+//  - текстове на други езици: небългарските кирилски букви не се пипат, а чужд текст на кирилица (руско заглавие,
+//    номер на закон) се огражда в изходния файл с <span lang="ru">…</span> и остава както е;
+//  - адреси без http:// (ibl.bas.bg/rbe/…); примери в кавички от двете страни на стрелка ("Джоб" → "Ďob");
+//  - в предната част (YAML) се преобразува само стойността на title:, останалите полета остават както са.
 // Връзките към други .md файлове се пренасочват към техните .lat.md копия. Копие без изходен файл се изтрива.
 // Без копия остават keyboard/dist/ (съдържанието на инсталационния пакет) и coord/tasks/_TEMPLATE.md.
 const fs = require("fs");
@@ -32,24 +35,22 @@ const AMBIGUOUS = new Set(["я", "Я", "ѝ", "Ѝ"]);
 const TOKEN_RE = String.raw`(?:${[...LETTER_TOKENS].join("|")})`;                      // само еднозначните букви са съседи в списък (я и я са местоимения)
 const BEFORE_ADJ = /[\/→=„«(⟦]\s*$/u;                                                    // я/ю, ä → я, (я), ⟦я⟧
 const AFTER_ADJ = /^\s*(?:[\/→=“»)⟧:]|->)/u;
-// клетка на таблица с до три думи (| я | Q |, | фонетично я |) е буква; дълга клетка е изречение с местоимение
-const shortCell = (before, after) => {
-  const cell = before.slice(before.lastIndexOf("|") + 1) + " " + after.slice(0, after.indexOf("|") < 0 ? 0 : after.indexOf("|"));
-  return cell.trim().split(/\s+/).filter(Boolean).length <= 3;
-};
+// Клетка на таблица, в която стои само една буква (| я | Q |, | а | A |) или „фонетично“/„буква“ + буква, е знак, не дума.
+// Двубуквена клетка е знак само ако е в LETTER_TOKENS (дж, ьо); така „да“ и „не“ в таблица остават думи.
+const CELL_LETTER_RE = /^(\s*(?:(?:фонетично|фонетичното|буква|буквата)\s+)?)([\p{Script=Cyrillic}]{1,2})(\s*)$/u;
 const BEFORE_RULES = [
   /(?:^|[^\p{L}])(?:от|за|на|при|с|със|в|във|между|пред|след|до|по|към|без|върху|освен|срещу|чрез)\s+$/iu, // предлог: местоимението я/ѝ не стои след предлог
   new RegExp(String.raw`(?<![\p{L}])${TOKEN_RE}\s*(?:,|\s+и|\s+или)\s+$`, "u"),          // ю и я; ь, я
   /(?:буква|букви|знак|съчетани|поредиц|графем)[а-я]*\s+(?:\S+\s+)?$/iu,                // буквата я; знакът ѝ; буквите кирилски я
 ];
 const AFTER_RULES = [
+  /^\s+\d+(?:[.,]\d+)?\s*%/u,                                                           // я 1,957 % (честота на буква)
   new RegExp(String.raw`^\s*(?:,|и|или)\s+${TOKEN_RE}(?![\p{L}])`, "u"),                // я и ю; я, ю
   /^\s+(?:след\s+(?:съгласна|гласна)|в\s+началото|се\s+(?:пише|пишат|чете|предава|среща|заменя)|бележи|означава|получава|стои)(?![\p{L}])/iu,
 ];
 function isLetterMention(str, idx, len) {
   const before = str.slice(0, idx), after = str.slice(idx + len);
   if (/\*$/.test(before) && /^\*/.test(after)) return true;                              // *я*
-  if (before.includes("|") && after.includes("|") && shortCell(before, after)) return true;
   return BEFORE_ADJ.test(before) || AFTER_ADJ.test(after)
     || BEFORE_RULES.some(r => r.test(before)) || AFTER_RULES.some(r => r.test(after));
 }
@@ -59,8 +60,11 @@ function convertProse(s) {
   const hold = x => { keep.push(x); return `\u0000${keep.length - 1}\u0000`; };
   // редица от поне четири единични кирилски букви (клавиатурна подредба, списък на букви) остава изцяло
   s = s.replace(/(?<![\p{L}])(?:[\p{Script=Cyrillic}](?:\s+\/\s+|\s+)){3,}[\p{Script=Cyrillic}](?![\p{L}])/gu, hold);
-  // самостоятелни букви и съчетания остават на кирилица
-  s = s.replace(/(?<![\p{L}\u0000\u0001])[\p{Script=Cyrillic}]{1,2}(?![\p{L}])/gu, (m, idx, str) =>
+  // букви, свързани с + или ~ (ш+т, й+а, т~щ), и буква пред „= /звук/“ (ъ = /ɤ/) са знаци
+  s = s.replace(/(?<![\p{L}\u0000\u0001])[\p{Script=Cyrillic}]{1,2}\s*[+~]\s*-?[\p{Script=Cyrillic}]{1,2}(?![\p{L}])/gu, hold);
+  s = s.replace(/(?<![\p{L}\u0000\u0001])[\p{Script=Cyrillic}](?=\s*=\s*\/)/gu, hold);
+  // самостоятелни букви и съчетания остават на кирилица (буква след точка в съкращение – мн.ч. – не е знак)
+  s = s.replace(/(?<![\p{L}\u0000\u0001]|\p{L}\.)[\p{Script=Cyrillic}]{1,2}(?![\p{L}])/gu, (m, idx, str) =>
     (LETTER_TOKENS.has(m) || (AMBIGUOUS.has(m) && isLetterMention(str, idx, m.length)) ? hold(m) : m));
   s = toLatin(s);
   return s.replace(/\u0000(\d+)\u0000/g, (_, i) => keep[Number(i)]);
@@ -69,7 +73,16 @@ function convertProse(s) {
 // Кирилски пример пред стрелка остава, когато латинската страна (с или без кодови кавички) е точно неговото преобразуване:
 // "обява → objava", "над живея → `nad živeja`". Думите пред примера, които не влизат в съответствието, се преобразуват.
 const ARROW_RE = /((?:[\p{Script=Cyrillic}][\p{Script=Cyrillic}\-]*\s+){0,2}[\p{Script=Cyrillic}][\p{Script=Cyrillic}\-]*)(\s*(?:→|->)\s*`?)([A-Za-zÀ-ž][A-Za-zÀ-ž\-]*(?:\s+[A-Za-zÀ-ž][A-Za-zÀ-ž\-]*){0,2})/gu;
+// Пример в кавички от двете страни на стрелка: "Щастие, нощ" → "Štastie, nošt" или "Ďuďe" → "Джудже".
+// Кирилската страна остава, когато другата страна е точно нейното преобразуване.
+const QUOTED_ARROW_RE = /(["„«])([^"“”»\n]{1,120})(["“”»])(\s*(?:→|->)\s*)(["„«])([^"“”»\n]{1,120})(["“”»])/gu;
 function protectArrows(line, keep) {
+  const held = x => { keep.push(x); return `\u0001${keep.length - 1}\u0001`; };
+  line = line.replace(QUOTED_ARROW_RE, (m, q1, a, q2, arrow, q3, b, q4) => {
+    if (/\p{Script=Cyrillic}/u.test(a) && toLatin(a) === b) return q1 + held(a) + q2 + arrow + q3 + b + q4;
+    if (/\p{Script=Cyrillic}/u.test(b) && toLatin(b) === a) return q1 + a + q2 + arrow + q3 + held(b) + q4;
+    return m;
+  });
   return line.replace(ARROW_RE, (m, cyr, arrow, lat) => {
     const cw = cyr.split(/\s+/), lw = lat.split(/\s+/);
     for (let k = 0; k < cw.length; k++) {
@@ -107,11 +120,19 @@ function splitCodeSpans(line) {
 
 function convertLine(line, file) {
   const keep = [];
+  const held = x => { keep.push(x); return `\u0001${keep.length - 1}\u0001`; };
+  // чужд текст на кирилица, ограден в изходния файл: остава както е, заедно с етикета
+  line = line.replace(/<span lang="(?!bg")[A-Za-z-]+">.*?<\/span>/g, held);
   line = protectArrows(line, keep);
+  // ред на таблица: клетка, в която стои само буква
+  if (/^\s*\|/.test(line)) {
+    line = line.split("|").map(cell => cell.replace(CELL_LETTER_RE, (m, pre, letter, post) =>
+      ([...letter].length === 1 || LETTER_TOKENS.has(letter) ? pre + held(letter) + post : m))).join("|");
+  }
   const out = splitCodeSpans(line).map((seg, c) => {
     if (c % 2) return seg;   // кодов фрагмент
     // защитени: връзки (целта), HTML коментари, голи URL, HTML етикети
-    return seg.split(/(\]\([^)]*\)|<!--.*?-->|<https?:[^>]*>|https?:\/\/[^\s)>\]]+|<\/?[A-Za-z][^>]*>)/).map((part, i) => {
+    return seg.split(/(\]\([^)]*\)|<!--.*?-->|<https?:[^>]*>|https?:\/\/[^\s)>\]]+|(?<![\p{L}\p{N}@.\/-])(?:[a-z0-9-]+\.)+[a-z]{2,}\/[^\s)>\]“"]*|<\/?[A-Za-z][^>]*>)/u).map((part, i) => {
       if (i % 2 === 0) return convertProse(part);
       if (part.startsWith("](")) {
         // връзка към друг .md документ -> неговото копие на латиница; котвата следва преобразуваното заглавие

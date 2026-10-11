@@ -56,7 +56,7 @@ function check(w) {
 
 test("файловете на речника са съгласувани: брой в заглавния ред и заглавни редове на правилата", () => {
   assert.equal(Number(dicLines[0]), dic.size);
-  assert.ok(dic.size > 100000 && rules.length > 5000);
+  assert.ok(dic.size > 70000 && rules.length > 5000);   // основите са около 78 хил.; по-голям брой означава много думи, разгърнати без флагове
   for (const l of aff) {
     const p = l.split(/\s+/);
     if (p[0] === "SFX" && /^[YN]$/.test(p[2])) {

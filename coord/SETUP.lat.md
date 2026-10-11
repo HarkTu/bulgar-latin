@@ -19,7 +19,7 @@ Trite riska, kym koito e nasočena sistemata:
 
 ## 2. Predložen ekip
 
-| Rolä | Koj | Zašto я ima |
+| Rolä | Koj | Zašto ja ima |
 |---|---|---|
 | Vzemašt rešenijata | Ti | Rešenija, prioriteti, odobrenija i razrešavane na sporovete |
 | Izsledovatel i redaktor | Claude Code | Proučvane v mrežata, bylgarskijat tekst na razrabotkata, ezikovedska proverka, pregled |

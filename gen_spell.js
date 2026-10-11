@@ -33,19 +33,6 @@ for (const line of affLines) {
   rules.get(flag).push({ strip, add, re: new RegExp((cond === "." ? "" : cond) + "$", "u") });
 }
 
-function expandCyr(word, flags) {
-  const forms = new Set();
-  for (const f of flags) {
-    const rs = rules.get(f);
-    if (!rs) throw new Error(`недефиниран флаг ${f}: ${word}`);
-    for (const r of rs) {
-      if (!word.endsWith(r.strip) || !r.re.test(word)) continue;
-      forms.add(word.slice(0, word.length - r.strip.length) + r.add);
-    }
-  }
-  return forms;
-}
-
 // ---- Кирилски .dic
 const dicLines = fs.readFileSync(path.join(SRC, "bg_BG.dic"), "utf8").normalize("NFC").split(/\r?\n/).slice(1);
 const entries = dicLines.map(l => l.trim()).filter(Boolean).map(l => {
@@ -164,7 +151,9 @@ const aff = [
   "",
 ];
 for (const f of [...latRules.keys()].sort()) {
-  const rs = [...latRules.get(f).values()].sort((a, b) => (a.cond + a.strip + a.add).localeCompare(b.cond + b.strip + b.add));
+  // подреждане по кодови единици, не по локал: файлът е еднакъв на всяка машина
+  const key = r => r.cond + "\t" + r.strip + "\t" + r.add;
+  const rs = [...latRules.get(f).values()].sort((a, b) => (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0));
   aff.push(`SFX ${f} Y ${rs.length}`);
   for (const r of rs) aff.push(`SFX ${f} ${r.strip || "0"} ${r.add || "0"} ${r.cond}`);
   aff.push("");

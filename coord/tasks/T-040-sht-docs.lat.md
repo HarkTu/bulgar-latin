@@ -13,4 +13,4 @@ updated: 2026-10-10
 
 ## Napraveno
 
-README (azbuka, tablica na klaviaturite, matrica na poddryžkata s 22 testa, instalacionen paket 0.2), opisanieto na proekta v AGENTS.md i package.json, specimen.html (redove s azbukata, pangrami, tablica na bukvite, pravopisno rykovodstvo, beležka za preobrazuvatelä), primeryt v render_compare.py i compare.png, keyboard/README.md, README v keyboard/dist, release/README.md. Proverka v brauzyr: redovete s azbukata sa s 30 bukvi; "Štastie, nošt, ŠTYRKEL, pustošta" → "Štastie, nošt, ŠTYRKEL, pustošta" i obratno; starijat vhod ş dava щ; konzolata e čista.
+README (azbuka, tablica na klaviaturite, matrica na poddryžkata s 22 testa, instalacionen paket 0.2), opisanieto na proekta v AGENTS.md i package.json, specimen.html (redove s azbukata, pangrami, tablica na bukvite, pravopisno rykovodstvo, beležka za preobrazuvatelä), primeryt v render_compare.py i compare.png, keyboard/README.md, README v keyboard/dist, release/README.md. Proverka v brauzyr: redovete s azbukata sa s 30 bukvi; "Щастие, нощ, ЩЪРКЕЛ, пустошта" → "Štastie, nošt, ŠTYRKEL, pustošta" i obratno; starijat vhod ş dava щ; konzolata e čista.

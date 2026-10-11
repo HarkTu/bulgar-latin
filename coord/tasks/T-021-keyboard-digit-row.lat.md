@@ -13,13 +13,15 @@ updated: 2026-10-10
 
 ## Cel
 
-Rešenija na potrebitelä D-026 i D-027: na cifrovija red ne se iskat bukvi; vsičkite 31 bukvi ot azbukata träbva da se vyveždat napravo v osnovnija sloj/Shift i v AltGr ne biva da ima bukva ot azbukata. Podrobnostta `č → AltGr+C` ot predišnoto D-026 otpadna s D-027.`r`n`r`nPredišen obhvat: v `bulgar-latin-bgph.klc` klavišyt `29 OEM_3` v momenta e `č/Č` (pozicijata na ч vyv fonetičnata podredba). Tozi klaviš šte stane `` ` `` i `~`, kakto v amerikanskata podredba; `č/Č` šte se premesti v sloja AltGr na C, klaviša na `ц`: `AltGr+C → č`, `AltGr+Shift+C → Č`.
+Rešenija na potrebitelä D-026 i D-027: na cifrovija red ne se iskat bukvi; vsičkite 31 bukvi ot azbukata träbva da se vyveždat napravo v osnovnija sloj/Shift i v AltGr ne biva da ima bukva ot azbukata. Podrobnostta `č → AltGr+C` ot predišnoto D-026 otpadna s D-027.
+
+Predišen obhvat: v `bulgar-latin-bgph.klc` klavišyt `29 OEM_3` v momenta e `č/Č` (pozicijata na ч vyv fonetičnata podredba). Tozi klaviš šte stane `` ` `` i `~`, kakto v amerikanskata podredba; `č/Č` šte se premesti v sloja AltGr na C, klaviša na `ц`: `AltGr+C → č`, `AltGr+Shift+C → Č`.
 
 ## Kriterii za priemane
 
 - [x] Na cifrovija red näma bukvi; vsičkite 31 bukvi sa v osnovnija sloj/Shift, vklüčitelno poziciite `q/w/x` i `[ ] \ ; '`.
 - [x] Nito edna bukva ot azbukata ne e v sloja AltGr; `ì/Ì`, koeto e izvyn azbukata, e na `AltGr+I`.
-- [x] Punktuacijata `; : ' " ` ~ < >` е запазена; `, . /` sa na mästoto si.
+- [x] Punktuacijata `` ; : ' " ` ~ < > `` e zapazena; `, . /` sa na mästoto si.
 - [x] `kbdutool -v -u -s` e bez greški i avtomatičnata inventarna proverka potvyrždava malkite/glavnite formi na 31-te bukvi.
 - [x] Interfejsyt na MSKLC otvarä fajla (proveräva Claude).
 - [x] Tablicata s klavišite v README e napisana otnovo spored razpoloženieto ot D-027; näma literalni ostatyci ot ekranirane.
@@ -42,7 +44,7 @@ Po-važnoto e, če potrebitelät vze novo rešenie (D-027): **nito edna bukva n�
 | Bukva | Klaviš | Obosnovka |
 |---|---|---|
 | ä | Q | fonetično я |
-| v | W | fonetično v |
+| v | W | fonetično в |
 | ž | V | fonetično ж |
 | ö | X | fonetično ь |
 | š, ş, ü | `[` `]` `\` | fonetično ш щ ю |

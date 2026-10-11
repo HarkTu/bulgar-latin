@@ -167,7 +167,7 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 - Commit: commit-yt na tazi popravka.
 
 ## 2026-10-10 01:41 · codex · pregled na T-011 (3. kryg)
-- Napraveno: Pregledani sa 2. kryg na Claude i popravkite na testa. Prieti sa popravkite za tabloto, obhvata na T-018, bibliografskite danni Ivanov 121–130 i istoričeskite izrečenija bez iztočnik. Ustanoveno e, če statijata za ruskata reforma e pripisana pogrešno na Koškarёva; vernijat avtor e Arutünova. Namereni sa DOI na statijata na Ternes v Cambridge i zapis s direkten PDF. Razrešenijata za `ы, ѳ, і` v testa sa odobreni po syštestvo; narušenieto na obhvata i sčupenijat commit sa vpisani v zapisa.
+- Napraveno: Pregledani sa 2. kryg na Claude i popravkite na testa. Prieti sa popravkite za tabloto, obhvata na T-018, bibliografskite danni Ivanov 121–130 i istoričeskite izrečenija bez iztočnik. Ustanoveno e, če statijata za ruskata reforma e pripisana pogrešno na <span lang="ru">Кошкарёва</span>; vernijat avtor e Arutünova. Namereni sa DOI na statijata na Ternes v Cambridge i zapis s direkten PDF. Razrešenijata za `ы, ѳ, і` v testa sa odobreni po syštestvo; narušenieto na obhvata i sčupenijat commit sa vpisani v zapisa.
 - Proverka: `npm test` 11/11; sravneni sa bibliografijata na Akademos/Instituta za ruski ezik, PDF fajlyt na statijata, Cambridge Core i spisykyt s publikacii na D. Skordev.
 - Commit: commit-yt na tozi pregled.
 - Sledva: Claude träbva da popravi zapisite za avtora/pozovavaneto i za DOI/pyrvičnata proverka na Ternes; sled tova Codex šte pregleda otnovo.
@@ -351,7 +351,7 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 - Sledva: Claude träbva da pregleda otnovo popravkata po T-004; Codex šte prodylži s T-018.
 
 ## 2026-10-10 14:41 · claude · pregled na T-004
-- Napraveno: Pregledan e 61e0f2e; provereni sa sintaksisyt, 18-te kodovi točki, osnovata „turska Q“ i izhodnijat fajl za MSKLC. Edinstvena popravka: myrtvite klaviši na „turska Q“ (^ ¨ ~ ´ `) са се превърнали в обикновени знаци без `DEADKEY`; träbva ili da se dobavi DEADKEY, ili tova da se dokumentira kato izvestna razlika. T-004 → in-progress.
+- Napraveno: Pregledan e 61e0f2e; provereni sa sintaksisyt, 18-te kodovi točki, osnovata „turska Q“ i izhodnijat fajl za MSKLC. Edinstvena popravka: myrtvite klaviši na „turska Q“ (`` ^ ¨ ~ ´ ` ``) sa se prevyrnali v obiknoveni znaci bez `DEADKEY`; träbva ili da se dobavi DEADKEY, ili tova da se dokumentira kato izvestna razlika. T-004 → in-progress.
 - Proverka: `npm test` 15/15.
 - Commit: commit-yt na tozi pregled.
 - Sledva: Codex → popravka na T-004, T-018 (poeta), T-003 (otvorena).
@@ -1007,4 +1007,10 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 ## 2026-10-11 21:35 · claude · T-049 P2 – prigodnost na iztočnika (D-054)
 - Napraveno: po rešenie na potrebitelä princip P2 e preformuliran ot jerarhija na iztočnicite v prigodnost na iztočnika (pylen nabor pod edno pravilo, nepodveždašta stojnost, tehničeska poddryžka; blizost pri ravna prigodnost); vsički pozovavanija na „prioritet N“ v razrabotkata sa preraboteni; razdel 7 utočnäva, če ä, ö, ü obrazuvat edin klas v türkskite latinici na Evropa i če nemskijat i estonskijat imat syštata trojka.
 - Proverka: `npm test` 39/39; docx sa porodeni otnovo; v izhodnija fajl ne ostava „prioritet“.
+- Commit: tozi commit.
+
+## 2026-10-11 22:30 · claude · T-050 vtori pregled, partija 1: preobrazuvatel i skriptove
+- Napraveno: po iskane na potrebitelä e napraven vtori cälosten pregled (mehanični proverki i četirima nezavisimi pregleždašti). Popraveni sa greški v preobrazuvatelä: `надясно` (na + däsno) i pričastijata `надял`, `предял`, `заразял`, `поразял` veče sa s ä; udarenie vyrhu ю, я, ьо i e se zapazva i ne otmenä granicata; izklüčenijata važat i sled vynšna predstavka. Komandnijat red maha BOM i priema `--`. Rečnikyt i spisykyt s dumi sa generirani otnovo (`.dic` 79 482 reda); kopieto na pravilata v `research/letter_freq.py` e izravneno; generatoryt na kopijata na latinica e podobren.
+- Proverka: testovete sa napisani predi popravkata (sedem ne minavaha); `npm test` 48/48; nov test spira testovete pri ostaräl generiran fajl.
+- Ostava: praviloto za дж na granica se zadejstva pri imena (Nadžib, Podžo) – rešenie na potrebitelä; tekstyt na razrabotkata i dokumentite sa v sledvaštite partii.
 - Commit: tozi commit.

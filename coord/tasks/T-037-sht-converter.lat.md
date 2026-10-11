@@ -13,7 +13,7 @@ updated: 2026-10-10
 
 ## Cel
 
-Rešenie na potrebitelä D-042. Preobrazuvatel: щ → št (Щ → Št ili ŠT spored konteksta); v obratnata posoka št → щ, Št/ŠT → Щ. Izklüčenie: slučaite, v koito ш+t naistina sa dve bukvi (syštestvitelno ot ženski rod, zavyršvašto na ш, + ta: pustošta; spisykyt ST_STEMS), i čuždite imena (izvestno ograničenie). Konstantata na azbukata e s 30 bukvi. Izmervane (2026-10-10): v rečnika dumite, sydyržašti шт, sa 0; v korpusa ot Lajpcig щ — 288 918, шт — 74 (počti vsički sa čuždi imena; edinstvenoto bylgarsko pravilo e pustoš+ta).
+Rešenie na potrebitelä D-042. Preobrazuvatel: щ → št (Щ → Št ili ŠT spored konteksta); v obratnata posoka št → щ, Št/ŠT → Щ. Izklüčenie: slučaite, v koito ш+т naistina sa dve bukvi (syštestvitelno ot ženski rod, zavyršvašto na ш, + ta: pustošta; spisykyt ST_STEMS), i čuždite imena (izvestno ograničenie). Konstantata na azbukata e s 30 bukvi. Izmervane (2026-10-10): v rečnika dumite, sydyržašti шт, sa 0; v korpusa ot Lajpcig щ — 288 918, шт — 74 (počti vsički sa čuždi imena; edinstvenoto bylgarsko pravilo e pustoš+ta).
 
 ## Kriterii za priemane
 

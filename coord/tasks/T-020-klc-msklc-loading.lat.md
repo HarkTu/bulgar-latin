@@ -51,17 +51,17 @@ predupreždenija 1015 za dublirani znaci i ne dade greška; testovete sa 15/15.
 
 | Kirilica | Klaviš | Latinica | Kirilica | Klaviš | Latinica |
 |---|---|---|---|---|---|
-| a | A | a | b | B | b |
-| v | W | v | g | G | g |
-| d | D | d | e | E | e |
-| ж | V | ž | z | Z | z |
-| i | I | i | й | J | j |
-| k | K | k | l | L | l |
-| m | M | m | n | N | n |
-| o | O | o | p | P | p |
-| r | R | r | s | S | s |
-| t | T | t | u | U | u |
-| f | F | f | h | H | h |
+| а | A | a | б | B | b |
+| в | W | v | г | G | g |
+| д | D | d | е | E | e |
+| ж | V | ž | з | Z | z |
+| и | I | i | й | J | j |
+| к | K | k | л | L | l |
+| м | M | m | н | N | n |
+| о | O | o | п | P | p |
+| р | R | r | с | S | s |
+| т | T | t | у | U | u |
+| ф | F | f | х | H | h |
 | ц | C | c | ч | `` ` `` | č |
 | ш | [ | š | щ | ] | ş |
 | ъ | Y | y | ю | \ | ü |
@@ -81,7 +81,7 @@ Pregledan e f8be3ca. Položitelno: `kbdutool -v -u -s` e bez greški; interfejsy
 
 Iskane za korekcija:
 
-1. **Vyv vseki red na LAYOUT ima literalno `` `t-1 ``** (napr. `29⇥OEM_3⇥1⇥010d⇥010c`t-1⇥// ...`): екранирането `` `t `` na PowerShell ne se e prevyrnalo v tabulacija. Kolonata Shift e zapisana kato `010c`t-1`; компилирането минава, защото `kbdutool` снизходително го чете като 010c, но колоната Ctrl (2) на практика липсва и файлът е повреден. Редовете трябва да са във вида `⇥010c⇥-1⇥`. Ako ima skript za generirane, popravi nego, ne redaktiraj na ryka.
+1. **Vyv vseki red na LAYOUT ima literalno `` `t-1 ``** (napr. `` 29⇥OEM_3⇥1⇥010d⇥010c`t-1⇥// ... ``): ekraniraneto `` `t `` na PowerShell ne se e prevyrnalo v tabulacija. Kolonata Shift e zapisana kato `` 010c`t-1 ``; kompiliraneto minava, zaštoto `kbdutool` snizhoditelno go čete kato 010c, no kolonata Ctrl (2) na praktika lipsva i fajlyt e povreden. Redovete träbva da sa vyv vida `⇥010c⇥-1⇥`. Ako ima skript za generirane, popravi nego, ne redaktiraj na ryka.
 2. **`;` `:` `'` `"` ne mogat da se vyvedat.** Štom `OEM_1` i `OEM_7` stanaha `ď`/`ì` v osnovnija sloj, tezi četiri punktuacionni znaka otpadnaha napylno ot podredbata; fonetičnata podredba dyrži na tezi klaviši `;:` i `'"`. Predloženie: v osnovnija sloj/Shift da ostanat `;:` i `'"`; `ď` i `ì` da minat v sloja AltGr (kolona 6/7), napr. `AltGr+D → ď`, `AltGr+I → ì` (ili `AltGr+;`, `AltGr+'`). Tablicata v README i obosnovkata da se obnovät syotvetno.
 
 Po želanie: `OEM_102` (56) vyv fonetičnata podredba e ю; da se otbeleži s obosnovka dali tam ostava vtoro `ü` ili `\|`. Razdelite `KEYNAME`/`KEYNAME_EXT` gi ima v sobstvenite fajlove na MSKLC; dobaväneto im pokazva pravilno imenata na klavišite v kompiliranata DLL.

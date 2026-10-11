@@ -35612,10 +35612,10 @@ nadenica
 nadenička
 nadera
 nadeja
-nadžasvam
-nadžasvane
-nadžaskvam
-nadžaskvane
+naďasvam
+naďasvane
+naďaskvam
+naďaskvane
 nadživeja
 nadživävam
 nadživävane
@@ -36054,7 +36054,7 @@ nadänah
 nadänaha
 nadänahme
 nadänahte
-nadjasno
+nadäsno
 nae
 naedno
 naedreja

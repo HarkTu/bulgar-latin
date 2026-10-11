@@ -6,7 +6,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { toLatin, toCyrillic, BOUNDARY_RE, JA_BOUNDARY_RE, DJ_STEMS, ALPHABET } = require("../src/translit.js");
+const { toLatin, toCyrillic, BOUNDARY_RE, JA_BOUNDARY_RE, DJ_STEMS, JA_BOUNDARY_STEMS, ALPHABET } = require("../src/translit.js");
 
 const DIC = path.join(__dirname, "..", "data", "bg_BG", "bg_BG.dic");
 const lines = fs.readFileSync(DIC, "utf8").normalize("NFC").split(/\r?\n/);
@@ -21,7 +21,8 @@ const LATIN_LETTERS = new Set();
 for (const L of ALPHABET) { LATIN_LETTERS.add(L); LATIN_LETTERS.add(L.toLowerCase()); }
 LATIN_LETTERS.add("Ì"); LATIN_LETTERS.add("ì");
 
-// Съвпадения на правилото за граница между представка и корен, проверени едно по едно в T-002 (над-/под-/пред- + ж = /d/ + /ʒ/).
+// Съвпадения по форма на правилото за граница между представка и корен (над-/под-/пред- + ж), проверени едно по едно в T-002 и T-048.
+// Шест са действителна граница (/d/ + /ʒ/); четирите с наджас- са изключения от DJ_STEMS (на + джасвам, /d͡ʒ/) – вж. теста по-долу.
 // Ако списъкът се промени, значи се е променило правилото или речникът; новите записи трябва да се проверят на око.
 const BOUNDARY_SNAPSHOT = [
   "наджасвам", "наджасване", "наджасквам", "наджаскване",
@@ -92,7 +93,7 @@ const JA_BOUNDARY_SNAPSHOT = [
   "дообясня", "дообяснявам", "дообясняване", "заобяснявам", "изява", "изявител", "изявителен", "изявление",
   "изявя", "изявявам", "изявяване", "изяждам", "изяждане", "изям", "изяснение", "изясненост", "изяснител",
   "изяснителен", "изясня", "изяснявам", "изясняване", "изящен", "изящество", "изящност", "надяждам",
-  "надяждане", "надям", "надясно", "наобядвам", "наобядване", "неизявен", "неизяден", "неизяснен",
+  "надяждане", "надям", "наобядвам", "наобядване", "неизявен", "неизяден", "неизяснен",
   "неизясненост", "неизясним", "неизяснимост", "неизящен", "необявен", "необядвал", "необязден", "необяснен",
   "необясним", "необяснимост", "необятен", "необятност", "обява", "обявен", "обявител", "обявление", "обявя",
   "обявявам", "обявяване", "обяд", "обядвам", "обядване", "обяздвам", "обяздване", "обяздя", "обяснение",
@@ -126,6 +127,7 @@ test("всички словоформи се запазват при двупо�
   // D-050 важи за цялата парадигма: ако основата е на граница (из-ял), всяка нейна словоформа, която запазва
   // представката и има я/ю на същото място (изялата, изялите), също се пише с j на разреза.
   const inconsistent = [];
+  const boundaryForms = new Set();   // словоформите на основите с граница (и самите основи)
   for (const l of lines.slice(1)) {
     if (!l.trim()) continue;
     const [w, fl = ""] = l.trim().split("/");
@@ -137,12 +139,28 @@ test("всички словоформи се запазват при двупо�
     const m = w.toLowerCase().match(JA_BOUNDARY_RE);
     if (m) {
       const cut = m[1].length, latPrefix = toLatin(w.slice(0, cut)).toLowerCase();
+      boundaryForms.add(w);
       for (const x of own) {
-        if (x.slice(0, cut) === w.slice(0, cut) && /[яю]/i.test(x[cut] || "") && !toLatin(x).toLowerCase().startsWith(latPrefix + "j")) inconsistent.push(`${x} -> ${toLatin(x)}`);
+        if (x.slice(0, cut) !== w.slice(0, cut)) continue;
+        boundaryForms.add(x);
+        if (/[яю]/i.test(x[cut] || "") && !toLatin(x).toLowerCase().startsWith(latPrefix + "j")) inconsistent.push(x);
       }
     }
   }
-  assert.deepEqual(inconsistent, []);
+  // Единственото отклонение от парадигмата са омографи: причастието на над + ям съвпада с това на надея се
+  // (надял се), което е честата дума; коренът „надял“ е в JA_BOUNDARY_STEMS и се пише с ä.
+  assert.deepEqual([...new Set(inconsistent)].sort(), ["надял", "надяла", "надялата", "надяли", "надялите", "надялия", "надялият", "надяло", "надялото"]);
+  // Обратната посока: правилото не бива да се задейства при словоформа, чиято основа не е на граница
+  // (предял от преда, заразял от заразя). Такива корени се вписват в JA_BOUNDARY_STEMS.
+  const misfires = [];
+  for (const x of forms) {
+    const m = x.toLowerCase().match(JA_BOUNDARY_RE);
+    if (!m || boundaryForms.has(x)) continue;
+    const cut = m[1].length;
+    if (toLatin(x).toLowerCase().startsWith(toLatin(x.slice(0, cut)).toLowerCase() + "j")) misfires.push(x);
+  }
+  assert.deepEqual(misfires, []);
+  assert.deepEqual([...JA_BOUNDARY_STEMS], ["надял", "предял", "заразял", "поразял"]);
   const notRestored = [], collisions = [], owner = new Map();
   for (const c of forms) {
     const l = toLatin(c);

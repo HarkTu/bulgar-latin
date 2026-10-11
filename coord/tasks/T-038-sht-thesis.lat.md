@@ -18,7 +18,7 @@ Rešenie na potrebitelä D-042 i iskaneto, dumi (prevod ot turski): „opiši đ
 ## Napraveno
 
 - Rezümeto, P1 („näma digraf za edna fonema“), tablicata po ISO 9, tablicata na bukvite v §4 (Щ → Št št), spisykyt v znamenatelä v §5, poslednoto izrečenie na abzaca za ç v §6, §12 (praviloto za št i izklüčenieto pustošta), §13 (kodovata pozicija na Ş e premahnata), §14 (30 bukvi; 4+3 bukvi izvyn osnovnata latinica).
-- §8 otnačalo: rešenie, rumynskijat precedent ⟦șt⟧ (Ferrand 2008, Transkribus 2023, DEX 2009), četiri obosnovki (fonologična, sistemna, morfologičnoto reduvane t~щ, praktičeska), izmervane na obratimostta (v rečnika шт 0; v korpusa щ 288 918, шт 74), cena (+0,57 % tekst), othvyrleni ednobukveni kandidati.
+- §8 otnačalo: rešenie, rumynskijat precedent ⟦șt⟧ (Ferrand 2008, Transkribus 2023, DEX 2009), četiri obosnovki (fonologična, sistemna, morfologičnoto reduvane т~щ, praktičeska), izmervane na obratimostta (v rečnika шт 0; v korpusa щ 288 918, шт 74), cena (+0,57 % tekst), othvyrleni ednobukveni kandidati.
 - §9: izrečenieto za šriftovete e obvyrzano s otčeta na `research/font_coverage_dj.py` (421 načertanija; č 254, đ 250, ď 248, ť 246, ġ 229, ĝ 226, ǆ 60) i balansiran sravnitelen abzac za đ (predimstvo na đ: izobrazäva se pravilno vyv vseki šrift; dovodi protiv: zvukova stojnost /d͡ʑ/, sistema, smesvane na kodovete Đ/Ð/Ɖ).
 - Novi iztočnici: Landau et al. 1995 (JIPA 25(2), 83–86; provereno s PHOIBLE PH 1139: d̠ʒ i dʑ sa otdelni segmenti), Unicode Consortium 2026 (Names List 18.0, krystosani prepratki na U+0110 kym 00D0 i 0189; pročeteno ot fajla).
 - `research/letter_freq.py`: broene na шт i däl na bukvite izvyn osnovnata latinica syglasno D-042 (4,77 %; pri scenarija y = й — 6,38 %).

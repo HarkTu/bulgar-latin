@@ -29,7 +29,7 @@ Potrebitelät poiska pregled na okončatelnoto systojanie na proekta ot vsički 
 
 ### Partija 1: preobrazuvatel, rečnik, testove
 
-- `src/translit.js`: udarenijata se zapazvat (izhodyt e v NFC; pri obratnoto preobrazuvane čuždite bukvi s diakritika se razlagat); dumite na granicata se sravnävat s malki bukvi; `наджасвам` i `наджасквам` sa v `DJ_STEMS`, zaštoto Rečnikyt na bylgarskija ezik (BAN) opisva „naďaskvam“ kato „ďaskam mnogo … naďasvam“ (ibl.bas.bg/rbe/lang/bg/naďaskvam/, pregledan na 11.10.2026); praviloto za `изял` obhvašta cälata paradigma; `toLatin(123)` i `opts = null` ne hvyrlät greška; iznesenite spisyci sa zamrazeni.
+- `src/translit.js`: udarenijata se zapazvat (izhodyt e v NFC; pri obratnoto preobrazuvane čuždite bukvi s diakritika se razlagat); dumite na granicata se sravnävat s malki bukvi; `наджасвам` i `наджасквам` sa v `DJ_STEMS`, zaštoto Rečnikyt na bylgarskija ezik (BAN) opisva „naďaskvam“ kato „ďaskam mnogo … naďasvam“ (ibl.bas.bg/rbe/lang/bg/наджасквам/, pregledan na 11.10.2026); praviloto za `изял` obhvašta cälata paradigma; `toLatin(123)` i `opts = null` ne hvyrlät greška; iznesenite spisyci sa zamrazeni.
 - `src/sample-text.js`: primernijat tekst e v edin fajl, izpolzvan ot razrabotkata i ot testovete.
 - `src/cli.js`: `--help`, nepoznatite opcii izlizat s kod 2, zaštita sreštu EPIPE.
 - `gen_spell.js`: zaglavnijat red na pravilata se razpoznava po broja na poletata; brojat na sblysycite se zapisva v `stats.json`.

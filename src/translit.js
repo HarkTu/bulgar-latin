@@ -18,11 +18,14 @@
  *  - Граница между представка и корен (D-050): я / ю в началото на корен след представка (об-ява,
  *    из-ясня, раз-юздан) се пишат ja / ju (objava) – правописна уговорка, обвързана с морфемната
  *    граница, не твърдение за изговора. Правилото се опира на списък от представки и корени
- *    (JA_BOUNDARY_RE); думи като "надявам", "изразява" не са граница. Корените в DJ_STEMS и
- *    JA_BOUNDARY_STEMS отменят двете правила за граница (наджасвам = на + джасвам -> naďasvam).
- *  - Знаци за ударение (U+0300, U+0301 и др.) остават на мястото си: "ма́йка" -> "májka" -> "ма́йка".
- *    Изходът на латиница е нормализиран до NFC; при връщане предварително съставените латински
- *    букви извън азбуката (á, é …) се разлагат, за да се възстанови кирилската буква със знака.
+ *    (JA_BOUNDARY_RE); думи като "надявам", "изразява", "надясно" (на + дясно) не са граница.
+ *    Корените в DJ_STEMS и JA_BOUNDARY_STEMS отменят двете правила за граница (наджасвам = на + джасвам
+ *    -> naďasvam; надял се, предял -> nadäl, predäl), също и след външна представка (напредял).
+ *  - Знаци за ударение (U+0300, U+0301 и др.) остават върху гласната си: "ма́йка" -> "májka" -> "ма́йка",
+ *    "лю́бя" -> "lǘbä" -> "лю́бя". Правилата гледат само буквите, знаците не ги променят (обя́ва -> objáva).
+ *    Изходът и в двете посоки е нормализиран до NFC; при връщане предварително съставените латински букви
+ *    извън азбуката (á, é, ǘ …) се разлагат, за да се възстанови кирилската буква със знака. Ударено е
+ *    с гравис в NFC е отделната кирилска буква ѐ (U+0450) и става è.
  *  - Небългарски кирилски букви (ы, э, ё, і, ї, є, ђ, љ, њ, џ …) и латински букви извън азбуката
  *    (q, w, x …) минават непроменени, без предупреждение; изходът тогава е със смесена писменост.
  *  - Известно ограничение за регистъра: самостоятелните изцяло главни двубуквени "ДЖ" и "ЬО"
@@ -65,8 +68,9 @@
   const BOUNDARY_RE = /^((?:не|пре|по|за|из|раз|без|въз)*(?:над|под|пред))(ж)/i;
 
   // представка + корен, започващ с я/ю => граница: я/ю е първата буква на корена (ja/ju). Списъкът се
-  // проверява спрямо съвпаденията в речника (test/dictionary-roundtrip.test.js).
-  const JA_BOUNDARY_RE = /^((?:не|пре|по|за|до|на|при|про)*(?:(?:об|из|пред|от)(?=яв)|(?:об|из|раз|над|пред)(?=ясн)|(?:об|из|раз|под|над|пред|от|без)(?=яд|яж|ям$|ял(?:а|и|о|ата|ия|ият|ите|ото)?$)|(?:об|из|раз|под)(?=язд|яжд)|(?:об|раз|из)(?=юзд)|из(?=ящ)|пред(?=яст)|раз(?=яр)|об(?=ят)))([яю])/i;
+  // проверява спрямо съвпаденията в речника (test/dictionary-roundtrip.test.js). Пред ясн- стоят само об-, из- и раз-:
+  // надясно е на + дясно. Същият израз е повторен в research/letter_freq.py; тест сравнява двата.
+  const JA_BOUNDARY_RE = /^((?:не|пре|по|за|до|на|при|про)*(?:(?:об|из|пред|от)(?=яв)|(?:об|из|раз)(?=ясн)|(?:об|из|раз|под|над|пред|от|без)(?=яд|яж|ям$|ял(?:а|и|о|ата|ия|ият|ите|ото)?$)|(?:об|из|раз|под)(?=язд|яжд)|(?:об|раз|из)(?=юзд)|из(?=ящ)|пред(?=яст)|раз(?=яр)|об(?=ят)))([яю])/i;
 
   const isUpper = ch => !!ch && ch !== ch.toLowerCase() && ch === ch.toUpperCase();
   const isLower = ch => !!ch && ch !== ch.toUpperCase() && ch === ch.toLowerCase();
@@ -75,35 +79,45 @@
   // Пренася регистъра на двубуквена кирилска единица върху една латинска буква.
   const caseOf2 = (a, out) => (isUpper(a) ? out.toUpperCase() : out);
 
-  function wordToLatin(w, warn) {
+  // Думата се разделя на букви и знаците (ударения), които ги следват. Правилата гледат само буквите,
+  // а знаците се връщат след буквата, към която принадлежат.
+  const MARK_RE = /\p{M}/u;
+  function splitMarks(w) {
+    const letters = [], marks = [];
+    for (const ch of w) {
+      if (letters.length && MARK_RE.test(ch)) marks[marks.length - 1] += ch;
+      else { letters.push(ch); marks.push(""); }
+    }
+    return { letters, marks };
+  }
+
+  // Преобразува буквите L[from..to) (със знаците M); съседите извън този отрязък не се гледат,
+  // затова представката и коренът на граница се подават поотделно.
+  function lettersToLatin(L, M, from, to, word, warn) {
     let out = "";
-    for (let i = 0; i < w.length; i++) {
-      const a = w[i], b = w[i + 1];
+    for (let i = from; i < to; i++) {
+      const a = L[i], b = i + 1 < to ? L[i + 1] : undefined, prev = i > from ? L[i - 1] : undefined;
       const al = a.toLowerCase(), bl = b && b.toLowerCase();
-      if (al === "д" && bl === "ж") { out += caseOf2(a, "ď"); i++; continue; }
-      if (al === "ь" && bl === "о") { out += caseOf2(a, "ö"); i++; continue; }
+      if (al === "д" && bl === "ж") { out += caseOf2(a, "ď") + M[i] + M[i + 1]; i++; continue; }
+      if (al === "ь" && bl === "о") { out += caseOf2(a, "ö") + M[i] + M[i + 1]; i++; continue; }
       if (al === "щ") {
         // Щ -> "ŠT" в контекст изцяло с главни букви (ЩЪРКЕЛ), иначе "Št" (Щъркел)
-        if (!isUpper(a)) { out += "št"; continue; }
-        const prev = w[i - 1];
-        const allCaps = isUpper(b) || (isUpper(prev) && !isLower(b));
-        out += allCaps ? "ŠT" : "Št";
+        const allCaps = isUpper(a) && (isUpper(b) || (isUpper(prev) && !isLower(b)));
+        out += (!isUpper(a) ? "št" : allCaps ? "ŠT" : "Št") + M[i];
         continue;
       }
       if (al === "я" || al === "ю") {
-        const prev = w[i - 1];
         const soft = !!prev && CONSONANTS.has(prev.toLowerCase());
-        if (soft) { out += applyCase(a, al === "я" ? "ä" : "ü"); continue; }
+        if (soft) { out += applyCase(a, al === "я" ? "ä" : "ü") + M[i]; continue; }
         // два звука: j + a / j + u. Я -> "JA" в контекст изцяло с главни букви (СОФИЯ), иначе "Ja" (Ябълка)
         const v = al === "я" ? "a" : "u";
-        if (!isUpper(a)) { out += "j" + v; continue; }
-        const allCaps = isUpper(b) || (isUpper(prev) && !isLower(b));
-        out += allCaps ? "J" + v.toUpperCase() : "J" + v;
+        const allCaps = isUpper(a) && (isUpper(b) || (isUpper(prev) && !isLower(b)));
+        out += (!isUpper(a) ? "j" + v : allCaps ? "J" + v.toUpperCase() : "J" + v) + M[i];
         continue;
       }
-      if (al === "ь") { warn && warn(`ь извън съчетанието ьо: "${w}"`); out += a; continue; }
+      if (al === "ь") { warn && warn(`ь извън съчетанието ьо: "${word}"`); out += a + M[i]; continue; }
       const m = CYR2LAT[al];
-      out += m ? applyCase(a, m) : a;
+      out += (m ? applyCase(a, m) : a) + M[i];
     }
     return out;
   }
@@ -113,7 +127,15 @@
   // в голяма степен или напълно, докрай; наджасвам“ (ibl.bas.bg/rbe/lang/bg/наджасквам/, прегледан на 11.10.2026); в речника bg_BG няма жасвам.
   const DJ_STEMS = ["наджас"];
   // Корени, които по форма отговарят на правилото за граница при я/ю, но всъщност не са граница (кирилица, малки букви).
-  const JA_BOUNDARY_STEMS = [];
+  // Причастия на -ял от глаголи, които не са представка + ям: предял (преда), заразял (заразя), поразял (поразя).
+  // надял е омограф – причастие и на надея се, и на рядкото над + ям; пише се по честата дума (надял се -> nadäl se).
+  const JA_BOUNDARY_STEMS = ["надял", "предял", "заразял", "поразял"];
+
+  // Корен изключение важи и когато пред него стоят външните представки, които приема самото правило
+  // (понаджасвам, напредял).
+  const OUTER_DJ = "(?:не|пре|по|за|из|раз|без|въз)*", OUTER_JA = "(?:не|пре|по|за|до|на|при|про)*";
+  const escapeRe = str => str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const stemRe = (outer, stems) => (stems.length ? new RegExp("^" + outer + "(?:" + stems.map(escapeRe).join("|") + ")") : null);
 
   const lowerAll = arr => arr.map(s => String(s).toLowerCase());
   // Дума = букви със знаците за ударение между тях (знаците не прекъсват думата).
@@ -122,59 +144,66 @@
   function toLatin(text, opts) {
     opts = opts || {};
     const warn = typeof opts.warn === "function" ? opts.warn : null;
-    const stems = DJ_STEMS.concat(lowerAll(opts.djStems || []));
-    const jaStems = JA_BOUNDARY_STEMS.concat(lowerAll(opts.jaBoundaryStems || []));
-    return String(text).normalize("NFC").replace(WORD_RE, w => {
-      const lw = w.toLowerCase();
+    const djRe = stemRe(OUTER_DJ, DJ_STEMS.concat(lowerAll(opts.djStems || [])));
+    const jaRe = stemRe(OUTER_JA, JA_BOUNDARY_STEMS.concat(lowerAll(opts.jaBoundaryStems || [])));
+    // ѐ / Ѐ (U+0450, U+0400) са е + знак за ударение: разлагат се, за да се преобразува буквата е
+    return String(text).normalize("NFC").replace(/[\u0400\u0450]/g, ch => ch.normalize("NFD")).replace(WORD_RE, w => {
+      const { letters, marks } = splitMarks(w);
+      const bare = letters.join(""), lw = bare.toLowerCase();
       // и двете правила за граница зависят от представката в началото на думата; съвпада най-много едно
-      let m = stems.some(st => lw.startsWith(st)) ? null : w.match(BOUNDARY_RE);
-      if (!m && !jaStems.some(st => lw.startsWith(st))) m = w.match(JA_BOUNDARY_RE);
-      if (m) {
-        const cut = m[1].length; // разрез след представката
-        return wordToLatin(w.slice(0, cut), warn) + wordToLatin(w.slice(cut), warn);
-      }
-      return wordToLatin(w, warn);
+      let m = djRe && djRe.test(lw) ? null : bare.match(BOUNDARY_RE);
+      if (!m && !(jaRe && jaRe.test(lw))) m = bare.match(JA_BOUNDARY_RE);
+      const cut = m ? [...m[1]].length : 0; // разрез след представката
+      return (cut ? lettersToLatin(letters, marks, 0, cut, w, warn) : "") + lettersToLatin(letters, marks, cut, letters.length, w, warn);
     }).normalize("NFC");
   }
 
-  // Предварително съставена латинска буква извън азбуката (á, ó …) се разлага на буква + знак,
-  // за да се възстанови кирилската буква със знака за ударение.
-  const decomposeForeign = ch => (LAT2CYR[ch.toLowerCase()] ? ch : ch.normalize("NFD"));
+  // Предварително съставена латинска буква извън азбуката (á, ó …) се разлага на буква + знак, за да се
+  // възстанови кирилската буква със знака за ударение. Буква от азбуката със знак (ǘ = ü + U+0301) остава цяла.
+  const decomposeForeign = ch => {
+    if (LAT2CYR[ch.toLowerCase()]) return ch;
+    const d = [...ch.normalize("NFD")];
+    if (d.length > 2) {
+      const head = (d[0] + d[1]).normalize("NFC");
+      if (LAT2CYR[head.toLowerCase()]) return head + d.slice(2).join("");
+    }
+    return d.join("");
+  };
 
   function toCyrillic(text, opts) {
     opts = opts || {};
     const stems = ST_STEMS.concat(lowerAll(opts.stStems || []));
     const jaStems = JA_STEMS.concat(lowerAll(opts.jaStems || []));
     return String(text).normalize("NFC").replace(/[\u00C0-\u024F\u1E00-\u1EFF]/g, decomposeForeign).replace(WORD_RE, w => {
-      const lw = w.toLowerCase();
-      return wordToCyrillic(w, stems.some(st => lw.startsWith(st)), jaStems.some(st => lw.startsWith(st)));
-    });
+      const { letters, marks } = splitMarks(w);
+      const lw = letters.join("").toLowerCase();
+      return lettersToCyrillic(letters, marks, stems.some(st => lw.startsWith(st)), jaStems.some(st => lw.startsWith(st)));
+    }).normalize("NFC");
   }
 
-  function wordToCyrillic(s, keepSt, keepJa) {
+  function lettersToCyrillic(L, M, keepSt, keepJa) {
     let out = "";
-    for (let i = 0; i < s.length; i++) {
-      const ch = s[i], low = ch.toLowerCase();
+    for (let i = 0; i < L.length; i++) {
+      const ch = L[i], low = ch.toLowerCase(), next = L[i + 1], prev = L[i - 1];
       // "št" -> щ (регистър: при Š става Щ), в корените изключения остава ш+т
-      if (low === "š" && s[i + 1] && s[i + 1].toLowerCase() === "t" && !keepSt) {
-        out += isUpper(ch) ? "Щ" : "щ"; i++; continue;
+      if (low === "š" && next && next.toLowerCase() === "t" && !keepSt) {
+        out += (isUpper(ch) ? "Щ" : "щ") + M[i] + M[i + 1]; i++; continue;
       }
       // "ja" -> я, "ju" -> ю (регистър: при J става Я / Ю), в корените изключения остава й+а / й+у
-      if (low === "j" && s[i + 1] && !keepJa) {
-        const nl = s[i + 1].toLowerCase();
+      if (low === "j" && next && !keepJa) {
+        const nl = next.toLowerCase();
         if (nl === "a" || nl === "u") {
           const cy = nl === "a" ? "я" : "ю";
-          out += isUpper(ch) ? cy.toUpperCase() : cy; i++; continue;
+          out += (isUpper(ch) ? cy.toUpperCase() : cy) + M[i] + M[i + 1]; i++; continue;
         }
       }
       const cyr = LAT2CYR[low];
-      if (!cyr) { out += ch; continue; }
-      if (!isUpper(ch)) { out += cyr; continue; }
-      if (cyr.length === 1) { out += cyr.toUpperCase(); continue; }
+      if (!cyr) { out += ch + M[i]; continue; }
+      if (!isUpper(ch)) { out += cyr + M[i]; continue; }
+      if (cyr.length === 1) { out += cyr.toUpperCase() + M[i]; continue; }
       // Ď / Ö: ако съседните букви са главни, всичко е с главни (ДЖОБ), иначе само първата (Джоб)
-      const prev = s[i - 1], next = s[i + 1];
       const allCaps = isUpper(next) || (isUpper(prev) && !isLower(next));
-      out += allCaps ? cyr.toUpperCase() : cyr[0].toUpperCase() + cyr.slice(1);
+      out += (allCaps ? cyr.toUpperCase() : cyr[0].toUpperCase() + cyr.slice(1)) + M[i];
     }
     return out;
   }
