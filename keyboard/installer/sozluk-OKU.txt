@@ -1,0 +1,39 @@
+Bulgar Latin yazim denetimi sozlugu (Hunspell)
+==============================================
+
+Bu klasordeki iki dosya Latin harfli Bulgarca icin yazim denetimi sozlugudur:
+
+  bg-Latn.dic   sozcukler
+  bg-Latn.aff   ek kurallari ve oneri ayarlari
+
+Sozluk 867 136 cekimli bicimi tanir. Hunspell kullanan programlarda calisir.
+Kurulum bu dosyalari yalnizca buraya kopyalar; hicbir programin ayarini degistirmez.
+Asagidaki adimlari kullanmak istediginiz programda bir kez yapmaniz gerekir.
+
+Firefox, Floorp, Zen ve diger Firefox tabanli tarayicilar
+---------------------------------------------------------
+1. Adres cubuguna about:config yazin, uyariyi kabul edin.
+2. spellchecker.dictionary_path tercihini arayin. Yoksa "Dize" (String) olarak olusturun.
+3. Degerine bu klasorun yolunu yazin:
+     C:\ProgramData\BulgarLatin\hunspell
+4. Tarayiciyi kapatip acin.
+5. Bir metin kutusunda sag tiklayin, Diller menusunden bg-Latn secin.
+
+Notepad++
+---------
+1. Eklentiler > Eklenti Yoneticisi > DSpellCheck eklentisini yukleyin.
+2. Bu klasordeki iki dosyayi su klasore kopyalayin:
+     %APPDATA%\Notepad++\plugins\config\Hunspell
+3. Notepad++'i yeniden baslatin; Eklentiler > DSpellCheck > Change Current Language.
+
+LibreOffice ve Microsoft Word
+-----------------------------
+LibreOffice icin kurulabilir paket henuz yoktur. Microsoft Word Hunspell sozluklerini kullanmaz.
+
+Denenen programlar (2026-10-11): Notepad++ 8.9.8 + DSpellCheck 1.5.0, Floorp 157, Zen 1.23.
+
+Lisans
+------
+Sozluk, bgOffice Bulgarca yazim sozlugunden (LibreOffice sozluk dagitimi) turetilmistir ve
+GNU GPL v2 ile dagitilir; lisans metni ayni klasordeki COPYING dosyasindadir.
+Kaynak ve uretim betigi: github.com/HarkTu/bulgar-latin-font (gen_spell.js).

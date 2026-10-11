@@ -29,7 +29,7 @@ A B V G D Ď E Ž Z I J K L M N O P R S T U F H C Č Š Y Ö Ü Ä
 | `specimen.html` | Font numunesi, canlı dönüştürücü, harf tablosu ve yazım kılavuzu |
 | `keyboard/` | Klavye düzenleri: Windows (`.klc`, MSKLC paketi), Linux (XKB), macOS (`.keylayout`), Android (HeliBoard, FUTO, FlorisBoard, AnySoftKeyboard); üretici `gen_layouts.py`; platform rehberi `keyboard/README.md` |
 | `docs/` | Üretilmiş tez belgeleri |
-| `release/` | Tek kurulum dosyası: fontlar + Windows klavyesi (`BulgarLatin-Setup-0.2.exe`, Inno Setup; kaynak `keyboard/installer/`) |
+| `release/` | Tek kurulum dosyası: fontlar + Windows klavyesi (`BulgarLatin-Setup-0.3.exe`, Inno Setup; kaynak `keyboard/installer/`) |
 | `data/bg_BG/` | Hunspell `bg_BG` sözlüğü (GPL v2); gidiş-dönüş testi ve korpus sayımları için |
 | `data/bg_Latn/` | Aynı sözlüğün Bulgar Latin yazımı (GPL v2): sözcük listesi (78 238 sözcük; `npm run build:wordlist`) ve Hunspell yazım denetimi sözlüğü `hunspell/bg_Latn.dic` + `.aff` (867 136 çekimli biçim; `npm run build:spell`). Bkz. `data/bg_Latn/SOURCE.md` |
 | `research/` | Karar destek betikleri, raporlar ve görsel kanıtlar |
@@ -103,7 +103,7 @@ Ardından tarayıcıda `http://localhost:8765/specimen.html` adresini açın.
 
 ## Tek kurulum dosyası (Windows)
 
-`release/BulgarLatin-Setup-0.2.exe` 12 fontu sistem geneli kurar ve ardından klavye düzeninin
+`release/BulgarLatin-Setup-0.3.exe` yazım denetimi sözlüğünü de `C:\ProgramData\BulgarLatin\hunspell\` altına kopyalar (ayar değiştirmez; kullanım için oradaki `OKU.txt`). Ayrıca 12 fontu sistem geneli kurar ve ardından klavye düzeninin
 MSI'sini sessizce yükler; Programlar ve Özellikler'de tek girdi olur. Kaynak betik
 `keyboard/installer/BulgarLatin.iss`, Inno Setup 6 ile derlenir. Paket imzasızdır (SmartScreen
 uyarısı çıkabilir); özet `release/SHA256SUMS.txt`. Kurulumdan sonra oturumu kapatıp açın.

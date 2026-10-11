@@ -48,3 +48,4 @@ Durumlar: `open`, `claimed`, `in-progress`, `review`, `done`, `blocked`. Ayrınt
 | T-042 | [я ve ю konuma göre: ja/ju ve ä/ü](tasks/T-042-ja-ju-konum-kurali.md) | done | claude | claude | 2026-10-11 |
 | T-043 | [Latin sözcük listesi](tasks/T-043-latin-sozcuk-listesi.md) | done | claude | claude | 2026-10-11 |
 | T-044 | [Yazım denetimi sözlüğü (Hunspell)](tasks/T-044-yazim-denetimi-sozlugu.md) | done | claude | claude | 2026-10-11 |
+| T-045 | [Kurulum paketi 0.3: sözlük eklendi](tasks/T-045-kurulumda-sozluk.md) | done | claude | claude | 2026-10-11 |

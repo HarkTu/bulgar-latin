@@ -6,7 +6,7 @@ sırası, `ď` 3. sıranın 9. tuşu, `ì` yalnız `i` uzun basma), D-031 (simge
 
 | Platform | Dosya | Durum |
 |---|---|---|
-| Windows | `bulgar-latin-bgph.klc`, `dist/` (MSKLC paketi), `../release/BulgarLatin-Setup-0.2.exe` | derlendi, kuruldu, doğrulandı |
+| Windows | `bulgar-latin-bgph.klc`, `dist/` (MSKLC paketi), `../release/BulgarLatin-Setup-0.3.exe` | derlendi, kuruldu, doğrulandı |
 | Linux (X11/Wayland, XKB) | `linux/xkb/bglatin` | üretildi; bir Linux makinede denenmedi |
 | macOS | `macos/Bulgar Latin - BG Phonetic.keylayout` | üretildi; bir Mac'te denenmedi |
 | Android: HeliBoard | `android/heliboard/bulgar-latin-bgph.txt` | biçim upstream belgeyle doğrulandı; cihazda denenmedi |

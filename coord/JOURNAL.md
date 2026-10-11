@@ -938,3 +938,8 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Yapılan: specimen.html'de Latin metin kutusu `spellcheck="true"` (önceden false); `lang="bg-Latn"` zaten vardı. Böylece bg-Latn Hunspell sözlüğü kurulu tarayıcılarda kutu denetlenir. Floorp kullanıcının kendi profiliyle numune sayfasında açıldı.
 - Doğrulama: `npm test`; Floorp penceresi yakalandı (doğru metinde işaret yok; yanlış sözcükle deneme kullanıcıya bırakıldı).
 - Commit: bu commit.
+
+## 2026-10-11 15:34 · claude · T-045 kurulum 0.3
+- Yapılan: sözlük kurulum paketine eklendi; OKU.txt; sürüm 0.3; belgeler.
+- Doğrulama: ISCC exit 0; sessiz kurulum exit 0; dosya özetleri eşit; `npm test`.
+- Commit: bu commit.
