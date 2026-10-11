@@ -933,3 +933,8 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Yapılan: iki yöntem denendi, çalışanı (`spellchecker.dictionary_path`) kuruldu; kaynak notuna kurulum yöntemi yazıldı.
 - Doğrulama: geçici profillerde ekran görüntüsü; iki tarayıcıda da doğru cümleler temiz, dokuz yanlış yazım işaretli.
 - Commit: bu commit.
+
+## 2026-10-11 15:29 · claude · numune sayfası Latin kutusunda yazım denetimi
+- Yapılan: specimen.html'de Latin metin kutusu `spellcheck="true"` (önceden false); `lang="bg-Latn"` zaten vardı. Böylece bg-Latn Hunspell sözlüğü kurulu tarayıcılarda kutu denetlenir. Floorp kullanıcının kendi profiliyle numune sayfasında açıldı.
+- Doğrulama: `npm test`; Floorp penceresi yakalandı (doğru metinde işaret yok; yanlış sözcükle deneme kullanıcıya bırakıldı).
+- Commit: bu commit.
