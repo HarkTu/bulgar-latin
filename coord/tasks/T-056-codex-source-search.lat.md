@@ -1,8 +1,8 @@
 ---
 id: T-056
 title: Iztočnici za izgovora na я, ю sled predstavka i za mekite syglasni
-status: open
-owner: —
+status: in-progress
+owner: codex
 suggested: потребител
 files: [coord/tasks/T-056-codex-source-search.md, coord/INBOX.md]
 created: 2026-10-12

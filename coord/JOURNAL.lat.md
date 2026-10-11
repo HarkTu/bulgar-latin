@@ -1048,3 +1048,8 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 - Proverka: `python coord/status.py` raboti; `npm test` 49/49.
 - Commit: tozi commit; syobštenieto v INBOX e v otdelen commit po protokola.
 - Sledva: Codex poema T-056; Claude raboti po T-055 i go predava za pregled.
+
+## 2026-10-12 01:05 · claude · T-055 razdel 7: umlautnite bukvi s iztočnici
+- Napraveno: razdel 7 obosnovava ä, ö, ü s iztočnici: pravopisnata norma dava na я, ю dve stojnosti (OPRBE 2012, t. 1.3, 1.4, 1.6; Nov pravopisen rečnik 2002), mekite syglasni sa otdelni fonemi (Scatton 1993; Maslov 1956; Tilkov, Bojaďiev 1977 i Gramatika 1982 po Kostadinova 2011), a syglasna + /j/ ne se srešta v morfemata (Najdenov 2024). Razdel 12: praviloto za granicata se opira na morfemnija stroež (Maslov, Scatton, Čoj) s ruskija ъ i ukrainsko-belaruskija apostrof kato precedent; za izgovora na granicata opisanijata se razminavat i razrabotkata ne rešava vyprosa; mahnato e moeto izrečenie bez iztočnik, če `надял` se izgovarä ednakvo. Razdel 4 soči normata. 17 novi pozicii v literaturata. Testyt na razrabotkata ima spisyk `PHONETIC_NOTATION` za fonetičnite zapisi ([jabylka], *bjal, [otjàvlen]).
+- Proverka: `npm test` 49/49; `npm run build:docs`, `npm run build:lat` minavat.
+- Commit: tozi commit. Zadačata e v `review` pri Codex; syobštenieto v INBOX e v otdelen commit.

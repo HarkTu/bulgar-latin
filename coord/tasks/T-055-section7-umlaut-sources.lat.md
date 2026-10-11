@@ -1,10 +1,10 @@
 ---
 id: T-055
 title: Razdel 7: obosnovka na umlautnite bukvi s iztočnici
-status: in-progress
+status: review
 owner: claude
 suggested: потребител
-files: [gen_thesis.js, docs/*.docx, coord/tasks/T-055-section7-umlaut-sources.md]
+files: [gen_thesis.js, test/thesis-roundtrip.test.js, docs/*.docx, coord/tasks/T-055-section7-umlaut-sources.md]
 created: 2026-10-12
 updated: 2026-10-12
 ---
@@ -17,11 +17,11 @@ Iskane na potrebitelä (2026-10-12, dumi (prevod ot turski): „ä ≠ ja, ö �
 
 ## Kriterii za priemane
 
-- [ ] Razdel 7 obosnovava ä, ö, ü sys zvukovata razlika i s nuždata ot znak, kojto dve bukvi ne mogat da zamenät.
-- [ ] Vsäko novo faktičesko tvyrdenie ima proveren iztočnik s točen citat; koeto näma – e otbeläzano kato nablüdenie bez iztočnik (D-011).
-- [ ] Razdel 12 i razdel 4 sa syglasuvani s razdel 7 (sega razdel 12 kazva, če tvyrdenie za izgovora ne se pravi).
+- [x] Razdel 7 obosnovava ä, ö, ü sys zvukovata razlika i s nuždata ot znak, kojto dve bukvi ne mogat da zamenät.
+- [x] Vsäko novo faktičesko tvyrdenie ima proveren iztočnik s točen citat; koeto näma – e otbeläzano kato nablüdenie bez iztočnik (D-011).
+- [x] Razdel 12 i razdel 4 sa syglasuvani s razdel 7 (sega razdel 12 kazva, če tvyrdenie za izgovora ne se pravi).
 - [ ] Zadačata minava prez `review` pri Codex (novo faktičesko tvyrdenie v razrabotkata).
-- [ ] `npm test` minava; dokumentite sa generirani otnovo.
+- [x] `npm test` minava; dokumentite sa generirani otnovo.
 
 ## Beležki
 
@@ -29,7 +29,20 @@ Tyrseneto e v četiri posoki: bylgarska akademična literatura (Tilkov i Bojaďi
 
 ## Beležka za predavane
 
-Popylva se v kraja.
+Systojanie: razdel 7 e prenapisan v dva abzaca, razdel 12 i beležkata pod tablicata v razdel 4 sa syglasuvani, 17 novi pozicii v literaturata. Proverka: `npm test` 49/49; `npm run build:docs` i `npm run build:lat` minavat.
+
+**Kakvo kazvat iztočnicite (vsički otvoreni i svereni, osven otbeläzanite):**
+
+1. *Dve stojnosti na ⟦я⟧, ⟦ю⟧*: OPRBE 2012 (BERON, t. 1.3.1 „Glasna [a] i mekost na predhodna syglasna. bäl (b’al)“, t. 1.3.2 „Zvukosyčetanie [йа] v načaloto na dumite ili sled glasna“, t. 1.4, t. 1.6: ⟦ь⟧ „edinstveno“ pred ⟦o⟧; t. 27.1 „Mekostta na syglasnite se predava s ь (pred o), ja (pred a), ю (pred u)“); Nov pravopisen rečnik 2002: 18 („Bukvite я и ю в načaloto na dumata i sled glasna se izgovarät kato йа i йу… kogato sa sled syglasna, smekčavat nejnija izgovor“, cit. po Kostadinova 2011: 80 i po izvadkata na IBE); Najdenov 2024: 214 (kirilicata beleži /j/ + glasna i palataliziranost „nerazličimo edno ot drugo“ i gi razgraničava samo pred ⟦o⟧: ⟦йо⟧/⟦ьо⟧).
+2. *Meki syglasni kato fonemi*: Scatton 1993: 191 („Palatalized and non-palatalized consonants contrast only before non-front vowels… in native words they contrast before /a u o/ only across morpheme boundaries“; ⟦bäl⟧ /b’al/ ~ ⟦bal⟧ /bal/; /j/ „neither follows consonants, nor precedes front vowels“); Maslov 1956: § 17 (⟦bal⟧—⟦bäl⟧, ⟦ta⟧—⟦tä⟧, ⟦dal⟧—⟦däl⟧, ⟦car⟧—⟦cär⟧); Kostadinova 2011: 79 s Tilkov, Bojaďiev 1977: 84 i Gramatika 1982: 107 (meki fonemi pred ⟦a, o, u, ъ⟧). Tilkov–Bojaďiev 1977 i Gramatika 1982 ne sa dostypni v mrežata i se citirat po Kostadinova i Najdenov – otbeläzano v literaturata.
+3. *Syglasna + /j/ ne se srešta v morfemata*: Najdenov 2024: 214–215 (citira Tilkov, Bojaďiev 1977: 138–139 i GSBKE 1998: 317: ⟦*bjal⟧ nevyzmožno; „ne vyzpriemat kontrast meždu naličie na /j/ i palataliziranost v ramkite na morfemata“); Scatton 1993: 191.
+4. *Drugijat analiz* (mekostta = syglasna + /j/): Ternes, Vladimirova-Buhtz 1990: 46; Čoj 2000 (s pregled na Horalek, B. Nikolov 1971 i dr.).
+5. *Granicata predstavka–koren*: näma normativen iztočnik, kojto da kazva, če syglasnata na predstavkata ostava tvyrda i se izgovarä [й]. Naprotiv: Maslov 1956: § 30 (⟦izjam⟧ [iz’am], ⟦objavlenie⟧ [ob’avlenie], ⟦razjuzdan⟧ [raz’uzdan]; ⟦„v pristavke pri эtom tverdыj soglasnыj čereduetsä s mägkim“⟧), Scatton 1993: 197 (⟦objadvam⟧ /ob’advam/: korennoto /j/ se reduva s palatalizacija na syglasnata ot predstavkata), Čoj 2000 (izvežda ⟦izjam⟧ ot /iz/ + /jam/; bel. 3: varianti [ob’ava] i [ob’java]); Burov 2012, razdel 5 ([otjàvlen]/[odjàvlen] – edinstvenata namerena bylgarska transkripcija s [й] sled syglasnata na predstavkata); Pritchard 2012: 177–178 (podležašto /CjV/; [prɛd ja.vʲa.va.nɛ] sreštu [prɛ.dʲa.vʲa.vam]). Zatova razdel 12 veče kazva, če praviloto beleži morfemnija stroež, a za izgovora na granicata opisanijata se razminavat i razrabotkata ne rešava tozi vypros. Izrečenieto „se izgovarä ednakvo v dvete četenija“ za ⟦nadjal⟧ (moe, bez iztočnik, ot T-053) e mahnato.
+6. *Slavänska sypostavka*: Pravila 1956: § 70–71 i Lopatin 2006: § 27–28 (gramota.ru; razdelitelen ⟦ъ⟧ ⟦„pered bukvami e, ё, ю, я, peredajuštimi sočetanija [j] s glasnыmi“⟧: ⟦obyjavitь⟧, ⟦predyjavitь⟧, ⟦bezyjadernыj⟧); Ukraїnsьkij pravopis 2019: § 4 (dve stojnosti na ⟦я, ю, є⟧), § 7 (apostrof sled predstavki: ⟦z’javitisä⟧, ⟦ob’єm⟧, ⟦bez’jadernij⟧) – oficialnijat PDF ne se čete mašinno, citatyt e sveren po prepisa 2019.pravopys.net; Pravіlы 2008: § 19 (⟦ab’java⟧, po be.wikisource). Iztočnik, kojto izrično otbeläzva, če bylgarskijat pravopis näma takyv znak, ne e nameren; izrečenieto v razdel 12 e formulirano kato nablüdenie vyrhu pravilata, bez da se pripisva na iztočnik.
+
+**Kakvo da proveri Codex:** (a) dali pročityt na Scatton 1993: 191 i 197 i na Maslov § 30 syvpada s negovite nahodki po T-056; (b) dali dvete novi izrečenija v razdel 7 („Meka syglasna + glasna e sledovatelno edna ezikova edinica…“ i trite „predimstva“) sa predstaveni kato izvod na razrabotkata, a ne kato tvyrdenie na iztočnik – taka sa zamisleni; (v) bibliografskite opisanija na Kostadinova 2011 i Najdenov 2024 (stranici, DOI).
+
+Commit: tozi commit. Očakva se: pregled ot Codex i sravnenie s T-056; razlikite – prez INBOX.
 
 ## Pregled
 

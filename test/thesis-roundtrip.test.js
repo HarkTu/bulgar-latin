@@ -16,6 +16,8 @@ const ALLOWED_PASSTHROUGH = new Set([
   "ь", "Ѣ", "ѣ", "Ѫ", "ґ", "є", "џ", "љ", "њ",
   // Библиографско описание на руски източник (Кошкарева 2018) и букви, премахнати с руската реформа от 1918 г. (§1): няма ги в българския, в ⟦⟧ се запазват непроменени.
   "ы", "ѳ", "і",
+  // Руски, украински и беларуски правописни правила и цитати в раздели 7 и 12 (T-055): Маслов 1956, Лопатин 2006, Український правопис 2019 (Я, Ю, Є; об’єм).
+  "Э", "э", "Є", "ї",
 ]);
 
 const BULGARIAN_CYRILLIC = new Set(
@@ -35,6 +37,10 @@ const KNOWN_ST_LOSS = new Set(["Кшиштоф", "Махараштра", "ШТ",
 // в разработката, и в самостоятелните последователности "йа"/"йу" са известно ограничение (Кайафа -> Kajafa -> Каяфа).
 const KNOWN_JA_LOSS = new Set(["Кайафа", "Скайуокър", "тройунция", "йа", "йу", "хвърлейа"]);   // хвърлейа: грешна форма от изходния речник (§12)
 
+// Фонетични записи в раздели 7 и 12 (T-055), а не думи: изговорът (йабълка), (пайак) по ОПРБЕ 2012, невъзможното *бйал, [об’йава] по Чой 2000
+// и [отйа̀влен]/[одйа̀влен] по Буров 2012 (ударението разделя записа). Кирилицата ги пише с й и те нямат латинска форма в азбуката.
+const PHONETIC_NOTATION = new Set(["йабълка", "йава", "йам", "йули", "кайута", "пайак", "бйал", "отйа", "одйа"]);
+
 test("инвентарът от кирилски букви в изходния файл на разработката е обяснен", () => {
   const inventory = new Set((source.match(/\p{Script=Cyrillic}/gu) || []));
   const unexpected = [...inventory]
@@ -49,7 +55,7 @@ test("всички кирилски думи в изходния файл на �
 
   const failures = [];
   for (const word of words) {
-    if (KNOWN_CASE_LOSS.has(word) || KNOWN_ST_LOSS.has(word) || KNOWN_JA_LOSS.has(word)) continue;
+    if (KNOWN_CASE_LOSS.has(word) || KNOWN_ST_LOSS.has(word) || KNOWN_JA_LOSS.has(word) || PHONETIC_NOTATION.has(word)) continue;
     const latin = toLatin(word);
     const actual = toCyrillic(latin);
     if (actual !== word) failures.push({ word, latin, actual });
@@ -63,7 +69,7 @@ test("всички кирилски думи в изходния файл на �
 
 test("известните ограничения (регистърът на ДЖ/ЬО, шт и йа/йу в чужди имена) са изрично записани", () => {
   // всяка дума от списъците за шт и йа/йу трябва още да се среща в изходния текст; иначе списъкът е остарял
-  for (const word of [...KNOWN_ST_LOSS, ...KNOWN_JA_LOSS]) assert.ok(words.includes(word), `${word} вече не се среща в разработката`);
+  for (const word of [...KNOWN_ST_LOSS, ...KNOWN_JA_LOSS, ...PHONETIC_NOTATION]) assert.ok(words.includes(word), `${word} вече не се среща в разработката`);
   for (const word of KNOWN_CASE_LOSS) {
     assert.notEqual(toCyrillic(toLatin(word)), word, word);
   }
@@ -79,6 +85,7 @@ test("латинските форми от изходния файл на раз
   const failures = [];
   for (const word of words) {
     if (word === "ШТ") continue; // ŠT -> Щ -> Št: самостоятелна двубуквена главна форма, същото ограничение за регистъра като при ДЖ
+    if (PHONETIC_NOTATION.has(word)) continue;
     const latin = toLatin(word);
     const actual = toLatin(toCyrillic(latin));
     if (actual !== latin) failures.push({ word, latin, actual });
