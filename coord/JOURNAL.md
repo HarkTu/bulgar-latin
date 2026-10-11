@@ -928,3 +928,8 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Yapılan: Notepad++ DSpellCheck eklentisi kuruldu (kullanıcı onayı), sözlük kopyalandı, deneme metniyle sınandı; kaynak notu güncellendi.
 - Doğrulama: ekran görüntüsü; doğru cümleler temiz, dokuz yanlış yazım işaretli.
 - Commit: bu commit.
+
+## 2026-10-11 14:56 · claude · sözlük Floorp ve Zen'de
+- Yapılan: iki yöntem denendi, çalışanı (`spellchecker.dictionary_path`) kuruldu; kaynak notuna kurulum yöntemi yazıldı.
+- Doğrulama: geçici profillerde ekran görüntüsü; iki tarayıcıda da doğru cümleler temiz, dokuz yanlış yazım işaretli.
+- Commit: bu commit.

@@ -48,9 +48,21 @@ işaretlenmedi; `Sofiä`, `äbylka`, `obäva`, `şastie`, `kashta`, `jabilka`, `
 `Bulgaria` yazımlarının hepsi ve aynı dosyadaki Türkçe sözcükler işaretlendi. Öneri listesi ayrıca
 denetlenmedi.
 
+**Firefox tabanlı tarayıcılar (2026-10-11).** Floorp 157.0.1 ve Zen 1.23.2b ile denendi.
+Çalışan yöntem: iki dosya `bg-Latn.dic` ve `bg-Latn.aff` adıyla bir klasöre konur ve tarayıcıda
+`spellchecker.dictionary_path` tercihi o klasöre ayarlanır (`about:config` ya da profildeki `user.js`):
+
+```
+user_pref("spellchecker.dictionary_path", "C:\\ProgramData\\BulgarLatin\\hunspell");
+```
+
+`lang="bg-Latn"` taşıyan bir metin alanında sözlük kendiliğinden seçilir; başka sayfalarda sağ tık →
+Diller menüsünden seçilir. Geçici profillerle denendi: doğru iki cümlede işaret yok, dokuz yanlış ya
+da eski yazımın hepsi işaretli. Çalışmayan yöntem: dosyaları tarayıcının kurulum klasöründeki
+`dictionaries/` altına koymak (Floorp'ta denendi; sözlük yüklenmedi, İngilizce sözlük kullanıldı).
+
 **Sınırlar.** Otomatik test (`test/spell.test.js`) gerçek motoru değil, bağımsız bir denetleyiciyi
-kullanır. LibreOffice ve Firefox tabanlı tarayıcılarda denenmemiştir; kurulabilir paket (`.oxt`,
-`.xpi`) üretilmemiştir. Tireleme ve eş anlamlılar sözlüğü yoktur.
+kullanır. LibreOffice'te denenmemiştir; kurulabilir paket (`.oxt`, `.xpi`) üretilmemiştir. Tireleme ve eş anlamlılar sözlüğü yoktur.
 
 `hunspell/stats.json`: üretim sırasında yazılan sayılar (kaynak birim, açılmış Kiril biçim, gidiş-dönüşte korunan, geri dönmeyenler, шт/йа/йу içeren biçimler). Tez §12 ve `test/dictionary-roundtrip.test.js` bu dosyayı okur; test aynı sayıları bağımsız hesaplayıp karşılaştırır.
 
