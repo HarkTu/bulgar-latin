@@ -52,6 +52,8 @@
   .note { color: var(--mute); font-size: .9rem; }
   .pangram { font-size: 1.45rem; margin: .6rem 0; }
   .pangram .cyr { display: block; font-size: .95rem; color: var(--mute); }
+  .sample p { font-size: 1.15rem; line-height: 1.55; margin: .5rem 0; max-width: 46rem; }
+  .sample p.cyr { font-size: .95rem; color: var(--mute); }
   kbd { font-family: "Bulgar Latin Mono", monospace; background: var(--bg2); border: 1px solid var(--line); border-radius: 3px; padding: 0 .3rem; font-size: .9em; }
   @media (max-width: 760px) {
     .conv { grid-template-columns: 1fr; }
@@ -94,6 +96,13 @@
       <span class="cyr" lang="bg">Горда Стара планина, до ней Дунава синей.</span></p>
   </div>
   <p class="note">ď (U+010F) bu fontlarda Çek kancası yerine üstte hašek ile çizilir. Kod noktası standarttır, yalnızca glif ulusaldır.</p>
+
+  <h2 id="sample-h">Örnek metin</h2>
+  <div class="sample" aria-labelledby="sample-h">
+    <p id="sample-lat" lang="bg-Latn"></p>
+    <p id="sample-cyr" class="cyr" lang="bg">София е столицата на България. Всяка сутрин Юлия яде ябълка и пие чай, а после отива на работа с метрото. Шофьорът на автобуса обяви, че спирката пред пощата няма да работи до юли. Вчера на обяд тя обясни на приятелите си защо джуджето в приказката не се надява на щастие. Нощта беше ясна, а над града светеха хиляди звезди. Моят брат каза: „Щом изясня въпроса, ще ти се обадя.“ Синьото море, жълтият пясък и бялата къща останаха в спомените ѝ завинаги.</p>
+  </div>
+  <p class="note">Latin metin sayfa açılırken dönüştürücüyle üretilir. Kurallar: <em>я</em>, <em>ю</em> sözcük başında ve ünlüden sonra ja, ju (jabylka, Sofija, juli); ünsüzden sonra ä, ü (näma, bälata); ön ekten sonra kök başında ja (objavi, izjasnä); <em>щ</em> = št (poštata, Noštta).</p>
 
   <h2>Tüm stiller</h2>
   <div class="styles-grid" id="styles" lang="bg-Latn"></div>
@@ -164,6 +173,9 @@
     t.textContent = "Ďď ďuďe Šoföryt jadosano sčupi klüča na štanda — 0123456789";
     grid.append(n, t);
   }
+
+  // --- ornek metin: Latin bicim elle yazilmaz, Kiril metinden uretilir
+  $("sample-lat").textContent = toLatin($("sample-cyr").textContent);
 
   // --- donusturucu
   const warnBox = $("warn");

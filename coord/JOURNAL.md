@@ -878,3 +878,8 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Yapılan: §12'ye bağlı örnek metin ve kural dökümü; Latin biçimler üretim anında hesaplanıyor.
 - Doğrulama: `npm test` 26/26; docx denetimi.
 - Commit: bu commit.
+
+## 2026-10-11 11:08 · claude · numune sayfası örnek metni
+- Yapılan: specimen.html'e örnek metin bölümü.
+- Doğrulama: tarayıcıda Latin metin üretildi, gidiş-dönüş aynı, konsol temiz; `npm test` 26/26.
+- Commit: bu commit.
