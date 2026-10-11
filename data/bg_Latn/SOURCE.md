@@ -41,9 +41,16 @@ bayraksız açılan sözcük 501. Açılan 867 136 Kiril biçimin 867 135'i gidi
 - Dışarıda bırakılan: `хвърлейа`. Kaynak ek kuralının ürettiği hatalı biçimdir (doğrusu `хвърлея`).
 - Eklenen: `ѝ` → `ì`. Kaynak sözlükte yoktur.
 
-**Sınırlar.** Sözlük `test/spell.test.js` içindeki bağımsız bir denetleyiciyle sınanmıştır; gerçek
-Hunspell motoruyla ya da bir uygulamada (LibreOffice, Firefox) denenmemiştir. Bir uygulamaya
-kurulabilir paket (`.oxt`, `.xpi`) üretilmemiştir. Tireleme ve eş anlamlılar sözlüğü yoktur.
+**Gerçek motorla deneme (2026-10-11).** Notepad++ 8.9.8 (x64) ve DSpellCheck 1.5.0 eklentisiyle
+(Hunspell motoru) denendi: iki dosya `%APPDATA%/Notepad++/plugins/config/Hunspell/` altına kopyalandı,
+eklenti sözlüğü kendiliğinden seçti. Doğru yazılmış iki Bulgar Latin cümlesinde hiçbir sözcük
+işaretlenmedi; `Sofiä`, `äbylka`, `obäva`, `şastie`, `kashta`, `jabilka`, `stolitsa`, `shtastie`,
+`Bulgaria` yazımlarının hepsi ve aynı dosyadaki Türkçe sözcükler işaretlendi. Öneri listesi ayrıca
+denetlenmedi.
+
+**Sınırlar.** Otomatik test (`test/spell.test.js`) gerçek motoru değil, bağımsız bir denetleyiciyi
+kullanır. LibreOffice ve Firefox tabanlı tarayıcılarda denenmemiştir; kurulabilir paket (`.oxt`,
+`.xpi`) üretilmemiştir. Tireleme ve eş anlamlılar sözlüğü yoktur.
 
 `hunspell/stats.json`: üretim sırasında yazılan sayılar (kaynak birim, açılmış Kiril biçim, gidiş-dönüşte korunan, geri dönmeyenler, шт/йа/йу içeren biçimler). Tez §12 ve `test/dictionary-roundtrip.test.js` bu dosyayı okur; test aynı sayıları bağımsız hesaplayıp karşılaştırır.
 

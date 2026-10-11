@@ -923,3 +923,8 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Yapılan: doğru biçim Chitanka sözlüğünden doğrulandı; tez §12 ve sonuç cümlesi, yeni kaynakça girdisi.
 - Doğrulama: `npm test` 31/31; docx denetimi.
 - Commit: bu commit.
+
+## 2026-10-11 14:09 · claude · sözlük gerçek Hunspell ile denendi
+- Yapılan: Notepad++ DSpellCheck eklentisi kuruldu (kullanıcı onayı), sözlük kopyalandı, deneme metniyle sınandı; kaynak notu güncellendi.
+- Doğrulama: ekran görüntüsü; doğru cümleler temiz, dokuz yanlış yazım işaretli.
+- Commit: bu commit.
