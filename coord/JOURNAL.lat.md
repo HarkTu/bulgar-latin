@@ -951,3 +951,8 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 - Proverka: `npm test` 31/31; tyrsene na ostatyci ot turski; `coord/status.py` raboti.
 - Commit: tozi commit.
 - Sledva: kopie na latinica za mostrenata stranica, ako potrebitelät go poiska; redakcija ot nositel na ezika.
+
+## 2026-10-11 16:13 · claude · mostrena stranica na latinica
+- Napraveno: `specimen.lat.html` se generira ot `npm run build:lat`; prepratka za smäna na pismenostta v dvete stranici.
+- Proverka: v brauzyr – zaglavijata i interfejsyt sa na latinica, kirilskite primeri sa zapazeni, näma greški; `npm test` 31/31.
+- Commit: tozi commit.

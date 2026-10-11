@@ -1,5 +1,5 @@
 // Генерира копия на латиница (азбуката Bulgar Latin) на всички Markdown документи в хранилището.
-// За всеки файл X.md се записва X.lat.md до него. Копията не се редактират на ръка.
+// За всеки файл X.md се записва X.lat.md до него, а за specimen.html – specimen.lat.html. Копията не се редактират на ръка.
 // Употреба: npm run build:lat
 //
 // Какво се преобразува: българският текст на кирилица. Какво остава непроменено:
@@ -80,4 +80,45 @@ for (const file of files) {
   fs.writeFileSync(path.join(ROOT, file.replace(/\.md$/, ".lat.md")), withNote, "utf8");
   count++;
 }
-console.log(`${count} документа са преобразувани в копия на латиница (*.lat.md)`);
+
+// ---- HTML: мострената страница. Преобразува се текстът на интерфейса; остават непроменени
+// елементите с lang="bg" (кирилски примери), съдържанието на <em> (думи примери), стиловете,
+// а в скрипта – клетките с кирилски букви на таблицата (една или две букви).
+function convertHtml(src) {
+  const VOID = new Set(["meta", "link", "br", "hr", "img", "input", "source"]);
+  const stack = []; // {name, keep}
+  const keeping = () => stack.some(x => x.keep);
+  const convertScript = js => js
+    .replace(/"((?:[^"\\\n]|\\.)*)"/g, (m, body) =>
+      (/[\p{Script=Cyrillic}]/u.test(body) && !/^[\p{Script=Cyrillic}]{1,2}(?: [\p{Script=Cyrillic}]{1,2})?$/u.test(body)) ? `"${convertProse(body)}"` : m)
+    .replace(/(^|\s)(\/\/[^\n]*)/g, (m, pre, c) => pre + convertProse(c));
+  return src.split(/(<!--[\s\S]*?-->|<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>|<[^>]+>)/).map((part, i) => {
+    if (i % 2 === 0) return keeping() ? part : convertProse(part);
+    if (part.startsWith("<!--") || /^<style\b/i.test(part)) return part;
+    if (/^<script\b/i.test(part)) {
+      const m = part.match(/^(<script\b[^>]*>)([\s\S]*)(<\/script>)$/i);
+      return m[1] + convertScript(m[2]) + m[3];
+    }
+    const close = part.match(/^<\/([A-Za-z0-9]+)/);
+    if (close) {
+      const name = close[1].toLowerCase();
+      for (let k = stack.length - 1; k >= 0; k--) if (stack[k].name === name) { stack.length = k; break; }
+      return part;
+    }
+    const open = part.match(/^<([A-Za-z0-9]+)/);
+    if (!open) return part;
+    const name = open[1].toLowerCase();
+    let tag = part;
+    if (name === "html") tag = tag.replace(/lang="bg"/, 'lang="bg-Latn"');
+    if (name === "a" && /id="script-switch"/.test(tag)) tag = '<a id="script-switch" href="specimen.html" lang="bg" data-switch="1">';
+    tag = tag.replace(/\b(aria-label|alt|title|placeholder)="([^"]*)"/g, (m, k, v) => `${k}="${convertProse(v)}"`);
+    if (!VOID.has(name) && !/\/>$/.test(part)) stack.push({ name, keep: name === "em" || /\blang="bg"/.test(tag) });
+    return tag;
+  }).join("").replace(/(<a id="script-switch" href="specimen\.html" lang="bg" data-switch="1">)[^<]*(<\/a>)/, '<a id="script-switch" href="specimen.html" lang="bg">Кирилица</a>');
+}
+{
+  const srcHtml = fs.readFileSync(path.join(ROOT, "specimen.html"), "utf8");
+  const note = "<!-- Генерирано копие на латиница (Bulgar Latin) от specimen.html; не редактирай на ръка: npm run build:lat -->";
+  fs.writeFileSync(path.join(ROOT, "specimen.lat.html"), convertHtml(srcHtml).replace(/^(<!doctype html>\r?\n)?/i, m => m + note + "\n"), "utf8");
+}
+console.log(`${count} документа и мострената страница са преобразувани в копия на латиница (*.lat.md, specimen.lat.html)`);

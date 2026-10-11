@@ -32,7 +32,7 @@ Rešenie na potrebitelä D-051: v hranilišteto da ne ostane ništo na turski; d
 
 ## Ostava otvoreno
 
-- Mostrenata stranica `specimen.html` e prevedena na kirilica, no näma kopie na latinica: HTML stranicata smesva interfejs, primeri i danni i iziskva otdelno rešenie.
 - Prevodyt e mašinen i ne e redaktiran ot nositel na ezika; imenata na menüta v čuždi programi sa prevedeni po smisyl, bez sverävane s bylgarskite im lokalizacii.
 - Syobštenijata na starite commit-i ostavat na turski (istorijata ne se prenapisva).
 - Imenata na fajlovete sa na anglijski, a ne na bylgarski.
+- 2026-10-11 16:13: Po iskane na potrebitelä e dobaveno kopie na latinica na mostrenata stranica: `specimen.lat.html`, generirano ot `gen_latn_docs.js` (tekstyt na interfejsa se preobrazuva; elementite s `lang="bg"`, primerite v `<em>` i kletkite s kirilski bukvi v tablicata ostavat). Dvete stranici sa svyrzani s prepratka za smäna na pismenostta. Provereno v brauzyr: bez greški v konzolata.

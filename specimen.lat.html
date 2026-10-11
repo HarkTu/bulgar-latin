@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<!-- Генерирано копие на латиница (Bulgar Latin) от specimen.html; не редактирай на ръка: npm run build:lat -->
+<html lang="bg-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bulgar Latin — mostra, preobrazuvatel i tablica na bukvite</title>
+<style>
+  @font-face { font-family: "Bulgar Latin"; src: url("fonts/BulgarLatin-Regular.woff2") format("woff2"), url("fonts/BulgarLatin-Regular.ttf") format("truetype"); font-display: swap; }
+  @font-face { font-family: "Bulgar Latin"; src: url("fonts/BulgarLatin-Bold.woff2") format("woff2"), url("fonts/BulgarLatin-Bold.ttf") format("truetype"); font-weight: bold; font-display: swap; }
+  @font-face { font-family: "Bulgar Latin"; src: url("fonts/BulgarLatin-Oblique.woff2") format("woff2"), url("fonts/BulgarLatin-Oblique.ttf") format("truetype"); font-style: italic; font-display: swap; }
+  @font-face { font-family: "Bulgar Latin"; src: url("fonts/BulgarLatin-BoldOblique.woff2") format("woff2"), url("fonts/BulgarLatin-BoldOblique.ttf") format("truetype"); font-weight: bold; font-style: italic; font-display: swap; }
+  @font-face { font-family: "Bulgar Latin Serif"; src: url("fonts/BulgarLatinSerif-Regular.woff2") format("woff2"), url("fonts/BulgarLatinSerif-Regular.ttf") format("truetype"); font-display: swap; }
+  @font-face { font-family: "Bulgar Latin Serif"; src: url("fonts/BulgarLatinSerif-Bold.woff2") format("woff2"), url("fonts/BulgarLatinSerif-Bold.ttf") format("truetype"); font-weight: bold; font-display: swap; }
+  @font-face { font-family: "Bulgar Latin Serif"; src: url("fonts/BulgarLatinSerif-Italic.woff2") format("woff2"), url("fonts/BulgarLatinSerif-Italic.ttf") format("truetype"); font-style: italic; font-display: swap; }
+  @font-face { font-family: "Bulgar Latin Serif"; src: url("fonts/BulgarLatinSerif-BoldItalic.woff2") format("woff2"), url("fonts/BulgarLatinSerif-BoldItalic.ttf") format("truetype"); font-weight: bold; font-style: italic; font-display: swap; }
+  @font-face { font-family: "Bulgar Latin Mono"; src: url("fonts/BulgarLatinMono-Regular.woff2") format("woff2"), url("fonts/BulgarLatinMono-Regular.ttf") format("truetype"); font-display: swap; }
+  @font-face { font-family: "Bulgar Latin Mono"; src: url("fonts/BulgarLatinMono-Bold.woff2") format("woff2"), url("fonts/BulgarLatinMono-Bold.ttf") format("truetype"); font-weight: bold; font-display: swap; }
+  @font-face { font-family: "Bulgar Latin Mono"; src: url("fonts/BulgarLatinMono-Oblique.woff2") format("woff2"), url("fonts/BulgarLatinMono-Oblique.ttf") format("truetype"); font-style: italic; font-display: swap; }
+  @font-face { font-family: "Bulgar Latin Mono"; src: url("fonts/BulgarLatinMono-BoldOblique.woff2") format("woff2"), url("fonts/BulgarLatinMono-BoldOblique.ttf") format("truetype"); font-weight: bold; font-style: italic; font-display: swap; }
+
+  :root { --ink: #222; --mute: #6b6b6b; --line: #ddd; --accent: #1f5f8b; --bg2: #f4f6f8; }
+  * { box-sizing: border-box; }
+  body { font-family: "Bulgar Latin", sans-serif; margin: 0; color: var(--ink); background: #fff; line-height: 1.5; }
+  main { max-width: 1050px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+  h1 { font-size: 1.7rem; margin: 0 0 .3rem; }
+  h2 { font-size: 1.2rem; margin: 2.8rem 0 .8rem; border-bottom: 1px solid var(--line); padding-bottom: .3rem; }
+  .sub { color: var(--mute); margin: 0; }
+  .alphabet { font-size: 2.1rem; line-height: 1.55; letter-spacing: .06em; margin: .3rem 0; }
+  .big { font-size: 5.5rem; margin: .5rem 0; line-height: 1.2; }
+  .controls { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; align-items: center; margin-bottom: 1rem; font-family: sans-serif; font-size: .95rem; }
+  .controls label { display: inline-flex; gap: .35rem; align-items: center; cursor: pointer; }
+  select, button { font: inherit; padding: .3rem .6rem; border: 1px solid #bbb; border-radius: 4px; background: #fff; cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .mid button { font-size: 1.3rem; line-height: 1; }
+  .styles-grid { display: grid; grid-template-columns: 9rem 1fr; gap: .2rem 1rem; align-items: baseline; }
+  .styles-grid .name { font-family: sans-serif; color: var(--mute); font-size: .85rem; }
+  .styles-grid .smp { font-size: 1.6rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .conv { display: grid; grid-template-columns: 1fr auto 1fr; gap: .8rem; align-items: stretch; }
+  .conv textarea { width: 100%; min-height: 11rem; font: inherit; font-size: 1.15rem; padding: .7rem; border: 1px solid #bbb; border-radius: 6px; resize: vertical; }
+  .conv .mid { display: flex; flex-direction: column; justify-content: center; gap: .5rem; }
+  .conv .lbl { display: block; font-family: sans-serif; font-size: .85rem; color: var(--mute); margin-bottom: .25rem; }
+  #warn { font-size: .85rem; color: #a35a00; min-height: 1.2em; margin-top: .4rem; }
+  table { border-collapse: collapse; width: 100%; font-size: 1rem; }
+  th, td { border: 1px solid var(--line); padding: .35rem .6rem; text-align: left; vertical-align: top; }
+  th { background: var(--bg2); font-family: sans-serif; font-size: .85rem; }
+  td.l { font-size: 1.35rem; white-space: nowrap; }
+  td.c { font-size: 1.15rem; white-space: nowrap; }
+  td.code { font-family: "Bulgar Latin Mono", monospace; font-size: .85rem; white-space: nowrap; }
+  td.src { font-size: .85rem; color: #444; }
+  tr.new td.l { color: var(--accent); font-weight: bold; }
+  .note { color: var(--mute); font-size: .9rem; }
+  .pangram { font-size: 1.45rem; margin: .6rem 0; }
+  .pangram .cyr { display: block; font-size: .95rem; color: var(--mute); }
+  .sample p { font-size: 1.15rem; line-height: 1.55; margin: .5rem 0; max-width: 46rem; }
+  .sample p.cyr { font-size: .95rem; color: var(--mute); }
+  figure.hand { margin: 1rem 0; max-width: 56rem; }
+  figure.hand img { width: 100%; height: auto; border: 1px solid var(--line, #e2e5e9); border-radius: 6px; }
+  figure.hand figcaption { font-size: .85rem; color: var(--mute); margin-top: .4rem; }
+  kbd { font-family: "Bulgar Latin Mono", monospace; background: var(--bg2); border: 1px solid var(--line); border-radius: 3px; padding: 0 .3rem; font-size: .9em; }
+  @media (max-width: 760px) {
+    .conv { grid-template-columns: 1fr; }
+    .conv .mid { flex-direction: row; }
+    .big { font-size: 3.5rem; }
+    .styles-grid { grid-template-columns: 1fr; }
+  }
+  @media print {
+    .controls, #converter, .noprint { display: none; }
+    h2 { break-after: avoid; }
+    tr { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Bulgar Latin</h1>
+  <p class="sub">Predloženie za latinska azbuka za bylgarskija ezik s 30 bukvi, bez digrafi za edinična fonema i obratima kym kirilicata (za syvremenen bylgarski tekst, normaliziran do NFC; pri dvubukvenite edinici дж/ьо samostojatelnijat registyr na vtorata bukva ne se zapazva, v običaen tekst tova zasäga samo samostojatelnite ДЖ/ЬО). Mostra na šriftovete, preobrazuvatel na živo i spravočna tablica.</p>
+
+  <p class="sub"><a id="script-switch" href="specimen.html" lang="bg">Кирилица</a></p>
+  <h2>Azbuka</h2>
+  <div class="controls">
+    <label for="family">Semejstvo</label>
+      <select id="family">
+        <option value='"Bulgar Latin", sans-serif'>Bulgar Latin</option>
+        <option value='"Bulgar Latin Serif", serif'>Bulgar Latin Serif</option>
+        <option value='"Bulgar Latin Mono", monospace'>Bulgar Latin Mono</option>
+      </select>
+    <input type="checkbox" id="bold"> <label for="bold">Polučer</label>
+    <input type="checkbox" id="italic"> <label for="italic">Kursiv</label>
+  </div>
+  <div id="specimen" lang="bg-Latn">
+    <p class="alphabet">A B V G D Ď E Ž Z I J K L M N O P R S T U F H C Č Š Y Ö Ü Ä</p>
+    <p class="alphabet">a b v g d ď e ž z i j k l m n o p r s t u f h c č š y ö ü ä</p>
+    <p class="big">ďuďe · Ďob</p>
+    <p class="pangram">Šoföryt jadosano sčupi klüča na štanda, zaštoto mu dadoha grešen ygyl.
+      <span class="cyr" lang="bg">Шофьорът ядосано счупи ключа на щанда, защото му дадоха грешен ъгъл.</span></p>
+    <p class="pangram">Žyltata dülä beše štastliva, če puhyt, kojto cyfna, zamryzna kato gön.
+      <span class="cyr" lang="bg">Жълтата дюля беше щастлива, че пухът, който цъфна, замръзна като гьон.</span></p>
+    <p class="pangram">Gorda Stara planina, do nej Dunava sinej.
+      <span class="cyr" lang="bg">Горда Стара планина, до ней Дунава синей.</span></p>
+  </div>
+  <p class="note">ď (U+010F) v tezi šriftove se izpisva s haček otgore vmesto s češkata kukička. Kodovata točka e standartna, samo glifyt e nacionalen.</p>
+
+  <h2 id="sample-h">Primeren tekst</h2>
+  <div class="sample" aria-labelledby="sample-h">
+    <p id="sample-lat" lang="bg-Latn"></p>
+    <p id="sample-cyr" class="cyr" lang="bg">София е столицата на България. Всяка сутрин Юлия яде ябълка и пие чай, а после отива на работа с метрото. Шофьорът на автобуса обяви, че спирката пред пощата няма да работи до юли. Вчера на обяд тя обясни на приятелите си защо джуджето в приказката не се надява на щастие. Нощта беше ясна, а над града светеха хиляди звезди. Моят брат каза: „Щом изясня въпроса, ще ти се обадя.“ Синьото море, жълтият пясък и бялата къща останаха в спомените ѝ завинаги.</p>
+  </div>
+  <p class="note">Latinskijat tekst se syzdava ot preobrazuvatelä pri otvaräne na stranicata. Pravila: <em>я</em>, <em>ю</em> v načaloto na dumata i sled glasna sa ja, ju (jabylka, Sofija, juli); sled syglasna sa ä, ü (näma, bälata); sled predstavka, v načaloto na korena, e ja (objavi, izjasnä); <em>щ</em> = št (poštata, Noštta).</p>
+
+  <h2 id="hand-h">Rykopisen vid</h2>
+  <figure class="hand" aria-labelledby="hand-h">
+    <img src="research/handwriting-preview.png" width="1800" height="2632" loading="lazy" alt="Glavnite i malkite bukvi na azbukata Bulgar Latin i četiri primerni izrečenija s četiri rykopisni šrifta: Segoe Script, Segoe Print, Mistral i Gabriola.">
+    <figcaption>Predvaritelen izgled, izpisan s gotovite rykopisni šriftove na Windows; tova ne e učilištno rykopisno pismo, proektirano za proekta. ď e systaveno vyv formata na proekta (d s haček otgore). Izhoden fajl: <code>research/handwriting_preview.py</code>.</figcaption>
+  </figure>
+
+  <h2>Vsički stilove</h2>
+  <div class="styles-grid" id="styles" lang="bg-Latn"></div>
+
+  <h2 id="converter-h">Preobrazuvatel</h2>
+  <div id="converter">
+    <div class="conv">
+      <div>
+        <label class="lbl" for="cyr">Kirilica</label>
+        <textarea id="cyr" lang="bg" spellcheck="false">Джуджето надживя джоба си. Актьорът и шофьорът пият чай с щастие.</textarea>
+      </div>
+      <div class="mid">
+        <button id="toLat" type="button" aria-label="Preobrazuvaj ot kirilica na latinica" title="Preobrazuvaj ot kirilica na latinica">→</button>
+        <button id="toCyr" type="button" aria-label="Preobrazuvaj ot latinica na kirilica" title="Preobrazuvaj ot latinica na kirilica">←</button>
+      </div>
+      <div>
+        <label class="lbl" for="lat">Latinica</label>
+        <textarea id="lat" lang="bg-Latn" spellcheck="true"></textarea>
+      </div>
+    </div>
+    <div id="warn" role="status" aria-live="polite"></div>
+    <p class="note">Preobrazuva se otlävo nadjasno, dokato pišete. Prilaga se praviloto za granica meždu predstavka i koren: <em>надживя</em> → nadživä (d+ž), <em>джоб</em> → ďob. <em>щ</em> se piše s dve bukvi: <em>щастие</em> → štastie; v obratnata posoka št → щ. Starite ş / ș se priemat na vhoda kato щ. <em>я</em> i <em>ю</em> sled syglasna se pišat ä, ü; v načaloto na dumata i sled glasna — ja, ju: <em>няма</em> → näma, <em>София</em> → Sofija, <em>юли</em> → juli.</p>
+  </div>
+
+  <h2>Tablica na bukvite</h2>
+  <table>
+    <thead><tr><th scope="col">Kirilica</th><th scope="col">Latinica</th><th scope="col">Zvuk</th><th scope="col">Unicode</th><th scope="col">Iztočnik (prioritet)</th></tr></thead>
+    <tbody id="letters"></tbody>
+  </table>
+  <p class="note">Sinite bukvi sa bukvite izvyn osnovnata latinska azbuka. Prioriteti: 1 slavänski, 2 balkanski, 3 Turcija, 4 ostanala Evropa, 5 drugi. <em>ѝ</em> ne e otdelna bukva, piše se s ì.</p>
+
+  <h2>Rykovodstvo za vyveždane</h2>
+  <table>
+    <thead><tr><th scope="col">Bukva</th><th scope="col">Windows (Word, WordPad)</th><th scope="col">macOS (podredba SAŠT)</th><th scope="col">Gotova klaviaturna podredba</th></tr></thead>
+    <tbody>
+      <tr><td class="l">ď Ď</td><td><kbd>010F</kbd> / <kbd>010E</kbd>, sled tova <kbd>Alt</kbd>+<kbd>X</kbd></td><td>Pregled na znaci</td><td>češka, slovaška (myrtyv klaviš ˇ + d)</td></tr>
+      <tr><td class="l">č š ž</td><td><kbd>010D</kbd> <kbd>0161</kbd> <kbd>017E</kbd> + <kbd>Alt</kbd>+<kbd>X</kbd></td><td>Pregled na znaci</td><td>češka, slovaška, hyrvatska, slovenska</td></tr>
+      <tr><td class="l">ö ü</td><td>SAŠT – meždunarodna: <kbd>"</kbd>, sled tova <kbd>o</kbd> / <kbd>u</kbd></td><td><kbd>⌥</kbd>+<kbd>U</kbd>, sled tova bukvata</td><td>turska, nemska</td></tr>
+      <tr><td class="l">ä</td><td>SAŠT – meždunarodna: <kbd>"</kbd>, sled tova <kbd>a</kbd></td><td><kbd>⌥</kbd>+<kbd>U</kbd>, sled tova <kbd>a</kbd></td><td>nemska, slovaška</td></tr>
+    </tbody>
+  </table>
+  <p class="note">V nito edna ot gotovite sistemni podredbi näma vsičkite 30 bukvi. Sobstvenite podredbi na proekta (<code>keyboard/</code>: Windows, Linux, macOS i Android) davat vsičkite 30 bukvi napravo na klaviš; щ se piše s dva klaviša (š, t). Kato kratyk pyt može da se izpolzva i preobrazuvatelät po-gore: dostatyčno e da napišete teksta na kirilica i da kopirate latinskija.</p>
+</main>
+
+<script src="src/translit.js"></script>
+<script>
+(() => {
+  const { toLatin, toCyrillic } = window.BulgarLatin;
+  const $ = id => document.getElementById(id);
+
+  // --- izbor na semejstvo / stil
+  const spec = $("specimen");
+  const applyStyle = () => {
+    spec.style.fontFamily = $("family").value;
+    spec.style.fontWeight = $("bold").checked ? "bold" : "normal";
+    spec.style.fontStyle = $("italic").checked ? "italic" : "normal";
+  };
+  ["family", "bold", "italic"].forEach(id => $(id).addEventListener("change", applyStyle));
+
+  // --- vsički stilove
+  const fams = [["Bulgar Latin", "Sans"], ["Bulgar Latin Serif", "Serif"], ["Bulgar Latin Mono", "Mono"]];
+  const vars = [["normal", "normal", "Regular"], ["bold", "normal", "Bold"], ["normal", "italic", "Italic"], ["bold", "italic", "Bold Italic"]];
+  const grid = $("styles");
+  for (const [fam, short] of fams) for (const [w, s, label] of vars) {
+    const n = document.createElement("div"); n.className = "name"; n.textContent = `${short} ${label}`;
+    const t = document.createElement("div"); t.className = "smp";
+    t.style.cssText = `font-family:"${fam}";font-weight:${w};font-style:${s}`;
+    t.textContent = "Ďď ďuďe Šoföryt jadosano sčupi klüča na štanda — 0123456789";
+    grid.append(n, t);
+  }
+
+  // --- primeren tekst: latinskata forma ne se piše na ryka, syzdava se ot kirilskija tekst
+  $("sample-lat").textContent = toLatin($("sample-cyr").textContent);
+
+  // --- preobrazuvatel
+  const warnBox = $("warn");
+  const runLat = () => {
+    const warns = [];
+    $("lat").value = toLatin($("cyr").value, { warn: m => warns.push(m) });
+    warnBox.textContent = warns.length ? "Predupreždenie: " + [...new Set(warns)].join("; ") : "";
+  };
+  const runCyr = () => { $("cyr").value = toCyrillic($("lat").value); warnBox.textContent = ""; };
+  $("cyr").addEventListener("input", runLat);
+  $("lat").addEventListener("input", runCyr);
+  $("toLat").addEventListener("click", runLat);
+  $("toCyr").addEventListener("click", runCyr);
+  runLat();
+
+  // --- tablica na bukvite
+  const L = [
+    ["А а","A a","/a/","0041 0061","osnovna latinica"],
+    ["Б б","B b","/b/","0042 0062","osnovna latinica"],
+    ["В в","V v","/v/","0056 0076","osnovna latinica"],
+    ["Г г","G g","/g/","0047 0067","osnovna latinica"],
+    ["Д д","D d","/d/","0044 0064","osnovna latinica"],
+    ["Дж дж","Ď ď","/d͡ʒ/","010E 010F","češko-slovaška bukva, nova stojnost (1)",1],
+    ["Е е","E e","/ɛ/","0045 0065","osnovna latinica"],
+    ["Ж ж","Ž ž","/ʒ/","017D 017E","češki, slovaški, hyrvatski, slovenski (1)",1],
+    ["З з","Z z","/z/","005A 007A","osnovna latinica"],
+    ["И и","I i","/i/","0049 0069","osnovna latinica"],
+    ["Й й","J j","/j/","004A 006A","obšta slavänska latinska norma (1)"],
+    ["К к","K k","/k/","004B 006B","osnovna latinica"],
+    ["Л л","L l","/l/","004C 006C","osnovna latinica"],
+    ["М м","M m","/m/","004D 006D","osnovna latinica"],
+    ["Н н","N n","/n/","004E 006E","osnovna latinica"],
+    ["О о","O o","/ɔ/","004F 006F","osnovna latinica"],
+    ["П п","P p","/p/","0050 0070","osnovna latinica"],
+    ["Р р","R r","/r/","0052 0072","osnovna latinica"],
+    ["С с","S s","/s/","0053 0073","osnovna latinica"],
+    ["Т т","T t","/t/","0054 0074","osnovna latinica"],
+    ["У у","U u","/u/","0055 0075","osnovna latinica"],
+    ["Ф ф","F f","/f/","0046 0066","osnovna latinica"],
+    ["Х х","H h","/x/","0048 0068","osnovna latinica"],
+    ["Ц ц","C c","/t͡s/","0043 0063","obšta slavänska latinska norma (1)"],
+    ["Ч ч","Č č","/t͡ʃ/","010C 010D","češki, slovaški, hyrvatski, slovenski (1)",1],
+    ["Ш ш","Š š","/ʃ/","0160 0161","češki, slovaški, hyrvatski, slovenski (1)",1],
+    ["Щ щ","Št št","/ʃt/","0160 0074","dva zvuka, dve bukvi: š + t; rumynski model șt (2); ne e otdelna bukva v azbukata"],
+    ["Ъ ъ","Y y","/ɤ/","0059 0079","polska i belaruska norma /ɨ/ (1)"],
+    ["Ьо ьо","Ö ö","/ʲɔ/","00D6 00F6","gagauzka i tatarska latinska azbuka (2, 4), nova stojnost",1],
+    ["Ю ю","Ü ü; ju","/ʲu/; /ju/","00DC 00FC","sled syglasna ü: gagauzka i tatarska latinska azbuka (2, 4), nova stojnost; v načaloto na dumata i sled glasna ju",1],
+    ["Я я","Ä ä; ja","/ʲa/; /ja/","00C4 00E4","sled syglasna ä: gagauzka i tatarska latinska azbuka (2, 4); slovaški etimologičen paralel (1); nova stojnost; v načaloto na dumata i sled glasna ja",1],
+  ];
+  const tb = $("letters");
+  for (const [c, l, ipa, code, src, isNew] of L) {
+    const tr = document.createElement("tr");
+    if (isNew) tr.className = "new";
+    tr.innerHTML = `<td class="c" lang="bg">${c}</td><td class="l" lang="bg-Latn">${l}</td><td>${ipa}</td><td class="code">U+${code.replace(" ", " U+")}</td><td class="src">${src}</td>`;
+    tb.append(tr);
+  }
+})();
+</script>
+</body>
+</html>
