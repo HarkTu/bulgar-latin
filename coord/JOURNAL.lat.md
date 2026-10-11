@@ -966,3 +966,8 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 - Napraveno: praviloto e vpisano v `AGENTS.md` i v rešenijata; beležkite v pametta na agenta sa prevedeni na bylgarski; vremennite fajlove s turski tekst izvyn hranilišteto sa iztriti po iskane na potrebitelä (vklüčitelno rezervnoto kopie na starata istorija i pyrvata černova na razrabotkata).
 - Proverka: `npm test` 31/31; tyrsene na ostatyci ot turski v hranilišteto.
 - Commit: tozi commit.
+
+## 2026-10-11 18:00 · claude · T-047 popravki sled pregleda na Codex
+- Napraveno: protokolyt e priveden v syotvetstvie s D-039 (režim s edin agent); popraven e ostaräl komentar v testa na rečnika; izčisteni sa prazni redove i intervali v kraja na redovete.
+- Proverka: `npm test` 31/31; `git diff --check` e čist za fajlovete na proekta.
+- Commit: tozi commit.

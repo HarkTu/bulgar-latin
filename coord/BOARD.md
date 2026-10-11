@@ -50,3 +50,4 @@
 | T-044 | [Правописен речник (Hunspell)](tasks/T-044-spelling-dictionary.md) | done | claude | claude | 2026-10-11 |
 | T-045 | [Инсталационен пакет 0.3: добавен е речникът](tasks/T-045-dictionary-in-installer.md) | done | claude | claude | 2026-10-11 |
 | T-046 | [Превод на хранилището на български и копия на латиница](tasks/T-046-bulgarian-translation.md) | done | claude | claude | 2026-10-11 |
+| T-047 | [Поправки след прегледа на Codex](tasks/T-047-codex-review-fixes.md) | done | claude | claude | 2026-10-11 |

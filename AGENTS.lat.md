@@ -6,7 +6,7 @@ Tozi fajl e za vseki agent s izkustven intelekt, kojto raboti v tova hranilište
 
 ## V načaloto na vsäka sesija
 
-1. Pročeti fajla `coord/PROTOCOL.md` i go prilagaj.
+1. Pročeti fajla `coord/PROTOCOL.md` i prilagaj častta, kojato e v sila; beležkata v načaloto mu kazva koja e (sled D-039 proektyt raboti s edin agent).
 2. Rešenijata vyv fajla `coord/DECISIONS.md` sa okončatelni. Za da promeniš rešenie, popitaj potrebitelä.
 3. Pregledaj fajla `coord/BOARD.md` i poslednite zapisi vyv fajla `coord/JOURNAL.md`.
 

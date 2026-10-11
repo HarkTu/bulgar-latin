@@ -15,9 +15,9 @@
   ț (румънско t)          183  (74.4 %)
 
 файл	начертание	име	извадка	букви_кандидати
-AGENCYB.TTF	0	Agency FB Bold	-	
-AGENCYR.TTF	0	Agency FB	-	
-ALGER.TTF	0	Algerian	-	
+AGENCYB.TTF	0	Agency FB Bold	-
+AGENCYR.TTF	0	Agency FB	-
+ALGER.TTF	0	Algerian	-
 ANTQUAB.TTF	0	Book Antiqua Bold	извадка	ş,ŝ,ś,ţ,ť,ŧ,ć
 ANTQUABI.TTF	0	Book Antiqua Bold Italic	извадка	ş,ŝ,ś,ţ,ť,ŧ,ć
 ANTQUAI.TTF	0	Book Antiqua Italic	извадка	ş,ŝ,ś,ţ,ť,ŧ,ć
@@ -25,37 +25,37 @@ ARIALN.TTF	0	Arial Narrow	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
 ARIALNB.TTF	0	Arial Narrow Bold	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
 ARIALNBI.TTF	0	Arial Narrow Bold Italic	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
 ARIALNI.TTF	0	Arial Narrow Italic	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
-ARLRDBD.TTF	0	Arial Rounded MT Bold	-	
-BASKVILL.TTF	0	Baskerville Old Face	-	
-BAUHS93.TTF	0	Bauhaus 93	-	
-BELL.TTF	0	Bell MT	-	
-BELLB.TTF	0	Bell MT Bold	-	
-BELLI.TTF	0	Bell MT Italic	-	
-BERNHC.TTF	0	Bernard MT Condensed	-	
+ARLRDBD.TTF	0	Arial Rounded MT Bold	-
+BASKVILL.TTF	0	Baskerville Old Face	-
+BAUHS93.TTF	0	Bauhaus 93	-
+BELL.TTF	0	Bell MT	-
+BELLB.TTF	0	Bell MT Bold	-
+BELLI.TTF	0	Bell MT Italic	-
+BERNHC.TTF	0	Bernard MT Condensed	-
 BKANT.TTF	0	Book Antiqua	извадка	ş,ŝ,ś,ţ,ť,ŧ,ć
-BOD_B.TTF	0	Bodoni MT Bold	-	
-BOD_BI.TTF	0	Bodoni MT Bold Italic	-	
-BOD_BLAI.TTF	0	Bodoni MT Black Italic	-	
-BOD_BLAR.TTF	0	Bodoni MT Black	-	
-BOD_CB.TTF	0	Bodoni MT Condensed Bold	-	
-BOD_CBI.TTF	0	Bodoni MT Condensed Bold Italic	-	
-BOD_CI.TTF	0	Bodoni MT Condensed Italic	-	
-BOD_CR.TTF	0	Bodoni MT Condensed	-	
-BOD_I.TTF	0	Bodoni MT Italic	-	
+BOD_B.TTF	0	Bodoni MT Bold	-
+BOD_BI.TTF	0	Bodoni MT Bold Italic	-
+BOD_BLAI.TTF	0	Bodoni MT Black Italic	-
+BOD_BLAR.TTF	0	Bodoni MT Black	-
+BOD_CB.TTF	0	Bodoni MT Condensed Bold	-
+BOD_CBI.TTF	0	Bodoni MT Condensed Bold Italic	-
+BOD_CI.TTF	0	Bodoni MT Condensed Italic	-
+BOD_CR.TTF	0	Bodoni MT Condensed	-
+BOD_I.TTF	0	Bodoni MT Italic	-
 BOD_PSTC.TTF	0	Bodoni MT Poster Compressed	-	ş,ć
-BOD_R.TTF	0	Bodoni MT	-	
+BOD_R.TTF	0	Bodoni MT	-
 BOOKOS.TTF	0	Bookman Old Style	извадка	ş,ŝ,ś,ţ,ť,ŧ,ć
 BOOKOSB.TTF	0	Bookman Old Style Bold	извадка	ş,ŝ,ś,ţ,ť,ŧ,ć
 BOOKOSBI.TTF	0	Bookman Old Style Bold Italic	извадка	ş,ŝ,ś,ţ,ť,ŧ,ć
 BOOKOSI.TTF	0	Bookman Old Style Italic	извадка	ş,ŝ,ś,ţ,ť,ŧ,ć
-BRADHITC.TTF	0	Bradley Hand ITC	-	
-BRITANIC.TTF	0	Britannic Bold	-	
-BRLNSB.TTF	0	Berlin Sans FB Bold	-	
-BRLNSDB.TTF	0	Berlin Sans FB Demi Bold	-	
-BRLNSR.TTF	0	Berlin Sans FB	-	
-BROADW.TTF	0	Broadway	-	
-BRUSHSCI.TTF	0	Brush Script MT Italic	-	
-BSSYM7.TTF	0	Bookshelf Symbol 7	-	
+BRADHITC.TTF	0	Bradley Hand ITC	-
+BRITANIC.TTF	0	Britannic Bold	-
+BRLNSB.TTF	0	Berlin Sans FB Bold	-
+BRLNSDB.TTF	0	Berlin Sans FB Demi Bold	-
+BRLNSR.TTF	0	Berlin Sans FB	-
+BROADW.TTF	0	Broadway	-
+BRUSHSCI.TTF	0	Brush Script MT Italic	-
+BSSYM7.TTF	0	Bookshelf Symbol 7	-
 BulgarLatin-Bold.ttf	0	Bulgar Latin Bold	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
 BulgarLatin-BoldOblique.ttf	0	Bulgar Latin Bold Oblique	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
 BulgarLatin-Oblique.ttf	0	Bulgar Latin Oblique	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
@@ -68,23 +68,23 @@ BulgarLatinSerif-Bold.ttf	0	Bulgar Latin Serif Bold	извадка	ş,ș,ŝ,ś,�
 BulgarLatinSerif-BoldItalic.ttf	0	Bulgar Latin Serif Bold Italic	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
 BulgarLatinSerif-Italic.ttf	0	Bulgar Latin Serif Italic	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
 BulgarLatinSerif-Regular.ttf	0	Bulgar Latin Serif	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
-CALIFB.TTF	0	Californian FB Bold	-	
-CALIFI.TTF	0	Californian FB Italic	-	
-CALIFR.TTF	0	Californian FB	-	
-CALIST.TTF	0	Calisto MT	-	
-CALISTB.TTF	0	Calisto MT Bold	-	
-CALISTBI.TTF	0	Calisto MT Bold Italic	-	
-CALISTI.TTF	0	Calisto MT Italic	-	
+CALIFB.TTF	0	Californian FB Bold	-
+CALIFI.TTF	0	Californian FB Italic	-
+CALIFR.TTF	0	Californian FB	-
+CALIST.TTF	0	Calisto MT	-
+CALISTB.TTF	0	Calisto MT Bold	-
+CALISTBI.TTF	0	Calisto MT Bold Italic	-
+CALISTI.TTF	0	Calisto MT Italic	-
 CASTELAR.TTF	0	Castellar	-	ć
 CENSCBK.TTF	0	Century Schoolbook	извадка	ş,ŝ,ś,ţ,ť,ŧ,ć
-CENTAUR.TTF	0	Centaur	-	
+CENTAUR.TTF	0	Centaur	-
 CENTURY.TTF	0	Century	извадка	ş,ŝ,ś,ţ,ť,ŧ,ć
-CHILLER.TTF	0	Chiller	-	
-COLONNA.TTF	0	Colonna MT	-	
-COOPBL.TTF	0	Cooper Black	-	
-COPRGTB.TTF	0	Copperplate Gothic Bold	-	
-COPRGTL.TTF	0	Copperplate Gothic Light	-	
-CURLZ___.TTF	0	Curlz MT	-	
+CHILLER.TTF	0	Chiller	-
+COLONNA.TTF	0	Colonna MT	-
+COOPBL.TTF	0	Cooper Black	-
+COPRGTB.TTF	0	Copperplate Gothic Bold	-
+COPRGTL.TTF	0	Copperplate Gothic Light	-
+CURLZ___.TTF	0	Curlz MT	-
 Candara.ttf	0	Candara	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
 Candarab.ttf	0	Candara Bold	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
 Candarai.ttf	0	Candara Italic	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
@@ -127,19 +127,19 @@ CaskaydiaCoveNerdFontPropo-SemiBold.ttf	0	CaskaydiaCove NFP SemiBold	извад�
 CaskaydiaCoveNerdFontPropo-SemiBoldItalic.ttf	0	CaskaydiaCove NFP SemiBold Italic	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
 CaskaydiaCoveNerdFontPropo-SemiLight.ttf	0	CaskaydiaCove NFP SemiLight	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
 CaskaydiaCoveNerdFontPropo-SemiLightItalic.ttf	0	CaskaydiaCove NFP SemiLight Italic	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
-DUBAI-BOLD.TTF	0	Dubai Bold	-	
-DUBAI-LIGHT.TTF	0	Dubai Light	-	
-DUBAI-MEDIUM.TTF	0	Dubai Medium	-	
-DUBAI-REGULAR.TTF	0	Dubai Regular	-	
+DUBAI-BOLD.TTF	0	Dubai Bold	-
+DUBAI-LIGHT.TTF	0	Dubai Light	-
+DUBAI-MEDIUM.TTF	0	Dubai Medium	-
+DUBAI-REGULAR.TTF	0	Dubai Regular	-
 ELEPHNT.TTF	0	Elephant	-	ş,ć
 ELEPHNTI.TTF	0	Elephant Italic	-	ş
-ENGR.TTF	0	Engravers MT	-	
-ERASBD.TTF	0	Eras Bold ITC	-	
-ERASDEMI.TTF	0	Eras Demi ITC	-	
-ERASLGHT.TTF	0	Eras Light ITC	-	
-ERASMD.TTF	0	Eras Medium ITC	-	
-FELIXTI.TTF	0	Felix Titling	-	
-FORTE.TTF	0	Forte	-	
+ENGR.TTF	0	Engravers MT	-
+ERASBD.TTF	0	Eras Bold ITC	-
+ERASDEMI.TTF	0	Eras Demi ITC	-
+ERASLGHT.TTF	0	Eras Light ITC	-
+ERASMD.TTF	0	Eras Medium ITC	-
+FELIXTI.TTF	0	Felix Titling	-
+FORTE.TTF	0	Forte	-
 FRABK.TTF	0	Franklin Gothic Book	извадка	ş,ŝ,ś,ţ,ť,ŧ,ć
 FRABKIT.TTF	0	Franklin Gothic Book Italic	извадка	ş,ŝ,ś,ţ,ť,ŧ,ć
 FRADM.TTF	0	Franklin Gothic Demi	извадка	ş,ŝ,ś,ţ,ť,ŧ,ć
@@ -148,13 +148,13 @@ FRADMIT.TTF	0	Franklin Gothic Demi Italic	извадка	ş,ŝ,ś,ţ,ť,ŧ,ć
 FRAHV.TTF	0	Franklin Gothic Heavy	извадка	ş,ŝ,ś,ţ,ť,ŧ,ć
 FRAHVIT.TTF	0	Franklin Gothic Heavy Italic	извадка	ş,ŝ,ś,ţ,ť,ŧ,ć
 FRAMDCN.TTF	0	Franklin Gothic Medium Cond	извадка	ş,ŝ,ś,ţ,ť,ŧ,ć
-FREESCPT.TTF	0	Freestyle Script	-	
-FRSCRIPT.TTF	0	French Script MT	-	
-FTLTLT.TTF	0	Footlight MT Light	-	
+FREESCPT.TTF	0	Freestyle Script	-
+FRSCRIPT.TTF	0	French Script MT	-
+FTLTLT.TTF	0	Footlight MT Light	-
 GARA.TTF	0	Garamond	извадка	ş,ŝ,ś,ţ,ť,ŧ,ć
 GARABD.TTF	0	Garamond Bold	извадка	ş,ŝ,ś,ţ,ť,ŧ,ć
 GARAIT.TTF	0	Garamond Italic	извадка	ş,ŝ,ś,ţ,ť,ŧ,ć
-GIGI.TTF	0	Gigi	-	
+GIGI.TTF	0	Gigi	-
 GILBI___.TTF	0	Gill Sans MT Bold Italic	извадка	ş,ś,ţ,ť,ć
 GILB____.TTF	0	Gill Sans MT Bold	извадка	ş,ś,ţ,ť,ć
 GILC____.TTF	0	Gill Sans MT Condensed	извадка	ş,ś,ţ,ť,ć
@@ -162,52 +162,52 @@ GILI____.TTF	0	Gill Sans MT Italic	извадка	ş,ś,ţ,ť,ć
 GILLUBCD.TTF	0	Gill Sans Ultra Bold Condensed	извадка	ş,ś,ţ,ť,ć
 GILSANUB.TTF	0	Gill Sans Ultra Bold	извадка	ş,ś,ţ,ť,ć
 GIL_____.TTF	0	Gill Sans MT	извадка	ş,ś,ţ,ť,ć
-GLECB.TTF	0	Gloucester MT Extra Condensed	-	
+GLECB.TTF	0	Gloucester MT Extra Condensed	-
 GLSNECB.TTF	0	Gill Sans MT Ext Condensed Bold	извадка	ş,ś,ţ,ť,ć
 GOTHIC.TTF	0	Century Gothic	извадка	ş,ŝ,ś,ţ,ť,ŧ,ć
 GOTHICB.TTF	0	Century Gothic Bold	извадка	ş,ŝ,ś,ţ,ť,ŧ,ć
 GOTHICBI.TTF	0	Century Gothic Bold Italic	извадка	ş,ŝ,ś,ţ,ť,ŧ,ć
 GOTHICI.TTF	0	Century Gothic Italic	извадка	ş,ŝ,ś,ţ,ť,ŧ,ć
-GOUDOS.TTF	0	Goudy Old Style	-	
-GOUDOSB.TTF	0	Goudy Old Style Bold	-	
-GOUDOSI.TTF	0	Goudy Old Style Italic	-	
-GOUDYSTO.TTF	0	Goudy Stout	-	
+GOUDOS.TTF	0	Goudy Old Style	-
+GOUDOSB.TTF	0	Goudy Old Style Bold	-
+GOUDOSI.TTF	0	Goudy Old Style Italic	-
+GOUDYSTO.TTF	0	Goudy Stout	-
 Gabriola.ttf	0	Gabriola	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
-HARLOWSI.TTF	0	Harlow Solid Italic	-	
-HARNGTON.TTF	0	Harrington	-	
+HARLOWSI.TTF	0	Harlow Solid Italic	-
+HARNGTON.TTF	0	Harrington	-
 HATTEN.TTF	0	Haettenschweiler	извадка	ş,ŝ,ś,ţ,ť,ŧ,ć
-HTOWERT.TTF	0	High Tower Text	-	
-HTOWERTI.TTF	0	High Tower Text Italic	-	
-IMPRISHA.TTF	0	Imprint MT Shadow	-	
+HTOWERT.TTF	0	High Tower Text	-
+HTOWERTI.TTF	0	High Tower Text Italic	-
+IMPRISHA.TTF	0	Imprint MT Shadow	-
 INFROMAN.TTF	0	Informal Roman	-	ş,ć
-ITCBLKAD.TTF	0	Blackadder ITC	-	
-ITCEDSCR.TTF	0	Edwardian Script ITC	-	
-ITCKRIST.TTF	0	Kristen ITC	-	
+ITCBLKAD.TTF	0	Blackadder ITC	-
+ITCEDSCR.TTF	0	Edwardian Script ITC	-
+ITCKRIST.TTF	0	Kristen ITC	-
 Inkfree.ttf	0	Ink Free	извадка	ś,ť,ć
-JOKERMAN.TTF	0	Jokerman	-	
+JOKERMAN.TTF	0	Jokerman	-
 JUICE___.TTF	0	Juice ITC	-	ş,ć
-KUNSTLER.TTF	0	Kunstler Script	-	
-LATINWD.TTF	0	Wide Latin	-	
-LBRITE.TTF	0	Lucida Bright	-	
-LBRITED.TTF	0	Lucida Bright Demibold	-	
-LBRITEDI.TTF	0	Lucida Bright Demibold Italic	-	
-LBRITEI.TTF	0	Lucida Bright Italic	-	
-LCALLIG.TTF	0	Lucida Calligraphy Italic	-	
-LEELAWAD.TTF	0	Leelawadee	-	
-LEELAWDB.TTF	0	Leelawadee Bold	-	
-LFAX.TTF	0	Lucida Fax Regular	-	
-LFAXD.TTF	0	Lucida Fax Demibold	-	
-LFAXDI.TTF	0	Lucida Fax Demibold Italic	-	
-LFAXI.TTF	0	Lucida Fax Italic	-	
-LHANDW.TTF	0	Lucida Handwriting Italic	-	
-LSANS.TTF	0	Lucida Sans Regular	-	
-LSANSD.TTF	0	Lucida Sans Demibold Roman	-	
-LSANSDI.TTF	0	Lucida Sans Demibold Italic	-	
-LSANSI.TTF	0	Lucida Sans Italic	-	
-LTYPE.TTF	0	Lucida Sans Typewriter Regular	-	
-LTYPEB.TTF	0	Lucida Sans Typewriter Bold	-	
-LTYPEBO.TTF	0	Lucida Sans Typewriter Bold Oblique	-	
-LTYPEO.TTF	0	Lucida Sans Typewriter Oblique	-	
+KUNSTLER.TTF	0	Kunstler Script	-
+LATINWD.TTF	0	Wide Latin	-
+LBRITE.TTF	0	Lucida Bright	-
+LBRITED.TTF	0	Lucida Bright Demibold	-
+LBRITEDI.TTF	0	Lucida Bright Demibold Italic	-
+LBRITEI.TTF	0	Lucida Bright Italic	-
+LCALLIG.TTF	0	Lucida Calligraphy Italic	-
+LEELAWAD.TTF	0	Leelawadee	-
+LEELAWDB.TTF	0	Leelawadee Bold	-
+LFAX.TTF	0	Lucida Fax Regular	-
+LFAXD.TTF	0	Lucida Fax Demibold	-
+LFAXDI.TTF	0	Lucida Fax Demibold Italic	-
+LFAXI.TTF	0	Lucida Fax Italic	-
+LHANDW.TTF	0	Lucida Handwriting Italic	-
+LSANS.TTF	0	Lucida Sans Regular	-
+LSANSD.TTF	0	Lucida Sans Demibold Roman	-
+LSANSDI.TTF	0	Lucida Sans Demibold Italic	-
+LSANSI.TTF	0	Lucida Sans Italic	-
+LTYPE.TTF	0	Lucida Sans Typewriter Regular	-
+LTYPEB.TTF	0	Lucida Sans Typewriter Bold	-
+LTYPEBO.TTF	0	Lucida Sans Typewriter Bold Oblique	-
+LTYPEO.TTF	0	Lucida Sans Typewriter Oblique	-
 LatoWeb-Bold.ttf	0	Lato Bold	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
 LatoWeb-BoldItalic.ttf	0	Lato Bold Italic	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
 LatoWeb-Italic.ttf	0	Lato Italic	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
@@ -216,58 +216,58 @@ LatoWeb-LightItalic.ttf	0	Lato Light Italic	извадка	ş,ș,ŝ,ś,ţ,ț,ť,
 LatoWeb-Regular.ttf	0	Lato Regular	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
 LatoWeb-Semibold.ttf	0	Lato Semibold	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
 LatoWeb-SemiboldItalic.ttf	0	Lato Semibold Italic	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
-LeelUIsl.ttf	0	Leelawadee UI Semilight	-	
-LeelaUIb.ttf	0	Leelawadee UI Bold	-	
-LeelawUI.ttf	0	Leelawadee UI	-	
-MAGNETOB.TTF	0	Magneto Bold	-	
+LeelUIsl.ttf	0	Leelawadee UI Semilight	-
+LeelaUIb.ttf	0	Leelawadee UI Bold	-
+LeelawUI.ttf	0	Leelawadee UI	-
+MAGNETOB.TTF	0	Magneto Bold	-
 MAIAN.TTF	0	Maiandra GD	-	ş,ć
-MATURASC.TTF	0	Matura MT Script Capitals	-	
+MATURASC.TTF	0	Matura MT Script Capitals	-
 MISTRAL.TTF	0	Mistral	извадка	ş,ŝ,ś,ţ,ť,ŧ,ć
-MOD20.TTF	0	Modern No. 20	-	
-MSUIGHUB.TTF	0	Microsoft Uighur Bold	-	
-MSUIGHUR.TTF	0	Microsoft Uighur	-	
+MOD20.TTF	0	Modern No. 20	-
+MSUIGHUB.TTF	0	Microsoft Uighur Bold	-
+MSUIGHUR.TTF	0	Microsoft Uighur	-
 MTCORSVA.TTF	0	Monotype Corsiva	извадка	ş,ŝ,ś,ţ,ť,ŧ,ć
-MTEXTRA.TTF	0	MT Extra	-	
-NIAGENG.TTF	0	Niagara Engraved	-	
-NIAGSOL.TTF	0	Niagara Solid	-	
-Nirmala.ttf	0	Nirmala UI	-	
-NirmalaB.ttf	0	Nirmala UI Bold	-	
-NirmalaS.ttf	0	Nirmala UI Semilight	-	
-OCRAEXT.TTF	0	OCR A Extended	-	
-OLDENGL.TTF	0	Old English Text MT	-	
-ONYX.TTF	0	Onyx	-	
-OUTLOOK.TTF	0	MS Outlook	-	
-PALSCRI.TTF	0	Palace Script MT	-	
-PAPYRUS.TTF	0	Papyrus	-	
-PARCHM.TTF	0	Parchment	-	
-PERBI___.TTF	0	Perpetua Bold Italic	-	
-PERB____.TTF	0	Perpetua Bold	-	
-PERI____.TTF	0	Perpetua Italic	-	
+MTEXTRA.TTF	0	MT Extra	-
+NIAGENG.TTF	0	Niagara Engraved	-
+NIAGSOL.TTF	0	Niagara Solid	-
+Nirmala.ttf	0	Nirmala UI	-
+NirmalaB.ttf	0	Nirmala UI Bold	-
+NirmalaS.ttf	0	Nirmala UI Semilight	-
+OCRAEXT.TTF	0	OCR A Extended	-
+OLDENGL.TTF	0	Old English Text MT	-
+ONYX.TTF	0	Onyx	-
+OUTLOOK.TTF	0	MS Outlook	-
+PALSCRI.TTF	0	Palace Script MT	-
+PAPYRUS.TTF	0	Papyrus	-
+PARCHM.TTF	0	Parchment	-
+PERBI___.TTF	0	Perpetua Bold Italic	-
+PERB____.TTF	0	Perpetua Bold	-
+PERI____.TTF	0	Perpetua Italic	-
 PERTIBD.TTF	0	Perpetua Titling MT Bold	-	ş,ć
-PERTILI.TTF	0	Perpetua Titling MT Light	-	
-PER_____.TTF	0	Perpetua	-	
-PLAYBILL.TTF	0	Playbill	-	
-POORICH.TTF	0	Poor Richard	-	
-PRISTINA.TTF	0	Pristina	-	
-RAGE.TTF	0	Rage Italic	-	
-RAVIE.TTF	0	Ravie	-	
+PERTILI.TTF	0	Perpetua Titling MT Light	-
+PER_____.TTF	0	Perpetua	-
+PLAYBILL.TTF	0	Playbill	-
+POORICH.TTF	0	Poor Richard	-
+PRISTINA.TTF	0	Pristina	-
+RAGE.TTF	0	Rage Italic	-
+RAVIE.TTF	0	Ravie	-
 REFSAN.TTF	0	MS Reference Sans Serif	извадка	ş,ŝ,ś,ţ,ť,ŧ,ć
-REFSPCL.TTF	0	MS Reference Specialty	-	
-ROCCB___.TTF	0	Rockwell Condensed Bold	-	
-ROCC____.TTF	0	Rockwell Condensed	-	
-ROCK.TTF	0	Rockwell	-	
-ROCKB.TTF	0	Rockwell Bold	-	
+REFSPCL.TTF	0	MS Reference Specialty	-
+ROCCB___.TTF	0	Rockwell Condensed Bold	-
+ROCC____.TTF	0	Rockwell Condensed	-
+ROCK.TTF	0	Rockwell	-
+ROCKB.TTF	0	Rockwell Bold	-
 ROCKBI.TTF	0	Rockwell Bold Italic	извадка	ş,ś,ţ,ť,ć
-ROCKEB.TTF	0	Rockwell Extra Bold	-	
-ROCKI.TTF	0	Rockwell Italic	-	
+ROCKEB.TTF	0	Rockwell Extra Bold	-
+ROCKI.TTF	0	Rockwell Italic	-
 SCHLBKB.TTF	0	Century Schoolbook Bold	извадка	ş,ŝ,ś,ţ,ť,ŧ,ć
 SCHLBKBI.TTF	0	Century Schoolbook Bold Italic	извадка	ş,ŝ,ś,ţ,ť,ŧ,ć
 SCHLBKI.TTF	0	Century Schoolbook Italic	извадка	ş,ŝ,ś,ţ,ť,ŧ,ć
-SCRIPTBL.TTF	0	Script MT Bold	-	
-SHOWG.TTF	0	Showcard Gothic	-	
+SCRIPTBL.TTF	0	Script MT Bold	-
+SHOWG.TTF	0	Showcard Gothic	-
 SNAP____.TTF	0	Snap ITC	-	ş,ć
 STENCIL.TTF	0	Stencil	-	ć
-SimsunExtG.ttf	0	SimSun-ExtG	-	
+SimsunExtG.ttf	0	SimSun-ExtG	-
 Sitka.ttc	0	Sitka Small	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
 Sitka.ttc	1	Sitka Text	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
 Sitka.ttc	2	Sitka Subheading	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
@@ -299,12 +299,12 @@ TCCEB.TTF	0	Tw Cen MT Condensed Extra Bold	извадка	ş,ś,ţ,ť,ć
 TCCM____.TTF	0	Tw Cen MT Condensed	извадка	ş,ś,ţ,ť,ć
 TCMI____.TTF	0	Tw Cen MT Italic	извадка	ş,ś,ţ,ť,ć
 TCM_____.TTF	0	Tw Cen MT	извадка	ş,ś,ţ,ť,ć
-TEMPSITC.TTF	0	Tempus Sans ITC	-	
-VINERITC.TTF	0	Viner Hand ITC	-	
-VIVALDII.TTF	0	Vivaldi Italic	-	
-VLADIMIR.TTF	0	Vladimir Script	-	
-WINGDNG2.TTF	0	Wingdings 2	-	
-WINGDNG3.TTF	0	Wingdings 3	-	
+TEMPSITC.TTF	0	Tempus Sans ITC	-
+VINERITC.TTF	0	Viner Hand ITC	-
+VIVALDII.TTF	0	Vivaldi Italic	-
+VLADIMIR.TTF	0	Vladimir Script	-
+WINGDNG2.TTF	0	Wingdings 2	-
+WINGDNG3.TTF	0	Wingdings 3	-
 YuGothB.ttc	0	Yu Gothic Bold	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
 YuGothB.ttc	1	Yu Gothic UI Bold	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
 YuGothB.ttc	2	Yu Gothic UI Semibold	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
@@ -357,35 +357,35 @@ ebrima.ttf	0	Ebrima	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
 ebrimabd.ttf	0	Ebrima Bold	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
 framd.ttf	0	Franklin Gothic Medium	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
 framdit.ttf	0	Franklin Gothic Medium Italic	извадка	ş,ŝ,ś,ţ,ť,ŧ,ć
-gadugi.ttf	0	Gadugi	-	
-gadugib.ttf	0	Gadugi Bold	-	
+gadugi.ttf	0	Gadugi	-
+gadugib.ttf	0	Gadugi Bold	-
 georgia.ttf	0	Georgia	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
 georgiab.ttf	0	Georgia Bold	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
 georgiai.ttf	0	Georgia Italic	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
 georgiaz.ttf	0	Georgia Bold Italic	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
-himalaya.ttf	0	Microsoft Himalaya	-	
+himalaya.ttf	0	Microsoft Himalaya	-
 impact.ttf	0	Impact	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
-javatext.ttf	0	Javanese Text	-	
+javatext.ttf	0	Javanese Text	-
 l_10646.ttf	0	Lucida Sans Unicode	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
 lucon.ttf	0	Lucida Console	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
 malgun.ttf	0	Malgun Gothic	-	ŧ
 malgunbd.ttf	0	Malgun Gothic Bold	-	ŧ
 malgunsl.ttf	0	Malgun Gothic Semilight	-	ŧ
-marlett.ttf	0	Marlett	-	
+marlett.ttf	0	Marlett	-
 micross.ttf	0	Microsoft Sans Serif	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
-mingliub.ttc	0	MingLiU-ExtB	-	
-mingliub.ttc	1	PMingLiU-ExtB	-	
-mingliub.ttc	2	MingLiU_HKSCS-ExtB	-	
-mmrtext.ttf	0	Myanmar Text	-	
-mmrtextb.ttf	0	Myanmar Text Bold	-	
-monbaiti.ttf	0	Mongolian Baiti	-	
+mingliub.ttc	0	MingLiU-ExtB	-
+mingliub.ttc	1	PMingLiU-ExtB	-
+mingliub.ttc	2	MingLiU_HKSCS-ExtB	-
+mmrtext.ttf	0	Myanmar Text	-
+mmrtextb.ttf	0	Myanmar Text Bold	-
+monbaiti.ttf	0	Mongolian Baiti	-
 msgothic.ttc	0	MS Gothic	извадка	ş,ŝ,ś,ţ,ť,ŧ,ć
 msgothic.ttc	1	MS UI Gothic	извадка	ş,ŝ,ś,ţ,ť,ŧ,ć
 msgothic.ttc	2	MS PGothic	извадка	ş,ŝ,ś,ţ,ť,ŧ,ć
-msjh.ttc	0	Microsoft JhengHei	-	
-msjh.ttc	1	Microsoft JhengHei UI	-	
-msjhbd.ttc	0	Microsoft JhengHei Bold	-	
-msjhbd.ttc	1	Microsoft JhengHei UI Bold	-	
+msjh.ttc	0	Microsoft JhengHei	-
+msjh.ttc	1	Microsoft JhengHei UI	-
+msjhbd.ttc	0	Microsoft JhengHei Bold	-
+msjhbd.ttc	1	Microsoft JhengHei UI Bold	-
 msjhl.ttc	0	Microsoft JhengHei Light	-	ŧ
 msjhl.ttc	1	Microsoft JhengHei UI Light	-	ŧ
 msyh.ttc	0	Microsoft YaHei	извадка	ş,ș,ŝ,ś,ţ,ť,ŧ,ć
@@ -394,17 +394,17 @@ msyhbd.ttc	0	Microsoft YaHei Bold	извадка	ş,ș,ŝ,ś,ţ,ť,ŧ,ć
 msyhbd.ttc	1	Microsoft YaHei UI Bold	извадка	ş,ș,ŝ,ś,ţ,ť,ŧ,ć
 msyhl.ttc	0	Microsoft YaHei Light	извадка	ş,ș,ŝ,ś,ţ,ť,ŧ,ć
 msyhl.ttc	1	Microsoft YaHei UI Light	извадка	ş,ș,ŝ,ś,ţ,ť,ŧ,ć
-msyi.ttf	0	Microsoft Yi Baiti	-	
-mvboli.ttf	0	MV Boli	-	
-ntailu.ttf	0	Microsoft New Tai Lue	-	
-ntailub.ttf	0	Microsoft New Tai Lue Bold	-	
+msyi.ttf	0	Microsoft Yi Baiti	-
+mvboli.ttf	0	MV Boli	-
+ntailu.ttf	0	Microsoft New Tai Lue	-
+ntailub.ttf	0	Microsoft New Tai Lue Bold	-
 pala.ttf	0	Palatino Linotype	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
 palab.ttf	0	Palatino Linotype Bold	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
 palabi.ttf	0	Palatino Linotype Bold Italic	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
 palai.ttf	0	Palatino Linotype Italic	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
 phagspa.ttf	0	Microsoft PhagsPa	извадка	ş,ŝ,ś,ţ,ť,ŧ,ć
 phagspab.ttf	0	Microsoft PhagsPa Bold	извадка	ş,ŝ,ś,ţ,ť,ŧ,ć
-segmdl2.ttf	0	Segoe MDL2 Assets	-	
+segmdl2.ttf	0	Segoe MDL2 Assets	-
 segoepr.ttf	0	Segoe Print	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
 segoeprb.ttf	0	Segoe Print Bold	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
 segoesc.ttf	0	Segoe Script	извадка	ş,ș,ŝ,ś,ţ,ť,ŧ,ć
@@ -417,22 +417,22 @@ segoeuisl.ttf	0	Segoe UI Semilight	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
 segoeuiz.ttf	0	Segoe UI Bold Italic	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
 seguibl.ttf	0	Segoe UI Black	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
 seguibli.ttf	0	Segoe UI Black Italic	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
-seguiemj.ttf	0	Segoe UI Emoji	-	
-seguihis.ttf	0	Segoe UI Historic	-	
+seguiemj.ttf	0	Segoe UI Emoji	-
+seguihis.ttf	0	Segoe UI Historic	-
 seguili.ttf	0	Segoe UI Light Italic	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
 seguisb.ttf	0	Segoe UI Semibold	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
 seguisbi.ttf	0	Segoe UI Semibold Italic	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
 seguisli.ttf	0	Segoe UI Semilight Italic	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
-seguisym.ttf	0	Segoe UI Symbol	-	
-simsun.ttc	0	SimSun	-	
-simsun.ttc	1	NSimSun	-	
-simsunb.ttf	0	SimSun-ExtB	-	
+seguisym.ttf	0	Segoe UI Symbol	-
+simsun.ttc	0	SimSun	-
+simsun.ttc	1	NSimSun	-
+simsunb.ttf	0	SimSun-ExtB	-
 sylfaen.ttf	0	Sylfaen	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
-symbol.ttf	0	Symbol	-	
+symbol.ttf	0	Symbol	-
 tahoma.ttf	0	Tahoma	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
 tahomabd.ttf	0	Tahoma Bold	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
-taile.ttf	0	Microsoft Tai Le	-	
-taileb.ttf	0	Microsoft Tai Le Bold	-	
+taile.ttf	0	Microsoft Tai Le	-
+taileb.ttf	0	Microsoft Tai Le Bold	-
 times.ttf	0	Times New Roman	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
 timesbd.ttf	0	Times New Roman Bold	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
 timesbi.ttf	0	Times New Roman Bold Italic	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
@@ -445,5 +445,5 @@ verdana.ttf	0	Verdana	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
 verdanab.ttf	0	Verdana Bold	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
 verdanai.ttf	0	Verdana Italic	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
 verdanaz.ttf	0	Verdana Bold Italic	извадка	ş,ș,ŝ,ś,ţ,ț,ť,ŧ,ć
-webdings.ttf	0	Webdings	-	
-wingding.ttf	0	Wingdings	-	
+webdings.ttf	0	Webdings	-
+wingding.ttf	0	Wingdings	-

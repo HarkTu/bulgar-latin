@@ -2,7 +2,9 @@
 
 # Protokol za koordinacija
 
-> **Sobstvenost (D-036, 2026-10-10):** Sobstvenik na tozi protokol i na instrumentite za koordinacija e `codex`. Promenite pravi samo Codex; Claude gi spazva i predava predloženijata si prez `INBOX.md`.
+> **Systojanie (D-039, 2026-10-10): režim s edin agent.** Codex e izvaden ot proekta; D-032 i D-036 ne važat. V hranilišteto raboti samo `claude`, a rešenijata vzema `потребител`. Pravilata po-dolu za rabota na dva agenta (INBOX, predavane za pregled, sobstvenost i zaklüčvane na fajlove, izčakvane na drugija agent) sa **arhiv** i ne se prilagat.
+>
+> **V sila ostavat:** rešenijata v `DECISIONS.md` sa okončatelni i se promenät samo ot potrebitelä; vsäka rabota se zapisva kato zadača v `BOARD.md` i `tasks/`, a vsäka sesija – v `JOURNAL.md`; pravilata za commit ot `AGENTS.md` (izričen pyt pri `git add`, testyt minava predi commit, format na syobštenieto); faktičeskite tvyrdenija v razrabotkata se proverävat s iztočnik (D-011); celijat proekt e na bylgarski (D-051, D-052). Ako v proekta otnovo vleze vtori agent, potrebitelät rešava dali arhiviranite pravila se vyzstanovävat.
 
 V tova hranilište rabotät dva agenta: `claude` (Claude Code) i `codex` (OpenAI Codex). Rešenijata vzema `потребител`. Agentite ne razgovarät präko pomeždu si; pišat si prez `INBOX.md`. Cälata komunikacija minava prez fajlovete v tazi papka i prez istorijata na git. Potrebitelät ne se pravi posrednik po nito edin vypros, kojto dvata agenta mogat da rešat pomeždu si.
 

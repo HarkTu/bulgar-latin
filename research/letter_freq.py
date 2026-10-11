@@ -173,7 +173,7 @@ def main():
         lines.append("")
         lines.append("Небългарска кирилица (не влиза в процентите): " + ", ".join(f"{k} {v}" for k, v in combined_other.most_common(10)))
     with open(a.report, "w", encoding="utf-8") as f:
-        f.write("\n".join(lines) + "\n")
+        f.write("\n".join(l.rstrip() for l in lines) + "\n")
     sys.stdout.reconfigure(encoding="utf-8")
     print("\n".join(lines))
 

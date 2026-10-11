@@ -1,7 +1,8 @@
 // Проверява генерирания правописен речник за Bulgar Latin (data/bg_Latn/hunspell).
 // Проверяващият код тук е независим от gen_spell.js и имитира афиксната проверка на Hunspell:
 // от края на формата се маха частта „добави“, връща се частта „премахни“ и ако условието отговаря на основата,
-// основата се търси в речника с този флаг. Не е изпробвано отделно с истинския Hunspell.
+// основата се търси в речника с този флаг. Самият речник е изпробван и с истинския Hunspell (Notepad++ с DSpellCheck, Floorp, Zen; вж. data/bg_Latn/SOURCE.md);
+// този тест не стартира Hunspell, за да не добавя зависимост.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
