@@ -1012,7 +1012,7 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 ## 2026-10-11 22:28 · claude · T-050 vtori pregled, partija 1: preobrazuvatel i skriptove
 - Napraveno: po iskane na potrebitelä e napraven vtori cälosten pregled (mehanični proverki i četirima nezavisimi pregleždašti). Popraveni sa greški v preobrazuvatelä: `надясно` (na + däsno) i pričastijata `надял`, `предял`, `заразял`, `поразял` veče sa s ä; udarenie vyrhu ю, я, ьо i e se zapazva i ne otmenä granicata; izklüčenijata važat i sled vynšna predstavka. Komandnijat red maha BOM i priema `--`. Rečnikyt i spisykyt s dumi sa generirani otnovo (`.dic` 79 482 reda); kopieto na pravilata v `research/letter_freq.py` e izravneno; generatoryt na kopijata na latinica e podobren.
 - Proverka: testovete sa napisani predi popravkata (sedem ne minavaha); `npm test` 48/48; nov test spira testovete pri ostaräl generiran fajl.
-- Ostava: praviloto za дж na granica se zadejstva pri imena (Nadžib, Podžo) – rešenie na potrebitelä; tekstyt na razrabotkata i dokumentite sa v sledvaštite partii.
+- Ostava: praviloto za дж na granica se zadejstva pri imena (Naďib, Poďo) – rešenie na potrebitelä; tekstyt na razrabotkata i dokumentite sa v sledvaštite partii.
 - Commit: tozi commit.
 
 ## 2026-10-11 22:31 · claude · T-050 partija 2: dokumenti, zapisi, mostrena stranica
@@ -1023,11 +1023,17 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 ## 2026-10-11 22:45 · claude · T-050 partija 3: tekstyt na razrabotkata
 - Napraveno: faktičeskite konstatacii sa provereni po vynšni iztočnici i popraveni (hačekyt ne e samo slavänski; obrazecyt za umlauta e gagauzkata latinica po novija P2; precedenti za št v srybskata latinica i v sistemata ot 1977 g.; tatarskijat zakon i Konstitucionnijat syd; reformata ot 1945 g. bez nedokazanoto „po iniciativa na“; tatarskoto ç; dokumentyt na Müler; češkite primeri). P1 veče nazovava izklüčenieto /d͡z/ s čisla ot rečnika; P2 kazva koj kriterij rešava. V latinskata versija ruskite zaglavija ostavat na kirilica i literaturata e azbučna. Pravila: `изюден`, `следобяд`; `хвърлей` e s pravilnite si formi v latinskija rečnik (867 137 formi). Primeryt v dokumentite e razgovornoto `наджасквам`.
 - Proverka: `npm test` 48/48 (testovete za pravilata sa pisani predi popravkata); dvata docx fajla sa pregledani sled generiraneto.
-- Ostava za rešenie na potrebitelä: vidyt na praviloto za дж na granica (imena kato Nadžib); novijat instalacionen fajl; podzaglavieto; bukvata ü v primernija tekst. Zadačata e zavyršena.
+- Ostava za rešenie na potrebitelä: vidyt na praviloto za дж na granica (imena kato Naďib); novijat instalacionen fajl; podzaglavieto; bukvata ü v primernija tekst. Zadačata e zavyršena.
 - Commit: tozi commit.
 
 ## 2026-10-11 22:57 · claude · T-051 instalacionen fajl 0.3.2; podzaglavie; ü v primernija tekst (D-055, D-056)
 - Napraveno: po rešenie na potrebitelä e kompiliran i instaliran instalacionnijat fajl 0.3.2 s obnovenija rečnik, a 0.3.1 e iztrit; podzaglavieto na razrabotkata nazovava četirite sistemni rešenija; v primernija tekst e dobaveno „vzema klüčovete“, taka če tekstyt sydyrža vsičkite 30 bukvi (i v mostrenata stranica).
 - Proverka: `npm test` 49/49 (novijat test za 30-te bukvi e pisan predi promänata); versija 0.3.2 v registyra; instaliranite rečnik, `README.txt` i DLL sa ednakvi s fajlovete v hranilišteto.
 - Ostava: praviloto za дж na granica i omografyt `надял` – objasneni sa na potrebitelä.
+- Commit: tozi commit.
+
+## 2026-10-11 23:32 · claude · T-052 praviloto za дж na granica: spisyk ot koreni (D-057)
+- Napraveno: po rešenie na potrebitelä praviloto ot D-003 važi samo za korenite živ-, žyn-, žanr- sled nad-/pod-/pred-; vsäko drugo дж e ď. V izvadkata 53-te dejstvitelni granici ostavat s d+ž, a 17-te imena i glagoli s /d͡ʒ/ (Naďib, Naďakov, Poďo, naďapal) veče sa s ď. Obnoveni sa kopieto na praviloto v `research/letter_freq.py` (s nov spisyk za pregled), razdel 12 na razrabotkata, README i mostrenata stranica.
+- Proverka: testovete sa promeneni predi praviloto (dva ne minavaha); `npm test` 49/49; rečnikyt i spisykyt s dumi sa syštite, zatova instalacionnijat fajl 0.3.2 ostava aktualen.
+- Ostava: izboryt pri omografa `надял` – objasnäva se na potrebitelä.
 - Commit: tozi commit.

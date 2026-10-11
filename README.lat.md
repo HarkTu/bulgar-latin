@@ -16,7 +16,7 @@ A B V G D Ď E Ž Z I J K L M N O P R S T U F H C Č Š Y Ö Ü Ä
 - **`я` i `ю` se pišat spored pozicijata (D-049).** Sled syglasna sa edna glasna: `ä`, `ü`. V načaloto na dumata, sled glasna i sled `й` sa dva zvuka: `ja`, `ju` (`ябълка` → `jabylka`, `София` → `Sofija`, `юли` → `juli`, `майя` → `majja`). Tova e syotvetstvieto za `а` i `у` na kirilskoto razgraničenie `ьо`/`йо`. V obratnata posoka `ja` → `я`, `ju` → `ю`; v rečnika näma posledovatelnosti `йа` i `йу`. `йа`/`йу` v čuždi imena (`Кайафа`) sa izvestno ograničenie. Starijat pravopis (`äbylka`) se priema na vhoda. `я`/`ю` v načaloto na korena sled predstavka syšto sa dva zvuka i se pišat `ja`/`ju` (D-050): `обява` → `objava`, `изясня` → `izjasnä`; pri `надявам` → `nadävam` i `надясно` → `nadäsno` (na + däsno) obače näma granica. Praviloto se opira na spisyk s predstavki i koreni, a syvpadenijata mu v rečnika sa fiksirani s test; pričastija kato `надял се` i `предял` sa izklüčenija i se pišat s `ä`.
 - **`щ` = `št`.** `щ` ne e otdelna fonema, a posledovatelnostta `ш`+`т`; piše se s dve bukvi po rumynskija model `șt` i ne dobavä bukva kym azbukata (30 bukvi). V obratnata posoka `št` vinagi e `щ`; edinstvenoto bylgarsko izklüčenie e syštestvitelno ot ženski rod, zavyršvašto na `ш`, + `-та` (`пустошта`). `шт` v čuždi imena (`Кшиштоф`) e izvestno ograničenie. Starite `ş`/`ș` se priemat na vhoda kato `щ`.
 - **`y` = `ъ` /ɤ/.** Osnovna latinska bukva, opira se na polskata i belaruskata latinska norma.
-- **Granica meždu predstavka i koren:** `над-/под-/пред-` + `ж` sa dva otdelni zvuka i se pišat `d+ž`. Primer: `надживея` → `nadživeja`, no `джудже` → `ďuďe`. Dumite, koito samo po forma popadat pod praviloto, sa v spisyk ot izklüčenija: `наджасквам` (na + ďaskam) → `naďaskvam`. Sobstveni imena kato `Наджиб` praviloto ne različava (izvestno ograničenie).
+- **Granica meždu predstavka i koren (D-057):** `над-/под-/пред-` + koren na `ж-` ot spisyka (`жив-`, `жън-`, `жанр-`) sa dva otdelni zvuka i se pišat `d+ž`: `надживея` → `nadživeja`, `поджанр` → `podžanr`. Vsäko drugo `дж` e edna fonema i se piše `ď`: `джудже` → `ďuďe`, `наджасквам` (na + ďaskam) → `naďaskvam`, `Наджиб` → `Naďib`.
 
 ## Papki
 
@@ -78,8 +78,8 @@ se narušava samo pri samostojatelno izpisanite formi `ДЖ` i `ЬО`: `ДЖ` �
 tri registyra) pokazva, če tova ograničenie ne se projaväva v običaen tekst.
 
 Čuždite imena s `шт`, `йа` ili `йу` (`Кшиштоф`, `Кайафа`) ne se vryštat: v obratnata posoka `št`, `ja`, `ju` vinagi davat
-`щ`, `я`, `ю`. Praviloto za `дж` na granica ne različava imena kato `Наджиб` i `Поджо` ot predstavka + `ж` i gi piše s `d+ž`;
-obratimostta se zapazva.
+`щ`, `я`, `ю`. Praviloto za `дж` na granica poznava samo izbroenite koreni; duma s drug koren na `ж-` sled `над-/под-/пред-`
+bi se izpisala s `ď`, dokato korenyt ne byde dobaven (obratimostta se zapazva).
 
 Kirilskite bukvi izvyn syvremennata bylgarska azbuka (`ы`, `э`, `ѣ`, `ѫ`, `ґ`, `є`
 i dr.) ne se preobrazuvat, a preminavat nepromeneni; `ь` izvyn `ьо` syšto se zapazva i

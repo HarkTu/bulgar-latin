@@ -20,10 +20,21 @@ test("кирилица -> латиница", () => {
   for (const [c, l] of PAIRS) assert.equal(toLatin(c), l, c);
 });
 
-test("правилото за граница се отменя с корени изключения", () => {
-  // хипотетично "пре"+"джоб": правилото дава d+ž, изключението го превръща в ď
-  assert.equal(toLatin("преджобен"), "predžoben");
-  assert.equal(toLatin("преджобен", { djStems: ["преджоб"] }), "preďoben");
+test("правилото за граница при дж важи само за изброените корени (D-057)", () => {
+  // над-/под-/пред- + жив-, жън-, жанр-: два звука, d + ž
+  for (const [c, l] of [["надживея", "nadživeja"], ["подживявам", "podživävam"], ["наджъна", "nadžyna"], ["наджънвам", "nadžynvam"],
+    ["поджанр", "podžanr"], ["Поджанрове", "Podžanrove"], ["надживописвам", "nadživopisvam"], ["НАДЖИВЕЯ", "NADŽIVEJA"]]) {
+    assert.equal(toLatin(c), l, c);
+    assert.equal(toCyrillic(l), c, l);
+  }
+  // всичко останало е /d͡ʒ/: имена, глаголи с на-/по-/пре- + дж-, нови думи
+  for (const [c, l] of [["Наджиб", "Naďib"], ["Наджи", "Naďi"], ["Наджаф", "Naďaf"], ["Наджаков", "Naďakov"], ["Наджибула", "Naďibula"],
+    ["Поджо", "Poďo"], ["наджапал", "naďapal"], ["наджасквам", "naďaskvam"], ["преджобвам", "preďobvam"], ["преджобен", "preďoben"]]) {
+    assert.equal(toLatin(c), l, c);
+    assert.equal(toCyrillic(l), c, l);
+  }
+  // корен от списъка може да се изключи с opts.djStems
+  assert.equal(toLatin("надживея", { djStems: ["наджив"] }), "naďiveja");
 });
 
 test("правилото за граница приема повече от една външна представка", () => {
@@ -153,7 +164,7 @@ test("знаците за ударение остават на мястото с
 test("опциите са незадължителни и корените изключения не зависят от регистъра", () => {
   assert.equal(toLatin("джоб", null), "ďob");
   assert.equal(toCyrillic("ďob", null), "джоб");
-  assert.equal(toLatin("преджобен", { djStems: ["ПРЕДЖОБ"] }), "preďoben");
+  assert.equal(toLatin("надживея", { djStems: ["НАДЖИВ"] }), "naďiveja");
   assert.equal(toLatin(123), "123");
   assert.equal(toLatin(""), "");
 });
@@ -191,7 +202,7 @@ test("причастия на -ял, които не са представка +
 test("корен изключение важи и след външна представка", () => {
   assert.equal(toLatin("понаджасвам"), "ponaďasvam");
   assert.equal(toLatin("ненаджасквам"), "nenaďaskvam");
-  assert.equal(toLatin("преподжобен", { djStems: ["поджоб"] }), "prepoďoben");
+  assert.equal(toLatin("пренадживея", { djStems: ["наджив"] }), "prenaďiveja");
 });
 
 test("ударение върху я, ю, ьо и е: знакът остава върху гласната и текстът се връща", () => {

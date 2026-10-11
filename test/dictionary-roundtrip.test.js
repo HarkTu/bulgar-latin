@@ -21,14 +21,16 @@ const LATIN_LETTERS = new Set();
 for (const L of ALPHABET) { LATIN_LETTERS.add(L); LATIN_LETTERS.add(L.toLowerCase()); }
 LATIN_LETTERS.add("Ì"); LATIN_LETTERS.add("ì");
 
-// Съвпадения по форма на правилото за граница между представка и корен (над-/под-/пред- + ж), проверени едно по едно в T-002 и T-048.
-// Шест са действителна граница (/d/ + /ʒ/); четирите с наджас- са изключения от DJ_STEMS (на + джасвам, /d͡ʒ/) – вж. теста по-долу.
+// Съвпадения на правилото за граница между представка и корен (над-/под-/пред- + жив-, жън-, жанр-; D-057), проверени едно по едно
+// в T-002 и T-048: всичките са действителна граница (/d/ + /ʒ/).
 // Ако списъкът се промени, значи се е променило правилото или речникът; новите записи трябва да се проверят на око.
 const BOUNDARY_SNAPSHOT = [
-  "наджасвам", "наджасване", "наджасквам", "наджаскване",
   "надживея", "надживявам", "надживяване",
   "наджъна", "наджънвам", "наджънване",
 ];
+// Речниковите единици, които започват с над-/под-/пред- + ж, но не са под правилото: в тях дж е /d͡ʒ/ (на + джасам, на + джаскам).
+// Нова единица тук означава дума с ж след такава представка, чийто корен не е в списъка – проверява се на око.
+const FORMAL_ONLY_SNAPSHOT = ["наджасвам", "наджасване", "наджасквам", "наджаскване"];
 
 test("речникът е прочетен и е с очаквания размер", () => {
   assert.equal(declared, 78238);
@@ -78,12 +80,11 @@ test("в латинския изход няма букви извън 30-те б
 test("съвпаденията в речника на правилото за граница между представка и корен са фиксирани", () => {
   const hits = WORDS.filter(w => BOUNDARY_RE.test(w.toLowerCase())).sort();
   assert.deepEqual(hits, BOUNDARY_SNAPSHOT);
-  // Корените от DJ_STEMS (на + джасвам) са изключения от правилото: там ⟦дж⟧ е една фонема и се пише ď.
-  for (const w of hits) {
-    const exception = DJ_STEMS.some(st => w.toLowerCase().startsWith(st));
-    assert.ok(toLatin(w).includes(exception ? "ď" : "dž"), `${w} -> ${toLatin(w)}: очаква се ${exception ? "ď" : "d+ž"}`);
-  }
-  assert.deepEqual(hits.filter(w => DJ_STEMS.some(st => w.startsWith(st))), ["наджасвам", "наджасване", "наджасквам", "наджаскване"]);
+  for (const w of hits) assert.ok(toLatin(w).includes("dž"), `${w} -> ${toLatin(w)}: очаква се d+ž`);
+  const formal = WORDS.filter(w => /^(?:не|пре|по|за|из|раз|без|въз)*(?:над|под|пред)ж/.test(w.toLowerCase()) && !BOUNDARY_RE.test(w.toLowerCase())).sort();
+  assert.deepEqual(formal, FORMAL_ONLY_SNAPSHOT);
+  for (const w of formal) assert.ok(toLatin(w).includes("ď") && !toLatin(w).includes("dž"), `${w} -> ${toLatin(w)}: очаква се ď`);
+  assert.deepEqual([...DJ_STEMS], []);
 });
 
 // D-050: я/ю след представка (обява, изясня) са два звука и се пишат ja/ju. Съвпаденията на правилото в речника

@@ -18,8 +18,11 @@ BG = "абвгдежзийклмнопрстуфхцчшщъьюя"
 BG_SET = set(BG) | {"ѝ"}
 # Същото като D-003 / BOUNDARY_RE и DJ_STEMS в src/translit.js: на тази граница дж става d+ž, а не ď, освен в корените от DJ_STEMS.
 # Изразите и списъците тук повтарят тези в src/translit.js буква по буква; test/generated.test.js ги сравнява.
-BOUNDARY_RE = re.compile(r"^((?:не|пре|по|за|из|раз|без|въз)*(?:над|под|пред))(ж)")
-DJ_STEMS = ("наджас",)
+BOUNDARY_RE = re.compile(r"^((?:не|пре|по|за|из|раз|без|въз)*(?:над|под|пред))(ж)(?=ив|ън|анр)")
+DJ_STEMS = ()
+# Формалното условие отпреди D-057 (над-/под-/пред- + ж, без оглед на корена): думите, които го изпълняват, но не са
+# под правилото, се изброяват за преглед (имена, глаголи с на-/по-/пре- + дж-).
+FORMAL_DJ_RE = re.compile(r"^((?:не|пре|по|за|из|раз|без|въз)*(?:над|под|пред))(ж)")
 # Корен изключение важи и след външните представки, които приема самото правило (понаджасвам, напредял).
 OUTER_DJ = r"(?:не|пре|по|за|из|раз|без|въз)*"
 OUTER_JA = r"(?:не|пре|по|за|до|на|при|про|след)*"
@@ -55,7 +58,7 @@ VOWELS = set("аъоуеиюяѝ")
 JA_BOUNDARY_RE = re.compile(r"^((?:не|пре|по|за|до|на|при|про|след)*(?:(?:об|из|пред|от)(?=яв)|(?:об|из|раз)(?=ясн)|(?:об|из|раз|под|над|пред|от|без)(?=яд|яж|ям$|ял(?:а|и|о|ата|ия|ият|ите|ото)?$)|(?:об|из|раз|под)(?=язд|яжд)|(?:об|раз|из)(?=юзд)|из(?=ящ|юд)|пред(?=яст)|раз(?=яр)|об(?=ят)))([яю])")
 # Същото като JA_BOUNDARY_STEMS в src/translit.js: причастия на -ял, които не са представка + ям.
 JA_BOUNDARY_STEMS = ("надял", "предял", "заразял", "поразял")
-DJ_STEM_RE = re.compile("^" + OUTER_DJ + "(?:" + "|".join(DJ_STEMS) + ")")
+DJ_STEM_RE = re.compile("^" + OUTER_DJ + "(?:" + "|".join(DJ_STEMS) + ")") if DJ_STEMS else None
 JA_STEM_RE = re.compile("^" + OUTER_JA + "(?:" + "|".join(JA_BOUNDARY_STEMS) + ")")
 POS_KEYS = ["я_boundary", "ю_boundary", "я_initial", "я_after_vowel", "я_after_consonant", "я_other", "ю_initial", "ю_after_vowel", "ю_after_consonant", "ю_other", "йа", "йу"]
 
@@ -63,7 +66,7 @@ def count_file(path):
     c = Counter(); other = Counter(); sentences = 0
     bg = Counter()  # дж, ьо (в латиницата една буква: ď, ö)
     ex = {k: Counter() for k in ("шт", "йа", "йу")}  # думите с тези поредици, в оригиналния регистър (разработката, раздели 8 и 12)
-    bw = {"дж": Counter(), "яю": Counter()}            # думите, при които се прилага правилото за граница (за преглед)
+    bw = {"дж": Counter(), "дж_formal": Counter(), "яю": Counter()}   # думите, при които се прилага правилото за граница (за преглед)
     for line in iter_sentences(path):
         parts = line.rstrip("\n").split("\t", 1)
         text = parts[1] if len(parts) == 2 else parts[0]
@@ -74,8 +77,10 @@ def count_file(path):
             w = orig.lower()
             for k in ex:
                 if k in w: ex[k][orig] += w.count(k)
-            if 'дж' in w and BOUNDARY_RE.match(w) and not DJ_STEM_RE.match(w):
+            if 'дж' in w and BOUNDARY_RE.match(w) and not (DJ_STEM_RE and DJ_STEM_RE.match(w)):
                 bg['дж_boundary'] += 1; bw["дж"][orig] += 1
+            elif 'дж' in w and FORMAL_DJ_RE.match(w):
+                bw["дж_formal"][orig] += 1
             if 'я' in w or 'ю' in w:
                 jb = None if JA_STEM_RE.match(w) else JA_BOUNDARY_RE.match(w)
                 cut = jb.end(1) if jb else -1
@@ -131,7 +136,7 @@ def main():
 
     corpora = []; combined = Counter(); combined_other = Counter(); combined_sent = 0
     combined_ex = {k: Counter() for k in ("шт", "йа", "йу")}
-    combined_bw = {"дж": Counter(), "яю": Counter()}
+    combined_bw = {"дж": Counter(), "дж_formal": Counter(), "яю": Counter()}
     for p in a.inputs:
         c, other, s, ex, bw = count_file(p)
         for k in ex: combined_ex[k].update(ex[k])
@@ -156,7 +161,7 @@ def main():
                       "ratio_y_to_j": round(combined["ъ"] / combined["й"], 2) if combined["й"] else None,
                       "bigrams": {"дж": combined.get("дж", 0), "дж_prefix_boundary": combined.get("дж_boundary", 0), "ьо": combined.get("ьо", 0), "шт": combined.get("шт", 0)},
                       "bigram_words": {k: dict(v.most_common()) for k, v in combined_ex.items()},
-                      "boundary_words": {"дж": dict(combined_bw["дж"].most_common()), "яю_top": dict(combined_bw["яю"].most_common(40))},
+                      "boundary_words": {"дж": dict(combined_bw["дж"].most_common()), "дж_formal_only": dict(combined_bw["дж_formal"].most_common()), "яю_top": dict(combined_bw["яю"].most_common(40))},
                       "non_basic_latin_share_percent": diacritic_shares(combined)[0],
                       "non_basic_latin_share_if_y_for_j_percent": diacritic_shares(combined)[1],
                       "latin_letters": diacritic_shares(combined)[2],
@@ -190,6 +195,7 @@ def main():
     for k, v in combined_ex.items():
         lines.append(f"думи с {k} ({sum(v.values())} употреби, {len(v)} различни): " + ", ".join(f"{w} {n}" for w, n in v.most_common(12)))
     lines.append(f"думи с дж на граница, d+ž ({sum(combined_bw['дж'].values())} употреби): " + ", ".join(f"{w} {n}" for w, n in combined_bw["дж"].most_common()))
+    lines.append(f"думи с над-/под-/пред- + ж извън списъка от корени, ď ({sum(combined_bw['дж_formal'].values())} употреби): " + ", ".join(f"{w} {n}" for w, n in combined_bw["дж_formal"].most_common()))
     lines.append(f"най-чести думи с я/ю на граница, ja/ju ({fmt(sum(combined_bw['яю'].values()))} употреби, {len(combined_bw['яю'])} различни): " + ", ".join(f"{w} {n}" for w, n in combined_bw["яю"].most_common(12)))
     lines.append("")
     head = "буква | " + " | ".join(cp["id"] for cp in corpora) + " | обединено | Trifonov 2010"
