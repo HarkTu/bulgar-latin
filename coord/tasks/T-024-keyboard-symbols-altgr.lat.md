@@ -17,7 +17,7 @@ Rešenie na potrebitelä D-031. V `bulgar-latin-bgph.klc` slednite simvoli lipsv
 
 ## Kriterii za priemane
 
-- [x] Dobavki v AltGr (kolona 6/7): `1a OEM_4` (š) → `005b` / `007b`; `1b OEM_6` (ş) → `005d` / `007d`; `04 3` → `0023` / -1; `07 6` → `005e` / -1; `08 7` → `0026` / -1; `0c OEM_MINUS` → `005c` / -1; `0d OEM_PLUS` → `007c` / -1. Syštestvuvaštite zapisi v AltGr (`` ` ~ `` на OEM_3, `< >` на запетаята/точката, `ì` na I) se zapazvat.
+- [x] Dobavki v AltGr (kolona 6/7): `1a OEM_4` (š) → `005b` / `007b`; `1b OEM_6` (ş) → `005d` / `007d`; `04 3` → `0023` / -1; `07 6` → `005e` / -1; `08 7` → `0026` / -1; `0c OEM_MINUS` → `005c` / -1; `0d OEM_PLUS` → `007c` / -1. Syštestvuvaštite zapisi v AltGr (`` ` ~ `` na OEM_3, `< >` na zapetajata/točkata, `ì` na I) se zapazvat.
 - [x] Nito edin zapis v osnovnija sloj/Shift ne e promenen; proverka sys skript: 31 bukvi napravo, v AltGr näma bukvi (osven ì), na cifrovija red näma bukvi.
 - [x] Proverka sys skript: vsičkite 32 ASCII punktuacionni znaka/simvola na amerikanskata QWERTY (`!"#$%&'()*+,-./:;<=>?@[\]^_`{|}~`) mogat da se vyvedat v näkoj sloj; spisykyt na lipsvaštite e prazen.
 - [x] `kbdutool -v -u -s` e bez greški; interfejsyt na MSKLC otvarä fajla (proveräva Claude). DLL/MSI ne se kompilirat.

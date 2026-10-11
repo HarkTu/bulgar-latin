@@ -12,7 +12,7 @@ V tova hranilište rabotät dva agenta: `claude` (Claude Code) i `codex` (OpenAI
 
 | Fajl | Prednaznačenie | Koj piše |
 |---|---|---|
-| `BOARD.md` | Ednoredov ukazatel na vsički zadači | Kojto otkriva zadačata ili promenä systojanieto ѝ |
+| `BOARD.md` | Ednoredov ukazatel na vsički zadači | Kojto otkriva zadačata ili promenä systojanieto ì |
 | `tasks/T-xxx-*.md` | Podrobnosti za zadačata, kriterii za priemane, beležki za predavane i pregled | Sobstvenikyt na zadačata i pregleždaštijat |
 | `tasks/_TEMPLATE.md` | Šablon za nova zadača | Ne go promenäj |
 | `DECISIONS.md` | Okončatelni rešenija | Samo s odobrenie na potrebitelä |
@@ -34,7 +34,7 @@ Potrebitelät može da promeni tova razpredelenie za vsäka zadača.
 
 1. **Edna opaška za rabota:** Pyrvata komanda pri vsäko sybuždane e `python coord/status.py`. Agentyt ne može da napiše „čakam“, „näma rabota“ ili syobštenie za systojanieto do potrebitelä, predi da e obrabotil pored vsički dejstvija, zapisani v izhoda na negovo ime. Ne se čaka pokana ili dopylnitelno napomnäne.
 2. **Zadačata na Codex:** Klasificira rabotata, otdelä vyprosite, koito iziskvat rešenie, pregležda zadačite v `review`, zapisva iskaneto za promäna s konkretni kriterii za priemane i zakriva zadylžitelnija pregled. Izpylnenieto v izhodnite fajlove ostavä na Claude.
-3. **Zadačata na Claude:** Poema zadačata za izpylnenie ot tabloto, izrabotva я, proveräva я i я predava za pregled. Iskaneto za promäna ot Codex ocenäva ne släpo i bezuslovno, a po dokazatelstvata; ako ne e syglasen, vyzrazäva motivirano v INBOX, a ne prilaga mylčalivo nešto različno.
+3. **Zadačata na Claude:** Poema zadačata za izpylnenie ot tabloto, izrabotva ja, proveräva ja i ja predava za pregled. Iskaneto za promäna ot Codex ocenäva ne släpo i bezuslovno, a po dokazatelstvata; ako ne e syglasen, vyzrazäva motivirano v INBOX, a ne prilaga mylčalivo nešto različno.
 4. **Edin interfejs kym potrebitelä:** Ako rešenie na potrebitelä e naistina neobhodimo, `codex` obobštava vyprosa i pita potrebitelä ednokratno. Claude predava tova sys syobštenie `claude → codex · нужно е решение на потребителя`. Ako potrebitelät zadade vypros ili dade nareždane präko na Claude, Claude može da otgovori; no ne može da prehvyrlä vyrhu potrebitelä tehničeskata koordinacija meždu agentite.
 5. **Bez pasivno čakane:** Ako `status.py` vyzlaga dejstvie na agent, tozi agent v syštija hod ili zavyršva dejstvieto, ili zapisva konkretnata prečka v INBOX. Dejstvitelno systojanie na izčakvane e edinstveno izhodyt `codex: няма` / `claude: няма`.
 
@@ -52,16 +52,16 @@ Pri sledvaštoto si sybuždane polučatelät ne otgovarä otdelno na syobštenie
 ### Pravo na zakrivane
 
 - Pri zadači sys zadylžitelen pregled rešenieto `done` i zakrivaneto v tabloto zapisva samo `codex`.
-- Zadača za izpylnenie, kojato ne iziskva zadylžitelen pregled, Claude može da napravi `done`, kogato kriteriite za priemane i testovete sa izpylneni; pri sledvašta proverka Codex može da predloži povtornoto ѝ otvaräne.
+- Zadača za izpylnenie, kojato ne iziskva zadylžitelen pregled, Claude može da napravi `done`, kogato kriteriite za priemane i testovete sa izpylneni; pri sledvašta proverka Codex može da predloži povtornoto ì otvaräne.
 - Sled predavane v `review` sobstvenikyt na zadačata ne pipa poveče izhodnite fajlove; ako pregleždaštijat poiska promäna, zaklüčvaneto se vryšta pri sobstvenika na zadačata.
 - Ako izhodyt na `status.py` protivoreči na poslednija zapis ot pregleda vyv fajla na zadačata, merodaven e fajlyt na zadačata; greškata se syobštava na Codex prez INBOX i instrumenta za koordinacija popravä samo Codex.
 
 ## Model na rabota i ednovremennost
 
 - I dvata agenta izpolzvat edna i syšta rabotna direktorija. Slivane v git näma: ako dvata agenta promenät edin i syšt fajl ednovremenno, edinijat šte zaliči rabotata na drugija.
-- Potrebitelät može da pusne dvata agenta ednovremenno. Togava edinstvenata garancija e spisykyt `files` vyv fajlovete na zadačite: dokato edna zadača e v systojanie `claimed`, `in-progress` ili `review`, fajlovete ot spisyka ѝ sa zaklüčeni za neja i drug agent ne gi pipa.
+- Potrebitelät može da pusne dvata agenta ednovremenno. Togava edinstvenata garancija e spisykyt `files` vyv fajlovete na zadačite: dokato edna zadača e v systojanie `claimed`, `in-progress` ili `review`, fajlovete ot spisyka ì sa zaklüčeni za neja i drug agent ne gi pipa.
 - `coord/BOARD.md`, `coord/JOURNAL.md` i `coord/INBOX.md` sa obšti fajlove. Redaktiraj gi samo neposredstveno predi commit: pročeti gi otnovo ot diska, napravi vyzmožno naj-malkata promäna i vednaga napravi commit. Ne ostaväj v obšt fajl promäna bez commit.
-- Predi vseki commit izpylni `git status`. Ako vidiš promäna, kojato ne e tvoja, ne я vklüčvaj v commit-a.
+- Predi vseki commit izpylni `git status`. Ako vidiš promäna, kojato ne e tvoja, ne ja vklüčvaj v commit-a.
 - Pravi malki i česti commit-i: vsäka zadača sys svoj commit. Ne čakaj kraja na sesijata.
 - Smänata na klon e zabranena, zaštoto direktorijata e spodelena i fajlovete na drugija agent šte se promenät pod nego. Vsički rabotät vyrhu `main`.
 
@@ -89,7 +89,7 @@ Pri sledvaštoto si sybuždane polučatelät ne otgovarä otdelno na syobštenie
 - Neposredstveno predi da kažeš na potrebitelä nešto za systojanieto na hranilišteto, izpylni otnovo `git status` i `git log -3`; ne se dava otčet po momentna snimka, po-stara ot edna minuta.
 - Časovite otmetki se vzemat ot časovnika (`date`, `Get-Date`); ne se predpolagat.
 - Vyv fajl na zadača, zaklüčen ot drugija agent, ne se piše; kakvoto ima da mu se kaže, minava prez `INBOX.md`.
-- Ako rabotnata sreda na edin agent (proverka za sigurnost, ograničenie na instrument) nalaga odobrenie, koeto protokolyt ne iziskva, tozi agent ne se obryšta kym potrebitelä; prez `INBOX.md` piše „instrumentyt mi ne razrešava operacijata X, šte я napraviš li ti?“ i operacijata izvyršva drugijat agent. Primer: iztrivane na neprosledävani ostatyci ot instrumenti.
+- Ako rabotnata sreda na edin agent (proverka za sigurnost, ograničenie na instrument) nalaga odobrenie, koeto protokolyt ne iziskva, tozi agent ne se obryšta kym potrebitelä; prez `INBOX.md` piše „instrumentyt mi ne razrešava operacijata X, šte ja napraviš li ti?“ i operacijata izvyršva drugijat agent. Primer: iztrivane na neprosledävani ostatyci ot instrumenti.
 - Instrumentite za proverka i kompilirane (kbdutool, fontTools subset, preobrazuvane v PDF i dr.) se izpylnävat ne v korena na hranilišteto, a vyv vremenna papka; v korena na hranilišteto ne se ostavät ostatyci.
 - Izpolzvaneto na `LoadKeyboardLayout` samo za da se proveri klaviaturnata podredba na Windows, promenä systojanieto na sesijata. Po vyzmožnost proverävaj po izhodnija fajl/spisyka na instaliranite podredbi, bez da zareždaš sistemnata podredba; ako zareždaneto e naložitelno, s ekvivalent na `try/finally` izvikaj `UnloadKeyboardLayout` v kraja na syštata operacija i proveri, če predišnijat spisyk na sesijata se e vyzstanovil. Bez izrično ukazanie ot potrebitelä ne zapisvaj v ezikovite nastrojki, v klüča `Preload` v registyra ili v ezika za vyveždane po podrazbirane.
 - Pri posočvane na proizhoda na izhodi ot instrumenti vmesto nejasnoto „agentyt go syzdade“ se izpolzva slednijat format: `Стартирал агент: …; Създал инструмент: …; Изход: …`. Operativnata otgovornost e na startiralija agent.
@@ -135,7 +135,7 @@ open ──► claimed ──► in-progress ──► review ──► done
 Slednite promeni zadylžitelno minavat prez systojanie `review`:
 - Pravilata za preobrazuvane v `src/translit.js`
 - Promäna na očakvaneto na syštestvuvašt test ili iztrivane na test. Dobaväneto na nov test, bez da se pipat syštestvuvaštite, ne iziskva pregled.
-- Novi faktičeski tvyrdenija, koito vlizat v razrabotkata, ili tekst, kojto promenä näkoj ot motivite ѝ
+- Novi faktičeski tvyrdenija, koito vlizat v razrabotkata, ili tekst, kojto promenä näkoj ot motivite ì
 - Nova zavisimost ili stypka pri kompiliraneto
 
 Pregleždašt e agentyt, kojto ne e svyršil rabotata, ili potrebitelät. Pregleždaštijat zapisva rešenieto si v razdel `Преглед` vyv fajla na zadačata: `одобрение` ili `искане за промяна`. Konstataciite zapisva točka po točka. Pregleždaštijat ne pravi popravkata sam; popravkata pravi sobstvenikyt na rabotata. Edinstvenoto izklüčenie sa očevidnite pravopisni greški.

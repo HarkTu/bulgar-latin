@@ -2,7 +2,7 @@
 
 # Bulgar Latin
 
-Predloženie za latinska azbuka za bylgarskija ezik s 30 bukvi, bez digrafi za edinična fonema i obratima kym kirilicata. Obratimostta važi za syvremenen bylgarski tekst, normaliziran do NFC. Edinstvenoto ograničenie sa dvubukvenite edinici: tyj kato `дж` i `ьо` se sveždat do edna latinska bukva (`ď`, `ö`), nezavisimijat registyr na vtorata kirilska bukva ne se zapazva; v običaen tekst (dumi izcälo s malki bukvi, s glavna pyrva bukva ili izcälo s glavni) tova se projaväva samo pri samostojatelnite formi `ДЖ`/`ЬО` (vž. [Izvestno ograničenie](#известно-ограничение)). 78 238-te dumi ot rečnika Hunspell `bg_BG` se proverävat s test v tri registyra (`test/dictionary-roundtrip.test.js`). Proektyt se systoi ot tri časti: dvuposočen preobrazuvatel, šriftovo semejstvo, koeto izčertava bukvata `ď` s nacionalen glif, i razrabotka, kojato izlaga naučnata obosnovka na azbukata.
+Predloženie za latinska azbuka za bylgarskija ezik s 30 bukvi, bez digrafi za edinična fonema i obratima kym kirilicata. Obratimostta važi za syvremenen bylgarski tekst, normaliziran do NFC. Edinstvenoto ograničenie sa dvubukvenite edinici: tyj kato `дж` i `ьо` se sveždat do edna latinska bukva (`ď`, `ö`), nezavisimijat registyr na vtorata kirilska bukva ne se zapazva; v običaen tekst (dumi izcälo s malki bukvi, s glavna pyrva bukva ili izcälo s glavni) tova se projaväva samo pri samostojatelnite formi `ДЖ`/`ЬО` (vž. [Izvestno ograničenie](#izvestno-ograničenie)). 78 238-te dumi ot rečnika Hunspell `bg_BG` se proverävat s test v tri registyra (`test/dictionary-roundtrip.test.js`). Proektyt se systoi ot tri časti: dvuposočen preobrazuvatel, šriftovo semejstvo, koeto izčertava bukvata `ď` s nacionalen glif, i razrabotka, kojato izlaga naučnata obosnovka na azbukata.
 
 ```
 A B V G D Ď E Ž Z I J K L M N O P R S T U F H C Č Š Y Ö Ü Ä
@@ -114,7 +114,7 @@ ot SmartScreen); kontrolnata suma e v `release/SHA256SUMS.txt`. Sled instalirane
 
 Osnovnata podredba `keyboard/bulgar-latin-bgph.klc` sledva razpoloženieto na Windows **Bulgarian (Phonetic
 Traditional)**: vsäka bukva na Bulgar Latin e na običajnija fizičeski klaviš na
-syotvetnata ѝ kirilska bukva. Naprimer pozicijata `Q` dava `я → ä`, pozicijata `Y` —
+syotvetnata ì kirilska bukva. Naprimer pozicijata `Q` dava `я → ä`, pozicijata `Y` —
 `ъ → y`, pozicijata `V` — `ж → ž`, a pozicijata `[` — `ш → š`.
 
 | Specialna bukva | Klaviš | Obosnovka |
@@ -163,7 +163,7 @@ Za instalirane (provereno s aktualnija format na podredbite v stabilnata versija
 
 1. Kopirajte fajla `bulgar-latin-bgph.txt` na telefona.
 2. V HeliBoard otidete v **Nastrojki → Ezici i podredbi**; ako opcijata za izpolzvane na
-   sistemnite ezici e vklüčena, izklüčete я.
+   sistemnite ezici e vklüčena, izklüčete ja.
 3. Dokosnete ezika, kojto šte izpolzvate, izberete butona `+` do **Podredba** i
    importirajte fajla črez **Dobaväne na personalizirana podredba / zareždane ot fajl**.
 4. Dajte imeto **Bulgar Latin BG Phonetic** i izberete podredbata. Po želanie vklüčete

@@ -13,7 +13,7 @@ updated: 2026-10-10
 
 ## Cel
 
-Rešenie na potrebitelä D-033. Čestotite na ъ/й v §5 na razrabotkata se izčislävat ot sobstvenija ѝ tekst ("v teksta na nastojaštata razrabotka"). Akademično tova e slabo: samopozovavane. Träbva da se opira na istinski korpus ili na publikuvana čestotna tablica.
+Rešenie na potrebitelä D-033. Čestotite na ъ/й v §5 na razrabotkata se izčislävat ot sobstvenija ì tekst ("v teksta na nastojaštata razrabotka"). Akademično tova e slabo: samopozovavane. Träbva da se opira na istinski korpus ili na publikuvana čestotna tablica.
 
 ## Etapi
 

@@ -4,7 +4,7 @@
 
 Izgotvil: claude, 2026-10-10. Vsički dostypi sa s data 2026-10-10.
 
-Problem: v razdel 5 na razrabotkata čestotite na ⟦ъ⟧ i ⟦й⟧ se izčislävat ot sobstvenija ѝ tekst
+Problem: v razdel 5 na razrabotkata čestotite na ⟦ъ⟧ i ⟦й⟧ se izčislävat ot sobstvenija ì tekst
 („v teksta na nastojaštata razrabotka“). Pozovavane na sebe si; slabo za akademičnija čitatel.
 
 ## A. Trifonov & Georgieva-Trifonova 2010 (recenzirano, svoboden dostyp) — preporyčan osnoven iztočnik
@@ -25,7 +25,7 @@ Problem: v razdel 5 na razrabotkata čestotite na ⟦ъ⟧ i ⟦й⟧ se izčisl
   (dve koloni × 15 reda). Proverka: sboryt na 30-te stojnosti e točno 100,000; podreždaneto
   e syglasuvano s nezavisimo prebrojavane (C, phpied 2024). Stojnostite sa v `trifonov2010_table1.csv`.
 - Stojnosti, nužni za razrabotkata: **ъ 1,832 %**, **й 0,590 %**, syotnošenie 3,1 („okolo tri pyti“ ✓).
-  Osven tova ь 0,014 %, ю 0,138 %, я 1,957 %, щ 0,612 %, ш 0,615 %.
+  Osven tova ь 0,014 %, ю 0,138 %, ja 1,957 %, щ 0,612 %, ш 0,615 %.
 - Ograničenie: etiketite s kirilski bukvi sa sypostaveni po izvod; tablicata v žurnalnata versija ne beše vidäna.
   V razrabotkata se citira kato „tabl. 1, s. 71“; metodyt na sypostaväne e zapisan v tozi fajl.
 
@@ -52,7 +52,7 @@ Problem: v razdel 5 na razrabotkata čestotite na ⟦ъ⟧ i ⟦й⟧ se izčisl
   https://www.phpied.com/letter-frequency-in-bulgarian-language ; CSV:
   https://www.phpied.com/files/blogimages/bgletterfreq/letters.csv
 - 5 000 knigi (bylgarski avtori i prevodi), okolo 613 miliona bukvi (sboryt na prebrojavanijata
-  v CSV). ъ 2,02 %, й 0,71 % (syotnošenie 2,85); ь 0,02 %, ю 0,11 %, я 1,90 %.
+  v CSV). ъ 2,02 %, й 0,71 % (syotnošenie 2,85); ь 0,02 %, ю 0,11 %, ja 1,90 %.
 - Ne e recenzirano, metodyt ne e dokumentiran; izpolzvano e samo za potvyrždavane na podreždaneto ot A.
 
 ## D. Bulgarian National Corpus (BNK, IBL-BAS) — nepodhodäšt

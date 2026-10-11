@@ -13,7 +13,7 @@ updated: 2026-10-10
 
 ## Cel
 
-Rešenija na potrebitelä D-026 i D-027: na cifrovija red ne se iskat bukvi; vsičkite 31 bukvi ot azbukata träbva da se vyveždat napravo v osnovnija sloj/Shift i v AltGr ne biva da ima bukva ot azbukata. Podrobnostta `č → AltGr+C` ot predišnoto D-026 otpadna s D-027.`r`n`r`nPredišen obhvat: v `bulgar-latin-bgph.klc` klavišyt `29 OEM_3` v momenta e `č/Č` (pozicijata na ч vyv fonetičnata podredba). Tozi klaviš šte stane `` ` `` и `~`, както в американската подредба; `č/Č` ще се премести в слоя AltGr на C, клавиша на `ц`: `AltGr+C → č`, `AltGr+Shift+C → Č`.
+Rešenija na potrebitelä D-026 i D-027: na cifrovija red ne se iskat bukvi; vsičkite 31 bukvi ot azbukata träbva da se vyveždat napravo v osnovnija sloj/Shift i v AltGr ne biva da ima bukva ot azbukata. Podrobnostta `č → AltGr+C` ot predišnoto D-026 otpadna s D-027.`r`n`r`nPredišen obhvat: v `bulgar-latin-bgph.klc` klavišyt `29 OEM_3` v momenta e `č/Č` (pozicijata na ч vyv fonetičnata podredba). Tozi klaviš šte stane `` ` `` i `~`, kakto v amerikanskata podredba; `č/Č` šte se premesti v sloja AltGr na C, klaviša na `ц`: `AltGr+C → č`, `AltGr+Shift+C → Č`.
 
 ## Kriterii za priemane
 
@@ -29,7 +29,7 @@ Rešenija na potrebitelä D-026 i D-027: na cifrovija red ne se iskat bukvi; vsi
 
 ## Beležka za predavane
 
-D-026 e priloženo: `OEM_3` otnovo e `` ` / ~ ``; `č/Č` вече е `AltGr+C / AltGr+Shift+C`. Останалите редове на KLC и алтернативата с турската Q не са променени. `kbdutool` даде само предишните очаквани предупреждения за дублирането на ď; `npm test` 15/15. Proverkata v interfejsa na MSKLC ostava za Claude.
+D-026 e priloženo: `OEM_3` otnovo e `` ` / ~ ``; `č/Č` veče e `AltGr+C / AltGr+Shift+C`. Ostanalite redove na KLC i alternativata s turskata Q ne sa promeneni. `kbdutool` dade samo predišnite očakvani predupreždenija za dubliraneto na ď; `npm test` 15/15. Proverkata v interfejsa na MSKLC ostava za Claude.
 
 ## Pregled
 

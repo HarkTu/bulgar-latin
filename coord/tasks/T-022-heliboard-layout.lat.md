@@ -13,7 +13,7 @@ updated: 2026-10-10
 
 ## Cel
 
-Rešenie na potrebitelä D-028. Poneže v Android Gboard ne priema potrebitelski podredbi, celta e HeliBoard s otvoren kod (github.com/Helium314/HeliBoard). Podredbata sledva bylgarskata (fonetična) podredba na Gboard (ekranna snimka ot Gboard na potrebitelä; podredba: Я V E R T Ъ U I O P Ч / A S D F G H Й K L Ш Щ / Z Ь Ц Ж B N M Ю, ѝ = dylgo natiskane na I): vsäka latinska bukva e na klaviša na syotvetnata ѝ kirilska bukva.
+Rešenie na potrebitelä D-028. Poneže v Android Gboard ne priema potrebitelski podredbi, celta e HeliBoard s otvoren kod (github.com/Helium314/HeliBoard). Podredbata sledva bylgarskata (fonetična) podredba na Gboard (ekranna snimka ot Gboard na potrebitelä; podredba: Я В Е Р Т Ъ У И О П Ч / А С Д Ф Г Х Й К Л Ш Щ / З Ь Ц Ж Б Н М Ю, ѝ = dylgo natiskane na I): vsäka latinska bukva e na klaviša na syotvetnata ì kirilska bukva.
 
 Redove (v syglasie s D-027, nito edna bukva ne e na dylgo natiskane):
 

@@ -22,7 +22,7 @@ Praviloto D-003 izpisva `d+ž` za `ж`, koeto sledva predstavkite `над-`, `п
 - [x] Iztočnikyt i licenzyt na izpolzvanija spisyk s dumi sa zapisani vyv fajla na zadačata.
 - [x] Vsički dumi, otgovaräšti na praviloto, sa izbroeni i vsäka e klasificirana kato „granica“ ili „/d͡ʒ/“.
 - [x] Dejstvitelnite primeri s /d͡ʒ/ sa dobaveni v spisyka `DJ_STEMS` i za vseki e napisan test. (Dejstvitelen primer s /d͡ʒ/ ne e nameren; ne se naloži promäna v spisyka/testovete.)
-- [x] Slučaite, koito praviloto propuska, sa dokladvani v otdelen spisyk. Ako e nužna promäna na praviloto, potrebitelät e popitan predi prilaganeto ѝ.
+- [x] Slučaite, koito praviloto propuska, sa dokladvani v otdelen spisyk. Ako e nužna promäna na praviloto, potrebitelät e popitan predi prilaganeto ì.
 - [x] `npm test` minava i zadačata e v systojanie `review`.
 
 ## Prečka

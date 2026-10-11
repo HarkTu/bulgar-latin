@@ -26,7 +26,7 @@ Osnovnoto tvyrdenie na preobrazuvatelä e obratimostta. Segašnite testove izpol
 ## Beležki
 
 - Svyrzani rešenija: D-001, D-003, D-007.
-- Ne pipaj fajla `src/translit.js`. Ako nameriš greška, dokladvaj я.
+- Ne pipaj fajla `src/translit.js`. Ako nameriš greška, dokladvaj ja.
 
 ## Beležka za predavane
 

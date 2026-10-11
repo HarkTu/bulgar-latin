@@ -19,7 +19,7 @@ Potrebitelät poiska pregled na okončatelnoto systojanie na proekta ot vsički 
 
 - [x] Partija 1: preobrazuvatel, rečnik, testove, komanden red
 - [x] Partija 2: tekst i generator na razrabotkata; statističeskite skriptove
-- [ ] Partija 3: generator na kopijata na latinica
+- [x] Partija 3: generator na kopijata na latinica
 - [ ] Partija 4: zapisi i dokumenti; adresyt v GitHub e premahnat
 - [ ] Partija 5: iztrivane na odobrenite fajlove
 - [ ] Partija 6: vsičko e porodeno otnovo; instalacionen paket 0.3.1
@@ -42,9 +42,18 @@ Potrebitelät poiska pregled na okončatelnoto systojanie na proekta ot vsički 
 - Generator (`gen_thesis.js`). Vsički čisla ot rečnika (ь: 333/270/63/0,43 %; тс 629; дж 581) i ot šriftovata izvadka sa zamestiteli, izčisleni pri generiraneto, s proverki: шт, йа i йу lipsvat v rečnika; ь stoi samo pred o; primerite Kšištof, Maharaštra, Kajafa, Skajuokyr sa v izvadkata; ç > č. Zamestitelite se popylvat i v tablicite; nepoznat, neizpolzvan ili nečislov zamestitel spira generiraneto. Vložena ili nezatvorena skoba ⟦⟧ spira generiraneto (i ima test). Proverka na podpisa na PNG. Slivaneto na zapisite za šriftovete se proveräva. docx se vyzproizvežda bajt po bajt: fiksirana data v core.xml i v zip zapisite; klüčovete na vgradenite šriftove se izveždat ot sydyržanieto im (razmaskirane, SHA-256, povtorno maskirane).
 - Skriptove. `research/letter_freq.py` izbrojava dumite s шт, йа i йу s originalnija registyr (`bigram_words`) i začita DJ_STEMS; `research/font_coverage_dj.py` broi i ç i zapisva `font_coverage_dj.json`; `research/kbd_compare.py` zapisva datata; `keyboard/gen_layouts.py` piše `.flex` s fiksirana data na zapisite.
 
+### Partija 3: generatoryt na kopijata na latinica (`gen_latn_docs.js`)
+
+- Mestoimenijata ja i ì se preobrazuvat (ja, ì). Kato bukvi se pazät samo v kontekst na bukva: do `/`, `→`, `=`, skobi i kavički; sled predlog (za я, ot я); v spisyk s ednoznačna bukva (я i ю; я, ю); neposredstveno sled „bukva/bukvi/znak/syčetanie/poredica“; pred „sled syglasna/glasna“, „v načaloto“, „se piše/čete“; v kysa kletka na tablica. Redica ot pone četiri edinični bukvi (klaviaturna podredba) ostava izcälo.
+- Kodovite fragmenti se razpoznavat po praviloto na CommonMark (niz ot n obratni kavički se zatvarä ot niz ot točno n), taka če `` ` `` veče ne poglyšta teksta sled sebe si; popraven e i edin nepravilno zapisan fragment v T-004.
+- Primeryt pred strelka ostava na kirilica samo kogato latinskata strana (s ili bez kodovi kavički, do tri dumi) e točno negovoto preobrazuvane; „potrebitelät → T-012“ veče se preobrazuva.
+- Kotvite `](#…)` se preobrazuvat kato zaglavijata; proverka: 0 myrtvi kotvi v kopijata. Ogradite na blokovete s kod se sledät po dylžina; HTML komentarite se pazät; `title:` minava prez syštata zaštita kato redovete; `lang='bg'` i praznite elementi v HTML sa dopylneni; beležkata v `specimen.lat.html` sledva kraja na reda na iztočnika.
+- Bez kopija ostavat `keyboard/dist/` (sydyržanieto na instalacionnija paket) i `coord/tasks/_TEMPLATE.md`; kopie bez izhoden fajl se iztriva avtomatično (iztriti: `keyboard/dist/bulgar-latin-bgph/README.lat.md`, `coord/tasks/_TEMPLATE.lat.md`).
+
 ## Proverka
 
-- `npm test`: 38 ot 38 sled partija 1; 39 ot 39 sled partija 2.
+- `npm test`: 38 ot 38 sled partija 1; 39 ot 39 sled partii 2 i 3.
+- Partija 3: kopijata sa porodeni otnovo (62 dokumenta i mostrenata stranica); proverka za samostojatelni я/ѝ v kopijata (ostavat samo bukvi) i za myrtvi kotvi (0).
 - Partija 2: dve poredni generiranija na dvata docx fajla i na `.flex` davat ednakvi SHA-256.
 
 ## Beležki
