@@ -37,6 +37,7 @@ Predloženie za latinska azbuka za bylgarskija ezik s 30 bukvi, bez digrafi za e
 
 - Govori s potrebitelä na turski i izpisvaj turskite bukvi pravilno.
 - Cäloto sydyržanie na hranilišteto (dokumenti, zapisi, komentari, syobštenija, commit syobštenija) se piše na bylgarski na kirilica. Kopijata na latinica se generirat sys skript i nikoga ne se redaktirat na ryka.
+- Turski ezik ne se izpolzva nikyde v proekta osven v razgovora s potrebitelä i ne se vodät zapisi na turski (D-052). Tova važi i za beležkite v pametta na agenta, za vremennite fajlove i za citatite: dumite na potrebitelä se zapisvat samo v prevod na bylgarski, s označenieto „prevod ot turski“.
 - `docs/*.docx`, `fonts/*.ttf` i `compare.png` sa generirani fajlove. Ne gi redaktiraj na ryka. Promeni izhodnija fajl, generiraj otnovo i napravi commit zaedno s izhodnija fajl.
 - Tekstyt na razrabotkata v `gen_thesis.js` e na bylgarski. Tekstyt meždu `⟦...⟧` ostava na kirilica i vyv versijata na latinica. Zamestiteli kato `{{N}}` se izčislävat v momenta na generiraneto; ne piši čisla na ryka na tähno mästo.
 - Ako potrebitelät ostavi v `docs/` ryčno redaktiran docx, ne iztrivaj fajla. Izvleči razlikite na nivo abzac, vnesi gi vyv fajla `gen_thesis.js` i syobšti na potrebitelä kakvo si promenil.

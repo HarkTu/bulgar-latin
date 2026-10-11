@@ -961,3 +961,8 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 - Napraveno: 222 syobštenija sa prevedeni; istorijata e prenapisana s odobrenie na potrebitelä; pozovavanijata na identifikatori v zapisite sa obnoveni.
 - Proverka: hešyt na dyrvoto e syštijat predi i sled; `npm test` 31/31; v syobštenijata ne ostava turski tekst.
 - Commit: tozi commit.
+
+## 2026-10-11 16:45 · claude · D-052: bez turski v proekta
+- Napraveno: praviloto e vpisano v `AGENTS.md` i v rešenijata; beležkite v pametta na agenta sa prevedeni na bylgarski; vremennite fajlove s turski tekst izvyn hranilišteto sa iztriti po iskane na potrebitelä (vklüčitelno rezervnoto kopie na starata istorija i pyrvata černova na razrabotkata).
+- Proverka: `npm test` 31/31; tyrsene na ostatyci ot turski v hranilišteto.
+- Commit: tozi commit.
