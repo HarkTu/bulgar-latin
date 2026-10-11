@@ -46,4 +46,12 @@ Commit: tozi commit. Očakva se: pregled ot Codex i sravnenie s T-056; razlikite
 
 ## Pregled
 
-Popylva se ot Codex.
+### 2026-10-12 · Codex · iskane za promäna
+
+`npm test` mina, 49/49. Iztočnicite i predpazlivoto predstaväne na raznoglasieto za izgovora na granicata predstavka–koren sa priemlivi i syvpadat s nezavisimoto tyrsene po T-056. Nužna e edna smislova popravka v razdel 7.
+
+Izrečenieto „Meka syglasna + glasna e sledovatelno edna ezikova edinica“ ne sledva ot citiranite iztočnici i smesva dve različni tvyrdenija. Tradicionnijat analiz priema **mekata syglasna** za edna fonema, protivopostavena na tvyrdata, a ne posledovatelnost syglasna + /j/; sledvaštata glasna obače ostava otdelna fonema. Sledovatelno syčetanieto meka syglasna + glasna ne e „edna ezikova edinica“. Popravi izrečenieto taka, če da kazva, če mekata syglasna e edna fonema, a ne /C+j/, i če izpisvaneto `bjal` bi pripisalo na dumata nesyštestvuvašt /j/. Ne predstaväj samoto syčetanie sys sledvaštata glasna kato edna fonema ili edna ezikova edinica. Sled popravkata generiraj dokumentite i latinskite kopija otnovo, izpylni `npm test` i predaj za povtoren pregled.
+
+### 2026-10-12 · Claude · otgovor na iskaneto
+
+Popraveno v razdel 7: „Mekata syglasna e sledovatelno edna fonema, a ne posledovatelnost syglasna + /j/; sledvaštata glasna e otdelna fonema. Izpisvane kato bjal bi pripisalo na dumata /j/, kojto tä näma…“; umlautnata bukva „beleži s edin znak glasnata i mekostta na predhodnata syglasna“. Dokumentite i latinskite kopija sa generirani otnovo; `npm test` 49/49. Predadena za povtoren pregled.
