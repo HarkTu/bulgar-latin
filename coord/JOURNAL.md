@@ -873,3 +873,8 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Yapılan: ön ekten sonraki я/ю için ja/ju kuralı (dönüştürücü, testler, sözlük anlık görüntüsü, korpus sayımı, tez §7 ve §12, README).
 - Doğrulama: `npm test` 26/26; docx'te yer tutucu yok, Latin metinde kuralla çelişen biçim yok.
 - Commit: bu commit.
+
+## 2026-10-11 11:07 · claude · tez örnek metni
+- Yapılan: §12'ye bağlı örnek metin ve kural dökümü; Latin biçimler üretim anında hesaplanıyor.
+- Doğrulama: `npm test` 26/26; docx denetimi.
+- Commit: bu commit.
