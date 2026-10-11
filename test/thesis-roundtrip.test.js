@@ -8,13 +8,13 @@ const THESIS_SOURCE = path.join(__dirname, "..", "gen_thesis.js");
 const source = fs.readFileSync(THESIS_SOURCE, "utf8").normalize("NFC");
 const words = [...new Set(source.match(/\p{Script=Cyrillic}+/gu) || [])].sort();
 
-// Bunlar Bulgar Latin alfabesinin parçası değildir. Tezde tarihî alfabe
-// örnekleri veya diğer Kiril dillerinden alıntılar olarak geçer ve dönüştürücü
-// tarafından bilinçli biçimde aynen korunur. Açıkta kalan ь de Rusça örneklerde
-// ve ь harfinin kendisinin tartışıldığı metadilsel kullanımlarda görülür.
+// Тези букви не са част от азбуката Bulgar Latin. В разработката се срещат като примери
+// от исторически азбуки или като цитати от други езици с кирилица и преобразувателят
+// съзнателно ги запазва непроменени. ь извън съчетанието ьо се среща и в руските примери,
+// и в метаезикови употреби, където се обсъжда самата буква ь.
 const ALLOWED_PASSTHROUGH = new Set([
   "ь", "Ѣ", "ѣ", "Ѫ", "ґ", "є", "џ", "љ", "њ",
-  // Rusça kaynak künyesi (Кошкарева 2018) ve 1918 Rus reformunda kaldırılan harfler (§1): Bulgarcada yok, ⟦⟧ içinde aynen korunur.
+  // Библиографско описание на руски източник (Кошкарева 2018) и букви, премахнати с руската реформа от 1918 г. (§1): няма ги в българския, в ⟦⟧ се запазват непроменени.
   "ы", "ѳ", "і",
 ]);
 
@@ -23,29 +23,29 @@ const BULGARIAN_CYRILLIC = new Set(
   "абвгдежзийклмнопрстуфхцчшщъьюяѝ",
 );
 
-// Tek Latin harf, tek başına tamamı büyük iki Kiril harfin ikinci harfindeki
-// büyük/küçük bilgisini taşıyamaz: ДЖ -> Ď -> Дж, ЬО -> Ö -> Ьо.
+// Една латинска буква не може да пренесе регистъра на втората буква от самостоятелни,
+// изцяло главни две кирилски букви: ДЖ -> Ď -> Дж, ЬО -> Ö -> Ьо.
 const KNOWN_CASE_LOSS = new Set(["ДЖ", "ЬО"]);
 
-// D-042: щ = št. Ters yonde št daima щ'dir; tezde ornek olarak gecen yabanci adlardaki ve yalin
-// "шт" dizisindeki ш+т bilinen sinirlamadir (Кшиштоф -> Kšištof -> Кшищоф).
+// D-042: щ = št. В обратната посока št винаги е щ; ш+т в чужди имена, дадени като примери в разработката, и в самостоятелната
+// последователност "шт" е известно ограничение (Кшиштоф -> Kšištof -> Кшищоф).
 const KNOWN_ST_LOSS = new Set(["Кшиштоф", "Махараштра", "ШТ", "шт"]);
 
-// D-049: я/ю iki ses konumunda ja/ju yazilir; ters yonde ja/ju daima я/ю'dur. Tezde ornek olarak gecen
-// yabanci adlardaki ve yalin "йа"/"йу" dizilerindeki й+а, й+у bilinen sinirlamadir (Кайафа -> Kajafa -> Каяфа).
-const KNOWN_JA_LOSS = new Set(["Кайафа", "Скайуокър", "йа", "йу", "хвърлейа"]);   // хвърлейа: kaynak sözlüğün hatalı biçimi (§12)
+// D-049: я/ю в позиция на два звука се пишат ja/ju; в обратната посока ja/ju винаги са я/ю. й+а, й+у в чужди имена, дадени като примери
+// в разработката, и в самостоятелните последователности "йа"/"йу" са известно ограничение (Кайафа -> Kajafa -> Каяфа).
+const KNOWN_JA_LOSS = new Set(["Кайафа", "Скайуокър", "йа", "йу", "хвърлейа"]);   // хвърлейа: грешна форма от изходния речник (§12)
 
-test("tez kaynağındaki Kiril harf envanteri açıklanmıştır", () => {
+test("инвентарът от кирилски букви в изходния файл на разработката е обяснен", () => {
   const inventory = new Set((source.match(/\p{Script=Cyrillic}/gu) || []));
   const unexpected = [...inventory]
     .filter(ch => !BULGARIAN_CYRILLIC.has(ch) && !ALLOWED_PASSTHROUGH.has(ch))
     .sort();
 
-  assert.deepEqual(unexpected, [], `izin listesinde olmayan Kiril harfleri: ${unexpected.join(" ")}`);
+  assert.deepEqual(unexpected, [], `кирилски букви извън списъка на позволените: ${unexpected.join(" ")}`);
 });
 
-test("tez kaynağındaki bütün Kiril sözcükler gidiş-dönüşte korunur", () => {
-  assert.ok(words.length > 1000, `beklenenden az Kiril sözcük bulundu: ${words.length}`);
+test("всички кирилски думи в изходния файл на разработката се запазват при двупосочно преобразуване", () => {
+  assert.ok(words.length > 1000, `намерени са по-малко кирилски думи от очакваното: ${words.length}`);
 
   const failures = [];
   for (const word of words) {
@@ -57,11 +57,11 @@ test("tez kaynağındaki bütün Kiril sözcükler gidiş-dönüşte korunur", (
 
   assert.deepEqual(failures, [],
     failures.map(({ word, latin, actual }) =>
-      `${word} -> ${latin} -> ${actual} (beklenen: ${word})`,
+      `${word} -> ${latin} -> ${actual} (очаквано: ${word})`,
     ).join("\n"));
 });
 
-test("bilinen iki harfli buyuk kasa siniri acikca kayitlidir", () => {
+test("известното ограничение за регистъра на двубуквените главни единици е изрично записано", () => {
   for (const word of KNOWN_CASE_LOSS) {
     assert.notEqual(toCyrillic(toLatin(word)), word, word);
   }
@@ -73,10 +73,10 @@ test("bilinen iki harfli buyuk kasa siniri acikca kayitlidir", () => {
   }
 });
 
-test("tez kaynakli Latin bicimler gidis-donuste korunur", () => {
+test("латинските форми от изходния файл на разработката се запазват при двупосочно преобразуване", () => {
   const failures = [];
   for (const word of words) {
-    if (word === "ШТ") continue; // ŠT -> Щ -> Št: yalin iki harfli buyuk bicim, ДЖ ile ayni kasa siniri
+    if (word === "ШТ") continue; // ŠT -> Щ -> Št: самостоятелна двубуквена главна форма, същото ограничение за регистъра като при ДЖ
     const latin = toLatin(word);
     const actual = toLatin(toCyrillic(latin));
     if (actual !== latin) failures.push({ word, latin, actual });
@@ -84,6 +84,6 @@ test("tez kaynakli Latin bicimler gidis-donuste korunur", () => {
 
   assert.deepEqual(failures, [],
     failures.map(({ word, latin, actual }) =>
-      `${word} -> ${latin} -> ${actual} (beklenen: ${latin})`,
+      `${word} -> ${latin} -> ${actual} (очаквано: ${latin})`,
     ).join("\n"));
 });

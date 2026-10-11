@@ -1,70 +1,70 @@
-# Bulgar Latin sözcük listesi
+# Списък с думи на Bulgar Latin
 
-Üretilmiş dosyalardır; elle düzenlenmez. Kaynak: `data/bg_BG/bg_BG.dic` (bkz. `data/bg_BG/SOURCE.md`).
-Üretim: `npm run build:wordlist` (`gen_wordlist.js`), dönüştürücü `src/translit.js`.
+Файловете са генерирани; не се редактират на ръка. Източник: `data/bg_BG/bg_BG.dic` (вж. `data/bg_BG/SOURCE.md`).
+Генериране: `npm run build:wordlist` (`gen_wordlist.js`), преобразувател `src/translit.js`.
 
-| Dosya | İçerik |
+| Файл | Съдържание |
 |---|---|
-| `bg_Latn.tsv` | Latin biçim, sekme, Kiril biçim; kaynak sırasıyla, 78 238 satır |
-| `bg_Latn.txt` | yalnız Latin biçimler, satır başına bir sözcük |
+| `bg_Latn.tsv` | латинска форма, табулация, кирилска форма; в реда на източника, 78 238 реда |
+| `bg_Latn.txt` | само латинските форми, по една дума на ред |
 
-Betik her sözcük için gidiş-dönüşü ve iki Kiril sözcüğün aynı Latin biçime düşmediğini denetler;
-biri bozulursa dosya üretilmez.
+За всяка дума скриптът проверява двупосочното преобразуване и това, че две кирилски думи не дават една и съща латинска форма;
+ако някое от двете се наруши, файлът не се генерира.
 
-**Bu bir yazım denetimi sözlüğü değildir.** Yalnız sözlük birimleri çevrilmiştir; Hunspell ek
-bayrakları ve çekim kuralları (`.aff`) aktarılmamıştır.
+**Това не е правописен речник.** Преобразувани са само речниковите единици; афиксните флагове
+на Hunspell и правилата за словоизменение (`.aff`) не са пренесени.
 
-Lisans: kaynak sözlükle aynı, GNU GPL v2 (`COPYING`). Dönüştürücü kuralı değişirse liste yeniden
-üretilip kaynakla birlikte commit edilir.
+Лиценз: същият като на изходния речник, GNU GPL v2 (`COPYING`). Ако правило на преобразувателя се промени, списъкът
+се генерира отново и се прави commit заедно с изходния файл.
 
-## Yazım denetimi sözlüğü (`hunspell/`)
+## Правописен речник (`hunspell/`)
 
-| Dosya | İçerik |
+| Файл | Съдържание |
 |---|---|
-| `hunspell/bg_Latn.dic` | Latin yazımlı sözlük birimleri, Hunspell bayraklarıyla |
-| `hunspell/bg_Latn.aff` | Latin ek kuralları, `TRY`, `KEY`, `MAP`, `REP` |
+| `hunspell/bg_Latn.dic` | речникови единици в латински правопис, с флаговете на Hunspell |
+| `hunspell/bg_Latn.aff` | латински афиксни правила, `TRY`, `KEY`, `MAP`, `REP` |
 
-Üretim: `npm run build:spell` (`gen_spell.js`). Kaynak: `data/bg_BG/bg_BG.dic` ve `bg_BG.aff`.
+Генериране: `npm run build:spell` (`gen_spell.js`). Източник: `data/bg_BG/bg_BG.dic` и `bg_BG.aff`.
 
-**Yöntem.** Kiril ek kuralları doğrudan çevrilemez: я/ю Latin'de önceki harfe göre ä/ü ya da ja/ju
-olur. Betik önce her sözcüğün bütün çekimli biçimlerini Kiril kurallarla açar, kökü ve her biçimi
-dönüştürücüden geçirir, Latin kuralı ikisinin farkından türetir ve türetilen kuralları aynı köklere
-yeniden uygulayarak sonucu denetler. Tutmayan sözcükler bayraksız yazılır, biçimleri tek tek eklenir.
-En sonda sözlüğün tanıdığı küme, Kiril sözlüğün tanıdığı kümenin Latin karşılığıyla birebir
-karşılaştırılır; eşit değilse dosya yazılmaz.
+**Метод.** Кирилските афиксни правила не могат да се преобразуват директно: на латиница я/ю стават според предходната буква ä/ü
+или ja/ju. Скриптът първо разгръща с кирилските правила всички словоформи на всяка дума, прекарва основата и всяка форма
+през преобразувателя, извежда латинското правило от разликата между двете и проверява резултата, като прилага
+изведените правила отново към същите основи. Думите, при които не съвпада, се записват без флагове, а формите им се добавят една по една.
+Накрая множеството, което речникът разпознава, се сравнява едно към едно с латинското съответствие на множеството,
+което разпознава кирилският речник; ако не са равни, файлът не се записва.
 
-**Sayılar (2026-10-11).** Tanınan biçim 867 136; `.dic` satırı 104 873; Latin kural 6 631;
-bayraksız açılan sözcük 501. Açılan 867 136 Kiril biçimin 867 135'i gidiş-dönüşte korunur ve hiçbiri
-çakışmaz.
+**Числа (2026-10-11).** Разпознати форми 867 136; редове в `.dic` 104 873; латински правила 6 631;
+думи, разгърнати без флагове, 501. От разгърнатите 867 136 кирилски форми 867 135 се запазват при двупосочното преобразуване и нито една
+не съвпада с друга.
 
-**Kaynaktan sapmalar.**
-- Dışarıda bırakılan: `хвърлейа`. Kaynak ek kuralının ürettiği hatalı biçimdir (doğrusu `хвърлея`).
-- Eklenen: `ѝ` → `ì`. Kaynak sözlükte yoktur.
+**Отклонения от източника.**
+- Изключена: `хвърлейа`. Това е грешна форма, породена от афиксно правило на източника (правилната е `хвърлея`).
+- Добавена: `ѝ` → `ì`. Липсва в изходния речник.
 
-**Gerçek motorla deneme (2026-10-11).** Notepad++ 8.9.8 (x64) ve DSpellCheck 1.5.0 eklentisiyle
-(Hunspell motoru) denendi: iki dosya `%APPDATA%/Notepad++/plugins/config/Hunspell/` altına kopyalandı,
-eklenti sözlüğü kendiliğinden seçti. Doğru yazılmış iki Bulgar Latin cümlesinde hiçbir sözcük
-işaretlenmedi; `Sofiä`, `äbylka`, `obäva`, `şastie`, `kashta`, `jabilka`, `stolitsa`, `shtastie`,
-`Bulgaria` yazımlarının hepsi ve aynı dosyadaki Türkçe sözcükler işaretlendi. Öneri listesi ayrıca
-denetlenmedi.
+**Проба с действителния механизъм (2026-10-11).** Изпробвано с Notepad++ 8.9.8 (x64) и приставката DSpellCheck 1.5.0
+(механизъм Hunspell): двата файла бяха копирани в `%APPDATA%/Notepad++/plugins/config/Hunspell/`,
+приставката избра речника сама. В две правилно написани изречения на Bulgar Latin не беше отбелязана нито една
+дума; всички изписвания `Sofiä`, `äbylka`, `obäva`, `şastie`, `kashta`, `jabilka`, `stolitsa`, `shtastie`,
+`Bulgaria`, както и турските думи в същия файл, бяха отбелязани. Списъкът с предложения не е проверяван
+отделно.
 
-**Firefox tabanlı tarayıcılar (2026-10-11).** Floorp 157.0.1 ve Zen 1.23.2b ile denendi.
-Çalışan yöntem: iki dosya `bg-Latn.dic` ve `bg-Latn.aff` adıyla bir klasöre konur ve tarayıcıda
-`spellchecker.dictionary_path` tercihi o klasöre ayarlanır (`about:config` ya da profildeki `user.js`):
+**Браузъри на основата на Firefox (2026-10-11).** Изпробвано с Floorp 157.0.1 и Zen 1.23.2b.
+Работещ метод: двата файла се поставят в една папка с имената `bg-Latn.dic` и `bg-Latn.aff` и в браузъра
+предпочитанието `spellchecker.dictionary_path` се задава към тази папка (`about:config` или `user.js` в профила):
 
 ```
 user_pref("spellchecker.dictionary_path", "C:\\ProgramData\\BulgarLatin\\hunspell");
 ```
 
-`lang="bg-Latn"` taşıyan bir metin alanında sözlük kendiliğinden seçilir; başka sayfalarda sağ tık →
-Diller menüsünden seçilir. Geçici profillerle denendi: doğru iki cümlede işaret yok, dokuz yanlış ya
-da eski yazımın hepsi işaretli. Kullanıcının kendi Floorp ve Zen profillerinde, numune sayfasının Latin
-kutusunda da doğrulandı (kullanıcı bildirimi, 2026-10-11; Floorp'ta `Sofiä` işaretlendi). Çalışmayan yöntem: dosyaları tarayıcının kurulum klasöründeki
-`dictionaries/` altına koymak (Floorp'ta denendi; sözlük yüklenmedi, İngilizce sözlük kullanıldı).
+В текстово поле с `lang="bg-Latn"` речникът се избира сам; на други страници се избира с десен бутон →
+меню „Езици“. Изпробвано с временни профили: в двете правилни изречения няма отбелязване, а всичките девет грешни или
+стари изписвания са отбелязани. Проверено е и в собствените профили на потребителя във Floorp и Zen, в латинското
+поле на мострената страница (съобщение от потребителя, 2026-10-11; във Floorp `Sofiä` беше отбелязано). Неработещ метод: поставяне на файловете в
+`dictionaries/` в инсталационната папка на браузъра (изпробвано във Floorp; речникът не се зареди, използван беше английският речник).
 
-**Sınırlar.** Otomatik test (`test/spell.test.js`) gerçek motoru değil, bağımsız bir denetleyiciyi
-kullanır. LibreOffice'te denenmemiştir; kurulabilir paket (`.oxt`, `.xpi`) üretilmemiştir. Tireleme ve eş anlamlılar sözlüğü yoktur.
+**Ограничения.** Автоматичният тест (`test/spell.test.js`) използва не действителния механизъм, а независима
+проверяваща програма. В LibreOffice не е изпробвано; инсталируем пакет (`.oxt`, `.xpi`) не е създаден. Няма пренасяне на срички и синонимен речник.
 
-`hunspell/stats.json`: üretim sırasında yazılan sayılar (kaynak birim, açılmış Kiril biçim, gidiş-dönüşte korunan, geri dönmeyenler, шт/йа/йу içeren biçimler). Tez §12 ve `test/dictionary-roundtrip.test.js` bu dosyayı okur; test aynı sayıları bağımsız hesaplayıp karşılaştırır.
+`hunspell/stats.json`: числата, записани при генерирането (изходни единици, разгърнати кирилски форми, запазени при двупосочното преобразуване, невърнали се, форми, съдържащи шт/йа/йу). §12 на разработката и `test/dictionary-roundtrip.test.js` четат този файл; тестът изчислява същите числа независимо и ги сравнява.
 
-Lisans: GNU GPL v2 (`COPYING`).
+Лиценз: GNU GPL v2 (`COPYING`).

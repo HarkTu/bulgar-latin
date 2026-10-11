@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Bulgar Latin - BG Phonetic: AnySoftKeyboard düzeni (keyboard/gen_layouts.py üretti). -->
-<!-- Dil paketi APK'sında res/xml/bulgar_latin_bgph.xml olarak kullanılır; bkz. README.md. -->
+<!-- Bulgar Latin - BG Phonetic: подредба за AnySoftKeyboard (генерирана от keyboard/gen_layouts.py). -->
+<!-- Използва се като res/xml/bulgar_latin_bgph.xml в APK-то на езиковия пакет; вж. README.md. -->
 <Keyboard xmlns:android="http://schemas.android.com/apk/res/android"
     android:keyWidth="9.09%p"
     android:keyHeight="@integer/key_normal_height">

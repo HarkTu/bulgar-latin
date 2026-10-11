@@ -1,18 +1,21 @@
 # -*- coding: utf-8 -*-
-"""Bulgar Latin alfabesinin el yazısı önizlemesi (research/el-yazisi-onizleme.png).
+"""Преглед на ръкописния вид на азбуката Bulgar Latin (research/handwriting-preview.png).
 
-Sistemdeki hazır el yazısı fontlarıyla çizilir; bunlar proje için tasarlanmış bir okul el yazısı
-değildir, yalnız alfabenin el yazısında nasıl duracağı hakkında fikir verir.
-ď: fontların kendi glifi Çek biçimidir (kancalı). Burada proje biçimi kullanılır: d çizilir,
-üstüne fontun kendi hašek işareti (U+02C7) yerleştirilir.
-Kullanım: python -I research/handwriting_preview.py
+Изчертава се с готовите ръкописни шрифтове в системата; те не са училищно ръкописно писмо, проектирано
+за проекта, а само дават представа как би изглеждала азбуката в ръкописен вид.
+ď: собственият глиф на шрифтовете е в чешката форма (с кукичка). Тук се използва формата на проекта: изчертава се d,
+а над него се поставя хачекът на самия шрифт (U+02C7).
+Употреба: python -I research/handwriting_preview.py
 """
 import os, sys
 from PIL import Image, ImageDraw, ImageFont
 
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONTS_DIR = os.path.join(os.environ.get("WINDIR", "C:/Windows"), "Fonts")
-# (ad, dosya, hašeğin d genişliği içindeki yatay konumu, eğim düzeltmesi)
+# (име, файл, хоризонтална позиция на хачека в рамките на ширината на d, корекция за наклона)
 FACES = [("Segoe Script", "segoesc.ttf", 0.62, 0.0), ("Segoe Print", "segoepr.ttf", 0.60, 0.0),
          ("Mistral", "MISTRAL.TTF", 0.72, 0.0), ("Gabriola", "Gabriola.ttf", 0.62, 0.0)]
 UPPER = "A B V G D Ď E Ž Z I J K L M N O P R S T U F H C Č Š Y Ö Ü Ä"
@@ -25,7 +28,7 @@ W, PAD, INK, MUTE = 1800, 60, (25, 30, 45), (120, 125, 135)
 
 
 def ink(font, ch):
-    """Glifin gerçek mürekkep kutusu, çizim başlangıcına göre (getbbox taban çizgisine kadar uzanır, yetmez)."""
+    """Действителната мастилена кутия на глифа спрямо началото на изчертаването (getbbox стига до базовата линия и не е достатъчен)."""
     im = Image.new("L", (font.size * 4, font.size * 4), 0)
     ImageDraw.Draw(im).text((font.size, font.size), ch, font=font, fill=255)
     l, t, r, b = im.getbbox()
@@ -33,8 +36,8 @@ def ink(font, ch):
 
 
 def draw_text(d, x, y, text, font, xfrac, slant):
-    """Metni çizer; ď için d + üstte hašek (build_fonts.py ile aynı yerleşim: d'nin tepesinin üstünde,
-    harf genişliğinin ortasında, eğik fontlarda eğime göre kaydırılmış). Dönen değer: bitiş x'i."""
+    """Изчертава текста; за ď – d + хачек отгоре (същото разположение като в build_fonts.py: над върха на d,
+    в средата на ширината на буквата, а при наклонените шрифтове – изместен според наклона). Връщана стойност: крайното x."""
     caron = "ˇ"
     for ch in text:
         if ch == "ď":
@@ -60,7 +63,7 @@ def render(faces, out_name):
         if not os.path.exists(path):
             continue
         big = ImageFont.truetype(path, 60); txt = ImageFont.truetype(path, 46)
-        # satırlar sığmazsa küçült
+        # ако редовете не се побират, намали размера
         while max(txt.getlength(l) for l in LINES) > W - 2 * PAD and txt.size > 24:
             txt = ImageFont.truetype(path, txt.size - 2)
         while max(big.getlength(UPPER), big.getlength(LOWER)) > W - 2 * PAD and big.size > 24:
@@ -78,12 +81,12 @@ def render(faces, out_name):
         y += 20; d.line((PAD, y, W - PAD, y), fill=(225, 228, 232), width=2); y += 38
     out = os.path.join(HERE, out_name)
     img.save(out)
-    print("yazildi:", os.path.basename(out), img.size, "font sayisi:", len(blocks))
+    print("записан:", os.path.basename(out), img.size, "брой шрифтове:", len(blocks))
 
 
 def main():
-    render(FACES, "el-yazisi-onizleme.png")      # dört font: numune sayfası
-    render(FACES[:2], "el-yazisi-tez.png")       # iki font: tez (sayfaya sığması için)
+    render(FACES, "handwriting-preview.png")      # четири шрифта: мострена страница
+    render(FACES[:2], "handwriting-thesis.png")       # два шрифта: разработката (за да се побере на страницата)
 
 
 if __name__ == "__main__":

@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
-"""/d͡ʒ/ ve /ʃt/ için aday harflerin font kapsamı (tez §8 ve §9).
+"""Шрифтово покритие на буквите кандидати за /d͡ʒ/ и /ʃt/ (разработката, §8 и §9).
 
-Örneklem: sistem font dizinindeki, temel Latin harflerinin (a–z içinden alfabenin 23 harfi) tamamını
-içeren yazı tipi yüzleri. Her aday için küçük + büyük biçimin ikisi de aranır.
-Kullanım: python -I research/font_coverage_dj.py [font_dizini]
-Çıktı: research/font_coverage_dj_report.txt
+Извадка: начертанията на шрифтове в системната директория с шрифтове, които съдържат всички основни
+латински букви (23-те букви на азбуката измежду a–z). За всеки кандидат се търсят и малката, и главната форма.
+Употреба: python -I research/font_coverage_dj.py [директория_с_шрифтове]
+Изход: research/font_coverage_dj_report.txt
 """
 import datetime, glob, os, platform, sys
 from fontTools.ttLib import TTFont, TTCollection
@@ -14,10 +14,10 @@ FONT_DIR = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.environ.get("WI
 REPORT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "font_coverage_dj_report.txt")
 BASE = [ord(c) for c in "abcdefghijklmnoprstuvyz"]
 CANDS = [
-    ("š", "Šš", "alfabede: ш"), ("č", "Čč", "alfabede: ч"), ("ž", "Žž", "alfabede: ж"),
-    ("ď", "Ďď", "alfabede: дж"), ("đ", "Đđ", "Sırp-Hırvat /dʑ/"), ("ť", "Ťť", "Çek, Slovak"),
-    ("ġ", "Ġġ", "Malta /dʒ/"), ("ĝ", "Ĝĝ", "Esperanto /dʒ/"), ("ǆ", "ǄǅǆDŽ"[:3], "dž ligatürü"),
-    ("ş", "Şş", "seditli (Tatar, Gagauz, Türk)"), ("ș", "Șș", "virgüllü (Romen)"), ("ŝ", "Ŝŝ", "ISO 9: щ"),
+    ("š", "Šš", "в азбуката: ш"), ("č", "Čč", "в азбуката: ч"), ("ž", "Žž", "в азбуката: ж"),
+    ("ď", "Ďď", "в азбуката: дж"), ("đ", "Đđ", "сърбохърватски /dʑ/"), ("ť", "Ťť", "чешки, словашки"),
+    ("ġ", "Ġġ", "малтийски /dʒ/"), ("ĝ", "Ĝĝ", "есперанто /dʒ/"), ("ǆ", "ǄǅǆDŽ"[:3], "лигатура dž"),
+    ("ş", "Şş", "седий (татарски, гагаузки, турски)"), ("ș", "Șș", "със запетая (румънски)"), ("ŝ", "Ŝŝ", "ISO 9: щ"),
 ]
 
 def faces(path):
@@ -41,10 +41,10 @@ def main():
             if all(b in cm for b in BASE):
                 sample.append(cm)
     n = len(sample)
-    lines = [f"Tarih: {datetime.date.today().isoformat()}", f"Dizin: {FONT_DIR}",
-             f"Ortam: {platform.platform()}; Python {platform.python_version()}; fontTools {fontTools.version}",
-             f"Font dosyasi: {len(files)}; yazitipi yuzu: {total}; orneklem (temel Latin tam): {n}", "",
-             "Aday (kucuk + buyuk bicim birlikte)      yuz    pay"]
+    lines = [f"Дата: {datetime.date.today().isoformat()}", f"Директория: {FONT_DIR}",
+             f"Среда: {platform.platform()}; Python {platform.python_version()}; fontTools {fontTools.version}",
+             f"Шрифтови файлове: {len(files)}; начертания: {total}; извадка (пълна основна латиница): {n}", "",
+             "Кандидат (малка + главна форма заедно) нач.    дял"]
     res = {}
     for ch, chars, note in CANDS:
         k = sum(1 for cm in sample if all(ord(c) in cm for c in chars)); res[ch] = k
@@ -53,7 +53,7 @@ def main():
     dj_not_d = sum(1 for cm in sample if 0x111 in cm and 0x10F not in cm)
     d_not_g = sum(1 for cm in sample if 0x10F in cm and 0x11D not in cm)
     g_not_d = sum(1 for cm in sample if 0x11D in cm and 0x10F not in cm)
-    lines += ["", f"ď var đ yok: {d_not_dj}; đ var ď yok: {dj_not_d}", f"ď var ĝ yok: {d_not_g}; ĝ var ď yok: {g_not_d}"]
+    lines += ["", f"има ď, няма đ: {d_not_dj}; има đ, няма ď: {dj_not_d}", f"има ď, няма ĝ: {d_not_g}; има ĝ, няма ď: {g_not_d}"]
     with open(REPORT, "w", encoding="utf-8", newline="\n") as fh:
         fh.write("\n".join(lines) + "\n")
     sys.stdout.reconfigure(encoding="utf-8")

@@ -1,41 +1,41 @@
-# Bulgar Latin - BG Phonetic: Windows kurulum paketi
+# Bulgar Latin - BG Phonetic: инсталационен пакет за Windows
 
-Kaynak: `keyboard/bulgar-latin-bgph.klc`. Üretim: Microsoft Keyboard Layout Creator 1.4
-(Project → Build DLL and Setup Package), 2026-10-10; sürüm 0.2 (щ = št, D-042). Doğrulama uyarıları yalnız "karakter 1251
-kod sayfasında yok" türünden (Unicode olmayan eski uygulamalar için not), hata yok.
+Изходен файл: `keyboard/bulgar-latin-bgph.klc`. Генериране: Microsoft Keyboard Layout Creator 1.4
+(Project → Build DLL and Setup Package), 2026-10-10; версия 0.2 (щ = št, D-042). Предупрежденията при проверката са само от вида „знакът липсва
+в кодова страница 1251“ (бележка за стари приложения без Unicode), грешки няма.
 
-**Klasör yapısı değiştirilmemelidir.** MSI dosyaları DLL'leri içlerine gömmez; yanlarındaki
-`amd64/`, `i386/`, `ia64/`, `wow64/` klasörlerinden okur. Bu klasörler silinirse kurulum 1603
-hatasıyla durur (2026-10-10'da denendi ve görüldü).
+**Структурата на папките не бива да се променя.** MSI файловете не вграждат DLL файловете в себе си; четат ги от папките
+`amd64/`, `i386/`, `ia64/`, `wow64/` до тях. Ако тези папки бъдат изтрити, инсталирането спира с грешка
+1603 (изпробвано и наблюдавано на 2026-10-10).
 
-## Başka bir bilgisayara kurma
+## Инсталиране на друг компютър
 
-1. Bu klasörün **tamamını** (setup.exe, üç MSI, dört DLL klasörü) hedef bilgisayara kopyalayın.
-   Tek bir MSI'yi taşımak yetmez.
-2. `setup.exe` dosyasını çalıştırın. Program bilgisayarın mimarisine göre `BLBGPH_amd64.msi`
-   ya da `BLBGPH_i386.msi` dosyasını seçer ve yönetici onayı (UAC) ister.
-3. SmartScreen "Windows PC'nizi korudu" uyarısı verebilir, çünkü paket imzasızdır (aşağıya bakın).
-   "Ek bilgi → Yine de çalıştır" ile sürdürün.
-4. Kurulum bitince **oturumu kapatıp yeniden açın**. Aksi hâlde Ayarlar → Dil → Bulgarca →
-   Klavyeler altında düzen "Unavailable input method" olarak görünür; yeniden oturum açınca adı
-   "Bulgar Latin - BG Phonetic" olur.
-5. Düzen Bulgarca dilinin klavyeleri arasına eklenir; o bilgisayarda Bulgarca dil yoksa kurulum
-   ekler. Tepside BG etiketiyle görünür, Win+Boşluk ile seçilir.
-6. Deneme: düzeni seçip bir metin alanında `q w [ ] ; '` tuşlarına basın; `ä v š ü ď č` çıkmalı. Harflerin hemen sağındaki tuş `'` ve Shift ile `"` verir; 1'in solundaki tuş `[` `]`, AltGr ile `{` `}`; Avrupa tipi klavyede Z'nin solundaki tuş `<` `>`.
+1. Копирайте **цялата** тази папка (setup.exe, трите MSI файла, четирите папки с DLL) на целевия компютър.
+   Не е достатъчно да пренесете един MSI файл.
+2. Стартирайте файла `setup.exe`. Програмата избира според архитектурата на компютъра `BLBGPH_amd64.msi`
+   или `BLBGPH_i386.msi` и иска администраторско потвърждение (UAC).
+3. SmartScreen може да покаже предупреждението „Windows защити вашия компютър“, защото пакетът не е подписан (вж. по-долу).
+   Продължете с „Повече информация → Изпълни въпреки това“.
+4. След края на инсталирането **излезте от профила си и влезте отново**. Иначе в Настройки → Език → Български →
+   Клавиатури подредбата се показва като „Unavailable input method“; след повторно влизане името ѝ
+   става „Bulgar Latin - BG Phonetic“.
+5. Подредбата се добавя към клавиатурите на българския език; ако на компютъра няма български език, инсталирането
+   го добавя. В системната област се показва с етикет BG и се избира с Win+интервал.
+6. Проба: изберете подредбата и в текстово поле натиснете клавишите `q w [ ] ; '`; трябва да излезе `ä v š ü ď č`. Клавишът непосредствено вдясно от буквите дава `'`, а с Shift `"`; клавишът вляво от 1 дава `[` `]`, а с AltGr `{` `}`; при европейски тип клавиатура клавишът вляво от Z дава `<` `>`.
 
-Kurulumun yaptıkları: `BLBGPH.dll` dosyasını `System32` (64 bit sistemde ayrıca `SysWOW64`)
-altına kopyalar; düzeni `HKLM\SYSTEM\CurrentControlSet\Control\Keyboard Layouts\a0000402`
-altında "Bulgar Latin - BG Phonetic" olarak kaydeder; kuran kullanıcının klavye listesine ekler;
-Programlar ve Özellikler'e kayıt yazar. Başka düzenlere, dil listesine ve fontlara dokunmaz.
+Какво прави инсталирането: копира файла `BLBGPH.dll` в `System32` (при 64-битова система и в `SysWOW64`);
+регистрира подредбата в `HKLM\SYSTEM\CurrentControlSet\Control\Keyboard Layouts\a0000402`
+като „Bulgar Latin - BG Phonetic“; добавя я към списъка с клавиатури на потребителя, който инсталира;
+вписва запис в „Програми и компоненти“. Не засяга други подредби, списъка с езици и шрифтовете.
 
-**Fontlar ayrı kurulur.** Klavye yalnız Unicode karakter üretir. `ď` harfinin projenin
-biçimiyle görünmesi için `fonts/` klasöründeki TTF dosyaları da kurulmalıdır (dosyaya sağ tık →
-Yükle). Font kurulmazsa metin yine doğrudur, yalnız `ď` Çek biçiminde (kancalı) görünür.
+**Шрифтовете се инсталират отделно.** Клавиатурата извежда само знаци от Unicode. За да се вижда буквата `ď`
+във формата на проекта, трябва да се инсталират и TTF файловете от папката `fonts/` (десен бутон върху файла →
+Инсталиране). Ако шрифтът не е инсталиран, текстът пак е верен, само че `ď` се показва в чешката си форма (с кукичка).
 
-**Kaldırma:** Programlar ve Özellikler → "Bulgar Latin - BG Phonetic". DLL ve kayıtlar silinir.
+**Премахване:** „Програми и компоненти“ → „Bulgar Latin - BG Phonetic“. DLL файлът и записите се изтриват.
 
-**İmza:** `setup.exe` ve MSI dosyaları kod imzası taşımaz (MSKLC imzalamaz). Windows SmartScreen
-ya da UAC "bilinmeyen yayıncı" uyarısı gösterebilir; bütünlük için `SHA256SUMS.txt` içindeki
-özetleri karşılaştırın.
+**Подпис:** `setup.exe` и MSI файловете нямат подпис на кода (MSKLC не подписва). Windows SmartScreen
+или UAC може да покаже предупреждение „неизвестен издател“; за целостта сравнете контролните суми
+в `SHA256SUMS.txt`.
 
-Geliştirici makinesinde 2026-10-10'da kuruldu (kayıt a0000402; System32'deki DLL bu paketteki amd64 DLL ile bayt bayt aynı). Eski sürümün üzerine kurulduysa yeni tuş davranışı oturum yeniden açılınca etkinleşir. Aynı adlı eski sürüm kuruluyken MSKLC yeni paketi derlemez ("keyboard name already in use"); önce eskisi kaldırılır.
+Инсталирана на машината на разработчика на 2026-10-10 (запис a0000402; DLL файлът в System32 е байт по байт еднакъв с amd64 DLL от този пакет). Ако е инсталирана върху стара версия, новото поведение на клавишите се активира след повторно влизане в профила. Докато е инсталирана стара версия със същото име, MSKLC не компилира новия пакет („keyboard name already in use“); първо се премахва старата.

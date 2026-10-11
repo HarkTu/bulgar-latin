@@ -8,24 +8,24 @@ const {
 } = require("docx");
 const { toLatin: translit, toCyrillic: untranslit } = require("./src/translit");
 
-// ⟦...⟧ icindeki metin Latin surumde de Kiril kalir (metadilsel ornekler)
+// Текстът в ⟦...⟧ остава на кирилица и в латинската версия (метаезикови примери)
 function toLatin(s) {
   return s.split(/(⟦[^⟧]*⟧)/).map(part =>
     part.startsWith("⟦") ? part.slice(1, -1)
-      : translit(part, { warn: m => console.warn("UYARI:", m, "<-", part.slice(0, 60)) })
+      : translit(part, { warn: m => console.warn("ПРЕДУПРЕЖДЕНИЕ:", m, "<-", part.slice(0, 60)) })
   ).join("");
 }
 const toCyr = s => s.replace(/[⟦⟧]/g, "");
 
-// ---------- icerik (Kiril kaynak; ⟦⟧ = Latin surumde Kiril kalacak) ----------
+// ---------- съдържание (изходен текст на кирилица; ⟦⟧ = остава на кирилица в латинската версия) ----------
 const C = [];
 const h1 = t => C.push({ k: "h1", t });
 const h2 = t => C.push({ k: "h2", t });
 const p  = (t, o) => C.push({ k: "p", t, ...o });
 const li = t => C.push({ k: "li", t });
 const ref = t => C.push({ k: "ref", t });
-const img = (file, width, height) => C.push({ k: "img", file, width, height, t: "" });   // gorsel (piksel olculeri)
-const tbl = (rows, w) => C.push({ k: "tbl", rows, w });   // w: istege bagli sutun genislikleri (toplam 9026)
+const img = (file, width, height) => C.push({ k: "img", file, width, height, t: "" });   // изображение (размери в пиксели)
+const tbl = (rows, w) => C.push({ k: "tbl", rows, w });   // w: незадължителни ширини на колоните (общо 9026)
 
 h1("Латинска азбука за българския език");
 p("Научна обосновка на буквения състав, на новата буква за /d͡ʒ/ и на замяната на буквата ⟦ь⟧", { italic: true, center: true });
@@ -156,14 +156,14 @@ p("Съчетанията ja и ju. Буквите ⟦я⟧ и ⟦ю⟧ се п�
 p("Граница между представка и корен при ⟦я⟧ и ⟦ю⟧. Както при ⟦дж⟧, правилото е формално и се прилага автоматично: ⟦я⟧ или ⟦ю⟧ след представките ⟦об-⟧, ⟦из-⟧, ⟦раз-⟧, ⟦без-⟧, ⟦над-⟧, ⟦под-⟧, ⟦пред-⟧ и ⟦от-⟧ се пише ja, ju, когато с нея започва един от корените, изброени в преобразувателя (⟦яв-⟧, ⟦ясн-⟧, ⟦яд-⟧, ⟦язд-⟧, ⟦юзд-⟧ и още няколко); във всички останали случаи след съгласна се пише ä, ü: ⟦надявам⟧ → nadävam, ⟦изразява⟧ → izrazäva. В речника ⟦bg_BG⟧ правилото обхваща {{JBDICT}} единици, а в Лайпцигската извадка – {{JBCORP}} употреби, най-често ⟦обяви⟧, ⟦обясни⟧ и ⟦изявление⟧; съвпаденията в речника са фиксирани в автоматичен тест, така че нова дума не може да попадне под правилото незабелязано. В обратна посока правило не е нужно, защото ja → ⟦я⟧ и ju → ⟦ю⟧ във всяка позиция. Правилото се опира на морфемната граница, а не на фонетично описание: твърдение за изговора на тези думи тук не се прави.");
 p("Проверка върху речника. Обратимостта е проверена върху целия правописен речник ⟦bg_BG⟧ (LibreOffice 2026): неговите {{DICN}} речникови единици, разгърнати с правилата му за словоизменение, дават {{FORMS}} различни словоформи. От тях {{FORMSOK}} се възстановяват без разлика след преобразуване в латиница и обратно, а две различни кирилски словоформи никъде не получават едно и също латинско изписване. Единствената словоформа, която не се възстановява, е ⟦хвърлейа⟧ – и единствената в целия речник с поредицата ⟦йа⟧; тя е породена от общо правило на речника за окончание ⟦-а⟧, приложено към дума на ⟦-й⟧. Правилната бройна и членувана форма на думата е ⟦хвърлея⟧, а множественото число – ⟦хвърлеи⟧ (Речник на българския език 2026); и двете се преобразуват обратимо: hvyrleja, hvyrlei. Проверката се изпълнява автоматично при всяко тестване (⟦test/dictionary-roundtrip.test.js⟧), а от същото разгръщане е получен и правописен речник за латиницата във формата Hunspell (⟦data/bg_Latn/hunspell⟧). Проверката обхваща речника, а не всеки възможен текст: чуждите имена и новите думи остават извън нея.");
 p("Образец. „⟦Шофьорът ядосано счупи ключа на щанда, защото му дадоха грешен ъгъл.⟧“ → „⟦Šoföryt jadosano sčupi klüča na štanda, zaštoto mu dadoha grešen ygyl.⟧“");
-// Bagli ornek metin (bolum 12). Latin bicimler elle yazilmaz: uretim aninda donusturucuden gecer,
-// gidis-donus de burada denetlenir; kural degisirse ornek kendiliginden guncellenir.
+// Свързан примерен текст (раздел 12). Латинските форми не се пишат на ръка: при генерирането минават през преобразувателя,
+// тук се проверява и двупосочното преобразуване; ако правилото се промени, примерът се обновява сам.
 const SAMPLE = "София е столицата на България. Всяка сутрин Юлия яде ябълка и пие чай, а после отива на работа с метрото. " +
   "Шофьорът на автобуса обяви, че спирката пред пощата няма да работи до юли. " +
   "Вчера на обяд тя обясни на приятелите си защо джуджето в приказката не се надява на щастие. " +
   "Нощта беше ясна, а над града светеха хиляди звезди. Моят брат каза: „Щом изясня въпроса, ще ти се обадя.“ " +
   "Синьото море, жълтият пясък и бялата къща останаха в спомените ѝ завинаги.";
-if (untranslit(translit(SAMPLE)) !== SAMPLE) throw new Error("ornek metin gidis-donuste korunmuyor");
+if (untranslit(translit(SAMPLE)) !== SAMPLE) throw new Error("примерният текст не се запазва при двупосочно преобразуване");
 const ex = (...ws) => ws.map(w => `⟦${w}⟧ → ${translit(w)}`).join(", ");
 p("Свързан текст. Следният кратък текст показва правилата в действие. Латинският вариант е получен от преобразувателя, а при обратно преобразуване възстановява кирилския текст без разлика.");
 p(`⟦${SAMPLE}⟧`);
@@ -171,10 +171,10 @@ p(`⟦${translit(SAMPLE)}⟧`);
 p(`В текста се виждат всички правила: ja и ju в началото на думата и след гласна (${ex("ябълка", "София", "юли", "моят")}); ä след съгласна (${ex("няма", "бялата", "хиляди")}); ja на граница между представка и корен (${ex("обяви", "обяд", "изясня")}) срещу ä в корен, който завършва на ⟦я⟧ (${ex("надява")}); št за ⟦щ⟧, включително пред ⟦т⟧ (${ex("пощата", "нощта")}); ď и ö (${ex("джуджето", "шофьорът", "синьото")}).`);
 p("Ръкописен вид. Фигурата показва азбуката и изречения от същия текст, изписани с два готови ръкописни шрифта от Windows – Segoe Script (свързано писмо) и Segoe Print (несвързано писмо). Шрифтовете не са проектирани за настоящата азбука и не представляват учебен образец за ръкописно писане; те показват само как изглеждат буквите в ръкописен почерк. Буквата ď е съставена от d и хачек над него, както в придружаващото семейство шрифтове (раздел 9), тъй като собственият глиф на тези шрифтове е в чешката форма. Изображението се поражда със скрипта ⟦research/handwriting_preview.py⟧.", { keep: true });
 {
-  // olculer dosyadan okunur (PNG IHDR), elle yazilmaz
-  const buf = fs.readFileSync(path.join(__dirname, "research", "el-yazisi-tez.png"));
+  // размерите се четат от файла (PNG IHDR), не се пишат на ръка
+  const buf = fs.readFileSync(path.join(__dirname, "research", "handwriting-thesis.png"));
   const w = buf.readUInt32BE(16), h = buf.readUInt32BE(20), W = 600;
-  img("research/el-yazisi-tez.png", W, Math.round(W * h / w));
+  img("research/handwriting-thesis.png", W, Math.round(W * h / w));
 }
 p("Фигура 1. Азбуката и примерен текст в ръкописен вид (Segoe Script, Segoe Print).", { italic: true, center: true });
 
@@ -252,8 +252,8 @@ ref("⟦Unicode Consortium 2026: The Unicode Standard, Version 18.0. Names List,
 ref("⟦United Nations 2012: Romanization System in Bulgaria. E/CONF.101/12. Tenth United Nations Conference on the Standardization of Geographical Names, New York, 2012.⟧");
 ref("⟦Zinoviev, A. Разширени български клавиатурни подредби [Extended Bulgarian keyboard layouts]. arXiv:0905.0484 [cs.HC], 2009.⟧");
 
-// ---------- metin istatistikleri: {{...}} yer tutucularini doldur ----------
-// Sayilar tezin kendi Kiril metninden uretim aninda hesaplanir; metin degistikce guncel kalir.
+// ---------- статистика на текста: попълване на заместителите {{...}} ----------
+// Числата се изчисляват при генерирането от собствения кирилски текст на разработката; остават актуални при промяна на текста.
 {
   const texts = C.flatMap(it => it.k === "tbl" ? it.rows.flat() : [it.t]).map(toCyr).join(" ").toLowerCase();
   const letters = [...texts].filter(ch => /[а-яѝ]/.test(ch));
@@ -261,25 +261,25 @@ ref("⟦Zinoviev, A. Разширени български клавиатурн�
   const fmtInt = n => n.toLocaleString("bg-BG").replace(/\s/g, " ");
   const fmtPct = n => (100 * n / letters.length).toFixed(2).replace(".", ",");
   const V = { "N": fmtInt(letters.length), "Ъ": count("ъ"), "Ъ%": fmtPct(count("ъ")), "Й": count("й"), "Й%": fmtPct(count("й")) };
-  // Leipzig Corpora Collection sayimi (research/letter_freq.py ciktisi); dosya commit'lidir.
+  // Преброяване по Leipzig Corpora Collection (изход от research/letter_freq.py); файлът е записан с commit.
   const LF = JSON.parse(fs.readFileSync(path.join(__dirname, "research", "letter_freq.json"), "utf8")).combined;
   const fmtPct2 = x => x.toFixed(2).replace(".", ",");
   Object.assign(V, { "LN": fmtInt(LF.letters), "LS": fmtInt(LF.sentences), "LЪ%": fmtPct2(LF.percent["ъ"]), "LЙ%": fmtPct2(LF.percent["й"]),
     "DIA%": fmtPct2(LF.non_basic_latin_share_percent), "DIA2%": fmtPct2(LF.non_basic_latin_share_if_y_for_j_percent),
     "LЩ": fmtInt(LF.counts["щ"]), "LЩ%": fmtPct2(LF.percent["щ"]), "LШТ": String(LF.bigrams["шт"]) });
-  // Klavye (bolum 14): research/kbd_compare.py ciktisi ve harf-disi tuslardaki dort harfin (š ü ď č) korpus payi.
-  // š = ш + щ (щ = š+t), ü = unsuzden sonraki ю, č = ч, ď = дж eksi on ek sinirindaki d+ž.
+  // Клавиатура (раздел 14): изход от research/kbd_compare.py и дял в корпуса на четирите букви върху небуквени клавиши (š ü ď č).
+  // š = ш + щ (щ = š+t), ü = ю след съгласна, č = ч, ď = дж минус d+ž на границата между представка и корен.
   const KB = JSON.parse(fs.readFileSync(path.join(__dirname, "research", "kbd_compare.json"), "utf8"));
-  // D-049: я/ю yalniz unsuzden sonra ä/ü; diger konumlarda ja/ju (iki ses).
+  // D-049: я/ю са ä/ü само след съгласна; в останалите позиции са ja/ju (два звука).
   const JJ = LF.ja_ju, two = k => JJ[k].initial + JJ[k].after_vowel + JJ[k].other + JJ[k].prefix_boundary;
   const twoAll = two("я") + two("ю");
   Object.assign(V, { "JA2%": (100 * two("я") / LF.counts["я"]).toFixed(1).replace(".", ","), "JU2%": (100 * two("ю") / LF.counts["ю"]).toFixed(1).replace(".", ","),
     "JALEN%": fmtPct2(100 * twoAll / (LF.latin_letters - twoAll)), "DIAOLD%": fmtPct2(LF.non_basic_latin_share_all_positions_percent),
     "LJA": String(JJ["йа"]), "LJU": String(JJ["йу"]) });
-  // D-050: on ek sinirindaki я/ю (ja/ju). Sozluk sayisi uretim aninda donusturucunun kuraliyla hesaplanir.
-  // Butun cekimli bicimler uzerinde gidis-donus (gen_spell.js ciktisi; test ayni sayilari bagimsiz hesaplar).
+  // D-050: я/ю на границата между представка и корен (ja/ju). Броят в речника се изчислява при генерирането с правилото на преобразувателя.
+  // Двупосочно преобразуване върху всички словоформи (изход от gen_spell.js; тестът изчислява същите числа независимо).
   const SP = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "bg_Latn", "hunspell", "stats.json"), "utf8"));
-  if (SP.collisions !== 0 || SP.not_restored.join() !== "хвърлейа") throw new Error("stats.json beklenenden farkli; tez metnini gozden gecir");
+  if (SP.collisions !== 0 || SP.not_restored.join() !== "хвърлейа") throw new Error("stats.json се различава от очакваното; прегледай текста на разработката");
   Object.assign(V, { "DICN": fmtInt(SP.source_entries), "FORMS": fmtInt(SP.cyrillic_forms), "FORMSOK": fmtInt(SP.roundtrip_ok) });
   const { JA_BOUNDARY_RE } = require("./src/translit");
   const dictWords = [...new Set(fs.readFileSync(path.join(__dirname, "data", "bg_BG", "bg_BG.dic"), "utf8").split(/\r?\n/).slice(1).map(l => l.split("/")[0].trim()).filter(Boolean))];
@@ -291,10 +291,10 @@ ref("⟦Zinoviev, A. Разширени български клавиатурн�
   for (const it of C) if (it.t) it.t = it.t.replace(/\{\{([^}]+)\}\}/g, (m, k) => (k in V ? String(V[k]) : m));
 }
 
-// ---------- docx uretimi ----------
+// ---------- генериране на docx ----------
 const border = { style: BorderStyle.SINGLE, size: 1, color: "BBBBBB" };
 const borders = { top: border, bottom: border, left: border, right: border };
-const COLW = [1200, 1400, 1500, 4926]; // toplam 9026 = A4 icerik genisligi
+const COLW = [1200, 1400, 1500, 4926]; // общо 9026 = ширина на съдържанието при A4
 const DOC_FONT = "Bulgar Latin";
 const DOC_FONT_FILES = [
   "BulgarLatin-Regular.ttf",
@@ -304,8 +304,8 @@ const DOC_FONT_FILES = [
 ];
 
 function docText(tf, text) {
-  // Bulgar Latin Glagolitik blokunu kapsamaz. DOCX'te bos kare gostermek
-  // yerine U+2C00-U+2C5F karakterlerini kaldir; yanindaki okunabilir ad kalir.
+  // Bulgar Latin не покрива блока на глаголицата. Вместо в DOCX да се показват празни квадратчета,
+  // знаците U+2C00-U+2C5F се премахват; четимото име до тях остава.
   return tf(text).replace(/[\u2C00-\u2C5F]/gu, "").replace(/[ \t]{2,}/g, " ");
 }
 
@@ -338,7 +338,7 @@ function buildDoc(tf, fonts) {
     return new Paragraph({
       alignment: item.center ? AlignmentType.CENTER : AlignmentType.JUSTIFIED,
       spacing: { after: 160 },
-      keepNext: !!item.keep, keepLines: !!item.keep,   // keep: paragraf bolunmez ve sonraki ogeyle (gorsel) ayni sayfada kalir
+      keepNext: !!item.keep, keepLines: !!item.keep,   // keep: абзацът не се разделя и остава на една страница със следващия елемент (изображение)
       children: [new TextRun({ text: docText(tf, item.t), italics: !!item.italic })],
     });
   });
@@ -407,12 +407,12 @@ async function packDoc(tf) {
   const fontTablePath = "word/fontTable.xml";
   const xml = await zip.file(fontTablePath).async("string");
   const fontBlocks = [...xml.matchAll(/<w:font w:name="Bulgar Latin">[\s\S]*?<\/w:font>/g)].map(match => match[0]);
-  if (fontBlocks.length !== 4) throw new Error(`Beklenen 4 gomulu font kaydi yerine ${fontBlocks.length} bulundu`);
+  if (fontBlocks.length !== 4) throw new Error(`Вместо очакваните 4 записа за вградени шрифтове са намерени ${fontBlocks.length}`);
 
   const roles = ["embedRegular", "embedBold", "embedItalic", "embedBoldItalic"];
   const embeds = fontBlocks.map((block, i) => {
     const tag = block.match(/<w:embedRegular\b[^>]*\/>/);
-    if (!tag) throw new Error(`Gomulu font ${i + 1} iliskisi bulunamadi`);
+    if (!tag) throw new Error(`Връзката (relationship) за вграден шрифт ${i + 1} не е намерена`);
     return tag[0].replace("embedRegular", roles[i]);
   });
   const merged = fontBlocks[0].replace(/<w:embedRegular\b[^>]*\/>/, embeds.join(""));
@@ -424,5 +424,5 @@ const OUT = path.join(__dirname, "docs");
 (async () => {
   fs.writeFileSync(path.join(OUT, "Латинска азбука за българския език (кирилица).docx"), await packDoc(toCyr));
   fs.writeFileSync(path.join(OUT, "Latinska azbuka za bylgarskija ezik (nova latinica).docx"), await packDoc(toLatin));
-  console.log("iki dosya docs/ klasorune yazildi");
+  console.log("двата файла са записани в папката docs/");
 })();

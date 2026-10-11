@@ -1,22 +1,22 @@
 # -*- coding: utf-8 -*-
-"""Kiril harf sıklığı sayımı: Leipzig Corpora Collection arşivlerinden (T-028).
+"""Преброяване на честотата на кирилските букви в архивите на Leipzig Corpora Collection (T-028).
 
-Kullanım:
-  python -I research/letter_freq.py <arsiv.tar.gz|...-sentences.txt> [...] \
+Употреба:
+  python -I research/letter_freq.py <архив.tar.gz|...-sentences.txt> [...] \
       --out research/letter_freq.json --report research/letter_freq_report.txt
 
-Girdi: Leipzig biçimi (*-sentences.txt: "ID<TAB>cümle"). Arşivler yalnız okunur, hiçbir
-şey çalıştırılmaz. Sayım: cümle metni küçük harfe çevrilir, а–я ve ѝ harfleri sayılır
-(Bulgarca dışı Kiril harfler ы, э, ё, і, є vb. ayrı "diğer Kiril" sayacında tutulur ve
-yüzdelere girmez). Çıktı JSON tez üretimi için (gen_thesis.js), rapor insan okuru için.
-Karşılaştırma sütunu: research/trifonov2010_table1.csv (Trifonov, Georgieva-Trifonova 2010).
+Вход: формат на Leipzig (*-sentences.txt: "ID<TAB>изречение"). Архивите само се четат, нищо
+не се изпълнява. Преброяване: текстът на изречението се превръща в малки букви и се броят буквите а–я и ѝ
+(небългарските кирилски букви ы, э, ё, і, є и др. се пазят в отделен брояч „друга кирилица“ и
+не влизат в процентите). Изходният JSON е за генерирането на разработката (gen_thesis.js), отчетът е за читател човек.
+Колона за сравнение: research/trifonov2010_table1.csv (Trifonov, Georgieva-Trifonova 2010).
 """
 import argparse, csv, hashlib, io, json, os, re, sys, tarfile, datetime
 from collections import Counter
 
 BG = "абвгдежзийклмнопрстуфхцчшщъьюя"
 BG_SET = set(BG) | {"ѝ"}
-# D-003 / src/translit.js BOUNDARY_RE ile aynı: bu sınırdaki дж d+ž olur, ď olmaz (DJ_STEMS boş).
+# Същото като D-003 / BOUNDARY_RE в src/translit.js: на тази граница дж става d+ž, а не ď (DJ_STEMS е празен).
 BOUNDARY_RE = re.compile(r"^((?:не|пре|по|за|из|раз|без|въз)*(?:над|под|пред))(ж)")
 WORD_RE = re.compile(r"[\u0400-\u04ff]+")
 
@@ -28,12 +28,12 @@ def sha256(path):
     return h.hexdigest()
 
 def iter_sentences(path):
-    """(kaynak_adı, satır_iteratörü) verir; tar.gz içinden yalnız *-sentences.txt okunur."""
+    """Дава (име_на_източник, итератор_на_редове); от tar.gz се чете само *-sentences.txt."""
     if path.endswith(".tar.gz") or path.endswith(".tgz"):
         with tarfile.open(path, "r:gz") as tf:
             members = [m for m in tf.getmembers() if m.isfile() and m.name.endswith("-sentences.txt")]
             if not members:
-                raise SystemExit(f"{path}: *-sentences.txt bulunamadı")
+                raise SystemExit(f"{path}: не е намерен *-sentences.txt")
             m = members[0]
             with tf.extractfile(m) as fh:
                 for line in io.TextIOWrapper(fh, encoding="utf-8", errors="strict"):
@@ -43,16 +43,16 @@ def iter_sentences(path):
             for line in fh:
                 yield line
 
-# D-049 / src/translit.js CONSONANTS ile aynı: bu harflerden sonra я/ю tek ünlüdür (ä/ü); aksi hâlde iki ses (ja/ju).
+# Същото като D-049 / CONSONANTS в src/translit.js: след тези букви я/ю е една гласна (ä/ü); иначе са два звука (ja/ju).
 CONSONANTS = set("бвгджзклмнпрстфхцчшщ")
 VOWELS = set("аъоуеиюяѝ")
-# D-050 / src/translit.js JA_BOUNDARY_RE ile aynı: ön ekten sonra kök başındaki я/ю iki sestir (ja/ju).
+# Същото като D-050 / JA_BOUNDARY_RE в src/translit.js: след представка я/ю в началото на корена са два звука (ja/ju).
 JA_BOUNDARY_RE = re.compile(r"^((?:не|пре|по|за|до|на|при|про)*(?:(?:об|из|пред|от)(?=яв)|(?:об|из|раз|над|пред)(?=ясн)|(?:об|из|раз|под|над|пред|от|без)(?=яд|яж|ям$|ял[аио]?$|яли$)|(?:об|из|раз|под)(?=язд|яжд)|(?:об|раз|из)(?=юзд)|из(?=ящ)|пред(?=яст)|раз(?=яр)|об(?=ят)))([яю])")
-POS_KEYS = ["я_sınır", "ю_sınır", "я_baş", "я_ünlü", "я_ünsüz", "я_diğer", "ю_baş", "ю_ünlü", "ю_ünsüz", "ю_diğer", "йа", "йу"]
+POS_KEYS = ["я_boundary", "ю_boundary", "я_initial", "я_after_vowel", "я_after_consonant", "я_other", "ю_initial", "ю_after_vowel", "ю_after_consonant", "ю_other", "йа", "йу"]
 
 def count_file(path):
     c = Counter(); other = Counter(); sentences = 0
-    bg = Counter()  # дж, ьо (Latin'de tek harf: ď, ö)
+    bg = Counter()  # дж, ьо (в латиницата една буква: ď, ö)
     for line in iter_sentences(path):
         parts = line.rstrip("\n").split("\t", 1)
         text = parts[1] if len(parts) == 2 else parts[0]
@@ -60,34 +60,34 @@ def count_file(path):
         low = text.lower(); bg['дж'] += low.count('дж'); bg['ьо'] += low.count('ьо'); bg['шт'] += low.count('шт')
         bg['йа'] += low.count('йа'); bg['йу'] += low.count('йу')
         for w in WORD_RE.findall(low):
-            if 'дж' in w and BOUNDARY_RE.match(w): bg['дж_sınır'] += 1
+            if 'дж' in w and BOUNDARY_RE.match(w): bg['дж_boundary'] += 1
             if 'я' in w or 'ю' in w:
                 jb = JA_BOUNDARY_RE.match(w)
                 cut = jb.end(1) if jb else -1
                 for i, ch in enumerate(w):
                     if i == cut:
-                        bg[ch + '_sınır'] += 1
+                        bg[ch + '_boundary'] += 1
                     elif ch == 'я' or ch == 'ю':
                         p = w[i - 1] if i else ''
-                        bg[ch + ('_baş' if not p else '_ünsüz' if p in CONSONANTS else '_ünlü' if p in VOWELS else '_diğer')] += 1
+                        bg[ch + ('_initial' if not p else '_after_consonant' if p in CONSONANTS else '_after_vowel' if p in VOWELS else '_other')] += 1
         for ch in low:
             if ch in BG_SET:
                 c[ch] += 1
             elif "Ѐ" <= ch <= "ӿ":
                 other[ch] += 1
-    c['дж'] = bg['дж']; c['ьо'] = bg['ьо']; c['дж_sınır'] = bg['дж_sınır']; c['шт'] = bg['шт']
+    c['дж'] = bg['дж']; c['ьо'] = bg['ьо']; c['дж_boundary'] = bg['дж_boundary']; c['шт'] = bg['шт']
     for k in POS_KEYS: c[k] = bg[k]
     return c, other, sentences
 
 def diacritic_shares(c):
-    """Latin metinde temel Latin dışındaki harflerin payı (ä ü č š ž ö ď ì; hepsi diakritikli).
-    D-042: щ → š+t (iki harf; yalnız š diakritikli). D-049: я/ю yalnız ünsüzden sonra ä/ü olur; öteki konumlarda
-    ja/ju (iki temel Latin harf). Öteki kurallar: дж → ď (D-003 sınırı hariç), ьо → ö, ѝ → ì.
-    Latin harf sayısı = Kiril harf − (ď olan дж) − ьо + щ + (ja/ju olan я/ю).
-    İkinci değer: ъ da temel Latin dışı bir harf alsaydı (й = y senaryosu). Üçüncü: Latin harf sayısı.
-    Dördüncü: D-049 öncesi kuralla (я/ю her konumda ä/ü) pay; karşılaştırma için."""
-    dj_eff = c.get('дж', 0) - c.get('дж_sınır', 0); yo = c.get('ьо', 0); sht = c.get('щ', 0)
-    soft = c.get('я_ünsüz', 0) + c.get('ю_ünsüz', 0)   # ön ek sınırındakiler (я_sınır) burada sayılmaz: onlar ja/ju
+    """Дял на буквите извън основната латиница в латинския текст (ä ü č š ž ö ď ì; всички са с диакритичен знак).
+    D-042: щ → š+t (две букви; само š е с диакритичен знак). D-049: я/ю стават ä/ü само след съгласна; в останалите позиции са
+    ja/ju (две основни латински букви). Останалите правила: дж → ď (без границата по D-003), ьо → ö, ѝ → ì.
+    Брой латински букви = кирилски букви − (дж, което става ď) − ьо + щ + (я/ю, които стават ja/ju).
+    Втора стойност: ако и ъ получеше буква извън основната латиница (сценарият й = y). Трета: брой латински букви.
+    Четвърта: делът по правилото отпреди D-049 (я/ю във всяка позиция са ä/ü); за сравнение."""
+    dj_eff = c.get('дж', 0) - c.get('дж_boundary', 0); yo = c.get('ьо', 0); sht = c.get('щ', 0)
+    soft = c.get('я_after_consonant', 0) + c.get('ю_after_consonant', 0)   # тези на граница между представка и корен (я_boundary) не се броят тук: те са ja/ju
     two = c['я'] + c['ю'] - soft
     rest = c['ч'] + c['ш'] + sht + (c['ж'] - dj_eff) + yo + dj_eff + c.get('ѝ', 0)
     base_total = sum(c[ch] for ch in BG) + c.get('ѝ', 0) - dj_eff - yo + sht
@@ -131,13 +131,13 @@ def main():
                       "counts": {ch: combined.get(ch, 0) for ch in BG + "ѝ"},
                       "percent": {ch: round(v, 3) for ch, v in pct.items()},
                       "ratio_y_to_j": round(combined["ъ"] / combined["й"], 2) if combined["й"] else None,
-                      "bigrams": {"дж": combined.get("дж", 0), "дж_prefix_boundary": combined.get("дж_sınır", 0), "ьо": combined.get("ьо", 0), "шт": combined.get("шт", 0)},
+                      "bigrams": {"дж": combined.get("дж", 0), "дж_prefix_boundary": combined.get("дж_boundary", 0), "ьо": combined.get("ьо", 0), "шт": combined.get("шт", 0)},
                       "non_basic_latin_share_percent": diacritic_shares(combined)[0],
                       "non_basic_latin_share_if_y_for_j_percent": diacritic_shares(combined)[1],
                       "latin_letters": diacritic_shares(combined)[2],
                       "non_basic_latin_share_all_positions_percent": diacritic_shares(combined)[3],
-                      "ja_ju": {"я": {"initial": combined.get("я_baş", 0), "after_vowel": combined.get("я_ünlü", 0), "after_consonant": combined.get("я_ünsüz", 0), "other": combined.get("я_diğer", 0), "prefix_boundary": combined.get("я_sınır", 0)},
-                                "ю": {"initial": combined.get("ю_baş", 0), "after_vowel": combined.get("ю_ünlü", 0), "after_consonant": combined.get("ю_ünsüz", 0), "other": combined.get("ю_diğer", 0), "prefix_boundary": combined.get("ю_sınır", 0)},
+                      "ja_ju": {"я": {"initial": combined.get("я_initial", 0), "after_vowel": combined.get("я_after_vowel", 0), "after_consonant": combined.get("я_after_consonant", 0), "other": combined.get("я_other", 0), "prefix_boundary": combined.get("я_boundary", 0)},
+                                "ю": {"initial": combined.get("ю_initial", 0), "after_vowel": combined.get("ю_after_vowel", 0), "after_consonant": combined.get("ю_after_consonant", 0), "other": combined.get("ю_other", 0), "prefix_boundary": combined.get("ю_boundary", 0)},
                                 "йа": combined.get("йа", 0), "йу": combined.get("йу", 0)},
                       "other_cyrillic": dict(combined_other.most_common(10))},
     }
@@ -151,27 +151,27 @@ def main():
             for row in csv.DictReader(f):
                 tri[row["letter"]] = float(row["percent"])
     fmt = lambda n: f"{n:,}".replace(",", " ")
-    lines = [f"Kiril harf sıklığı (Leipzig Corpora Collection, CC BY), üretim: {a.date}", ""]
+    lines = [f"Честота на кирилските букви (Leipzig Corpora Collection, CC BY), генерирано: {a.date}", ""]
     for cp in corpora:
-        lines.append(f"{cp['id']}: {fmt(cp['sentences'])} cümle, {fmt(cp['letters'])} harf, sha256 {cp['sha256']}, {fmt(cp['bytes'])} bayt")
-    lines.append(f"birleşik: {fmt(combined_sent)} cümle, {fmt(total)} harf; ъ/й oranı {out['combined']['ratio_y_to_j']}")
+        lines.append(f"{cp['id']}: {fmt(cp['sentences'])} изречения, {fmt(cp['letters'])} букви, sha256 {cp['sha256']}, {fmt(cp['bytes'])} байта")
+    lines.append(f"обединено: {fmt(combined_sent)} изречения, {fmt(total)} букви; отношение ъ/й {out['combined']['ratio_y_to_j']}")
     cur, alt, lt, old = diacritic_shares(combined)
-    lines.append(f"дж {combined.get('дж',0):,} (D-003 ön ek sınırında, d+ž: {combined.get('дж_sınır',0):,}) · ьо {combined.get('ьо',0):,} · Latin harf sayısı {lt:,}".replace(",", " "))
-    lines.append(f"Latin metinde temel Latin dışı harf payı (ä ü č š ž ö ď ì; щ = št; я/ю yalnız ünsüzden sonra ä/ü): {cur} % · ъ da temel Latin dışı harf alsaydı (ă/ŭ/ı; й = y): {alt} %")
-    lines.append(f"D-049 öncesi kuralla (я/ю her konumda ä/ü) pay: {old} %")
+    lines.append(f"дж {combined.get('дж',0):,} (на граница между представка и корен по D-003, d+ž: {combined.get('дж_boundary',0):,}) · ьо {combined.get('ьо',0):,} · брой латински букви {lt:,}".replace(",", " "))
+    lines.append(f"Дял на буквите извън основната латиница в латинския текст (ä ü č š ž ö ď ì; щ = št; я/ю стават ä/ü само след съгласна): {cur} % · ако и ъ получеше буква извън основната латиница (ă/ŭ/ı; й = y): {alt} %")
+    lines.append(f"Дял по правилото отпреди D-049 (я/ю във всяка позиция са ä/ü): {old} %")
     for ch in "яю":
-        lines.append(f"{ch}: sözcük başı {combined.get(ch+'_baş',0):,} · ünlüden sonra {combined.get(ch+'_ünlü',0):,} · ünsüzden sonra {combined.get(ch+'_ünsüz',0):,} · öteki (й, ь sonrası) {combined.get(ch+'_diğer',0):,} · ön ek sınırında (ja/ju) {combined.get(ch+'_sınır',0):,}".replace(",", " "))
-    lines.append(f"йа {combined.get('йа',0)} · йу {combined.get('йу',0)} (ters yönde ja/ju ile karışan diziler)")
+        lines.append(f"{ch}: в началото на думата {combined.get(ch+'_initial',0):,} · след гласна {combined.get(ch+'_after_vowel',0):,} · след съгласна {combined.get(ch+'_after_consonant',0):,} · други (след й, ь) {combined.get(ch+'_other',0):,} · на граница между представка и корен (ja/ju) {combined.get(ch+'_boundary',0):,}".replace(",", " "))
+    lines.append(f"йа {combined.get('йа',0)} · йу {combined.get('йу',0)} (поредици, които в обратната посока се смесват с ja/ju)")
     lines.append("")
-    head = "harf | " + " | ".join(cp["id"] for cp in corpora) + " | birleşik | Trifonov 2010"
+    head = "буква | " + " | ".join(cp["id"] for cp in corpora) + " | обединено | Trifonov 2010"
     lines.append(head); lines.append("-" * len(head))
     for ch in BG + "ѝ":
         cols = [f"{cp['percent'][ch]:6.3f}" for cp in corpora]
         t = f"{tri[ch]:6.3f}" if ch in tri else "   —  "
-        lines.append(f"{ch}    | " + " | ".join(cols) + f" | {pct[ch]:6.3f} | {t}")
+        lines.append(f"{ch}     | " + " | ".join(cols) + f" | {pct[ch]:6.3f} | {t}")
     if combined_other:
         lines.append("")
-        lines.append("Bulgarca dışı Kiril (yüzdelere girmez): " + ", ".join(f"{k} {v}" for k, v in combined_other.most_common(10)))
+        lines.append("Небългарска кирилица (не влиза в процентите): " + ", ".join(f"{k} {v}" for k, v in combined_other.most_common(10)))
     with open(a.report, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
     sys.stdout.reconfigure(encoding="utf-8")

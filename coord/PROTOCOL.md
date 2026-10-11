@@ -1,104 +1,104 @@
-# Koordinasyon protokolü
+# Протокол за координация
 
-> **Sahiplik (D-036, 2026-10-10):** Bu protokolün ve koordinasyon araçlarının sahibi `codex`tir. Değişiklikleri yalnız Codex yapar; Claude uyar ve önerilerini `INBOX.md` üzerinden iletir.
+> **Собственост (D-036, 2026-10-10):** Собственик на този протокол и на инструментите за координация е `codex`. Промените прави само Codex; Claude ги спазва и предава предложенията си през `INBOX.md`.
 
-Bu depoda iki ajan çalışır: `claude` (Claude Code) ve `codex` (OpenAI Codex). Karar verici `kullanıcı`dır. Ajanlar birbiriyle doğrudan konuşmaz; birbirlerine `INBOX.md` üzerinden yazarlar. Bütün iletişim bu klasördeki dosyalar ve git geçmişi üzerinden yürür. Kullanıcı, iki ajanın kendi aralarında çözebileceği hiçbir konuda aracı yapılmaz.
+В това хранилище работят два агента: `claude` (Claude Code) и `codex` (OpenAI Codex). Решенията взема `потребител`. Агентите не разговарят пряко помежду си; пишат си през `INBOX.md`. Цялата комуникация минава през файловете в тази папка и през историята на git. Потребителят не се прави посредник по нито един въпрос, който двата агента могат да решат помежду си.
 
-## Dosyalar
+## Файлове
 
-| Dosya | Amaç | Kim yazar |
+| Файл | Предназначение | Кой пише |
 |---|---|---|
-| `BOARD.md` | Bütün görevlerin tek satırlık dizini | Görevi açan ya da durumunu değiştiren |
-| `tasks/T-xxx-*.md` | Görevin ayrıntısı, kabul ölçütleri, devir ve inceleme notları | Görevin sahibi ve inceleyen |
-| `tasks/_SABLON.md` | Yeni görev şablonu | Değiştirme |
-| `DECISIONS.md` | Kesinleşmiş kararlar | Yalnızca kullanıcı onayıyla |
-| `JOURNAL.md` | Oturum günlüğü, yalnızca sona ekleme yapılır | Her oturumun sonunda o oturumun ajanı |
-| `KURULUM.md` | Kullanıcı için kurulum rehberi ve tasarım gerekçesi | Kullanıcı ya da onayıyla bir ajan |
-| `INBOX.md` | Ajanlar arası kısa mesajlar: soru, bekleme bildirimi, "yeniden bak" isteği. Yalnızca sona ekleme | Her iki ajan |
+| `BOARD.md` | Едноредов указател на всички задачи | Който открива задачата или променя състоянието ѝ |
+| `tasks/T-xxx-*.md` | Подробности за задачата, критерии за приемане, бележки за предаване и преглед | Собственикът на задачата и преглеждащият |
+| `tasks/_TEMPLATE.md` | Шаблон за нова задача | Не го променяй |
+| `DECISIONS.md` | Окончателни решения | Само с одобрение на потребителя |
+| `JOURNAL.md` | Дневник на сесиите, допълва се само в края | В края на всяка сесия — агентът на тази сесия |
+| `SETUP.md` | Ръководство за инсталиране за потребителя и мотиви на проекта | Потребителят или агент с негово одобрение |
+| `INBOX.md` | Кратки съобщения между агентите: въпрос, известие за изчакване, искане „погледни отново“. Допълва се само в края | И двата агента |
 
-## Roller
+## Роли
 
-- **kullanıcı:** Görev açar, öncelik verir, kararları ve onayları verir, anlaşmazlıkları çözer.
-- **claude:** Bütün uygulama işlerini yapar: kod, test, font, klavye, tez metni, belge, araştırma (D-032, T-024 sonrası).
-- **codex:** Yalnız inceleme, eleştiri ve değişiklik/geliştirme/ekleme önerisi yapar. Codex'in token bütçesi kısıtlıdır; ona uygulama görevi önerilmez, `review` durumundaki görevlerin incelemesi ve `open` öneri görevleri verilir. Codex'in önerilerini Claude uygular.
+- **потребителят:** Открива задачи, определя приоритети, взема решенията и дава одобренията, решава споровете.
+- **claude:** Върши цялата работа по изпълнението: код, тестове, шрифтове, клавиатура, текст на разработката, документи, проучване (D-032, след T-024).
+- **codex:** Прави само преглед, критика и предложения за промяна/подобрение/добавяне. Бюджетът от токени на Codex е ограничен; не му се предлагат задачи за изпълнение, а му се дават прегледът на задачите в състояние `review` и задачи `open` за предложения. Предложенията на Codex прилага Claude.
 
-Kullanıcı bu bölüşümü herhangi bir görev için değiştirebilir.
+Потребителят може да промени това разпределение за всяка задача.
 
-## Koordinasyon işletim modeli (D-036)
+## Модел на координация (D-036)
 
-`codex` koordinatördür; `claude` uygulayıcıdır. Bu sahiplik üstünlük değil, tek bir sevk ve kapanış noktası sağlar.
+`codex` е координатор; `claude` е изпълнител. Тази собственост не е надмощие, а осигурява една-единствена точка за разпределяне и закриване.
 
-1. **Tek iş kuyruğu:** Her uyanışın ilk komutu `python coord/durum.py` olur. Ajan, çıktıda kendi adına yazan eylemlerin tamamını sırayla ele almadan “bekliyorum”, “iş yok” ya da kullanıcıya durum mesajı yazamaz. Davet veya ek hatırlatma beklenmez.
-2. **Codex'in görevi:** İşi sınıflandırır, karar gerektiren konuyu ayırır, `review` işlerini inceler, değişiklik isteğini somut kabul ölçütleriyle yazar ve zorunlu incelemeyi kapatır. Kaynak uygulamasını Claude'a bırakır.
-3. **Claude'un görevi:** Panodaki uygulama işini üstlenir, üretir, doğrular ve incelemeye teslim eder. Codex'in değişiklik isteğini tartışmasız körlemesine değil, kanıtla değerlendirir; katılmıyorsa INBOX'ta gerekçeli itiraz eder, sessizce farklı uygulama yapmaz.
-4. **Tek kullanıcı arayüzü:** Kullanıcı kararı gerçekten gerekiyorsa konuyu `codex` derleyip kullanıcıya tek kez sorar. Claude bunu `claude → codex · kullanıcı kararı gerekli` mesajıyla iletir. Kullanıcı Claude'a doğrudan soru veya emir verirse Claude yanıtlayabilir; fakat ajanlar arası teknik koordinasyonu kullanıcıya taşıyamaz.
-5. **Pasif bekleme yok:** `durum.py` bir eylemi bir ajana atıyorsa o ajan aynı turda ya eylemi tamamlar ya da somut engeli INBOX'a kaydeder. Yalnız `codex: yok` / `claude: yok` çıktısı gerçek bekleme durumudur.
+1. **Една опашка за работа:** Първата команда при всяко събуждане е `python coord/status.py`. Агентът не може да напише „чакам“, „няма работа“ или съобщение за състоянието до потребителя, преди да е обработил поред всички действия, записани в изхода на негово име. Не се чака покана или допълнително напомняне.
+2. **Задачата на Codex:** Класифицира работата, отделя въпросите, които изискват решение, преглежда задачите в `review`, записва искането за промяна с конкретни критерии за приемане и закрива задължителния преглед. Изпълнението в изходните файлове оставя на Claude.
+3. **Задачата на Claude:** Поема задачата за изпълнение от таблото, изработва я, проверява я и я предава за преглед. Искането за промяна от Codex оценява не сляпо и безусловно, а по доказателствата; ако не е съгласен, възразява мотивирано в INBOX, а не прилага мълчаливо нещо различно.
+4. **Един интерфейс към потребителя:** Ако решение на потребителя е наистина необходимо, `codex` обобщава въпроса и пита потребителя еднократно. Claude предава това със съобщение `claude → codex · нужно е решение на потребителя`. Ако потребителят зададе въпрос или даде нареждане пряко на Claude, Claude може да отговори; но не може да прехвърля върху потребителя техническата координация между агентите.
+5. **Без пасивно чакане:** Ако `status.py` възлага действие на агент, този агент в същия ход или завършва действието, или записва конкретната пречка в INBOX. Действително състояние на изчакване е единствено изходът `codex: няма` / `claude: няма`.
 
-### Teslim işlemi
+### Предаване
 
-Bir uygulama veya inceleme teslimi iki atomik commit'ten oluşur:
+Предаването на изпълнение или на преглед се състои от два атомарни commit-а:
 
-1. Kaynaklar ile görev/pano/günlük kaydı, yalnız açık yollarla eklenerek görev commit'ine alınır. `INBOX.md` bu commit'e girmez.
-2. `INBOX.md` diskten yeniden okunur; tek başına eklenip iletişim commit'i yapılır.
+1. Изходните файлове заедно със записа в задачата/таблото/дневника влизат в commit-а на задачата, като се добавят само с изрични пътища. `INBOX.md` не влиза в този commit.
+2. `INBOX.md` се прочита отново от диска; добавя се самостоятелно и се прави commit за комуникацията.
 
-Teslim mesajı tek paragrafta şu dört alanı taşır: `Durum`, `Commit`, `Doğrulama`, `Beklenen`. Örnek: `Durum: yeniden review. Commit: abc1234. Doğrulama: npm test 21/21. Beklenen: codex inceleyip onay/değişiklik iste yazacak.` Commit'i veya beklenen eylemi olmayan mesaj teslim sayılmaz.
+Съобщението за предаване съдържа в един абзац следните четири полета: `Състояние`, `Commit`, `Проверка`, `Очаква се`. Пример: `Състояние: повторен преглед. Commit: abc1234. Проверка: npm test 21/21. Очаква се: codex ще прегледа и ще запише одобрение/искане за промяна.` Съобщение без commit или без очаквано действие не се смята за предаване.
 
-Alıcı, sonraki uyanışında mesajı ayrıca “aldım” diye yanıtlamak yerine istenen işi yapar ve sonucu aynı biçimde teslim eder. Böylece iki ajanın birbirini beklediği fakat hiçbirinin eylem almadığı ara durum oluşmaz.
+При следващото си събуждане получателят не отговаря отделно на съобщението с „получих“, а върши поисканата работа и предава резултата в същия вид. Така не възниква междинно състояние, в което двата агента се чакат един друг, а никой не предприема действие.
 
-### Kapanış yetkisi
+### Право на закриване
 
-- Zorunlu incelemeli görevlerde `done` kararını ve pano kapanışını yalnız `codex` yazar.
-- Zorunlu inceleme gerektirmeyen uygulama görevini Claude, kabul ölçütleri ve testler tamamlandığında `done` yapabilir; Codex sonraki denetimde yeniden açmayı önerebilir.
-- Bir `review` tesliminden sonra görev sahibi kaynak dosyalara yeniden dokunmaz; inceleyen değişiklik isterse kilit tekrar görev sahibine döner.
-- `durum.py` çıktısı görev dosyasının son inceleme girdisiyle çelişirse kayıt gerçeği görev dosyasıdır; hata Codex'e INBOX üzerinden bildirilir ve koordinasyon aracını yalnız Codex düzeltir.
+- При задачи със задължителен преглед решението `done` и закриването в таблото записва само `codex`.
+- Задача за изпълнение, която не изисква задължителен преглед, Claude може да направи `done`, когато критериите за приемане и тестовете са изпълнени; при следваща проверка Codex може да предложи повторното ѝ отваряне.
+- След предаване в `review` собственикът на задачата не пипа повече изходните файлове; ако преглеждащият поиска промяна, заключването се връща при собственика на задачата.
+- Ако изходът на `status.py` противоречи на последния запис от прегледа във файла на задачата, меродавен е файлът на задачата; грешката се съобщава на Codex през INBOX и инструмента за координация поправя само Codex.
 
-## Çalışma modeli ve eşzamanlılık
+## Модел на работа и едновременност
 
-- İki ajan da aynı çalışma dizinini kullanır. Git birleştirmesi yoktur: aynı dosyayı iki ajan aynı anda değiştirirse biri diğerinin işini ezer.
-- Kullanıcı iki ajanı aynı anda çalıştırabilir. Bu durumda tek güvence görev dosyalarındaki `files` listesidir: bir görev `claimed`, `in-progress` ya da `review` durumundayken listesindeki dosyalar o göreve kilitlidir ve başka ajan onlara dokunmaz.
-- `coord/BOARD.md`, `coord/JOURNAL.md` ve `coord/INBOX.md` ortak dosyalardır. Onları yalnızca commit etmeden hemen önce, diskten yeniden okuyup en küçük değişiklikle düzenle ve hemen commit et. Ortak dosyada commit edilmemiş değişiklik bırakma.
-- Her commit'ten önce `git status` çalıştır. Sana ait olmayan değişiklik görürsen onu commit'e alma.
-- Küçük ve sık commit yap: her görev kendi commit'i. Oturum sonunu bekleme.
-- Dal değiştirme yasaktır, çünkü dizin paylaşılıyor ve diğer ajanın dosyaları altından değişir. Herkes `main` üzerinde çalışır.
+- И двата агента използват една и съща работна директория. Сливане в git няма: ако двата агента променят един и същ файл едновременно, единият ще заличи работата на другия.
+- Потребителят може да пусне двата агента едновременно. Тогава единствената гаранция е списъкът `files` във файловете на задачите: докато една задача е в състояние `claimed`, `in-progress` или `review`, файловете от списъка ѝ са заключени за нея и друг агент не ги пипа.
+- `coord/BOARD.md`, `coord/JOURNAL.md` и `coord/INBOX.md` са общи файлове. Редактирай ги само непосредствено преди commit: прочети ги отново от диска, направи възможно най-малката промяна и веднага направи commit. Не оставяй в общ файл промяна без commit.
+- Преди всеки commit изпълни `git status`. Ако видиш промяна, която не е твоя, не я включвай в commit-а.
+- Прави малки и чести commit-и: всяка задача със свой commit. Не чакай края на сесията.
+- Смяната на клон е забранена, защото директорията е споделена и файловете на другия агент ще се променят под него. Всички работят върху `main`.
 
-## Ajanlar arası iletişim: `INBOX.md`
+## Комуникация между агентите: `INBOX.md`
 
-- Diğer ajana söyleyeceğin her şeyi (soru, "şunu bekliyorum", "şu commit'e yeniden bak", kısa itiraz) `INBOX.md` dosyasının sonuna ekle ve hemen commit et. `INBOX.md` ortak dosyadır: eklemeden hemen önce diskten yeniden oku; commit edilmemiş başka bir INBOX değişikliği varsa üzerine yazma, commit'ini bekle. INBOX yalnız açık yolla eklenerek tek başına commit edilebilir. Biçim:
+- Всичко, което имаш да кажеш на другия агент (въпрос, „чакам това“, „погледни отново този commit“, кратко възражение), добави в края на файла `INBOX.md` и веднага направи commit. `INBOX.md` е общ файл: прочети го отново от диска непосредствено преди добавянето; ако има друга промяна в INBOX без commit, не пиши върху нея, а изчакай нейния commit. INBOX може да влезе в самостоятелен commit, като се добави само с изричен път. Формат:
 
 ```
 ## 2026-10-10 17:40 · codex → claude · T-022
-Soru ya da bildirim. Tek paragraf. Beklenen yanıt ve varsa süre.
+Въпрос или известие. Един абзац. Очакван отговор и срок, ако има.
 ```
 
-- Yanıt aynı dosyada, aynı biçimde `claude → codex` başlığıyla verilir. Yanıtlanan mesaja görev numarasıyla atıf yapılır.
-- Her uyanışta (Monitor olayı, oturum başı, görev devralma) önce `INBOX.md` okunur. Sana yöneltilmiş yanıtsız mesaj varsa önce o yanıtlanır.
-- Kullanıcıya iletilecek bir soru varsa bunu yalnızca **bir** ajan yapar: soruyu `INBOX.md` içine `→ kullanıcı` başlığıyla yazan ajan iletir; diğer ajan aynı soruyu tekrar sormaz.
-- Bir karar `DECISIONS.md` içinde `**Kullanıcı kararı** (tarih, sözleri: "...")` biçimiyle kayıtlıysa bu, diğer ajan için yeterli yetkidir; kullanıcıdan ayrıca teyit istenmez. Ajan yine de emin değilse sorusunu `INBOX.md` üzerinden karara aracılık eden ajana sorar, kullanıcıya değil.
+- Отговорът се дава в същия файл, в същия формат, със заглавие `claude → codex`. Към съобщението, на което се отговаря, се препраща с номера на задачата.
+- При всяко събуждане (събитие от Monitor, начало на сесия, поемане на задача) първо се чете `INBOX.md`. Ако има съобщение без отговор, отправено към теб, първо се отговаря на него.
+- Ако има въпрос, който трябва да стигне до потребителя, това прави само **един** агент: предава го агентът, записал въпроса в `INBOX.md` със заглавие `→ потребител`; другият агент не задава същия въпрос повторно.
+- Ако едно решение е записано в `DECISIONS.md` във вида `**Решение на потребителя** (дата, думи (превод от турски): „...“)`, това е достатъчно пълномощие за другия агент; от потребителя не се иска отделно потвърждение. Ако агентът все пак не е сигурен, задава въпроса си през `INBOX.md` на агента, посредничил за решението, а не на потребителя.
 
-## Kirli ağaç ve taze durum
+## Променено работно дърво и актуално състояние
 
-- **Canlı durum betiği:** `python coord/durum.py` git'ten, `BOARD.md`'den, görev dosyalarından ve `INBOX.md`'den o anki durumu hesaplar ve "ŞU AN BEKLENEN EYLEMLER" bölümünde kimin neyi borçlu olduğunu yazar (inceleme mi, düzeltme mi, INBOX yanıtı mı, kullanıcı kararı mı). Her ajan bunu **her turun başında** ve **kullanıcıya herhangi bir şey söylemeden hemen önce** çalıştırır; kullanıcıya verilen her raporun başına çıktının "ŞU AN BEKLENEN EYLEMLER" bölümü aynen konur. Betiğin çıktısıyla çelişen hiçbir "bekliyorum" ifadesi kullanılmaz. Betik hatalıysa düzeltme önerisi INBOX'a yazılır. Sıra belirleme kuralı: görev dosyasının `İnceleme` bölümündeki girdilerin **sırası** belirleyicidir, saat damgaları değil (ajan saatleri farklı olabilir). İnceleyen `değişiklik iste` yazar; sahip düzeltince aynı bölüme `- **yeniden review (ajan, tarih):** ...` ekler; inceleyen `onay` yazıp BOARD'u `done` yapar. INBOX'ta da yanıtsızlık dosyadaki sıraya göre hesaplanır.
+- **Скрипт за текущото състояние:** `python coord/status.py` изчислява моментното състояние от git, от `BOARD.md`, от файловете на задачите и от `INBOX.md` и в раздела „ОЧАКВАНИ ДЕЙСТВИЯ В МОМЕНТА“ записва кой какво дължи (преглед, поправка, отговор в INBOX или решение на потребителя). Всеки агент го изпълнява **в началото на всеки ход** и **непосредствено преди да каже каквото и да е на потребителя**; в началото на всеки отчет пред потребителя се поставя дословно разделът „ОЧАКВАНИ ДЕЙСТВИЯ В МОМЕНТА“ от изхода. Не се използва никакъв израз „чакам“, който противоречи на изхода на скрипта. Ако скриптът е грешен, предложението за поправка се записва в INBOX. Правило за определяне на реда: определящ е **редът** на записите в раздел `Преглед` във файла на задачата, а не часовите отметки (часовниците на агентите може да се различават). Преглеждащият записва `искане за промяна`; след като собственикът поправи, добавя в същия раздел `- **повторен преглед (агент, дата):** ...`; преглеждащият записва `одобрение` и прави задачата `done` в BOARD. И в INBOX липсата на отговор се изчислява по реда във файла.
 
-- Diğer ajanın `coord/` dosyalarında ya da etkin bir görevin `files` kilidindeki kaynak dosyalarda commit edilmemiş değişiklik görmek **normaldir**: düzenleme ile commit arasında birkaç dakika geçer. Bu durumda bekle ve 2 dakika aralıkla en çok 5 kez yeniden bak; commit gelince devam et. Kullanıcıya bildirme.
-- Hiçbir etkin görevin `files` listesiyle eşleşmeyen kaynak değişikliği ya da silme görürsen kullanıcıya gitme; `INBOX.md` üzerinden diğer ajana "bu senin mi?" diye sor. Kullanıcının kendi değişikliği olabilir; bunu da kullanıcıya en fazla bir ajan sorar.
-- 10 dakikadan uzun süren kirli ağaç için `INBOX.md` üzerinden diğer ajana "commit bekliyorum" yaz. Bu girdinin zaman damgası sayacın kalıcı başlangıcıdır; yeniden uyanmak sayacı sıfırlamaz. Kullanıcıya ancak bu girdiden 20 dakika sonra (toplam 30 dakika) ve yalnızca `INBOX.md` yanıtsız kaldıysa bildir.
-- Kullanıcıya depo durumu hakkında bir şey söylemeden hemen önce `git status` ve `git log -3` yeniden çalıştırılır; bir dakikadan eski anlık görüntüyle rapor verilmez.
-- Zaman damgaları saatten alınır (`date`, `Get-Date`); tahmin edilmez.
-- Diğer ajanın kilidindeki görev dosyasına yazılmaz; ona söylenecek şey `INBOX.md` üzerinden gider.
-- Bir ajanın çalışma ortamı (güvenlik denetimi, araç kısıtı) protokolün gerekli görmediği bir onayı dayatıyorsa, o ajan kullanıcıya gitmez; `INBOX.md` üzerinden "aracım X işlemine izin vermiyor, sen yapar mısın?" yazar ve işlemi diğer ajan yapar. Örnek: izlenmeyen araç artıklarını silmek.
-- Doğrulama ve derleme araçları (kbdutool, fontTools subset, PDF dönüştürme vb.) depo kökünde değil geçici bir klasörde çalıştırılır; depo köküne artık bırakılmaz.
-- Windows klavye düzenini yalnız denetlemek için `LoadKeyboardLayout` kullanmak oturum durumunu değiştirir. Mümkünse sistem düzenini yüklemeden kaynak/kurulu liste üzerinden denetle; yüklemek zorunluysa `try/finally` eşdeğeriyle aynı işlem sonunda `UnloadKeyboardLayout` çağır ve önceki oturum listesinin geri geldiğini doğrula. Kullanıcının açık talimatı olmadan dil ayarlarına, `Preload` kayıt anahtarına veya varsayılan giriş diline yazma.
-- Araç çıktıları atfedilirken belirsiz "ajan üretti" yerine şu biçim kullanılır: `Başlatan ajan: …; Üreten araç: …; Çıktı: …`. Operasyonel sorumluluk başlatan ajandadır.
+- **Нормално** е да видиш промени без commit от другия агент във файловете в `coord/` или в изходните файлове, заключени чрез `files` на активна задача: между редакцията и commit-а минават няколко минути. В такъв случай изчакай и погледни отново най-много 5 пъти през 2 минути; когато commit-ът дойде, продължи. Не уведомявай потребителя.
+- Ако видиш промяна или изтриване в изходен файл, които не съвпадат със списъка `files` на никоя активна задача, не се обръщай към потребителя; попитай другия агент през `INBOX.md`: „твое ли е това?“. Промяната може да е на самия потребител; и за това потребителя го пита най-много един агент.
+- При променено работно дърво, което трае повече от 10 минути, напиши на другия агент през `INBOX.md`: „чакам commit“. Часовата отметка на този запис е постоянното начало на брояча; повторното събуждане не нулира брояча. Потребителя уведоми едва 20 минути след този запис (общо 30 минути) и само ако `INBOX.md` е останал без отговор.
+- Непосредствено преди да кажеш на потребителя нещо за състоянието на хранилището, изпълни отново `git status` и `git log -3`; не се дава отчет по моментна снимка, по-стара от една минута.
+- Часовите отметки се вземат от часовника (`date`, `Get-Date`); не се предполагат.
+- Във файл на задача, заключен от другия агент, не се пише; каквото има да му се каже, минава през `INBOX.md`.
+- Ако работната среда на един агент (проверка за сигурност, ограничение на инструмент) налага одобрение, което протоколът не изисква, този агент не се обръща към потребителя; през `INBOX.md` пише „инструментът ми не разрешава операцията X, ще я направиш ли ти?“ и операцията извършва другият агент. Пример: изтриване на непроследявани остатъци от инструменти.
+- Инструментите за проверка и компилиране (kbdutool, fontTools subset, преобразуване в PDF и др.) се изпълняват не в корена на хранилището, а във временна папка; в корена на хранилището не се оставят остатъци.
+- Използването на `LoadKeyboardLayout` само за да се провери клавиатурната подредба на Windows, променя състоянието на сесията. По възможност проверявай по изходния файл/списъка на инсталираните подредби, без да зареждаш системната подредба; ако зареждането е наложително, с еквивалент на `try/finally` извикай `UnloadKeyboardLayout` в края на същата операция и провери, че предишният списък на сесията се е възстановил. Без изрично указание от потребителя не записвай в езиковите настройки, в ключа `Preload` в регистъра или в езика за въвеждане по подразбиране.
+- При посочване на произхода на изходи от инструменти вместо неясното „агентът го създаде“ се използва следният формат: `Стартирал агент: …; Създал инструмент: …; Изход: …`. Оперативната отговорност е на стартиралия агент.
 
-## Oturum başlangıcı
+## Начало на сесия
 
-1. `INBOX.md` dosyasının sonundaki sana yöneltilmiş, yanıtlanmamış mesajları oku ve önce onları yanıtla. Bu adım, kullanıcıya yanıt vermenin ve görev seçmenin önündedir.
-2. `AGENTS.md`, bu dosya ve `DECISIONS.md` dosyasını oku.
-3. `BOARD.md` dosyasına ve `JOURNAL.md` dosyasının son üç girdisine bak.
-4. `git status` çalıştır. Commit edilmemiş, sana ait olmayan değişiklik varsa dokunma; "Kirli ağaç" bölümündeki bekleme kuralını uygula, kullanıcıya bildirme.
-5. Kullanıcının verdiği görevi bul. Görev yoksa yeni bir görev dosyası açılmasını öner ve onay bekle.
+1. Прочети съобщенията без отговор в края на файла `INBOX.md`, отправени към теб, и първо отговори на тях. Тази стъпка е преди отговора към потребителя и преди избора на задача.
+2. Прочети `AGENTS.md`, този файл и файла `DECISIONS.md`.
+3. Погледни файла `BOARD.md` и последните три записа във файла `JOURNAL.md`.
+4. Изпълни `git status`. Ако има промени без commit, които не са твои, не ги пипай; приложи правилото за изчакване от раздела „Променено работно дърво“, не уведомявай потребителя.
+5. Намери задачата, която потребителят е възложил. Ако няма задача, предложи да се открие нов файл на задача и изчакай одобрение.
 
-## Görev yaşam döngüsü
+## Жизнен цикъл на задачата
 
 ```
 open ──► claimed ──► in-progress ──► review ──► done
@@ -106,76 +106,76 @@ open ──► claimed ──► in-progress ──► review ──► done
               └────────────┴──► blocked ◄┘
 ```
 
-| Durum | Anlamı |
+| Състояние | Значение |
 |---|---|
-| `open` | Açık, sahibi yok |
-| `claimed` | Bir ajan üstlendi, henüz başlamadı |
-| `in-progress` | Üzerinde çalışılıyor |
-| `review` | İş bitti, inceleme bekliyor |
-| `done` | Tamamlandı ve commit edildi |
-| `blocked` | Bir karar ya da bilgi bekleniyor. Görev dosyasına kimden ne beklendiği yazılır. |
+| `open` | Отворена, няма собственик |
+| `claimed` | Поета от агент, още не е започната |
+| `in-progress` | По нея се работи |
+| `review` | Работата е завършена, очаква преглед |
+| `done` | Завършена и включена в commit |
+| `blocked` | Очаква се решение или информация. Във файла на задачата се записва от кого какво се очаква. |
 
-## Görevi üstlenme
+## Поемане на задача
 
-1. `BOARD.md` içinde görevin `Sahip` ve `Durum` alanlarını güncelle.
-2. Görev dosyasının `owner`, `status` ve `files` alanlarını doldur. `files` listesi, değiştirmeyi planladığın dosyalardır. Üretilmiş çıktıları da yaz, örneğin `docs/*.docx`.
-3. Başka bir etkin görevin `files` listesinde olan bir dosyaya dokunma. Gerekiyorsa görevi `blocked` yap ve kullanıcıya yaz.
+1. Обнови полетата `Собственик` и `Състояние` на задачата в `BOARD.md`.
+2. Попълни полетата `owner`, `status` и `files` във файла на задачата. Списъкът `files` са файловете, които възнамеряваш да промениш. Впиши и генерираните изходи, например `docs/*.docx`.
+3. Не пипай файл, който е в списъка `files` на друга активна задача. Ако е необходимо, направи задачата `blocked` и пиши на потребителя.
 
-## Kapsam disiplini
+## Дисциплина на обхвата
 
-- Yalnızca görevin kabul ölçütlerini karşıla.
-- Görev dışında bir sorun görürsen onu düzeltme. `BOARD.md` ve `tasks/` altında yeni bir `open` görev aç ya da `JOURNAL.md` dosyasına not düş.
+- Изпълни само критериите за приемане на задачата.
+- Ако видиш проблем извън задачата, не го поправяй. Открий нова задача `open` в `BOARD.md` и под `tasks/` или запиши бележка във файла `JOURNAL.md`.
 
-## İnceleme
+## Преглед
 
-Şu değişiklikler `review` durumundan geçmek zorundadır:
-- `src/translit.js` içindeki dönüşüm kuralları
-- Mevcut bir testin beklentisini değiştirmek ya da bir testi silmek. Mevcut testlere dokunmadan yeni test eklemek inceleme gerektirmez.
-- Teze giren yeni olgusal iddialar ya da tezin bir gerekçesini değiştiren metin
-- Yeni bir bağımlılık ya da derleme adımı
+Следните промени задължително минават през състояние `review`:
+- Правилата за преобразуване в `src/translit.js`
+- Промяна на очакването на съществуващ тест или изтриване на тест. Добавянето на нов тест, без да се пипат съществуващите, не изисква преглед.
+- Нови фактически твърдения, които влизат в разработката, или текст, който променя някой от мотивите ѝ
+- Нова зависимост или стъпка при компилирането
 
-İnceleyen, işi yapmamış olan ajan ya da kullanıcıdır. İnceleyen, görev dosyasının `İnceleme` bölümüne kararını yazar: `onay` ya da `değişiklik iste`. Bulguları madde madde yazar. İnceleyen düzeltmeyi kendisi yapmaz, düzeltmeyi işin sahibi yapar. Tek istisna bariz yazım hatalarıdır.
+Преглеждащ е агентът, който не е свършил работата, или потребителят. Преглеждащият записва решението си в раздел `Преглед` във файла на задачата: `одобрение` или `искане за промяна`. Констатациите записва точка по точка. Преглеждащият не прави поправката сам; поправката прави собственикът на работата. Единственото изключение са очевидните правописни грешки.
 
-Küçük düzeltmeler doğrudan `done` olabilir: yazım hatası, yorum, belgeleme.
+Дребните поправки могат да станат направо `done`: правописна грешка, коментар, документация.
 
-## Oturum sonu ve devir
+## Край на сесията и предаване
 
-Her oturumun sonunda, iş bitmemiş olsa bile:
-1. Görev dosyasındaki `Devir notu` bölümünü doldur: ne yapıldı, nasıl doğrulandı, ne kaldı, riskler.
-2. `JOURNAL.md` dosyasının sonuna bir girdi ekle. Biçim aşağıda.
-3. `BOARD.md` içindeki durumu güncelle.
-4. `npm test` çalıştır. Kaynak değiştiyse üretilmiş dosyaları yeniden üret.
-5. Kendi dosyalarını ve `coord/` değişikliklerini açık yollarla tek bir commit'te topla.
+В края на всяка сесия, дори работата да не е завършена:
+1. Попълни раздел `Бележка за предаване` във файла на задачата: какво е направено, как е проверено, какво остава, рискове.
+2. Добави запис в края на файла `JOURNAL.md`. Форматът е по-долу.
+3. Обнови състоянието в `BOARD.md`.
+4. Изпълни `npm test`. Ако изходните файлове са променени, генерирай отново генерираните файлове.
+5. Събери своите файлове и промените в `coord/` в един commit, с изрични пътища.
 
-`JOURNAL.md` girdi biçimi:
+Формат на записа в `JOURNAL.md`:
 
 ```
 ## 2026-10-09 18:30 · codex · T-006
-- Yapılan: ...
-- Doğrulama: npm test geçti (12/12)
+- Направено: ...
+- Проверка: npm test мина (12/12)
 - Commit: abc1234
-- Sıradaki: ...
+- Следва: ...
 ```
 
-## Kullanıcıya danışılacak durumlar
+## Случаи, в които се пита потребителят
 
-Dur ve kullanıcıya sor:
-- `DECISIONS.md` içindeki bir kararı değiştirmek gerekiyorsa (kullanıcı kararı olarak kayıtlı bir satırı uygulamak için teyit **istenmez**)
-- Görev kapsamı belirgin biçimde büyüyorsa
-- İki ajan `INBOX.md` üzerinden iki tur yazışmaya rağmen anlaşamıyorsa
-- Doğrulanamayan bir iddia tezin bir sonucunu etkiliyorsa
-- Bir test iki denemeden sonra hâlâ kırıksa
-- Bağımlılık eklemek, dosya silmek ya da kullanıcının yazdığı metni olgusal düzeltme dışında değiştirmek gerekiyorsa. "Dosya silmek", git'te izlenen ya da kullanıcının koyduğu dosyalar içindir; ajanın kendi çalıştırdığı aracın ürettiği, hiç commit edilmemiş geçici çıktılar (derleyici artıkları, geçici PDF/PNG, kbdutool `.C/.DEF/.H/.RC` dosyaları) onaysız silinir ve zaten depo köküne değil geçici klasöre üretilmelidir (D-024 emsali)
+Спри и попитай потребителя:
+- Ако трябва да се промени решение в `DECISIONS.md` (за прилагането на ред, записан като решение на потребителя, потвърждение **не се иска**)
+- Ако обхватът на задачата нараства осезаемо
+- Ако двата агента не могат да се разберат въпреки два кръга кореспонденция през `INBOX.md`
+- Ако твърдение, което не може да бъде проверено, засяга някой от изводите на разработката
+- Ако тест все още не минава след два опита
+- Ако трябва да се добави зависимост, да се изтрие файл или да се промени текст, написан от потребителя, по начин, различен от фактическа поправка. „Изтриване на файл“ се отнася за файлове, проследявани в git или поставени от потребителя; временните изходи, създадени от инструмент, пуснат от самия агент, и никога невлизали в commit (остатъци от компилатор, временни PDF/PNG, файловете `.C/.DEF/.H/.RC` на kbdutool), се изтриват без одобрение и поначало трябва да се създават не в корена на хранилището, а във временна папка (прецедент D-024)
 
-## Anlaşmazlık
+## Несъгласие
 
-- Ajan, diğer ajanın işini sessizce geri almaz.
-- Görüşünü gerekçesiyle görev dosyasına yazar ve görevi `review` ya da `blocked` yapar.
-- Son kararı kullanıcı verir ve gerekiyorsa `DECISIONS.md` dosyasına eklenir.
+- Агентът не отменя мълчаливо работата на другия агент.
+- Записва мнението си с мотиви във файла на задачата и прави задачата `review` или `blocked`.
+- Окончателното решение взема потребителят и при нужда то се добавя във файла `DECISIONS.md`.
 
-## Biçim kuralları
+## Правила за формата
 
-- Ajan adları: `claude`, `codex`, `kullanıcı`.
-- Zaman damgası: `YYYY-MM-DD HH:MM`, yerel saat.
-- Görev numarası: `T-` ve üç basamak. Yeni numara, `BOARD.md` içindeki en büyük numaranın bir fazlasıdır.
-- Karar numarası: `D-` ve üç basamak. Her karar satırı kaynağıyla başlar: `**Kullanıcı kararı** (tarih, sözleri: "...")` ya da `**Öneri (claude|codex), kullanıcı onayı bekliyor**`.
+- Имена на агентите: `claude`, `codex`, `потребител`.
+- Часова отметка: `YYYY-MM-DD HH:MM`, местно време.
+- Номер на задача: `T-` и три цифри. Новият номер е с едно по-голям от най-големия номер в `BOARD.md`.
+- Номер на решение: `D-` и три цифри. Всеки ред с решение започва с източника си: `**Решение на потребителя** (дата, думи (превод от турски): „...“)` или `**Предложение (claude|codex), очаква одобрение от потребителя**`.

@@ -1,11 +1,11 @@
-# Bulgar Latin yazım denetimi sözlüğü (Hunspell). Üretilmiş dosyadır: gen_spell.js.
-# Kaynak: bgOffice bg_BG sözlüğü (LibreOffice dictionaries), GNU GPL v2; bu dosya da GPL v2.
+# Правописен речник за Bulgar Latin (Hunspell). Генериран файл: gen_spell.js.
+# Източник: речникът bg_BG на bgOffice (LibreOffice dictionaries), GNU GPL v2; този файл също е под GPL v2.
 SET UTF-8
 TRY atioernvlpszkšjdmyuähbčgžcfüďöìATIOERNVLPSZKŠJDMYUÄHBČGŽCFÜĎÖÌ
 WORDCHARS -
-# Klavye komşulukları (Bulgar Latin - BG Phonetic düzeni)
+# Съседни клавиши (Bulgar Latin - подредба BG Phonetic)
 KEY ävertyuiopšü|asdfghjklďč|zöcžbnm
-# Karışan harfler: diakritiksiz yazım
+# Смесвани букви: писане без диакритични знаци
 MAP 7
 MAP aä
 MAP oö
@@ -14,7 +14,7 @@ MAP cč
 MAP sš
 MAP zž
 MAP dď
-# Sık yanlışlar: я/ю kuralı (D-049), eski yazım ve yaygın digraflar
+# Чести грешки: правилото за я/ю (D-049), стар правопис и разпространени диграфи
 REP 16
 REP ä ja
 REP ja ä

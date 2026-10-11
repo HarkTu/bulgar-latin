@@ -1,14 +1,14 @@
-"""Bulgar Latin font ailesini DejaVu kaynaklarindan uretir.
+"""Генерира шрифтовото семейство Bulgar Latin от изходните файлове на DejaVu.
 
-Her stilde TTF ve web icin WOFF2 uretilir. dcaron (U+010F) glifi, Cek
-kancasi yerine 'd + ustte hasek' bilesimine cevrilir; kod noktasi standart kalir, yalniz glif ulusaldir.
-Egik stillerde hasek, italik aci kadar saga kaydirilir.
+За всеки стил се генерират TTF и WOFF2 за уеб. Глифът dcaron (U+010F) се превръща от чешката
+кукичка в съчетанието 'd + хачек отгоре'; кодовата точка остава стандартна, само глифът е национален.
+В наклонените стилове хачекът се измества надясно според ъгъла на курсива.
 
-DejaVu / Bitstream Vera lisansi, degistirilmis fontlarin "Bitstream" ve
-"Vera" kelimelerini icermeyen adlarla dagitilmasini sart kosar; aile adlari
-bu nedenle "Bulgar Latin" olarak degistirilir.
+Лицензът на DejaVu / Bitstream Vera изисква променените шрифтове да се разпространяват с имена,
+които не съдържат думите "Bitstream" и "Vera"; затова имената на семействата
+се променят на "Bulgar Latin".
 
-Kullanim: python build_fonts.py
+Употреба: python build_fonts.py
 """
 import math
 import os
@@ -18,7 +18,7 @@ from fontTools.ttLib.tables._g_l_y_f import Glyph, GlyphComponent
 
 SRC_DIR = os.path.join("dejavu-fonts-ttf-2.37", "ttf")
 OUT_DIR = "fonts"
-GAP = 40  # d'nin tepesi ile hasek arasindaki bosluk (font birimi, 2048 upm)
+GAP = 40  # разстояние между върха на d и хачека (шрифтови единици, 2048 upm)
 VERSION_TAG = "Bulgar Latin 1.0"
 
 STYLES = [
@@ -27,14 +27,14 @@ STYLES = [
     "DejaVuSansMono", "DejaVuSansMono-Bold", "DejaVuSansMono-Oblique", "DejaVuSansMono-BoldOblique",
 ]
 
-# Sira onemli: uzun adlar once degistirilmeli.
+# Редът е важен: дългите имена трябва да се заменят първи.
 RENAMES = [
     ("DejaVu Sans Mono", "Bulgar Latin Mono"), ("DejaVuSansMono", "BulgarLatinMono"),
     ("DejaVu Serif", "Bulgar Latin Serif"), ("DejaVuSerif", "BulgarLatinSerif"),
     ("DejaVu Sans", "Bulgar Latin"), ("DejaVuSans", "BulgarLatin"),
 ]
-KEEP_NAME_IDS = {0, 7, 8, 9, 11, 12, 13, 14}  # telif, marka, uretici/tasarimci atfi, lisans aynen kalir
-FONT_NAME_IDS = {1, 2, 3, 4, 6, 16, 17}  # lisans geregi "Bitstream"/"Vera" icermemesi gereken adlar
+KEEP_NAME_IDS = {0, 7, 8, 9, 11, 12, 13, 14}  # авторско право, търговска марка, посочване на производител/дизайнер и лиценз остават непроменени
+FONT_NAME_IDS = {1, 2, 3, 4, 6, 16, 17}  # имена, които по лиценз не бива да съдържат "Bitstream"/"Vera"
 
 
 def out_name(style):
@@ -57,7 +57,7 @@ def rebuild_dcaron(font):
     dy = (d_glyph.yMax + GAP) - caron_glyph.yMin
     caron_mid_y = (caron_glyph.yMin + caron_glyph.yMax) / 2
     caron_mid_x = (caron_glyph.xMin + caron_glyph.xMax) / 2
-    # Hedef: hasegin yeni yuksekligindeki egik eksen uzerinde ortalanmasi.
+    # Цел: хачекът да е центриран върху наклонената ос на новата си височина.
     dx = round(d_width / 2 + (caron_mid_y + dy) * slant - caron_mid_x)
 
     new = Glyph()
@@ -70,12 +70,12 @@ def rebuild_dcaron(font):
         comp.flags = 0x0002 | 0x0004  # ARGS_ARE_XY_VALUES | ROUND_XY_TO_GRID
         new.components.append(comp)
     glyf[dcaron_name] = new
-    hmtx[dcaron_name] = hmtx[d_name]  # kanca genisligi gitti, d'nin metrigi geri geldi
+    hmtx[dcaron_name] = hmtx[d_name]  # ширината на кукичката отпадна, метриката на d се върна
     return dx, dy
 
 
 def normalize_dcaron_kerning(font):
-    """dcaron'un eski kancaya ozel araliklarini yeni d govdesiyle esle."""
+    """Изравнява специфичните за старата кукичка разстояния на dcaron с новото тяло на d."""
     cmap = font.getBestCmap()
     d_name, dcaron_name = cmap[ord("d")], cmap[0x010F]
     legacy_changed = 0
@@ -89,7 +89,7 @@ def normalize_dcaron_kerning(font):
                 if d_pair in pairs:
                     pairs[pair] = pairs[d_pair]
                 else:
-                    # d karsiligi yoksa bu cift yalniz eski kancaya ozeldir.
+                    # Ако няма съответствие за d, тази двойка е специфична само за старата кукичка.
                     del pairs[pair]
                 legacy_changed += 1
 
@@ -98,7 +98,7 @@ def normalize_dcaron_kerning(font):
             if lookup.LookupType != 2:  # Pair Adjustment
                 continue
             for subtable in lookup.SubTable:
-                if subtable.Format != 2:  # Sinif tabanli cift konumlandirma
+                if subtable.Format != 2:  # Позициониране на двойки по класове
                     continue
                 classes = subtable.ClassDef2.classDefs
                 d_class = classes.get(d_name, 0)
@@ -138,14 +138,14 @@ def main():
         dx, dy = rebuild_dcaron(font)
         kern_count, gpos_count = normalize_dcaron_kerning(font)
         rename(font)
-        # Cihaz metrigi tablolari eski genislikleri tasir; istege bagli olduklari icin atilir.
+        # Таблиците с метрики за устройства носят старите ширини; тъй като са незадължителни, се премахват.
         for tag in ("hdmx", "LTSH", "VDMX"):
             if tag in font:
                 del font[tag]
         stem = os.path.join(OUT_DIR, out_name(style))
         ttf_path = stem + ".ttf"
-        # Commit'li TTF'nin zaman damgasini koru; WOFF2 eklemek mevcut TTF
-        # ciktilarini bit duzeyinde degistirmemeli.
+        # Запази времевия печат на вече commit-натия TTF; добавянето на WOFF2 не бива
+        # да променя съществуващите TTF файлове на битово ниво.
         if os.path.exists(ttf_path):
             existing = TTFont(ttf_path, lazy=True)
             font["head"].modified = existing["head"].modified

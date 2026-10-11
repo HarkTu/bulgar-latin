@@ -1,32 +1,35 @@
 # -*- coding: utf-8 -*-
-"""Bulgar Latin klavye düzenlerini tek kaynaktan üretir (T-035).
+"""Генерира клавиатурните подредби Bulgar Latin от един източник (T-035).
 
-Çıktılar (keyboard/ altında):
-  android/futo/bulgar-latin-bgph.yaml            FUTO Keyboard özel düzen (uygulama içi YAML editörüne yapıştırılır)
-  android/florisboard/bulgar-latin-bgph.flex      FlorisBoard uzantı paketi (zip: extension.json + layouts/characters/*.json)
-  android/anysoftkeyboard/bulgar_latin_bgph.xml   AnySoftKeyboard düzen XML'i (dil paketi APK'sı ayrıca derlenir)
-  linux/xkb/bglatin                               XKB symbols dosyası (Bulgarian Phonetic Traditional tabanı, Windows .klc ile aynı yerleşim)
-  macos/Bulgar Latin - BG Phonetic.keylayout      macOS düzen (Ukelele biçimi, ANSI tuş kodları)
+Изходни файлове (в keyboard/):
+  android/futo/bulgar-latin-bgph.yaml            персонализирана подредба за FUTO Keyboard (поставя се в YAML редактора на приложението)
+  android/florisboard/bulgar-latin-bgph.flex      пакет с разширение за FlorisBoard (zip: extension.json + layouts/characters/*.json)
+  android/anysoftkeyboard/bulgar_latin_bgph.xml   XML на подредба за AnySoftKeyboard (APK-то на езиковия пакет се компилира отделно)
+  linux/xkb/bglatin                               файл XKB symbols (на основата на Bulgarian Phonetic Traditional, същото разположение като в .klc за Windows)
+  macos/Bulgar Latin - BG Phonetic.keylayout      подредба за macOS (формат на Ukelele, ANSI кодове на клавишите)
 
-Kullanım: python keyboard/gen_layouts.py
-Kaynak gerçeği: Windows düzeni için keyboard/bulgar-latin-bgph.klc (D-025, D-027, D-031); Android dokunmatik
-dizilim için Gboard Bulgarca fonetik sırası (D-028). Bu betik o kararları veri olarak taşır, yeniden yorumlamaz.
+Употреба: python keyboard/gen_layouts.py
+Меродавен източник: за подредбата за Windows – keyboard/bulgar-latin-bgph.klc (D-025, D-027, D-031); за сензорната
+подредба за Android – фонетичният ред на Gboard за български (D-028). Този скрипт носи тези решения като данни и не ги тълкува наново.
 """
-import io, json, os, zipfile, xml.sax.saxutils as sx
+import io, json, os, sys, zipfile, xml.sax.saxutils as sx
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 os.chdir(ROOT)
 
-# ---------------- Dokunmatik (Android) dizilim: Gboard Bulgarca fonetik sırası, Kiril → Latin (D-028)
+# ---------------- Сензорна подредба (Android): фонетичният ред на Gboard за български, кирилица → латиница (D-028)
 TOUCH_ROWS = [
     ["ä", "v", "e", "r", "t", "y", "u", "i", "o", "p", "č"],
-    ["a", "s", "d", "f", "g", "h", "j", "k", "l", "š"],   # щ tuşu yok: št iki tuşla yazılır (D-042, D-043)
+    ["a", "s", "d", "f", "g", "h", "j", "k", "l", "š"],   # няма клавиш щ: št се въвежда с два клавиша (D-042, D-043)
     ["z", "ö", "c", "ž", "b", "n", "m", "ü", "ď"],
 ]
-TOUCH_POPUPS = {"i": ["ì"]}   # ѝ alfabe dışı: yalnız uzun basma
+TOUCH_POPUPS = {"i": ["ì"]}   # ѝ е извън азбуката: само с продължително натискане
 
-# ---------------- Fiziksel klavye: Windows .klc ile aynı yerleşim (taban, Shift, AltGr, Shift+AltGr)
-# Anahtar: XKB tuş adı. Değer: (taban, shift, altgr, shift+altgr); None = tanımsız.
+# ---------------- Физическа клавиатура: същото разположение като в .klc за Windows (основен слой, Shift, AltGr, Shift+AltGr)
+# Ключ: име на клавиша в XKB. Стойност: (основен слой, shift, altgr, shift+altgr); None = недефинирано.
 PHYS = {
     "TLDE": ("[", "]", "{", "}"),
     "AE01": ("1", "!", None, None), "AE02": ("2", "@", None, None), "AE03": ("3", "№", "#", None),
@@ -50,7 +53,7 @@ PHYS = {
     "SPCE": (" ", " ", None, None),
 }
 
-# ---------------- XKB keysym adları
+# ---------------- Имена на keysym в XKB
 KEYSYM = {
     "'": "apostrophe", '"': "quotedbl", "`": "grave", "~": "asciitilde", "!": "exclam", "@": "at",
     "№": "numerosign", "#": "numbersign", "$": "dollar", "%": "percent", "€": "EuroSign", "^": "asciicircum",
@@ -69,7 +72,7 @@ def keysym(ch):
     if len(ch) == 1 and (ch.isalnum()): return ch
     return "U%04X" % ord(ch)
 
-# ---------------- macOS sanal tuş kodları (ANSI, Apple Events.h kVK_ANSI_*)
+# ---------------- Виртуални кодове на клавишите в macOS (ANSI, Apple Events.h kVK_ANSI_*)
 MAC_VK = {
     "TLDE": 50, "AE01": 18, "AE02": 19, "AE03": 20, "AE04": 21, "AE05": 23, "AE06": 22, "AE07": 26, "AE08": 28,
     "AE09": 25, "AE10": 29, "AE11": 27, "AE12": 24, "AD01": 12, "AD02": 13, "AD03": 14, "AD04": 15, "AD05": 17,
@@ -91,11 +94,11 @@ def gen_futo():
     rows = []
     for r in TOUCH_ROWS:
         rows.append("  - letters:\n" + "".join(f"      - {key(ch)}\n" for ch in r))
-    y = ("# Bulgar Latin - BG Phonetic: FUTO Keyboard özel düzeni (keyboard/gen_layouts.py üretti)\n"
-         "# Ekleme: Help & Feedback → sürüm koduna 8 kez dokun → Developer Settings → Custom layouts → Create new layout →\n"
-         "# bu metni yapıştır → Save. Dil listesinden seç (boşluk tuşuna uzun bas).\n"
+    y = ("# Bulgar Latin - BG Phonetic: персонализирана подредба за FUTO Keyboard (генерирана от keyboard/gen_layouts.py)\n"
+         "# Добавяне: Help & Feedback → докоснете кода на версията 8 пъти → Developer Settings → Custom layouts → Create new layout →\n"
+         "# поставете този текст → Save. Изберете подредбата от списъка с езици (продължително натискане на клавиша за интервал).\n"
          "name: Bulgar Latin\n"
-         "description: Bulgarca fonetik dizilimde 30 harfli Latin alfabesi\n"
+         "description: Латинска азбука от 30 букви във фонетичната подредба за български\n"
          "languages: [bg]\n"
          "attributes: {moreKeyMode: OnlyExplicit}\n"
          "rows:\n" + "".join(rows))
@@ -104,7 +107,7 @@ def gen_futo():
 # ---------------- FlorisBoard (.flex = zip)
 def gen_floris():
     def fkey(ch):
-        if len(ch) > 1:   # щ = š+t: tek tuş, iki kod noktası
+        if len(ch) > 1:   # щ = š+t: един клавиш, две кодови точки
             return {"$": "multi_text_key", "codePoints": [ord(c) for c in ch], "label": ch}
         return {"$": "auto_text_key", "code": ord(ch), "label": ch,
                 **({"popup": {"relevant": [{"label": p} for p in TOUCH_POPUPS[ch]]}} if ch in TOUCH_POPUPS else {})}
@@ -124,11 +127,11 @@ def gen_floris():
     write("android/florisboard/layouts/characters/bulgar_latin_bgph.json", json.dumps(layout, ensure_ascii=False, indent=2) + "\n")
     write("android/florisboard/extension.json", json.dumps(ext, ensure_ascii=False, indent=2) + "\n")
 
-# ---------------- AnySoftKeyboard (düzen XML'i)
+# ---------------- AnySoftKeyboard (XML на подредбата)
 def gen_ask():
     lines = ['<?xml version="1.0" encoding="utf-8"?>',
-             '<!-- Bulgar Latin - BG Phonetic: AnySoftKeyboard düzeni (keyboard/gen_layouts.py üretti). -->',
-             '<!-- Dil paketi APK\'sında res/xml/bulgar_latin_bgph.xml olarak kullanılır; bkz. README.md. -->',
+             '<!-- Bulgar Latin - BG Phonetic: подредба за AnySoftKeyboard (генерирана от keyboard/gen_layouts.py). -->',
+             '<!-- Използва се като res/xml/bulgar_latin_bgph.xml в APK-то на езиковия пакет; вж. README.md. -->',
              '<Keyboard xmlns:android="http://schemas.android.com/apk/res/android"',
              '    android:keyWidth="9.09%p"',
              '    android:keyHeight="@integer/key_normal_height">']
@@ -152,15 +155,15 @@ def gen_ask():
 
 # ---------------- Linux XKB
 def gen_xkb():
-    out = ['// Bulgar Latin - BG Phonetic: XKB symbols (keyboard/gen_layouts.py üretti)',
-           '// Yerleşim keyboard/bulgar-latin-bgph.klc ile aynı: Bulgarian Phonetic Traditional tabanı, 30 harf doğrudan tuşta; щ ayrı harf değil, št iki tuşla yazılır; щ konumu ] } verir,',
-           '// simgeler AltGr (level3). Kurulum: README.md',
+    out = ['// Bulgar Latin - BG Phonetic: XKB symbols (генерирано от keyboard/gen_layouts.py)',
+           '// Разположението е същото като в keyboard/bulgar-latin-bgph.klc: на основата на Bulgarian Phonetic Traditional, 30 букви направо на клавишите; щ не е отделна буква, št се въвежда с два клавиша; позицията на щ дава ] },',
+           '// символите са на AltGr (level3). Инсталиране: README.md',
            'default partial alphanumeric_keys',
            'xkb_symbols "basic" {',
            '    name[Group1]= "Bulgarian (Bulgar Latin, phonetic)";', '']
     for k, (b, s, a, sa) in PHYS.items():
         if k == "SPCE": continue
-        if len(b) > 1:   # XKB bir tuştan iki karakter üretemez: щ tuşu ] } verir, št iki tuşla yazılır
+        if len(b) > 1:   # XKB не може да изведе два знака от един клавиш: клавишът щ дава ] }, št се въвежда с два клавиша
             b, s, a, sa = a, sa, None, None
         syms = [keysym(b), keysym(s)]
         if a is not None or sa is not None: syms += [keysym(a), keysym(sa)]
@@ -171,17 +174,17 @@ def gen_xkb():
 # ---------------- macOS .keylayout
 def gen_mac():
     def esc(ch): return sx.escape(ch, {'"': "&quot;"})
-    maps = {0: {}, 1: {}, 2: {}, 3: {}, 4: {}}  # 0 taban, 1 shift, 2 option, 3 option+shift, 4 caps
+    maps = {0: {}, 1: {}, 2: {}, 3: {}, 4: {}}  # 0 основен слой, 1 shift, 2 option, 3 option+shift, 4 caps
     for k, (b, s, a, sa) in PHYS.items():
         vk = MAC_VK[k]
         maps[0][vk] = b; maps[1][vk] = s
         if a is not None: maps[2][vk] = a
         if sa is not None: maps[3][vk] = sa
         maps[4][vk] = s if (len(b) == 1 and b.isalpha()) else (b.upper() if len(b) > 1 else b)
-    # Harf olmayan ortak tuşlar (Apple sanal kodları): return 36, tab 48, delete 51, escape 53, oklar vb. eşlenmez (sistem)
+    # Общи небуквени клавиши (виртуални кодове на Apple): return 36, tab 48, delete 51, escape 53, стрелките и др. не се съпоставят (системни)
     x = ['<?xml version="1.0" encoding="UTF-8"?>',
          '<!DOCTYPE keyboard SYSTEM "file://localhost/System/Library/DTDs/KeyboardLayout.dtd">',
-         '<!-- Bulgar Latin - BG Phonetic: macOS düzeni (keyboard/gen_layouts.py üretti). Kurulum: README.md -->',
+         '<!-- Bulgar Latin - BG Phonetic: подредба за macOS (генерирана от keyboard/gen_layouts.py). Инсталиране: README.md -->',
          '<keyboard group="126" id="-19181" name="Bulgar Latin - BG Phonetic" maxout="2">',
          '  <layouts>',
          '    <layout first="0" last="17" mapSet="ANSI" modifiers="commonModifiers"/>',
@@ -216,4 +219,4 @@ def gen_mac():
 
 if __name__ == "__main__":
     gen_futo(); gen_floris(); gen_ask(); gen_xkb(); gen_mac()
-    print("uretildi: futo yaml, florisboard flex, anysoftkeyboard xml, xkb bglatin, macos keylayout")
+    print("генерирани: futo yaml, florisboard flex, anysoftkeyboard xml, xkb bglatin, macos keylayout")

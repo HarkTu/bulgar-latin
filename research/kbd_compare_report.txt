@@ -1,5 +1,5 @@
-Bulgar Latin düzeni ile Windows Bulgarian (Phonetic Traditional) düzeninin karşılaştırması
-tuş | fonetik: taban Shift AltGr AltGr+Shift | Bulgar Latin: taban Shift AltGr AltGr+Shift
+Сравнение на подредбата Bulgar Latin с подредбата Bulgarian (Phonetic Traditional) в Windows
+клавиш | фонетична: основен Shift AltGr AltGr+Shift | Bulgar Latin: основен Shift AltGr AltGr+Shift
 `   | ч Ч · ·      | [ ] { }
 1   | 1 ! · ·      | 1 ! · ·
 2   | 2 @ · ·      | 2 @ · ·
@@ -49,12 +49,12 @@ M   | м М · ·      | m M · ·
 /   | / ? · ·      | / ? · ·
 ISO | ю Ю · ·      | < > \ |
 
-Kiril karşılığının tuşunda duran harf: 27 / 30 (abvgdežzijklmnoprstufhcšyäö)
-Taşınan: ч → č: ` → '; ю → ü: \/ISO → ]
-Tek Kiril harf karşılığı olmayan: ď (tuş: ;)
-Fonetik düzende щ tuşu: ]
-Bütün harfler taban/Shift katmanında: True; AltGr'de alfabe harfi: yok; rakam sırasında harf: yok
-ANSI klavyede yazılamayan ASCII simgesi (32 içinden): yok
-Yalnız Bulgar Latin düzeninde bulunan işaretler: # & [ \ ] ^ ` { | } ~ – “ „
-Yalnız fonetik düzende bulunan işaretler: yok
-Shift katmanı aynı kalan rakam tuşları: 1 2 3 4 5 6 7 8 9 0 - =
+Букви, които стоят на клавиша на кирилското си съответствие: 27 / 30 (abvgdežzijklmnoprstufhcšyäö)
+Преместени: ч → č: ` → '; ю → ü: \/ISO → ]
+Без съответствие с една кирилска буква: ď (клавиш: ;)
+Клавиш на щ във фонетичната подредба: ]
+Всички букви са на основния/Shift слой: True; букви от азбуката на AltGr: няма; букви на цифровия ред: няма
+ASCII символи, които не могат да се въведат на ANSI клавиатура (от общо 32): няма
+Знаци, които ги има само в подредбата Bulgar Latin: # & [ \ ] ^ ` { | } ~ – “ „
+Знаци, които ги има само във фонетичната подредба: няма
+Цифрови клавиши, чийто Shift слой остава същият: 1 2 3 4 5 6 7 8 9 0 - =

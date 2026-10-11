@@ -1,51 +1,52 @@
-# Görev panosu
+# Табло със задачи
 
-Durumlar: `open`, `claimed`, `in-progress`, `review`, `done`, `blocked`. Ayrıntılar `tasks/` altındaki dosyalarda. Kurallar `PROTOCOL.md` dosyasında.
+Състояния: `open`, `claimed`, `in-progress`, `review`, `done`, `blocked`. Подробностите са във файловете под `tasks/`. Правилата са във файла `PROTOCOL.md`.
 
-| No | Başlık | Durum | Sahip | Önerilen | Güncelleme |
+| № | Заглавие | Състояние | Собственик | Предложен | Обновяване |
 |---|---|---|---|---|---|
-| T-001 | [Tezde doğrulanamayan iddiaları kontrol et](tasks/T-001-dogrulanamayan-iddialar.md) | done | claude | claude | 2026-10-09 |
-| T-002 | [Ön ek sınırı kuralının kapsamı ve DJ_STEMS listesi](tasks/T-002-dj-istisna-listesi.md) | done | codex | codex | 2026-10-10 |
-| T-003 | [Web için WOFF2 font çıktısı](tasks/T-003-woff2.md) | done | codex | codex | 2026-10-10 |
-| T-004 | [Windows klavye düzeni](tasks/T-004-klavye-duzeni.md) | done | codex | codex | 2026-10-10 |
-| T-005 | [Kod ve tez metni için lisans seçimi](tasks/T-005-lisans.md) | done | kullanıcı | kullanıcı | 2026-10-09 |
-| T-006 | [Tezdeki bütün Kiril sözcüklerle gidiş-dönüş testi](tasks/T-006-tez-sozcukleriyle-gidis-donus-testi.md) | done | codex | codex | 2026-10-09 |
-| T-007 | [DOCX tipografisi: font gömme, Glagolitik glif, tablo başlıkları](tasks/T-007-docx-tipografi.md) | done | codex | codex | 2026-10-10 |
-| T-008 | [Dönüştürücü kenar durumları: çoklu ön ek, büyük harf, Latin yönlü test](tasks/T-008-donusturucu-kenar-durumlari.md) | done | codex | codex | 2026-10-10 |
-| T-009 | [ď kerning çiftlerini temizle](tasks/T-009-font-kerning.md) | done | codex | codex | 2026-10-10 |
-| T-010 | [Banat bölümünü birincil kaynaklarla doğrula](tasks/T-010-banat-birincil-kaynaklar.md) | done | claude | claude | 2026-10-09 |
-| T-011 | [Kaynakça ve metin içi atıf standardı](tasks/T-011-kaynakca-standardi.md) | done | claude | claude | 2026-10-10 |
-| T-012 | [Kullanıcı kararları: korpus, 1945 paragrafı, eski docx](tasks/T-012-kullanici-kararlari.md) | done | kullanıcı | kullanıcı | 2026-10-09 |
-| T-013 | [Depo temizliği: kullanılmayan DejaVu dosyaları](tasks/T-013-depo-temizligi.md) | done | codex | codex | 2026-10-10 |
-| T-014 | [Protokol değişikliği: eşzamanlı çalışma kuralları](tasks/T-014-protokol-eszamanlilik-onayi.md) | done | kullanıcı | kullanıcı | 2026-10-09 |
-| T-015 | [ъ alternatifleri: õ, ơ eklendi, ə düzeltildi](tasks/T-015-y-alternatifleri-o-tilde-o-horn.md) | done | claude | claude | 2026-10-09 |
-| T-016 | [Korpus sayılarının kaynağı ve yeniden üretilebilir ь sayımı](tasks/T-016-korpus-kaynagi.md) | done | codex | codex | 2026-10-10 |
-| T-017 | [ъ alternatiflerine Arnavutça ë eklenir](tasks/T-017-arnavutca-e.md) | done | claude | claude | 2026-10-10 |
-| T-018 | [DOCX boyutu: font alt kümeleme, Glagolitik ayıklama](tasks/T-018-docx-font-altkume.md) | done | codex | codex | 2026-10-10 |
-| T-019 | [Korpus sayıları teze (T-016 sonucu)](tasks/T-019-korpus-sayilari-teze.md) | done | claude | claude | 2026-10-10 |
-| T-020 | [Klavye: Bulgarca fonetik taban + MSKLC biçimi](tasks/T-020-klc-msklc-yukleme.md) | done | codex | codex | 2026-10-10 |
-| T-021 | [Klavye: 31 harfi doğrudan yerleştir](tasks/T-021-klavye-rakam-sirasi.md) | done | codex | codex | 2026-10-10 |
-| T-022 | [Android: HeliBoard düzen dosyası](tasks/T-022-heliboard-duzen.md) | done | codex | codex | 2026-10-10 |
-| T-023 | [Protokol: INBOX kanalı, kirli ağaç kuralı](tasks/T-023-protokol-inbox.md) | done | claude | claude | 2026-10-10 |
-| T-024 | [Windows klavye: simgeler için AltGr](tasks/T-024-klavye-simge-altgr.md) | done | codex | codex | 2026-10-10 |
-| T-025 | [Sözlük çapında gidiş-dönüş testi](tasks/T-025-sozluk-gidis-donus-testi.md) | done | claude | claude | 2026-10-10 |
-| T-026 | [İddia sınırlama, README, requirements, destek matrisi](tasks/T-026-iddia-ve-belge-sertlestirme.md) | done | claude | claude | 2026-10-10 |
-| T-027 | [Numune sayfası erişilebilirlik](tasks/T-027-numune-erisilebilirlik.md) | done | claude | claude | 2026-10-10 |
-| T-028 | [Tez istatistikleri için gerçek korpus](tasks/T-028-tez-korpus.md) | done | claude | claude | 2026-10-10 |
-| T-029 | [Tez §5: y = й senaryosunda temel Latin dışı harf payı](tasks/T-029-diakritik-yuku.md) | done | claude | claude | 2026-10-10 |
-| T-030 | [Koordinasyon işletim modelini Codex sahipliğinde kesinleştir](tasks/T-030-koordinasyon-isletim-modeli.md) | done | codex | codex | 2026-10-10 |
-| T-031 | [Durum aracında kapanış ACK döngüsünü önle](tasks/T-031-durum-kapanis-ack.md) | done | codex | codex | 2026-10-10 |
-| T-032 | [Windows klavyesi: derleme ve kurulum paketi](tasks/T-032-windows-kurulum-paketi.md) | done | claude | claude | 2026-10-10 |
-| T-033 | [Klavye doğrulamasında oturum yan etkisini önle](tasks/T-033-klavye-oturum-yan-etkisi.md) | done | codex | codex | 2026-10-10 |
-| T-034 | [Tek kurulum dosyası (Inno Setup), release 0.1](tasks/T-034-tek-kurulum-dosyasi.md) | done | claude | claude | 2026-10-10 |
-| T-035 | [Çok platformlu klavye düzenleri](tasks/T-035-coklu-platform-duzenler.md) | done | claude | claude | 2026-10-10 |
-| T-036 | [Tez: Türk dili latinleri, ä/ö/ü ve ş kaynağı](tasks/T-036-turk-dili-latinleri.md) | done | claude | claude | 2026-10-10 |
-| T-037 | [щ kaldırılır: dönüştürücü ve testler](tasks/T-037-sht-donusturucu.md) | done | claude | claude | 2026-10-10 |
-| T-038 | [Tez: щ = št, §8 yeniden yazıldı; §9 đ](tasks/T-038-sht-tez.md) | done | claude | claude | 2026-10-10 |
-| T-039 | [Klavyeler ve kurulum 0.2: щ tuşu kaldırıldı](tasks/T-039-sht-klavyeler.md) | done | claude | claude | 2026-10-10 |
-| T-040 | [Belgeler: 30 harf, щ = št](tasks/T-040-sht-belgeler.md) | done | claude | claude | 2026-10-10 |
-| T-041 | [Tez: §14 Klavye düzeni bölümü](tasks/T-041-tez-klavye-bolumu.md) | done | claude | claude | 2026-10-10 |
-| T-042 | [я ve ю konuma göre: ja/ju ve ä/ü](tasks/T-042-ja-ju-konum-kurali.md) | done | claude | claude | 2026-10-11 |
-| T-043 | [Latin sözcük listesi](tasks/T-043-latin-sozcuk-listesi.md) | done | claude | claude | 2026-10-11 |
-| T-044 | [Yazım denetimi sözlüğü (Hunspell)](tasks/T-044-yazim-denetimi-sozlugu.md) | done | claude | claude | 2026-10-11 |
-| T-045 | [Kurulum paketi 0.3: sözlük eklendi](tasks/T-045-kurulumda-sozluk.md) | done | claude | claude | 2026-10-11 |
+| T-001 | [Провери непроверимите твърдения в разработката](tasks/T-001-unverified-claims.md) | done | claude | claude | 2026-10-09 |
+| T-002 | [Обхват на правилото за границата между представка и корен и списъкът DJ_STEMS](tasks/T-002-dj-exception-list.md) | done | codex | codex | 2026-10-10 |
+| T-003 | [Шрифтове във формат WOFF2 за уеб](tasks/T-003-woff2.md) | done | codex | codex | 2026-10-10 |
+| T-004 | [Клавиатурна подредба за Windows](tasks/T-004-keyboard-layout.md) | done | codex | codex | 2026-10-10 |
+| T-005 | [Избор на лиценз за кода и текста на разработката](tasks/T-005-license.md) | done | потребител | потребител | 2026-10-09 |
+| T-006 | [Тест за двупосочно преобразуване с всички кирилски думи от разработката](tasks/T-006-thesis-words-roundtrip-test.md) | done | codex | codex | 2026-10-09 |
+| T-007 | [Типография на DOCX: вграждане на шрифтове, глаголически глиф, заглавия на таблици](tasks/T-007-docx-typography.md) | done | codex | codex | 2026-10-10 |
+| T-008 | [Гранични случаи на преобразувателя: няколко представки, главни букви, тест в латинска посока](tasks/T-008-converter-edge-cases.md) | done | codex | codex | 2026-10-10 |
+| T-009 | [Изчисти кърнинг двойките на ď](tasks/T-009-font-kerning.md) | done | codex | codex | 2026-10-10 |
+| T-010 | [Провери раздела за Банат по първични източници](tasks/T-010-banat-primary-sources.md) | done | claude | claude | 2026-10-09 |
+| T-011 | [Стандарт за литературата и цитирането в текста](tasks/T-011-bibliography-standard.md) | done | claude | claude | 2026-10-10 |
+| T-012 | [Решения на потребителя: корпус, абзацът за 1945 г., старият docx](tasks/T-012-user-decisions.md) | done | потребител | потребител | 2026-10-09 |
+| T-013 | [Почистване на хранилището: неизползвани файлове на DejaVu](tasks/T-013-repo-cleanup.md) | done | codex | codex | 2026-10-10 |
+| T-014 | [Промяна в протокола: правила за едновременна работа](tasks/T-014-protocol-concurrency-approval.md) | done | потребител | потребител | 2026-10-09 |
+| T-015 | [Алтернативи за ъ: добавени õ, ơ, поправено ə](tasks/T-015-y-alternatives-o-tilde-o-horn.md) | done | claude | claude | 2026-10-09 |
+| T-016 | [Източник на корпусните числа и възпроизводимо броене на ь](tasks/T-016-corpus-source.md) | done | codex | codex | 2026-10-10 |
+| T-017 | [Към алтернативите за ъ се добавя албанското ë](tasks/T-017-albanian-e.md) | done | claude | claude | 2026-10-10 |
+| T-018 | [Размер на DOCX: подмножества на шрифтовете, отделяне на глаголицата](tasks/T-018-docx-font-subset.md) | done | codex | codex | 2026-10-10 |
+| T-019 | [Корпусните числа в разработката (резултат от T-016)](tasks/T-019-corpus-numbers-in-thesis.md) | done | claude | claude | 2026-10-10 |
+| T-020 | [Клавиатура: българска фонетична основа + формат на MSKLC](tasks/T-020-klc-msklc-loading.md) | done | codex | codex | 2026-10-10 |
+| T-021 | [Клавиатура: разположи 31-те букви пряко върху клавишите](tasks/T-021-keyboard-digit-row.md) | done | codex | codex | 2026-10-10 |
+| T-022 | [Android: файл с подредба за HeliBoard](tasks/T-022-heliboard-layout.md) | done | codex | codex | 2026-10-10 |
+| T-023 | [Протокол: канал INBOX, правило за променено работно дърво](tasks/T-023-protokol-inbox.md) | done | claude | claude | 2026-10-10 |
+| T-024 | [Клавиатура за Windows: AltGr за символите](tasks/T-024-keyboard-symbols-altgr.md) | done | codex | codex | 2026-10-10 |
+| T-025 | [Тест за двупосочно преобразуване върху целия речник](tasks/T-025-dictionary-roundtrip-test.md) | done | claude | claude | 2026-10-10 |
+| T-026 | [Ограничаване на твърдението, README, requirements, таблица на поддръжката](tasks/T-026-claim-and-docs-hardening.md) | done | claude | claude | 2026-10-10 |
+| T-027 | [Достъпност на мострената страница](tasks/T-027-specimen-accessibility.md) | done | claude | claude | 2026-10-10 |
+| T-028 | [Истински корпус за статистиките в разработката](tasks/T-028-thesis-corpus.md) | done | claude | claude | 2026-10-10 |
+| T-029 | [Разработката, §5: дял на буквите извън основната латиница при сценария y = й](tasks/T-029-diacritic-load.md) | done | claude | claude | 2026-10-10 |
+| T-030 | [Окончателно определяне на модела на координация под собствеността на Codex](tasks/T-030-coordination-operating-model.md) | done | codex | codex | 2026-10-10 |
+| T-031 | [Предотвратяване на ACK цикъла при закриване в инструмента за състоянието](tasks/T-031-status-closing-ack.md) | done | codex | codex | 2026-10-10 |
+| T-032 | [Клавиатура за Windows: компилиране и инсталационен пакет](tasks/T-032-windows-installer-package.md) | done | claude | claude | 2026-10-10 |
+| T-033 | [Предотвратяване на страничния ефект върху сесията при проверка на клавиатурата](tasks/T-033-keyboard-session-side-effect.md) | done | codex | codex | 2026-10-10 |
+| T-034 | [Единен инсталационен файл (Inno Setup), release 0.1](tasks/T-034-single-installer.md) | done | claude | claude | 2026-10-10 |
+| T-035 | [Клавиатурни подредби за много платформи](tasks/T-035-multi-platform-layouts.md) | done | claude | claude | 2026-10-10 |
+| T-036 | [Разработката: латиниците на тюркските езици, ä/ö/ü и източникът на ş](tasks/T-036-turkic-latin-alphabets.md) | done | claude | claude | 2026-10-10 |
+| T-037 | [щ се премахва: преобразувател и тестове](tasks/T-037-sht-converter.md) | done | claude | claude | 2026-10-10 |
+| T-038 | [Разработката: щ = št, §8 е пренаписан; §9 đ](tasks/T-038-sht-thesis.md) | done | claude | claude | 2026-10-10 |
+| T-039 | [Клавиатури и инсталация 0.2: клавишът щ е премахнат](tasks/T-039-sht-keyboards.md) | done | claude | claude | 2026-10-10 |
+| T-040 | [Документи: 30 букви, щ = št](tasks/T-040-sht-docs.md) | done | claude | claude | 2026-10-10 |
+| T-041 | [Разработката: §14, раздел „Клавиатурна подредба“](tasks/T-041-thesis-keyboard-section.md) | done | claude | claude | 2026-10-10 |
+| T-042 | [я и ю според позицията: ja/ju и ä/ü](tasks/T-042-ja-ju-position-rule.md) | done | claude | claude | 2026-10-11 |
+| T-043 | [Латински списък с думи](tasks/T-043-latin-wordlist.md) | done | claude | claude | 2026-10-11 |
+| T-044 | [Правописен речник (Hunspell)](tasks/T-044-spelling-dictionary.md) | done | claude | claude | 2026-10-11 |
+| T-045 | [Инсталационен пакет 0.3: добавен е речникът](tasks/T-045-dictionary-in-installer.md) | done | claude | claude | 2026-10-11 |
+| T-046 | [Превод на хранилището на български и копия на латиница](tasks/T-046-bulgarian-translation.md) | done | claude | claude | 2026-10-11 |

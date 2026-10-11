@@ -1,7 +1,7 @@
-# Windows "Bulgarian (Phonetic Traditional)" klavye düzeninin dökümü.
-# KLID 00040402, Layout File KBDBGPH1.DLL; Windows 10 IoT Enterprise LTSC 2021 (10.0.19044); alındığı tarih 2026-10-10.
-# Yöntem: MapVirtualKeyEx + ToUnicodeEx; düzen oturumda zaten yüklüydü, yüklenip boşaltılmadı.
-# Biçim: taramakodu|taban|Shift|AltGr|AltGr+Shift ; değerler onaltılık Unicode kod noktası, boş = atama yok.
+# Разпечатка на клавиатурната подредба „Bulgarian (Phonetic Traditional)“ в Windows.
+# KLID 00040402, Layout File KBDBGPH1.DLL; Windows 10 IoT Enterprise LTSC 2021 (10.0.19044); дата на снемане 2026-10-10.
+# Метод: MapVirtualKeyEx + ToUnicodeEx; подредбата вече беше заредена в сесията, не е зареждана и освобождавана допълнително.
+# Формат: сканкод|основно|Shift|AltGr|AltGr+Shift ; стойностите са шестнадесетични кодови точки в Unicode, празно = няма присвояване.
 29|0447|0427||
 02|0031|0021||
 03|0032|0040||

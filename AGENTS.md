@@ -1,45 +1,46 @@
-# Bulgar Latin: ajan talimatları
+# Bulgar Latin: указания за агентите
 
-Bu dosya bu depoda çalışan her yapay zekâ ajanı içindir: Codex, Claude Code ve diğerleri. Claude Code bu dosyayı `CLAUDE.md` üzerinden içe aktarır.
+Този файл е за всеки агент с изкуствен интелект, който работи в това хранилище: Codex, Claude Code и други. Claude Code импортира този файл чрез `CLAUDE.md`.
 
-## Her oturumun başında
+## В началото на всяка сесия
 
-1. `coord/PROTOCOL.md` dosyasını oku ve uygula.
-2. `coord/DECISIONS.md` dosyasındaki kararlar kesindir. Bir kararı değiştirmek için kullanıcıya sor.
-3. `coord/BOARD.md` dosyasına ve `coord/JOURNAL.md` dosyasının son girdilerine bak.
+1. Прочети файла `coord/PROTOCOL.md` и го прилагай.
+2. Решенията във файла `coord/DECISIONS.md` са окончателни. За да промениш решение, попитай потребителя.
+3. Прегледай файла `coord/BOARD.md` и последните записи във файла `coord/JOURNAL.md`.
 
-## Proje
+## Проект
 
-Bulgarca için 30 harfli, tek fonem için digraf kullanmayan ve kirilceye geri çevrilebilir bir Latin alfabesi önerisi; `щ` ayrı harf değildir, `št` yazılır (D-042). Geri çevrilebilirlik NFC'ye normalleştirilmiş çağdaş Bulgarca metin için geçerlidir; iki harfli `дж`/`ьо` birimlerinde ikinci harfin bağımsız kasa bilgisi korunmaz (olağan metinde yalnız yalın `ДЖ`/`ЬО` etkilenir).
+Предложение за латинска азбука за българския език с 30 букви, без диграфи за единична фонема и обратима към кирилицата; `щ` не е отделна буква, пише се `št` (D-042). Обратимостта важи за съвременен български текст, нормализиран до NFC; при двубуквените единици `дж`/`ьо` независимият регистър на втората буква не се запазва (в обичаен текст са засегнати само самостоятелните `ДЖ`/`ЬО`).
 
-| Yol | İçerik |
+| Път | Съдържание |
 |---|---|
-| `src/translit.js` | İki yönlü dönüştürücü. UMD biçiminde, Node ve tarayıcıda çalışır. |
-| `src/cli.js` | Komut satırı aracı |
-| `test/` | Node yerleşik test koşucusuyla testler |
-| `gen_thesis.js` | Bulgarca tezi Kiril ve Latin olarak `docs/` altına üretir |
-| `build_fonts.py` | DejaVu kaynaklarından 12 stilli "Bulgar Latin" ailesini `fonts/` altına üretir |
-| `render_compare.py` | Stilleri `compare.png` görselinde karşılaştırır |
-| `specimen.html` | Numune sayfası ve canlı dönüştürücü |
-| `research/` | Karar destek görselleri ve notları |
-| `coord/` | Ajanlar arası koordinasyon |
+| `src/translit.js` | Двупосочен преобразувател. Във формат UMD, работи в Node и в браузър. |
+| `src/cli.js` | Инструмент за командния ред |
+| `test/` | Тестове с вградения изпълнител на тестове на Node |
+| `gen_thesis.js` | Генерира българската разработка на кирилица и на латиница в `docs/` |
+| `build_fonts.py` | Генерира от изходните файлове на DejaVu семейството „Bulgar Latin“ с 12 стила в `fonts/` |
+| `render_compare.py` | Сравнява стиловете в изображението `compare.png` |
+| `specimen.html` | Мострена страница и преобразувател на живо |
+| `research/` | Изображения и бележки в подкрепа на решенията |
+| `coord/` | Координация между агентите |
 
-## Komutlar
+## Команди
 
-- Test: `npm test`
-- Tezi üret: `npm run build:docs`
-- Fontları üret: `npm run build:fonts` (Python, `fonttools`, `pillow` gerekir)
-- Numune sayfası: `python -m http.server 8765`, ardından `http://localhost:8765/specimen.html`
+- Тест: `npm test`
+- Генериране на разработката: `npm run build:docs`
+- Генериране на шрифтовете: `npm run build:fonts` (нужни са Python, `fonttools`, `pillow`)
+- Мострена страница: `python -m http.server 8765`, след това `http://localhost:8765/specimen.html`
 
-## Değişmez kurallar
+## Неизменни правила
 
-- Kullanıcıyla Türkçe konuş ve Türkçe karakterleri doğru yaz.
-- `docs/*.docx`, `fonts/*.ttf` ve `compare.png` üretilmiş dosyalardır. Elle düzenleme. Kaynağı değiştir, yeniden üret ve kaynakla birlikte commit et.
-- Tez metni `gen_thesis.js` içinde Bulgarcadır. `⟦...⟧` arasındaki metin Latin sürümde de Kiril kalır. `{{N}}` gibi yer tutucular üretim anında hesaplanır, onların yerine elle sayı yazma.
-- Kullanıcı `docs/` içine elle düzenlenmiş bir docx bırakırsa dosyayı silme. Farkları paragraf düzeyinde çıkar, `gen_thesis.js` dosyasına işle ve neyi değiştirdiğini kullanıcıya bildir.
-- Teze giren her yeni olgusal iddiayı bir kaynakla doğrula: tarih, künye, etimoloji, ses değeri. Doğrulayamadığını açıkça yaz. Kaynak uydurma.
-- Dönüştürücü kuralını değiştireceksen önce testi yaz ya da güncelle. `npm test` geçmeden commit etme.
-- Türetilmiş fontların adları "Bitstream" ya da "Vera" içeremez. Bu, DejaVu lisansının şartıdır ve `build_fonts.py` bunu denetler.
-- Commit ederken yalnızca kendi dosyalarını açık yolla ekle: `git add <yol>`. `git add -A`, `git add .` ve `git commit -a` kullanma, çünkü diğer ajanın yarım işi de commit'e girebilir.
-- Commit mesajı biçimi: `[codex] T-003: kısa açıklama` ya da `[claude] T-001: kısa açıklama`.
-- Kullanıcı onayı olmadan şunları yapma: bağımlılık eklemek, dosya silmek, `coord/DECISIONS.md` içindeki bir kararı değiştirmek, git geçmişini yeniden yazmak, uzak depoya push etmek, dal değiştirmek.
+- Говори с потребителя на турски и изписвай турските букви правилно.
+- Цялото съдържание на хранилището (документи, записи, коментари, съобщения, commit съобщения) се пише на български на кирилица. Копията на латиница се генерират със скрипт и никога не се редактират на ръка.
+- `docs/*.docx`, `fonts/*.ttf` и `compare.png` са генерирани файлове. Не ги редактирай на ръка. Промени изходния файл, генерирай отново и направи commit заедно с изходния файл.
+- Текстът на разработката в `gen_thesis.js` е на български. Текстът между `⟦...⟧` остава на кирилица и във версията на латиница. Заместители като `{{N}}` се изчисляват в момента на генерирането; не пиши числа на ръка на тяхно място.
+- Ако потребителят остави в `docs/` ръчно редактиран docx, не изтривай файла. Извлечи разликите на ниво абзац, внеси ги във файла `gen_thesis.js` и съобщи на потребителя какво си променил.
+- Проверявай с източник всяко ново фактическо твърдение, което влиза в разработката: дата, библиографско описание, етимология, звукова стойност. Което не можеш да провериш, запиши изрично. Не измисляй източници.
+- Ако ще променяш правило на преобразувателя, първо напиши или обнови теста. Не прави commit, преди `npm test` да мине.
+- Имената на производните шрифтове не могат да съдържат „Bitstream“ или „Vera“. Това е условие на лиценза на DejaVu и `build_fonts.py` го проверява.
+- При commit добавяй само собствените си файлове с изричен път: `git add <път>`. Не използвай `git add -A`, `git add .` и `git commit -a`, защото в commit-а може да влезе и недовършената работа на другия агент.
+- Формат на commit съобщението: `[codex] T-003: кратко описание` или `[claude] T-001: кратко описание`.
+- Без одобрение от потребителя не прави следното: добавяне на зависимост, изтриване на файл, промяна на решение в `coord/DECISIONS.md`, пренаписване на историята на git, push към отдалеченото хранилище, смяна на клон.

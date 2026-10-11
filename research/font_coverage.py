@@ -1,15 +1,15 @@
-"""Tezin 8. bolumundeki sifrt kapsami olcumunu yeniden uretir.
+"""Възпроизвежда измерването на шрифтовото покритие от раздел 8 на разработката.
 
-Olcum birimi: yazitipi YUZU (font face). TTC koleksiyonlarindaki her yuz ayri
-sayilir. Orneklem: Bulgar Latin alfabesinin s-disi harflerini (Ď ď Č č Š š Ž ž
-Ä ä Ö ö Ü ü) tasiyan yuzler. Sonra щ icin aday harflerin her birinin bu
-yuzlerin kacinda bulundugu raporlanir.
+Единица на измерване: НАЧЕРТАНИЕ на шрифт (font face). Всяко начертание в TTC колекциите се брои
+отделно. Извадка: начертанията, които съдържат буквите на азбуката Bulgar Latin без ş (Ď ď Č č Š š Ž ž
+Ä ä Ö ö Ü ü). След това за всяка от буквите кандидати за щ се отчита в колко от тези
+начертания се среща.
 
-Olcum makineye baglidir: sonuc, o makinede kurulu font kumesini yansitir
-(Office gibi ek paketler sayiyi degistirir). Yuz listesi ve ortam bilgisi
-research/font_coverage_report.txt dosyasina yazilir.
+Измерването зависи от машината: резултатът отразява набора от шрифтове, инсталирани на нея
+(допълнителни пакети като Office променят броя). Списъкът с начертанията и данните за средата
+се записват във файла research/font_coverage_report.txt.
 
-Kullanim: python research/font_coverage.py [font_dizini]
+Употреба: python research/font_coverage.py [директория_с_шрифтове]
 """
 import datetime
 import glob
@@ -27,13 +27,13 @@ FONT_DIR = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.environ.get("WI
 REPORT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "font_coverage_report.txt")
 REST = [ord(c) for c in "ĎďČčŠšŽžÄäÖöÜü"]
 CANDIDATES = {
-    "ş (Türk, U+015F)": "Şş", "ș (Romen, U+0219)": "Șș", "ŝ (ISO 9)": "Ŝŝ", "ś (Leh)": "Śś",
-    "ţ (çengelli t)": "Ţţ", "ț (Romen t)": "Țț", "ť (Çek)": "Ťť", "ŧ (çizgili t)": "Ŧŧ", "ć (Hırvat)": "Ćć",
+    "ş (турска, U+015F)": "Şş", "ș (румънска, U+0219)": "Șș", "ŝ (ISO 9)": "Ŝŝ", "ś (полска)": "Śś",
+    "ţ (t със седий)": "Ţţ", "ț (румънско t)": "Țț", "ť (чешка)": "Ťť", "ŧ (t с черта)": "Ŧŧ", "ć (хърватска)": "Ćć",
 }
 
 
 def faces_of(path):
-    """(yuz_indeksi, TTFont) ciftlerini verir; okunamayan dosya icin bos liste."""
+    """Дава двойките (индекс_на_начертание, TTFont); за нечетим файл – празен списък."""
     try:
         if path.lower().endswith(".ttc"):
             return list(enumerate(TTCollection(path, lazy=True).fonts))
@@ -67,22 +67,22 @@ def main():
                 sample += 1
                 for name, has in flags.items():
                     counts[name] += has
-            lines.append("\t".join([os.path.basename(path), str(idx), family_name(font), "orneklem" if ok else "-",
+            lines.append("\t".join([os.path.basename(path), str(idx), family_name(font), "извадка" if ok else "-",
                                     ",".join(n.split(" ")[0] for n, h in flags.items() if h)]))
     header = [
-        f"Tarih: {datetime.date.today().isoformat()}",
-        f"Dizin: {FONT_DIR}",
-        f"Ortam: {platform.platform()}; Python {platform.python_version()}; fontTools {fontTools.version}",
-        f"Okunabilen font dosyasi: {files}; yazitipi yuzu: {faces}; orneklem (s-disi harflerin tamami var): {sample}",
+        f"Дата: {datetime.date.today().isoformat()}",
+        f"Директория: {FONT_DIR}",
+        f"Среда: {platform.platform()}; Python {platform.python_version()}; fontTools {fontTools.version}",
+        f"Четими шрифтови файлове: {files}; начертания: {faces}; извадка (налични са всички букви без ş): {sample}",
         "",
-        "Aday harf kapsami (orneklemdeki yuz sayisi):",
+        "Покритие на буквите кандидати (брой начертания в извадката):",
     ]
-    summary = [f"  {name:22s} {n:4d}  (%{100 * n / sample:.1f})" for name, n in sorted(counts.items(), key=lambda kv: -kv[1])] if sample else []
-    out = header + summary + ["", "dosya\tyuz\tad\torneklem\taday_harfler"] + lines
+    summary = [f"  {name:22s} {n:4d}  ({100 * n / sample:.1f} %)" for name, n in sorted(counts.items(), key=lambda kv: -kv[1])] if sample else []
+    out = header + summary + ["", "файл\tначертание\tиме\tизвадка\tбукви_кандидати"] + lines
     with open(REPORT, "w", encoding="utf-8") as fh:
         fh.write("\n".join(out) + "\n")
     print("\n".join(header + summary))
-    print(f"\nRapor: {REPORT}")
+    print(f"\nОтчет: {REPORT}")
 
 
 if __name__ == "__main__":

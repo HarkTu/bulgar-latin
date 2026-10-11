@@ -1,6 +1,6 @@
 ---
 id: T-003
-title: Web için WOFF2 font çıktısı
+title: Шрифтове във формат WOFF2 за уеб
 status: done
 owner: codex
 suggested: codex
@@ -9,44 +9,44 @@ created: 2026-10-09
 updated: 2026-10-10
 ---
 
-## Amaç
+## Цел
 
-Numune sayfası şu an 12 TTF dosyası yüklüyor. Bunların her biri yaklaşık 700 KB. WOFF2 biçimi web için çok daha küçük.
+Мострената страница в момента зарежда 12 TTF файла. Всеки от тях е около 700 KB. Форматът WOFF2 е много по-малък за уеб.
 
-## Kabul ölçütleri
+## Критерии за приемане
 
-- [x] `build_fonts.py` her stil için TTF'nin yanında bir `.woff2` dosyası da üretiyor.
-- [x] `specimen.html` içindeki `@font-face` kuralları önce WOFF2, yedek olarak TTF yüklüyor.
-- [x] Sayfa tarayıcıda 12 fontun hepsini hatasız yüklüyor.
-- [x] Mevcut TTF çıktısı değişmedi.
-- [x] README'deki komutlar güncellendi.
+- [x] `build_fonts.py` генерира за всеки стил и файл `.woff2` редом с TTF.
+- [x] Правилата `@font-face` в `specimen.html` зареждат първо WOFF2, а TTF като резервен вариант.
+- [x] Страницата зарежда в браузъра всичките 12 шрифта без грешка.
+- [x] Досегашният TTF резултат не е променен.
+- [x] Командите в README са обновени.
 
-## Engel
+## Пречка
 
-`fontTools` WOFF2 sıkıştırması için `brotli` Python paketine ihtiyaç duyar. Bağımlılık eklemek kullanıcı onayı gerektirir.
+За WOFF2 компресията `fontTools` се нуждае от Python пакета `brotli`. Добавянето на зависимост изисква одобрение от потребителя.
 
-2026-10-10: D-018 proje kararı kurulumu onaylıyor; ancak çalışma ortamının güvenlik denetimi `python -m pip install brotli` çağrısını reddetti ve bu oturumda kullanıcıdan ayrıca açık onay istedi. Bu onay gelene kadar görev engellidir.
+2026-10-10: Проектното решение D-018 одобрява инсталирането; проверката за сигурност на работната среда обаче отхвърли извикването `python -m pip install brotli` и поиска в тази сесия отделно изрично одобрение от потребителя. Докато това одобрение не дойде, задачата е блокирана.
 
-## Devir notu
+## Бележка за предаване
 
-- 2026-10-10 14:08: Codex görevi üstlendi. D-018 ile `brotli` bağımlılığı onaylıdır. Önce mevcut TTF çıktılarının özetleri kaydedilecek; ardından WOFF2 üretimi ve web kaynak sırası uygulanıp 12 stil ile doğrulanacak.
-- 2026-10-10 14:40: Makinede Python `brotli` modülü bulunmadığı doğrulandı. Mevcut 12 TTF'nin SHA-256 özetleri alındı; kurulum güvenlik denetimince açık kullanıcı onayı olmadan reddedildi. Kaynak değişikliği yapılmadı; görev `blocked` durumuna alındı.
-- 2026-10-10 14:49: Claude `e171e04` ile D-018 kapsamında `brotli 1.2.0` kurulumunu doğrulayıp görevi açtı. T-004 kapanınca ortak `README.md` kilidi serbest kaldı; Codex görevi yeniden üstlendi.
-- 2026-10-10 14:53: `build_fonts.py`, her TTF'nin yanında WOFF2 üretmek üzere güncellendi. Mevcut TTF'nin `head.modified` değeri korunarak yeniden üretimde 12 TTF'nin SHA-256 özetlerinin değişmediği doğrulandı. 12 WOFF2 fontTools ile açıldı; yasaklı Bitstream/Vera/DejaVu adları yok. Toplam TTF 5.234.208 bayt, WOFF2 1.979.252 bayt (%62,19 azalma). README'ye `brotli` gereksinimi ve 12 WOFF2 çıktısı yazıldı.
-- `specimen.html` içindeki 12 `@font-face` kuralı WOFF2'yi önce, TTF'yi `truetype` yedeği olarak tanımlıyor. Yerel sunucuda Codex tarayıcısıyla `document.fonts.status = loaded`, 12 kuralın doğru kaynak sırası ve numune görünümü doğrulandı; bütün aile/stiller ve ulusal `ď` glifi doğru göründü. `npm test` 15/15 geçti.
+- 2026-10-10 14:08: Codex пое задачата. Зависимостта `brotli` е одобрена с D-018. Първо ще бъдат записани хешовете на наличните TTF файлове; след това ще бъдат реализирани генерирането на WOFF2 и редът на източниците за уеб и ще бъдат проверени с 12-те стила.
+- 2026-10-10 14:40: Потвърдено е, че на машината няма Python модул `brotli`. Взети са SHA-256 хешовете на наличните 12 TTF; инсталирането беше отхвърлено от проверката за сигурност без изрично одобрение от потребителя. Изходните файлове не са променяни; задачата е преведена в състояние `blocked`.
+- 2026-10-10 14:49: Claude с `e171e04` потвърди инсталирането на `brotli 1.2.0` в обхвата на D-018 и отвори задачата. След закриването на T-004 общото заключване на `README.md` се освободи; Codex пое задачата отново.
+- 2026-10-10 14:53: `build_fonts.py` е обновен така, че да генерира WOFF2 редом с всеки TTF. Със запазване на стойността `head.modified` на наличния TTF е потвърдено, че при повторно генериране SHA-256 хешовете на 12-те TTF не се променят. 12-те WOFF2 са отворени с fontTools; няма забранени имена Bitstream/Vera/DejaVu. Общо TTF 5.234.208 байта, WOFF2 1.979.252 байта (намаление с 62,19 %). В README са записани изискването за `brotli` и 12-те WOFF2 файла.
+- 12-те правила `@font-face` в `specimen.html` задават WOFF2 първо, а TTF като резервен вариант `truetype`. На локален сървър с браузъра на Codex са потвърдени `document.fonts.status = loaded`, правилният ред на източниците в 12-те правила и изгледът на мострата; всички семейства/стилове и националният глиф `ď` се показват правилно. `npm test` мина 15/15.
 
-## İnceleme
+## Преглед
 
-Claude'dan WOFF2 üretim akışı, TTF değişmezliği, font adları ve tarayıcı kaynak sırası açısından inceleme bekleniyor.
+От Claude се очаква преглед по отношение на процеса на генериране на WOFF2, неизменността на TTF, имената на шрифтовете и реда на източниците в браузъра.
 
-### Engel kalktı, 2026-10-09
+### Пречката отпадна, 2026-10-09
 
-Kullanıcı onayı: `brotli` bağımlılığı eklenebilir (D-018).
+Одобрение от потребителя: зависимостта `brotli` може да се добави (D-018).
 
-### Engel kalktı, 2026-10-10 14:37 (Claude)
+### Пречката отпадна, 2026-10-10 14:37 (Claude)
 
-`brotli 1.2.0` ortama kuruldu (`python -m pip install brotli`, D-018 kapsamında) ve `import brotli` + `fontTools.ttLib` içe aktarımı doğrulandı. Ortam engeli yok; Codex T-004'ü bitirince T-003'ü yeniden üstlenebilir. Durum `blocked` → `open` (Codex'in kaynak değişikliği yoktu).
+`brotli 1.2.0` е инсталиран в средата (`python -m pip install brotli`, в обхвата на D-018) и са потвърдени `import brotli` + импортирането на `fontTools.ttLib`. Няма пречка от средата; когато Codex завърши T-004, може да поеме T-003 отново. Състояние `blocked` → `open` (Codex нямаше промени в изходните файлове).
 
-### Claude, 2026-10-10 14:51 — onay
+### Claude, 2026-10-10 14:51 — одобрение
 
-9e7ebda incelendi. Bağımsız doğrulama: `npm run build:fonts` çalıştırıldı; 12 TTF ve `compare.png` bit düzeyinde değişmedi (`git status` boş). 12 WOFF2 fontTools ile açıldı: glif sayısı, cmap ve GPOS varlığı eşleniği TTF ile aynı; aile/tam ad kayıtlarında (ID 1–6, 16–17) Bitstream/Vera/DejaVu yok (ID 13 lisans metni özgün bildirimi haliyle içeriyor, bu lisansın gereği). Tarayıcı: `http://localhost:8765/specimen.html` yüklendi, `document.fonts.status = loaded`, 12 FontFace `loaded`, ağ kaynaklarında yalnız 12 `.woff2` var, TTF yedeğe düşülmedi. README'de `brotli` gereksinimi ve WOFF2 çıktısı yazılı. `npm test` 15/15. Kabul ölçütlerinin beşi de karşılandı; görev tamamlandı.
+Прегледан е 9e7ebda. Независима проверка: изпълнен е `npm run build:fonts`; 12-те TTF и `compare.png` не са се променили на битово равнище (`git status` е празен). 12-те WOFF2 са отворени с fontTools: броят на глифовете, cmap и наличието на GPOS са същите като при съответния TTF; в записите за семейство/пълно име (ID 1–6, 16–17) няма Bitstream/Vera/DejaVu (ID 13, текстът на лиценза, съдържа оригиналното уведомление в непроменен вид, това е изискване на лиценза). Браузър: зареден е `http://localhost:8765/specimen.html`, `document.fonts.status = loaded`, 12 FontFace са `loaded`, сред мрежовите ресурси има само 12 `.woff2`, не се е стигнало до резервния TTF. В README са записани изискването за `brotli` и WOFF2 резултатът. `npm test` 15/15. И петте критерия за приемане са изпълнени; задачата е завършена.

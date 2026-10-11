@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="bg">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bulgar Latin — numune, dönüştürücü ve harf tablosu</title>
+<title>Bulgar Latin — мостра, преобразувател и таблица на буквите</title>
 <style>
   @font-face { font-family: "Bulgar Latin"; src: url("fonts/BulgarLatin-Regular.woff2") format("woff2"), url("fonts/BulgarLatin-Regular.ttf") format("truetype"); font-display: swap; }
   @font-face { font-family: "Bulgar Latin"; src: url("fonts/BulgarLatin-Bold.woff2") format("woff2"), url("fonts/BulgarLatin-Bold.ttf") format("truetype"); font-weight: bold; font-display: swap; }
@@ -74,18 +74,18 @@
 <body>
 <main>
   <h1>Bulgar Latin</h1>
-  <p class="sub">Bulgarca için 30 harfli, tek fonem için digraf kullanmayan ve kirilceye geri çevrilebilir Latin alfabesi önerisi (NFC'ye normalleştirilmiş çağdaş Bulgarca metin için; iki harfli дж/ьо birimlerinde ikinci harfin bağımsız kasası korunmaz, olağan metinde yalnız yalın ДЖ/ЬО etkilenir). Font numunesi, canlı dönüştürücü ve başvuru tablosu.</p>
+  <p class="sub">Предложение за латинска азбука за българския език с 30 букви, без диграфи за единична фонема и обратима към кирилицата (за съвременен български текст, нормализиран до NFC; при двубуквените единици дж/ьо самостоятелният регистър на втората буква не се запазва, в обичаен текст това засяга само самостоятелните ДЖ/ЬО). Мостра на шрифтовете, преобразувател на живо и справочна таблица.</p>
 
-  <h2>Alfabe</h2>
+  <h2>Азбука</h2>
   <div class="controls">
-    <label for="family">Aile</label>
+    <label for="family">Семейство</label>
       <select id="family">
         <option value='"Bulgar Latin", sans-serif'>Bulgar Latin</option>
         <option value='"Bulgar Latin Serif", serif'>Bulgar Latin Serif</option>
         <option value='"Bulgar Latin Mono", monospace'>Bulgar Latin Mono</option>
       </select>
-    <input type="checkbox" id="bold"> <label for="bold">Kalın</label>
-    <input type="checkbox" id="italic"> <label for="italic">Eğik</label>
+    <input type="checkbox" id="bold"> <label for="bold">Получер</label>
+    <input type="checkbox" id="italic"> <label for="italic">Курсив</label>
   </div>
   <div id="specimen" lang="bg-Latn">
     <p class="alphabet">A B V G D Ď E Ž Z I J K L M N O P R S T U F H C Č Š Y Ö Ü Ä</p>
@@ -98,62 +98,62 @@
     <p class="pangram">Gorda Stara planina, do nej Dunava sinej.
       <span class="cyr" lang="bg">Горда Стара планина, до ней Дунава синей.</span></p>
   </div>
-  <p class="note">ď (U+010F) bu fontlarda Çek kancası yerine üstte hašek ile çizilir. Kod noktası standarttır, yalnızca glif ulusaldır.</p>
+  <p class="note">ď (U+010F) в тези шрифтове се изписва с хачек отгоре вместо с чешката кукичка. Кодовата точка е стандартна, само глифът е национален.</p>
 
-  <h2 id="sample-h">Örnek metin</h2>
+  <h2 id="sample-h">Примерен текст</h2>
   <div class="sample" aria-labelledby="sample-h">
     <p id="sample-lat" lang="bg-Latn"></p>
     <p id="sample-cyr" class="cyr" lang="bg">София е столицата на България. Всяка сутрин Юлия яде ябълка и пие чай, а после отива на работа с метрото. Шофьорът на автобуса обяви, че спирката пред пощата няма да работи до юли. Вчера на обяд тя обясни на приятелите си защо джуджето в приказката не се надява на щастие. Нощта беше ясна, а над града светеха хиляди звезди. Моят брат каза: „Щом изясня въпроса, ще ти се обадя.“ Синьото море, жълтият пясък и бялата къща останаха в спомените ѝ завинаги.</p>
   </div>
-  <p class="note">Latin metin sayfa açılırken dönüştürücüyle üretilir. Kurallar: <em>я</em>, <em>ю</em> sözcük başında ve ünlüden sonra ja, ju (jabylka, Sofija, juli); ünsüzden sonra ä, ü (näma, bälata); ön ekten sonra kök başında ja (objavi, izjasnä); <em>щ</em> = št (poštata, Noštta).</p>
+  <p class="note">Латинският текст се създава от преобразувателя при отваряне на страницата. Правила: <em>я</em>, <em>ю</em> в началото на думата и след гласна са ja, ju (jabylka, Sofija, juli); след съгласна са ä, ü (näma, bälata); след представка, в началото на корена, е ja (objavi, izjasnä); <em>щ</em> = št (poštata, Noštta).</p>
 
-  <h2 id="hand-h">El yazısı görünümü</h2>
+  <h2 id="hand-h">Ръкописен вид</h2>
   <figure class="hand" aria-labelledby="hand-h">
-    <img src="research/el-yazisi-onizleme.png" width="1800" height="2632" loading="lazy" alt="Bulgar Latin alfabesinin büyük ve küçük harfleri ile dört örnek cümle, dört el yazısı fontuyla: Segoe Script, Segoe Print, Mistral ve Gabriola.">
-    <figcaption>Windows'un hazır el yazısı fontlarıyla çizilmiş önizleme; proje için tasarlanmış bir okul el yazısı değildir. ď, proje biçimiyle (d ve üstünde hašek) birleştirilmiştir. Kaynak: <code>research/handwriting_preview.py</code>.</figcaption>
+    <img src="research/handwriting-preview.png" width="1800" height="2632" loading="lazy" alt="Главните и малките букви на азбуката Bulgar Latin и четири примерни изречения с четири ръкописни шрифта: Segoe Script, Segoe Print, Mistral и Gabriola.">
+    <figcaption>Предварителен изглед, изписан с готовите ръкописни шрифтове на Windows; това не е училищно ръкописно писмо, проектирано за проекта. ď е съставено във формата на проекта (d с хачек отгоре). Изходен файл: <code>research/handwriting_preview.py</code>.</figcaption>
   </figure>
 
-  <h2>Tüm stiller</h2>
+  <h2>Всички стилове</h2>
   <div class="styles-grid" id="styles" lang="bg-Latn"></div>
 
-  <h2 id="converter-h">Dönüştürücü</h2>
+  <h2 id="converter-h">Преобразувател</h2>
   <div id="converter">
     <div class="conv">
       <div>
-        <label class="lbl" for="cyr">Kiril</label>
+        <label class="lbl" for="cyr">Кирилица</label>
         <textarea id="cyr" lang="bg" spellcheck="false">Джуджето надживя джоба си. Актьорът и шофьорът пият чай с щастие.</textarea>
       </div>
       <div class="mid">
-        <button id="toLat" type="button" aria-label="Kiril'den Latin'e çevir" title="Kiril'den Latin'e çevir">→</button>
-        <button id="toCyr" type="button" aria-label="Latin'den Kiril'e çevir" title="Latin'den Kiril'e çevir">←</button>
+        <button id="toLat" type="button" aria-label="Преобразувай от кирилица на латиница" title="Преобразувай от кирилица на латиница">→</button>
+        <button id="toCyr" type="button" aria-label="Преобразувай от латиница на кирилица" title="Преобразувай от латиница на кирилица">←</button>
       </div>
       <div>
-        <label class="lbl" for="lat">Latin</label>
+        <label class="lbl" for="lat">Латиница</label>
         <textarea id="lat" lang="bg-Latn" spellcheck="true"></textarea>
       </div>
     </div>
     <div id="warn" role="status" aria-live="polite"></div>
-    <p class="note">Yazdıkça soldan sağa dönüşür. Ön ek sınırı kuralı uygulanır: <em>надживя</em> → nadživä (d+ž), <em>джоб</em> → ďob. <em>щ</em> iki harfle yazılır: <em>щастие</em> → štastie; ters yönde št → щ. Eski ş / ș girdisi щ olarak kabul edilir. <em>я</em> ve <em>ю</em> ünsüzden sonra ä, ü; sözcük başında ve ünlüden sonra ja, ju yazılır: <em>няма</em> → näma, <em>София</em> → Sofija, <em>юли</em> → juli.</p>
+    <p class="note">Преобразува се отляво надясно, докато пишете. Прилага се правилото за граница между представка и корен: <em>надживя</em> → nadživä (d+ž), <em>джоб</em> → ďob. <em>щ</em> се пише с две букви: <em>щастие</em> → štastie; в обратната посока št → щ. Старите ş / ș се приемат на входа като щ. <em>я</em> и <em>ю</em> след съгласна се пишат ä, ü; в началото на думата и след гласна — ja, ju: <em>няма</em> → näma, <em>София</em> → Sofija, <em>юли</em> → juli.</p>
   </div>
 
-  <h2>Harf tablosu</h2>
+  <h2>Таблица на буквите</h2>
   <table>
-    <thead><tr><th scope="col">Kiril</th><th scope="col">Latin</th><th scope="col">Ses</th><th scope="col">Unicode</th><th scope="col">Kaynak (öncelik)</th></tr></thead>
+    <thead><tr><th scope="col">Кирилица</th><th scope="col">Латиница</th><th scope="col">Звук</th><th scope="col">Unicode</th><th scope="col">Източник (приоритет)</th></tr></thead>
     <tbody id="letters"></tbody>
   </table>
-  <p class="note">Mavi harfler temel Latin alfabesi dışındaki harflerdir. Öncelikler: 1 Slav, 2 Balkan, 3 Türkiye, 4 diğer Avrupa, 5 diğer. <em>ѝ</em> ayrı bir harf değildir, ì ile yazılır.</p>
+  <p class="note">Сините букви са буквите извън основната латинска азбука. Приоритети: 1 славянски, 2 балкански, 3 Турция, 4 останала Европа, 5 други. <em>ѝ</em> не е отделна буква, пише се с ì.</p>
 
-  <h2>Yazım kılavuzu</h2>
+  <h2>Ръководство за въвеждане</h2>
   <table>
-    <thead><tr><th scope="col">Harf</th><th scope="col">Windows (Word, WordPad)</th><th scope="col">macOS (ABD düzeni)</th><th scope="col">Hazır klavye düzeni</th></tr></thead>
+    <thead><tr><th scope="col">Буква</th><th scope="col">Windows (Word, WordPad)</th><th scope="col">macOS (подредба САЩ)</th><th scope="col">Готова клавиатурна подредба</th></tr></thead>
     <tbody>
-      <tr><td class="l">ď Ď</td><td><kbd>010F</kbd> / <kbd>010E</kbd> sonra <kbd>Alt</kbd>+<kbd>X</kbd></td><td>Karakter Görüntüleyici</td><td>Çekçe, Slovakça (ölü tuş ˇ + d)</td></tr>
-      <tr><td class="l">č š ž</td><td><kbd>010D</kbd> <kbd>0161</kbd> <kbd>017E</kbd> + <kbd>Alt</kbd>+<kbd>X</kbd></td><td>Karakter Görüntüleyici</td><td>Çekçe, Slovakça, Hırvatça, Slovence</td></tr>
-      <tr><td class="l">ö ü</td><td>ABD-Uluslararası: <kbd>"</kbd> sonra <kbd>o</kbd> / <kbd>u</kbd></td><td><kbd>⌥</kbd>+<kbd>U</kbd>, sonra harf</td><td>Türkçe, Almanca</td></tr>
-      <tr><td class="l">ä</td><td>ABD-Uluslararası: <kbd>"</kbd> sonra <kbd>a</kbd></td><td><kbd>⌥</kbd>+<kbd>U</kbd>, sonra <kbd>a</kbd></td><td>Almanca, Slovakça</td></tr>
+      <tr><td class="l">ď Ď</td><td><kbd>010F</kbd> / <kbd>010E</kbd>, след това <kbd>Alt</kbd>+<kbd>X</kbd></td><td>Преглед на знаци</td><td>чешка, словашка (мъртъв клавиш ˇ + d)</td></tr>
+      <tr><td class="l">č š ž</td><td><kbd>010D</kbd> <kbd>0161</kbd> <kbd>017E</kbd> + <kbd>Alt</kbd>+<kbd>X</kbd></td><td>Преглед на знаци</td><td>чешка, словашка, хърватска, словенска</td></tr>
+      <tr><td class="l">ö ü</td><td>САЩ – международна: <kbd>"</kbd>, след това <kbd>o</kbd> / <kbd>u</kbd></td><td><kbd>⌥</kbd>+<kbd>U</kbd>, след това буквата</td><td>турска, немска</td></tr>
+      <tr><td class="l">ä</td><td>САЩ – международна: <kbd>"</kbd>, след това <kbd>a</kbd></td><td><kbd>⌥</kbd>+<kbd>U</kbd>, след това <kbd>a</kbd></td><td>немска, словашка</td></tr>
     </tbody>
   </table>
-  <p class="note">Hazır sistem düzenlerinin hiçbirinde 30 harfin hepsi yoktur. Projenin kendi düzenleri (<code>keyboard/</code>: Windows, Linux, macOS ve Android) 30 harfin tamamını doğrudan tuşta verir; щ iki tuşla (š, t) yazılır. Kısa yol olarak yukarıdaki dönüştürücü de kullanılabilir: Kiril yazıp Latin metni kopyalamak yeterlidir.</p>
+  <p class="note">В нито една от готовите системни подредби няма всичките 30 букви. Собствените подредби на проекта (<code>keyboard/</code>: Windows, Linux, macOS и Android) дават всичките 30 букви направо на клавиш; щ се пише с два клавиша (š, t). Като кратък път може да се използва и преобразувателят по-горе: достатъчно е да напишете текста на кирилица и да копирате латинския.</p>
 </main>
 
 <script src="src/translit.js"></script>
@@ -162,7 +162,7 @@
   const { toLatin, toCyrillic } = window.BulgarLatin;
   const $ = id => document.getElementById(id);
 
-  // --- aile / stil secimi
+  // --- избор на семейство / стил
   const spec = $("specimen");
   const applyStyle = () => {
     spec.style.fontFamily = $("family").value;
@@ -171,7 +171,7 @@
   };
   ["family", "bold", "italic"].forEach(id => $(id).addEventListener("change", applyStyle));
 
-  // --- tum stiller
+  // --- всички стилове
   const fams = [["Bulgar Latin", "Sans"], ["Bulgar Latin Serif", "Serif"], ["Bulgar Latin Mono", "Mono"]];
   const vars = [["normal", "normal", "Regular"], ["bold", "normal", "Bold"], ["normal", "italic", "Italic"], ["bold", "italic", "Bold Italic"]];
   const grid = $("styles");
@@ -183,15 +183,15 @@
     grid.append(n, t);
   }
 
-  // --- ornek metin: Latin bicim elle yazilmaz, Kiril metinden uretilir
+  // --- примерен текст: латинската форма не се пише на ръка, създава се от кирилския текст
   $("sample-lat").textContent = toLatin($("sample-cyr").textContent);
 
-  // --- donusturucu
+  // --- преобразувател
   const warnBox = $("warn");
   const runLat = () => {
     const warns = [];
     $("lat").value = toLatin($("cyr").value, { warn: m => warns.push(m) });
-    warnBox.textContent = warns.length ? "Uyarı: " + [...new Set(warns)].join("; ") : "";
+    warnBox.textContent = warns.length ? "Предупреждение: " + [...new Set(warns)].join("; ") : "";
   };
   const runCyr = () => { $("cyr").value = toCyrillic($("lat").value); warnBox.textContent = ""; };
   $("cyr").addEventListener("input", runLat);
@@ -200,39 +200,39 @@
   $("toCyr").addEventListener("click", runCyr);
   runLat();
 
-  // --- harf tablosu
+  // --- таблица на буквите
   const L = [
-    ["А а","A a","/a/","0041 0061","temel Latin"],
-    ["Б б","B b","/b/","0042 0062","temel Latin"],
-    ["В в","V v","/v/","0056 0076","temel Latin"],
-    ["Г г","G g","/g/","0047 0067","temel Latin"],
-    ["Д д","D d","/d/","0044 0064","temel Latin"],
-    ["Дж дж","Ď ď","/d͡ʒ/","010E 010F","Çek-Slovak harfi, yeni değer (1)",1],
-    ["Е е","E e","/ɛ/","0045 0065","temel Latin"],
-    ["Ж ж","Ž ž","/ʒ/","017D 017E","Çek, Slovak, Hırvat, Sloven (1)",1],
-    ["З з","Z z","/z/","005A 007A","temel Latin"],
-    ["И и","I i","/i/","0049 0069","temel Latin"],
-    ["Й й","J j","/j/","004A 006A","ortak Slav Latin normu (1)"],
-    ["К к","K k","/k/","004B 006B","temel Latin"],
-    ["Л л","L l","/l/","004C 006C","temel Latin"],
-    ["М м","M m","/m/","004D 006D","temel Latin"],
-    ["Н н","N n","/n/","004E 006E","temel Latin"],
-    ["О о","O o","/ɔ/","004F 006F","temel Latin"],
-    ["П п","P p","/p/","0050 0070","temel Latin"],
-    ["Р р","R r","/r/","0052 0072","temel Latin"],
-    ["С с","S s","/s/","0053 0073","temel Latin"],
-    ["Т т","T t","/t/","0054 0074","temel Latin"],
-    ["У у","U u","/u/","0055 0075","temel Latin"],
-    ["Ф ф","F f","/f/","0046 0066","temel Latin"],
-    ["Х х","H h","/x/","0048 0068","temel Latin"],
-    ["Ц ц","C c","/t͡s/","0043 0063","ortak Slav Latin normu (1)"],
-    ["Ч ч","Č č","/t͡ʃ/","010C 010D","Çek, Slovak, Hırvat, Sloven (1)",1],
-    ["Ш ш","Š š","/ʃ/","0160 0161","Çek, Slovak, Hırvat, Sloven (1)",1],
-    ["Щ щ","Št št","/ʃt/","0160 0074","iki ses, iki harf: š + t; Romen șt modeli (2); alfabede ayrı harf değil"],
-    ["Ъ ъ","Y y","/ɤ/","0059 0079","Leh ve Belarus normu /ɨ/ (1)"],
-    ["Ьо ьо","Ö ö","/ʲɔ/","00D6 00F6","Gagauz ve Tatar Latin alfabeleri (2, 4), yeni değer",1],
-    ["Ю ю","Ü ü; ju","/ʲu/; /ju/","00DC 00FC","ünsüzden sonra ü: Gagauz ve Tatar Latin alfabeleri (2, 4), yeni değer; sözcük başında ve ünlüden sonra ju",1],
-    ["Я я","Ä ä; ja","/ʲa/; /ja/","00C4 00E4","ünsüzden sonra ä: Gagauz ve Tatar Latin alfabeleri (2, 4); Slovak etimolojik paralel (1); yeni değer; sözcük başında ve ünlüden sonra ja",1],
+    ["А а","A a","/a/","0041 0061","основна латиница"],
+    ["Б б","B b","/b/","0042 0062","основна латиница"],
+    ["В в","V v","/v/","0056 0076","основна латиница"],
+    ["Г г","G g","/g/","0047 0067","основна латиница"],
+    ["Д д","D d","/d/","0044 0064","основна латиница"],
+    ["Дж дж","Ď ď","/d͡ʒ/","010E 010F","чешко-словашка буква, нова стойност (1)",1],
+    ["Е е","E e","/ɛ/","0045 0065","основна латиница"],
+    ["Ж ж","Ž ž","/ʒ/","017D 017E","чешки, словашки, хърватски, словенски (1)",1],
+    ["З з","Z z","/z/","005A 007A","основна латиница"],
+    ["И и","I i","/i/","0049 0069","основна латиница"],
+    ["Й й","J j","/j/","004A 006A","обща славянска латинска норма (1)"],
+    ["К к","K k","/k/","004B 006B","основна латиница"],
+    ["Л л","L l","/l/","004C 006C","основна латиница"],
+    ["М м","M m","/m/","004D 006D","основна латиница"],
+    ["Н н","N n","/n/","004E 006E","основна латиница"],
+    ["О о","O o","/ɔ/","004F 006F","основна латиница"],
+    ["П п","P p","/p/","0050 0070","основна латиница"],
+    ["Р р","R r","/r/","0052 0072","основна латиница"],
+    ["С с","S s","/s/","0053 0073","основна латиница"],
+    ["Т т","T t","/t/","0054 0074","основна латиница"],
+    ["У у","U u","/u/","0055 0075","основна латиница"],
+    ["Ф ф","F f","/f/","0046 0066","основна латиница"],
+    ["Х х","H h","/x/","0048 0068","основна латиница"],
+    ["Ц ц","C c","/t͡s/","0043 0063","обща славянска латинска норма (1)"],
+    ["Ч ч","Č č","/t͡ʃ/","010C 010D","чешки, словашки, хърватски, словенски (1)",1],
+    ["Ш ш","Š š","/ʃ/","0160 0161","чешки, словашки, хърватски, словенски (1)",1],
+    ["Щ щ","Št št","/ʃt/","0160 0074","два звука, две букви: š + t; румънски модел șt (2); не е отделна буква в азбуката"],
+    ["Ъ ъ","Y y","/ɤ/","0059 0079","полска и беларуска норма /ɨ/ (1)"],
+    ["Ьо ьо","Ö ö","/ʲɔ/","00D6 00F6","гагаузка и татарска латинска азбука (2, 4), нова стойност",1],
+    ["Ю ю","Ü ü; ju","/ʲu/; /ju/","00DC 00FC","след съгласна ü: гагаузка и татарска латинска азбука (2, 4), нова стойност; в началото на думата и след гласна ju",1],
+    ["Я я","Ä ä; ja","/ʲa/; /ja/","00C4 00E4","след съгласна ä: гагаузка и татарска латинска азбука (2, 4); словашки етимологичен паралел (1); нова стойност; в началото на думата и след гласна ja",1],
   ];
   const tb = $("letters");
   for (const [c, l, ipa, code, src, isNew] of L) {

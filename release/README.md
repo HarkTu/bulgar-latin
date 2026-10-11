@@ -1,23 +1,23 @@
-# Bulgar Latin sürümleri
+# Версии на Bulgar Latin
 
-| Dosya | Sürüm | İçerik |
+| Файл | Версия | Съдържание |
 |---|---|---|
-| `BulgarLatin-Setup-0.3.exe` | 0.3 (2026-10-11) | **Güncel.** 12 font + Windows klavye düzeni (64 ve 32 bit) + yazım denetimi sözlüğü (Hunspell; `C:\ProgramData\BulgarLatin\hunspell\` altına kopyalanır, kullanım için oradaki `OKU.txt`). Alfabe 30 harf; я/ю konuma göre `ja`/`ju` ve `ä`/`ü`. |
-| `BulgarLatin-Setup-0.2.exe` | 0.2 (2026-10-10) | Eski: sözlük yok. Fontlar ve klavye 0.3 ile aynıdır. Yalnız kayıt için duruyor. |
+| `BulgarLatin-Setup-0.3.exe` | 0.3 (2026-10-11) | **Актуална.** 12 шрифта + клавиатурна подредба за Windows (64 и 32 бита) + правописен речник (Hunspell; копира се в `C:\ProgramData\BulgarLatin\hunspell\`, за употребата вж. `README.txt` там). Азбуката е с 30 букви; я/ю според позицията са `ja`/`ju` и `ä`/`ü`. |
+| `BulgarLatin-Setup-0.2.exe` | 0.2 (2026-10-10) | Стара: без речник. Шрифтовете и клавиатурата са същите като в 0.3. Пази се само за архив. |
 
-Kurulum: dosyayı çalıştırın, yönetici onayı verin. Paket imzasız olduğu için SmartScreen
-"Windows PC'nizi korudu" diyebilir: "Ek bilgi → Yine de çalıştır". Bütünlük için `SHA256SUMS.txt`
-ile karşılaştırın. Kurulumdan sonra **oturumu kapatıp açın**; klavye düzeni Ayarlar → Dil → Bulgarca →
-Klavyeler altında adıyla görünür ve Win+Boşluk ile seçilir. Eski sürümün üzerine kurulduysa yeni tuş
-davranışı da ancak oturum yeniden açılınca etkinleşir.
+Инсталиране: стартирайте файла и дайте администраторско потвърждение. Тъй като пакетът не е подписан, SmartScreen
+може да покаже „Windows защити вашия компютър“: „Повече информация → Изпълни въпреки това“. За целостта сравнете
+със `SHA256SUMS.txt`. След инсталирането **излезте от профила си и влезте отново**; клавиатурната подредба се показва с името си в Настройки → Език → Български →
+Клавиатури и се избира с Win+интервал. Ако е инсталирана върху стара версия, новото поведение на клавишите
+също се активира едва след повторно влизане в профила.
 
-Sözlük dosyaları GNU GPL v2 ile dağıtılır (aynı klasördeki `COPYING`); kurulum hiçbir programın ayarını değiştirmez.
+Файловете на речника се разпространяват с GNU GPL v2 (`COPYING` в същата папка); инсталирането не променя настройките на никоя програма.
 
-Kaldırma: Programlar ve Özellikler → "Bulgar Latin (fontlar, klavye ve sözlük)". Klavye düzeni ve sözlük dosyaları sökülür;
-fontlar Windows kuralı gereği yerinde bırakılır (kullanımdaki font silinemez), istenirse
-Ayarlar → Yazı tipleri'nden kaldırılır.
+Премахване: „Програми и компоненти“ → „Bulgar Latin (шрифтове, клавиатура и речник)“. Клавиатурната подредба и файловете на речника се премахват;
+шрифтовете се оставят на място по правило на Windows (шрифт в употреба не може да се изтрие), при желание
+се премахват от Настройки → Шрифтове.
 
-Kaynak: `keyboard/installer/BulgarLatin.iss` (Inno Setup 6). Yeniden üretmek için:
+Изходен файл: `keyboard/installer/BulgarLatin.iss` (Inno Setup 6). За повторно генериране:
 
 ```
 ISCC.exe keyboard\installer\BulgarLatin.iss

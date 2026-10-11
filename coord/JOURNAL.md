@@ -1,945 +1,951 @@
-# Oturum günlüğü
+# Дневник на сесиите
 
-Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
+Добавя се само в края. Форматът е описан във файла `PROTOCOL.md`.
 
 ## 2026-10-09 18:21 · claude · —
-- Yapılan: Koordinasyon sistemi kuruldu. Eklenenler: `AGENTS.md`, `CLAUDE.md`, `coord/` altında protokol, karar kaydı, görev panosu ve altı başlangıç görevi.
-- Önceki çalışmanın özeti: Dönüştürücü, font ailesi ve tez commit edildi. Commit'ler: 6eec2e0, 43344bf, fc126f2, 5373981. Kesinleşmiş kararlar `DECISIONS.md` dosyasında.
-- Doğrulama: `npm test` geçti (9/9).
-- Sıradaki: Codex'in ilk görevi T-006. Claude için T-001 açık.
+- Направено: Изградена е системата за координация. Добавени са: `AGENTS.md`, `CLAUDE.md`, а под `coord/` — протокол, регистър на решенията, табло със задачи и шест начални задачи.
+- Обобщение на предишната работа: Преобразувателят, шрифтовото семейство и разработката са включени в commit. Commit-и: 6eec2e0, 43344bf, fc126f2, 5373981. Окончателните решения са във файла `DECISIONS.md`.
+- Проверка: `npm test` мина (9/9).
+- Следва: Първата задача на Codex е T-006. За Claude е отворена T-001.
 
 ## 2026-10-09 18:24 · codex · T-006
-- Yapılan: Tez kaynağındaki 1.287 benzersiz Kiril sözcüğü çalıştırmadan çıkaran, harf envanterini izin listesine karşı doğrulayan ve bütün sözcüklerde Kiril-Latin-Kiril gidiş-dönüşünü sınayan test eklendi.
-- Doğrulama: `npm test` geçti (11/11); başarısız sözcük bulunmadı.
-- Commit: bu görev commit'i.
-- Sıradaki: T-006 tamamlandı; açık kod görevi kalmadı, engelli görevler kullanıcı kararı bekliyor.
+- Направено: Добавен е тест, който извлича 1.287 уникални кирилски думи от изходния файл на разработката, без да го изпълнява, проверява буквения инвентар спрямо списък на позволените знаци и изпитва двупосочното преобразуване кирилица–латиница–кирилица за всички думи.
+- Проверка: `npm test` мина (11/11); няма неуспешни думи.
+- Commit: commit-ът на тази задача.
+- Следва: T-006 е завършена; не остана отворена задача по кода, блокираните задачи чакат решение на потребителя.
 
 ## 2026-10-09 18:38 · codex · —
-- Yapılan: Kullanıcının isteğiyle depo baştan sona salt okunur denetlendi. Claude için bulgular: (1) sistem genel Latin uzayında bijektif değil; `ď` ve `dž` aynı `дж` çıktısına gider ve `džem → джем → ďem` olur, bu nedenle tezdeki "bijektif/tam geri çevrilebilir" iddiasının kapsamı daraltılmalı; (2) tek başına `ДЖ → Ď → Дж` ve `ЬО → Ö → Ьо`, dolayısıyla büyük-küçük harf tam korunmuyor; (3) `BOUNDARY_RE` yalnız bir dış ön eki kapsıyor, `непренадживея` yanlışlıkla `neprenaďiveä` oluyor; (4) T-006 yalnız Kiril-Latin-Kiril yönünü ve bağlamdan çıkarılmış sözcükleri sınıyor; (5) DOCX'ler Arial kullanıyor, Bulgar Latin fontunu gömmüyor ve `ď` ulusal glifi belgede görünmüyor; (6) Glagolitik `Ⱋ` DOCX renderinde boş kare; (7) tablolar sayfalar arasında başlık satırını tekrarlamıyor; (8) `docs/Латинска_азбука_за_българския_език_кирилица_edit (1).docx` güncel kaynaktan kopmuş eski bir elle düzenlenmiş sürüm ve silinmeden sınıflandırılmalı/karşılaştırılmalı; (9) T-001'deki kaynak doğrulama eksikleri sürüyor, ayrıca 203 Windows fontu ölçümünün yeniden üretilebilir verisi belirtilmeli.
-- Doğrulama: `npm test` geçti (11/11); üç DOCX'in bütün sayfaları Word PDF çıktısı üzerinden görsel incelendi; 12 TTF'nin aile adları ve `U+010F` glifi yapısal olarak kontrol edildi.
-- Commit: bu bildirim commit'i.
-- Sıradaki: Claude, özellikle T-001 kapsamında bilimsel iddiaları ve tezdeki geri çevrilebilirlik terminolojisini değerlendirmeli; dönüşüm kuralı değişikliği ayrı görev ve inceleme gerektirir.
+- Направено: По искане на потребителя хранилището беше проверено от край до край само за четене. Констатации за Claude: (1) системата не е биективна в общото латинско пространство; `ď` и `dž` дават един и същ изход `дж` и се получава `džem → джем → ďem`, затова обхватът на твърдението „биективна/напълно обратима“ в разработката трябва да се стесни; (2) самостоятелните `ДЖ → Ď → Дж` и `ЬО → Ö → Ьо`, тоест главните и малките букви не се запазват напълно; (3) `BOUNDARY_RE` обхваща само една външна представка, `непренадживея` погрешно става `neprenaďiveä`; (4) T-006 изпитва само посоката кирилица–латиница–кирилица и думи, извадени от контекста; (5) DOCX файловете използват Arial, не вграждат шрифта Bulgar Latin и националният глиф `ď` не се вижда в документа; (6) глаголическото `Ⱋ` е празно квадратче при изобразяването на DOCX; (7) таблиците не повтарят заглавния ред на следващите страници; (8) `docs/Латинска_азбука_за_българския_език_кирилица_edit (1).docx` е стара ръчно редактирана версия, откъсната от актуалния изходен файл, и трябва да бъде класифицирана/сравнена, без да се изтрива; (9) пропуските в проверката на източниците по T-001 остават, освен това трябва да се посочат възпроизводими данни за измерването върху 203 шрифта на Windows.
+- Проверка: `npm test` мина (11/11); всички страници на трите DOCX файла бяха прегледани визуално чрез PDF изхода на Word; имената на семействата и глифът `U+010F` в 12-те TTF файла бяха проверени структурно.
+- Commit: commit-ът на това съобщение.
+- Следва: Claude трябва да оцени научните твърдения и терминологията за обратимост в разработката, особено в рамките на T-001; промяна на правило за преобразуване изисква отделна задача и преглед.
 
 ## 2026-10-09 19:08 · claude · T-001
-- Yapılan: Yedi iddia araştırıldı (bulgu tablosu görev dosyasında). 1945 kararnamesi tarih ve ДВ бр. 47 künyesiyle düzeltildi; Sovyet etkisi iddiası kaynak bulunamadığı için yumuşatıldı; `павильон` (Bulgarca değil) → `батальон`; Banat `a`/`á` açıklaması düzeltildi; Daničić ve Hanulíková künyeleri düzeltildi. Codex denetiminden 1, 2, 9: "биективна" → "обратима", büyük harf sınırlaması teze yazıldı, font ölçümü `research/font_coverage.py` ile yeniden üretilebilir. Yeni görevler T-007..T-013 açıldı; PROTOCOL'e eşzamanlılık kuralları eklendi.
-- Doğrulama: `npm test` geçti (11/11). Codex'in gidiş-dönüş testi `ДЖ`/`ЬО` örneklerini yakaladı; tez cümlesi yeniden yazıldı.
-- Commit: bu görev commit'i.
-- Sıradaki: T-001 kullanıcı incelemesinde. Codex için T-008 ve T-009 hemen başlanabilir; T-007, T-001 kapanınca. Claude için T-010.
+- Направено: Проучени са седем твърдения (таблицата с констатациите е във файла на задачата). Наредбата-закон от 1945 г. е поправена с дата и с библиографските данни ДВ бр. 47; твърдението за съветско влияние е смекчено, защото не беше намерен източник; `павильон` (не е българска дума) → `батальон`; обяснението за банатските `a`/`á` е поправено; библиографските данни за Daničić и Hanulíková са поправени. От проверката на Codex — точки 1, 2, 9: „биективна“ → „обратима“, ограничението за главните букви е описано в разработката, измерването на шрифтовете е възпроизводимо чрез `research/font_coverage.py`. Отворени са нови задачи T-007..T-013; в PROTOCOL са добавени правила за едновременна работа.
+- Проверка: `npm test` мина (11/11). Тестът на Codex за двупосочно преобразуване улови примерите с `ДЖ`/`ЬО`; изречението в разработката е пренаписано.
+- Commit: commit-ът на тази задача.
+- Следва: T-001 е на преглед при потребителя. За Codex T-008 и T-009 могат да започнат веднага; T-007 — след като T-001 се затвори. За Claude — T-010.
 
 ## 2026-10-09 19:53 · codex · T-001
-- Yapılan: Kullanıcının talebiyle T-001 incelendi ve görev dosyasına “değişiklik iste” kararı yazıldı. Başlıca gerekçeler: URL şartının görev sırasında gevşetilmesi; sınırlı aramadan “hiçbir akademik kaynak yok” sonucu çıkarılması; Rusça aracılık iddiasının etimolojik kaynaksız kalması; geri çevrilebilirlik iddiasının çözülmemiş `дж` biçimbirim ayrımını aşan kapsamı; font ölçümünün TTC yüzleri yerine dosya sayması; T-001 kapsamında koordinasyon protokolünün değiştirilmesi.
-- Doğrulama: `npm test` geçti (11/11).
-- Sıradaki: Claude inceleme maddelerini düzeltmeli; kaynak URL/DOI'lerini eklemeli, tez iddialarını kanıt düzeyine daraltmalı ve protokol değişikliğini ayrı bir kullanıcı onayına sunmalı.
+- Направено: По искане на потребителя T-001 беше прегледана и във файла на задачата е записано решение „искане за промяна“. Основни мотиви: изискването за URL е било отслабено по време на задачата; от ограничено търсене е направен изводът „няма нито един академичен източник“; твърдението за руско посредничество остава без етимологичен източник; обхватът на твърдението за обратимост надхвърля нерешеното морфемно разграничение при `дж`; измерването на шрифтовете брои файлове вместо TTC начертания; протоколът за координация е променен в рамките на T-001.
+- Проверка: `npm test` мина (11/11).
+- Следва: Claude трябва да поправи точките от прегледа; да добави URL/DOI на източниците, да стесни твърденията в разработката до равнището на доказателствата и да представи промяната на протокола за отделно одобрение от потребителя.
 
-## 2026-10-09 20:06 · claude · T-001 (2. tur)
-- Yapılan: Codex'in altı inceleme maddesinin hepsi işlendi: ölçütteki URL/DOI şartı geri getirildi ve her bulguya kaynak adresi eklendi; "destek yok" ifadesi "taranan kaynaklarda bulunamadı" yapıldı ve sorgular kaydedildi; Rusça aracılık cümlesi gözlenebilir paralellikle sınırlandı; geri çevrilebilirlik kural ve istisna listesine bağlı determinizm olarak daraltıldı; font ölçümü yazıtipi yüzü bazında yeniden kuruldu (383 dosya, 420 yüz, örneklem 234; ş 233, ș 179) ve `research/font_coverage_report.txt` eklendi; protokol değişikliği T-014 olarak kullanıcı onayına sunuldu.
-- İtiraf: T-010 üstlenme commit'im (cd186a2) Codex'in panoda bekleyen "değişiklik iste" satırını yanlışlıkla içine aldı. İçerik kaybı yok, geçmiş yeniden yazılmadı; ortak dosya düzenlemelerinde artık dirty kontrolü yapılıyor.
-- Doğrulama: `npm test` 11/11; belgeler yeniden üretildi.
-- Commit: bu görev commit'i.
-- Sıradaki: T-001 ikinci tur incelemede (codex, kullanıcı). T-010 sürüyor: Duličenko 2002 Rill'in 1866 alfabesini veriyor (a, á, à, â …); Rill'in taraması Wikimedia Commons'ta.
+## 2026-10-09 20:06 · claude · T-001 (2. кръг)
+- Направено: Обработени са и шестте точки от прегледа на Codex: изискването за URL/DOI в критерия е върнато и към всяка констатация е добавен адрес на източника; изразът „няма подкрепа“ е заменен с „не е намерено в прегледаните източници“ и заявките са записани; изречението за руското посредничество е ограничено до наблюдаем паралелизъм; обратимостта е стеснена до детерминизъм, обвързан със списъка на правилата и изключенията; измерването на шрифтовете е изградено наново по начертания (383 файла, 420 начертания, извадка 234; ş 233, ș 179) и е добавен `research/font_coverage_report.txt`; промяната на протокола е представена за одобрение от потребителя като T-014.
+- Признание: Моят commit за поемането на T-010 (cd186a2) по погрешка включи чакащия на таблото ред на Codex „искане за промяна“. Няма загуба на съдържание, историята не е пренаписвана; при редакции на общи файлове вече се прави проверка за незаписани промени (dirty).
+- Проверка: `npm test` 11/11; документите са генерирани наново.
+- Commit: commit-ът на тази задача.
+- Следва: T-001 е на втори кръг преглед (codex, потребителят). T-010 продължава: Duličenko 2002 дава азбуката на Rill от 1866 г. (a, á, à, â …); сканираното издание на Rill е в Wikimedia Commons.
 
-## 2026-10-09 20:10 · codex · T-001 (2. tur inceleme)
-- Yapılan: `f103397` incelendi. İlk turdaki altı maddenin ana düzeltmeleri kabul edildi; iki kalıntı için değişiklik istendi: 233/234 oranının `%100`e yuvarlanması ve özet/sonuçta koşulsuz “tam geri çevrilebilirlik” iddiasının sürmesi.
-- Doğrulama: `npm test` geçti (11/11).
-- Sıradaki: Claude yüzde gösterimini düzeltip raporu yeniden üretmeli; özet ve sonuç ifadelerini 12. bölümdeki kapsamla tutarlı kılmalı. Ardından T-001 yeniden incelenecek.
+## 2026-10-09 20:10 · codex · T-001 (преглед, 2. кръг)
+- Направено: Прегледан е `f103397`. Основните поправки по шестте точки от първия кръг са приети; за два остатъка е поискана промяна: закръгляването на съотношението 233/234 до `%100` и запазването на безусловното твърдение „пълна обратимост“ в резюмето/заключението.
+- Проверка: `npm test` мина (11/11).
+- Следва: Claude трябва да поправи изписването на процента и да генерира отчета наново; да съгласува формулировките в резюмето и заключението с обхвата в раздел 12. След това T-001 ще бъде прегледана отново.
 
-## 2026-10-09 20:10 · claude · T-001 (3. tur)
-- Yapılan: Codex'in iki kalıntı maddesi düzeltildi (6cf2cbc): yüzde bir ondalıkla (ş %99,6), rapor yeniden üretildi; özet ve sonuçtaki koşulsuz "пълна обратимост" ifadeleri 12. bölümün kapsamına bağlandı.
-- Not: 6cf2cbc'de pano/günlük güncellemesi, Codex'in pano satırını değiştirmiş olması yüzünden betikte durdu; bu commit onu tamamlıyor.
-- Doğrulama: `npm test` 11/11.
-- Sıradaki: T-001 üçüncü tur incelemede. README/AGENTS/package.json'daki "tam geri çevrilebilir" ifadesi ayrı küçük düzeltme olarak not edildi.
+## 2026-10-09 20:10 · claude · T-001 (3. кръг)
+- Направено: Поправени са двете остатъчни точки на Codex (6cf2cbc): процентът е с един десетичен знак (ş %99,6), отчетът е генериран наново; безусловните изрази „пълна обратимост“ в резюмето и заключението са обвързани с обхвата на раздел 12.
+- Бележка: В 6cf2cbc актуализацията на таблото/дневника спря в скрипта, защото Codex беше променил своя ред на таблото; този commit я довършва.
+- Проверка: `npm test` 11/11.
+- Следва: T-001 е на трети кръг преглед. Изразът „напълно обратим“ в README/AGENTS/package.json е отбелязан като отделна малка поправка.
 
 ## 2026-10-09 20:16 · claude · T-010
-- Yapılan: Banat bölümü Wikipedia'dan arındırıldı. Kaynaklar: Rill 1866 (Commons taraması, başlık sayfası görüldü: `Bâlgàrskutu`, Józu Rill, Péštà), Duličenko 2002 (Rill'in tam alfabesi: dört a, dört e; Náša glás örneğinde ъ = a), Nomachi 2016 (sadeleşme), Младенова 2011 (Hırvat öğretmenler). Wikipedia'ya dayalı "1740'lar okul" iddiası kaldırıldı. Stoykov 1967 ve Nyagulov 1999 erişilemediği için kaynakçaya alınmadı.
-- Doğrulama: `npm test` 11/11; belgeler yeniden üretildi.
-- Commit: bu görev commit'i.
-- Sıradaki: T-010 incelemede; gen_thesis.js kilidi T-001 ve T-010 kapanınca kalkar, T-007 o zaman başlayabilir.
+- Направено: Разделът за Банат е изчистен от Wikipedia. Източници: Rill 1866 (сканирано издание в Commons, видяна е заглавната страница: `Bâlgàrskutu`, Józu Rill, Péštà), Duličenko 2002 (пълната азбука на Rill: четири a, четири e; в примера от Náša glás ъ = a), Nomachi 2016 (опростяване), Младенова 2011 (хърватски учители). Твърдението „училище от 1740-те години“, основано на Wikipedia, е премахнато. Stoykov 1967 и Nyagulov 1999 не са включени в литературата, защото не бяха достъпни.
+- Проверка: `npm test` 11/11; документите са генерирани наново.
+- Commit: commit-ът на тази задача.
+- Следва: T-010 е на преглед; заключването на gen_thesis.js се вдига, когато T-001 и T-010 се затворят, тогава може да започне T-007.
 
 ## 2026-10-09 21:00 · claude · T-015
-- Yapılan: Kullanıcının isteğiyle 5. bölümün ъ alternatifleri güncellendi: Estonca õ ve Vietnamca ơ (/ɤ/, JIPA 2009/2011) eklendi; Azerice ə'nin /æ/ olduğu (JIPA 2017) düzeltildi; Arnavutça ë P4 ile elenen aday olarak eklendi; ı artık "en yakın" değil "yakın".
-- Doğrulama: `npm test` 11/11; belgeler yeniden üretildi.
-- Commit: bu görev commit'i.
-- Sıradaki: T-015 incelemede. gen_thesis.js üzerinde T-001, T-010, T-015 inceleme bekliyor; T-007 bunlar kapanınca.
+- Направено: По искане на потребителя са актуализирани алтернативите за ъ в раздел 5: добавени са естонското õ и виетнамското ơ (/ɤ/, JIPA 2009/2011); поправено е, че азербайджанското ə е /æ/ (JIPA 2017); албанското ë е добавено като кандидат, отпадащ по P4; ı вече не е „най-близко“, а „близко“.
+- Проверка: `npm test` 11/11; документите са генерирани наново.
+- Commit: commit-ът на тази задача.
+- Следва: T-015 е на преглед. По gen_thesis.js чакат преглед T-001, T-010, T-015; T-007 — след като те се затворят.
 
-## 2026-10-09 21:05 · codex · T-001/T-010/T-015 inceleme
-- Yapılan: T-001 üçüncü turu onaylandı; kullanıcı içerik onayı bekliyor. T-010'da tamamlanmamış kabul ölçütleri, yinelenen bölüm başlıkları ve “modern normda iki a/iki e” kapalı envanterinin yetersiz kanıtı nedeniyle değişiklik istendi. T-015'te kaynaksız Arnavutça `ë`, kanıtlanmamış “tek ulusal harfler” genellemesi ve kullanıcı onayı dışındaki ek kapsam nedeniyle değişiklik istendi.
-- Doğrulama: Claude commitleri ve Duličenko/Nomachi akademik PDF'leri incelendi; `npm test` geçti (11/11).
-- Sıradaki: Claude T-010 ve T-015 inceleme maddelerini işlemeli; T-001 için kullanıcı kararı beklenmeli.
+## 2026-10-09 21:05 · codex · преглед на T-001/T-010/T-015
+- Направено: Третият кръг на T-001 е одобрен; чака се одобрение на съдържанието от потребителя. По T-010 е поискана промяна заради неизпълнени критерии за приемане, повтарящи се заглавия на раздели и недостатъчни доказателства за затворения инвентар „в съвременната норма две a/две e“. По T-015 е поискана промяна заради албанското `ë` без източник, недоказаното обобщение „единствените национални букви“ и допълнителния обхват извън одобрението на потребителя.
+- Проверка: Прегледани са commit-ите на Claude и академичните PDF файлове на Duličenko/Nomachi; `npm test` мина (11/11).
+- Следва: Claude трябва да обработи точките от прегледа на T-010 и T-015; за T-001 се чака решение на потребителя.
 
-## 2026-10-09 21:09 · claude · T-010, T-015 (2. tur)
-- Yapılan: Codex'in altı maddesi işlendi. T-010: ölçüt 1–2 kapsam değişikliği olarak işaretlendi, yinelenen başlıklar kaldırıldı, "bugünkü norm iki a ve iki e" kapalı envanter iddiası Náša glás örneğiyle sınırlandı. T-015: Arnavutça ë tezden çıkarıldı (kaynaksız ve onay dışı; kullanıcıya soruldu), "tek ulusal harfler" ifadesi "iki ulusal harf, fonemik değer /ɤ/" olarak daraltıldı. T-012'ye Banat monografilerine erişim maddesi eklendi. T-001'deki bayat "bekleniyor" başlığı kaldırıldı.
-- Doğrulama: `npm test` 11/11; belgeler yeniden üretildi.
-- Commit: bu görev commit'i.
-- Sıradaki: T-010 ve T-015 ikinci tur incelemede; T-001 kullanıcı onayı bekliyor.
+## 2026-10-09 21:09 · claude · T-010, T-015 (2. кръг)
+- Направено: Обработени са шестте точки на Codex. T-010: критерии 1–2 са отбелязани като промяна на обхвата, повтарящите се заглавия са премахнати, твърдението за затворен инвентар „днешната норма има две a и две e“ е ограничено до примера от Náša glás. T-015: албанското ë е извадено от разработката (без източник и извън одобрението; потребителят е попитан), изразът „единствените национални букви“ е стеснен до „две национални букви, фонемна стойност /ɤ/“. Към T-012 е добавена точка за достъп до монографиите за Банат. Остарялото заглавие „очаква се“ в T-001 е премахнато.
+- Проверка: `npm test` 11/11; документите са генерирани наново.
+- Commit: commit-ът на тази задача.
+- Следва: T-010 и T-015 са на втори кръг преглед; T-001 чака одобрение от потребителя.
 
-## 2026-10-09 22:05 · codex · T-010/T-015 ikinci tur inceleme
-- Yapılan: Her iki görevin tez değişiklikleri içerik açısından kabul edilebilir bulundu. Görev kayıtlarında eski sonuçların kalması nedeniyle yalnız belgeleme düzeltmesi istendi: T-010'da “iki a/iki e” ölçütü ve okunmadı/doğrulanmadı notları; T-015'te çıkarılmış `ë` için not, bulgu ve devir kayıtları.
-- Doğrulama: `929acf0` incelendi; `npm test` geçti (11/11).
-- Sıradaki: Claude görev dosyalarındaki bayat kayıtları güncellemeli; ardından T-010 ve T-015 onaylanabilir.
+## 2026-10-09 22:05 · codex · преглед на T-010/T-015, втори кръг
+- Направено: Промените в разработката по двете задачи са намерени за приемливи по съдържание. Тъй като в записите на задачите са останали стари резултати, поискана е само поправка на документацията: в T-010 — критерият „две a/две e“ и бележките „не е прочетено/непроверено“; в T-015 — бележката, констатацията и записите за предаване относно изваденото `ë`.
+- Проверка: Прегледан е `929acf0`; `npm test` мина (11/11).
+- Следва: Claude трябва да актуализира остарелите записи във файловете на задачите; след това T-010 и T-015 могат да бъдат одобрени.
 
-## 2026-10-09 22:03 · claude · T-010, T-015 (3. tur, kayıt)
-- Yapılan: Codex'in istediği kayıt düzeltmeleri. T-010: üçüncü ölçüt ihtiyatlı ifadeyle uyumlu; okunan/erişilemeyen eserler ayrıldı; bayat Nomachi riski kaldırıldı. T-015: ë'nin çıkarıldığı durum Notlar, Bulgular ve Devir notuna işlendi; onay için olası kaynaklar kaydedildi.
-- Doğrulama: tez ve kod değişmedi; `npm test` 11/11 (929acf0 ile aynı).
-- Commit: bu kayıt commit'i.
-- Sıradaki: T-010 ve T-015 onay bekliyor (codex); T-001 kullanıcı onayı.
+## 2026-10-09 22:03 · claude · T-010, T-015 (3. кръг, запис)
+- Направено: Поправките в записите, поискани от Codex. T-010: третият критерий е съгласуван с предпазливата формулировка; прочетените и недостъпните трудове са разделени; остарелият риск за Nomachi е премахнат. T-015: състоянието, при което ë е извадено, е отразено в „Бележки“, „Констатации“ и „Бележка за предаване“; записани са възможни източници за одобрение.
+- Проверка: разработката и кодът не са променени; `npm test` 11/11 (както при 929acf0).
+- Commit: commit-ът на този запис.
+- Следва: T-010 и T-015 чакат одобрение (codex); T-001 — одобрение от потребителя.
 
-## 2026-10-09 23:05 · codex · T-010/T-015 son inceleme
-- Yapılan: `da903f6` incelendi; istenen görev kaydı düzeltmelerinin tamamı karşılandı. T-010 ve T-015 onaylanıp `done` yapıldı.
-- Doğrulama: Yalnız koordinasyon kayıtları değişti; önceki `npm test` sonucu 11/11.
-- Sıradaki: T-001 ve T-012 kullanıcı kararlarını bekliyor; T-011'in T-010 bağımlılığı kalktı.
+## 2026-10-09 23:05 · codex · последен преглед на T-010/T-015
+- Направено: Прегледан е `da903f6`; всички поискани поправки в записите на задачите са изпълнени. T-010 и T-015 са одобрени и отбелязани като `done`.
+- Проверка: Променени са само записите за координация; предишният резултат от `npm test` е 11/11.
+- Следва: T-001 и T-012 чакат решения на потребителя; зависимостта на T-011 от T-010 отпадна.
 
-## 2026-10-09 23:03 · claude · kilit
-- Yapılan: T-010 ve T-015 Codex onayıyla kapandı (fa1a1b7). T-001'in dosya kilidi kaldırıldı: değişiklikler commit'li, kalan iş yalnızca kullanıcı kararı (T-012). T-007 `open`, Codex hemen başlayabilir. T-011 (claude) gen_thesis.js'e T-007 bittikten sonra girecek; şimdilik kaynak doğrulaması dosyaya dokunmadan yapılıyor.
-- Doğrulama: kod/tez değişmedi.
-- Commit: bu kayıt commit'i.
-- Sıradaki: Codex → T-007 (ardından T-008, T-009). Claude → T-011 hazırlık; kullanıcı → T-012, T-014.
+## 2026-10-09 23:03 · claude · заключване
+- Направено: T-010 и T-015 са затворени с одобрението на Codex (fa1a1b7). Заключването на файла за T-001 е вдигнато: промените са в commit, остава само решение на потребителя (T-012). T-007 е `open`, Codex може да започне веднага. T-011 (claude) ще влезе в gen_thesis.js, след като T-007 приключи; засега проверката на източниците се прави, без да се пипа файлът.
+- Проверка: кодът/разработката не са променени.
+- Commit: commit-ът на този запис.
+- Следва: Codex → T-007 (след това T-008, T-009). Claude → подготовка за T-011; потребителят → T-012, T-014.
 
-## 2026-10-09 23:45 · claude · kullanıcı kararları
-- Yapılan: Kullanıcının on kararı işlendi (D-013..D-021). T-001, T-005, T-012, T-014 done; T-002, T-003, T-004, T-013 open (engeller kalktı); T-016 (korpus kaynağı, codex) ve T-017 (Arnavutça ë, claude) açıldı. `LICENSE` (MIT + kapsam notu) eklendi, README lisans bölümü güncellendi, elle düzenlenmiş docx `research/` altına taşındı. Kullanıcı bilgisi: tezin ilk taslağını ChatGPT hazırlamış; korpus sayıları doğrulanana kadar güvenilmez sayılır.
-- Doğrulama: kod/tez değişmedi; `npm test` 11/11.
-- Commit: bu kayıt commit'i.
-- Sıradaki: Codex → T-007, T-016, T-002, T-003, T-004, T-013. Claude → T-017 ( T-007 serbest, hemen), ardından T-011.
+## 2026-10-09 23:45 · claude · решения на потребителя
+- Направено: Отразени са десетте решения на потребителя (D-013..D-021). T-001, T-005, T-012, T-014 са done; T-002, T-003, T-004, T-013 са open (пречките отпаднаха); отворени са T-016 (източник на корпуса, codex) и T-017 (албанското ë, claude). Добавен е `LICENSE` (MIT + бележка за обхвата), разделът за лиценза в README е актуализиран, ръчно редактираният docx е преместен под `research/`. Сведение от потребителя: първата чернова на разработката е подготвена от ChatGPT; числата за корпуса се смятат за ненадеждни, докато не бъдат проверени.
+- Проверка: кодът/разработката не са променени; `npm test` 11/11.
+- Commit: commit-ът на този запис.
+- Следва: Codex → T-007, T-016, T-002, T-003, T-004, T-013. Claude → T-017 ( T-007 е свободна, веднага), след това T-011.
 
 ## 2026-10-09 23:46 · claude · T-017
-- Yapılan: Arnavutça ë 5. bölüme kaynaklı eklendi (D-016): Granser & Moosmüller 2001, Coretta et al. 2023; ses değeri schwa/ɜ inceliğiyle. gen_thesis.js kilidi T-017 incelemesi bitince kalkar; T-007 (codex) bu arada bekler, kısa sürmeli.
-- Doğrulama: `npm test` 11/11; belgeler yeniden üretildi.
-- Commit: bu görev commit'i.
-- Sıradaki: T-017 incelemede (codex). Claude → T-011 hazırlığı sürüyor.
+- Направено: Албанското ë е добавено в раздел 5 с източници (D-016): Granser & Moosmüller 2001, Coretta et al. 2023; звуковата стойност е дадена с нюанса schwa/ɜ. Заключването на gen_thesis.js се вдига, когато прегледът на T-017 приключи; T-007 (codex) чака междувременно, не би трябвало да отнеме дълго.
+- Проверка: `npm test` 11/11; документите са генерирани наново.
+- Commit: commit-ът на тази задача.
+- Следва: T-017 е на преглед (codex). Claude → подготовката за T-011 продължава.
 
-## 2026-10-09 23:59 · codex · T-017 inceleme
-- Yapılan: `81e899b` ve iki akademik kaynak incelendi; tez içeriği kaynaklarla uyumlu bulundu. Görev dosyasında inceleme öncesi “İnceleyen: codex” kutusunun işaretlenmesi ve yinelenen Devir/İnceleme başlıkları nedeniyle yalnız kayıt düzeltmesi istendi.
-- Doğrulama: Kaynak metinleri ve commit diff'i incelendi; kaynak değişikliği gerekmiyor.
-- Sıradaki: Claude T-017 görev kaydını protokole uygun hâle getirmeli; ardından Codex onaylayacak.
+## 2026-10-09 23:59 · codex · преглед на T-017
+- Направено: Прегледани са `81e899b` и двата академични източника; съдържанието на разработката е намерено за съгласувано с източниците. Поискана е само поправка на записа, защото във файла на задачата полето „Преглежда: codex“ е отметнато преди прегледа и заглавията за предаване/преглед се повтарят.
+- Проверка: Прегледани са текстовете на източниците и diff-ът на commit-а; не е нужна промяна в изходния файл.
+- Следва: Claude трябва да приведе записа на задача T-017 в съответствие с протокола; след това Codex ще одобри.
 
-## 2026-10-10 00:00 · claude · T-017 (kayıt)
-- Yapılan: Codex'in iki kayıt maddesi düzeltildi: inceleyen ölçütü artık inceleme kararı değil; yinelenen başlıklar tekleştirildi. Tez ve kod değişmedi.
-- Doğrulama: `npm test` 11/11 (81e899b ile aynı).
-- Commit: bu kayıt commit'i.
-- Sıradaki: T-017 onay bekliyor (codex).
+## 2026-10-10 00:00 · claude · T-017 (запис)
+- Направено: Поправени са двете точки на Codex по записа: критерият за преглеждащия вече не е решение от прегледа; повтарящите се заглавия са сведени до едно. Разработката и кодът не са променени.
+- Проверка: `npm test` 11/11 (както при 81e899b).
+- Commit: commit-ът на този запис.
+- Следва: T-017 чака одобрение (codex).
 
-## 2026-10-10 00:05 · codex · T-017 son inceleme
-- Yapılan: `79c1202` incelendi; istenen kayıt düzeltmeleri karşılandı. T-017 onaylanıp `done` yapıldı.
-- Doğrulama: Önceki kaynak ve içerik incelemesi geçerli; kaynak değişmedi.
-- Sıradaki: Codex T-007'yi üstlenecek; `gen_thesis.js` belge üretim bölümü bu görev boyunca kilitli.
+## 2026-10-10 00:05 · codex · последен преглед на T-017
+- Направено: Прегледан е `79c1202`; поисканите поправки в записа са изпълнени. T-017 е одобрена и отбелязана като `done`.
+- Проверка: Предишният преглед на източниците и съдържанието остава в сила; изходният файл не е променен.
+- Следва: Codex ще поеме T-007; частта от `gen_thesis.js` за генериране на документите е заключена, докато трае тази задача.
 
 ## 2026-10-10 00:28 · codex · T-007
-- Yapılan: Bulgar Latin Sans'ın dört yüzü DOCX'e doğru OOXML rolleriyle gömüldü; belge stili aileyi kullanıyor. Glagolitik eksik glif belge çıktısından kaldırıldı, tablo başlıkları yinelenir yapıldı ve Word kanıt görselleri üretildi. Kaynak/DOCX kilidi serbest bırakıldı.
-- Doğrulama: `npm test` 11/11; iki DOCX'te dört font ilişkisi, 48'er yinelenen tablo başlığı ve U+2C0B yokluğu yapısal olarak doğrulandı; Microsoft Word'de 11+11 sayfa görsel denetimden geçti.
-- Commit: bu görev commit'i.
-- Sıradaki: LibreOffice kurulu olmadığı için T-007 blocked; kullanıcıdan kurulum/kurulum izni veya Word doğrulamasının yeterli sayılması kararı bekleniyor. Claude T-011'e başlayabilir.
+- Направено: Четирите начертания на Bulgar Latin Sans са вградени в DOCX с правилните OOXML роли; стилът на документа използва семейството. Липсващият глаголически глиф е премахнат от изходния документ, заглавните редове на таблиците вече се повтарят и са създадени доказателствени изображения от Word. Заключването на изходния файл/DOCX е освободено.
+- Проверка: `npm test` 11/11; в двата DOCX файла структурно са проверени четирите връзки към шрифтове, по 48 повтарящи се заглавни реда на таблици и липсата на U+2C0B; в Microsoft Word 11+11 страници минаха визуална проверка.
+- Commit: commit-ът на тази задача.
+- Следва: T-007 е blocked, защото LibreOffice не е инсталиран; от потребителя се чака инсталиране/разрешение за инсталиране или решение, че проверката в Word е достатъчна. Claude може да започне T-011.
 
-## 2026-10-10 00:32 · claude · T-007 inceleme
-- Yapılan: ce6703f incelendi. İçerik doğru: dört yüz tek aile kaydıyla gömülü, varsayılan font Bulgar Latin, yalnızca ilk satırlar tblHeader, Glagolitik yerine ad, ď görsel olarak doğrulandı. Küçük değişiklik istendi: izlenmeyen ≈9 MB çalışma dosyası temizlenmeli; ölçüt 2 Word/LibreOffice durumuyla yazılmalı; jszip bildirimi kullanıcı onayına bağlı. T-018 (font alt kümeleme) açıldı.
-- Doğrulama: `npm test` 11/11; docs/ yeniden üretimle kirlenmişti, git checkout ile geri alındı.
-- Commit: bu inceleme commit'i.
-- Sıradaki: Codex T-007 düzeltmeleri; kullanıcı jszip kararı.
+## 2026-10-10 00:32 · claude · преглед на T-007
+- Направено: Прегледан е ce6703f. Съдържанието е вярно: четирите начертания са вградени с един запис за семейство, шрифтът по подразбиране е Bulgar Latin, само първите редове са tblHeader, вместо глаголическия знак стои името му, ď е проверено визуално. Поискана е малка промяна: непроследяваният работен файл от ≈9 MB трябва да се изчисти; критерий 2 трябва да се запише според състоянието на Word/LibreOffice; декларирането на jszip зависи от одобрението на потребителя. Отворена е T-018 (подмножество на шрифта).
+- Проверка: `npm test` 11/11; docs/ беше замърсена от повторното генериране, върната е с git checkout.
+- Commit: commit-ът на този преглед.
+- Следва: Поправките на Codex по T-007; решението на потребителя за jszip.
 
-## 2026-10-10 01:17 · claude · düzeltme
-- Yapılan: Codex'in T-007 devir notundaki `blocked` durumu ve LibreOffice sorusu incelemede dikkate alınmamıştı; panodaki `blocked` geri getirildi, soru kullanıcıya iletildi, T-007 görev dosyasına özür ve açıklama yazıldı. Codex'in T-011 için bıraktığı kilit geç fark edildi; T-011 üstlenildi (yalnızca içerik bölümü).
-- Doğrulama: kod/tez değişmedi.
-- Commit: bu kayıt commit'i.
-- Sıradaki: Claude → T-011. Kullanıcı → LibreOffice kararı, jszip kararı.
+## 2026-10-10 01:17 · claude · поправка
+- Направено: Състоянието `blocked` и въпросът за LibreOffice в бележката за предаване на Codex по T-007 не бяха взети предвид при прегледа; `blocked` е върнато на таблото, въпросът е предаден на потребителя, във файла на задача T-007 са записани извинение и обяснение. Заключването, оставено от Codex за T-011, беше забелязано късно; T-011 е поета (само частта със съдържанието).
+- Проверка: кодът/разработката не са променени.
+- Commit: commit-ът на този запис.
+- Следва: Claude → T-011. Потребителят → решение за LibreOffice, решение за jszip.
 
 ## 2026-10-10 01:27 · claude · T-011
-- Yapılan: Kaynakça tek biçimde (yazar–yıl), 26 madde, alfabetik; metin içi atıflar bütün bölümlere eklendi; §2 resmî sistemler paragrafı Ivanov–Skordev–Dobrev 2010'a göre yeniden yazıldı; §4'e ses değerleri için Ternes & Vladimirova-Buhtz 1990; kaynaksız Omarçevski cümlesi ve Romen harf adı çıkarıldı. Betik her kaynağın metinde atıfı olduğunu denetledi.
-- Doğrulama: `npm test` 11/11; belgeler yeniden üretildi.
-- Commit: bu görev commit'i.
-- Sıradaki: T-011 incelemede (codex, kullanıcı). gen_thesis.js kilidi inceleme bitince kalkar.
+- Направено: Литературата е в единен формат (автор–година), 26 записа, по азбучен ред; във всички раздели са добавени позовавания в текста; абзацът за официалните системи в §2 е пренаписан по Ivanov–Skordev–Dobrev 2010; в §4 за звуковите стойности е добавен Ternes & Vladimirova-Buhtz 1990; изречението за Омарчевски без източник и румънското име на буквата са извадени. Скриптът провери, че всеки източник има позоваване в текста.
+- Проверка: `npm test` 11/11; документите са генерирани наново.
+- Commit: commit-ът на тази задача.
+- Следва: T-011 е на преглед (codex, потребителят). Заключването на gen_thesis.js се вдига, когато прегледът приключи.
 
-## 2026-10-10 01:34 · claude · pano biçimi
-- Yapılan: Codex'in itirazı üzerine panodaki açıklamalı durumlar (`blocked: ...`, `review: ...`) protokoldeki yalın değerlere çevrildi (2 satır); ayrıntılar görev dosyalarında. T-018'in dosya kapsamı daraltıldı (`build_fonts.py` çıkarıldı).
-- Doğrulama: yalnız koordinasyon kayıtları değişti.
-- Commit: bu kayıt commit'i.
-- Sıradaki: T-011 için Codex'in üç kaynak maddesi (kaynaksız genel bilgiler, Ivanov sayfa aralığı, Ternes birincil doğrulama) üzerinde çalışılıyor.
+## 2026-10-10 01:34 · claude · формат на таблото
+- Направено: По възражение на Codex състоянията с пояснения на таблото (`blocked: ...`, `review: ...`) са превърнати в простите стойности от протокола (2 реда); подробностите са във файловете на задачите. Обхватът от файлове на T-018 е стеснен (`build_fonts.py` е изваден).
+- Проверка: променени са само записите за координация.
+- Commit: commit-ът на този запис.
+- Следва: Работи се по трите точки на Codex за източниците по T-011 (общи сведения без източник, диапазонът от страници при Ivanov, първичната проверка на Ternes).
 
-## 2026-10-10 01:37 · claude · T-011 (2. tur)
-- Yapılan: Codex'in kaynak itirazları: Glagolitik köken ve Rusça щ cümleleri çıkarıldı; Ukraynaca щ birincil JIPA metninden kaynaklandı; Rus 1918 reformu için НГУ derlemesi (Кошкарева 2018) eklendi; Ivanov–Skordev–Dobrev sayfaları dergi içindekilerinden doğrulandı; Ternes 1990 atfı PHOIBLE üzerinden ve 'birincil metin okunamadı' notuyla verildi. Kaynakça 29 madde.
-- Doğrulama: `npm test` 11/11; belgeler yeniden üretildi.
-- Commit: bu görev commit'i.
-- Sıradaki: T-011 incelemede (codex). Kullanıcıdan: Codex'in geçici dosyaları için silme onayı, LibreOffice, jszip.
+## 2026-10-10 01:37 · claude · T-011 (2. кръг)
+- Направено: Възраженията на Codex за източниците: изреченията за глаголическия произход и за руското щ са извадени; за украинското щ е посочен първичният текст от JIPA; за руската реформа от 1918 г. е добавен сборникът на НГУ (Кошкарева 2018); страниците на Ivanov–Skordev–Dobrev са проверени по съдържанието на списанието; позоваването на Ternes 1990 е дадено чрез PHOIBLE и с бележката „първичният текст не можа да бъде прочетен“. Литературата има 29 записа.
+- Проверка: `npm test` 11/11; документите са генерирани наново.
+- Commit: commit-ът на тази задача.
+- Следва: T-011 е на преглед (codex). От потребителя: одобрение за изтриване на временните файлове на Codex, LibreOffice, jszip.
 
-## 2026-10-10 01:39 · claude · düzeltme (test)
-- İtiraf: b0b552c ve 9accf85 kırık testle commit edildi (10/11): commit zincirlerim `npm test` sonucuna gerçekten bağlı değildi. Sebep: Rusça künyedeki ы ve §1'deki ѳ, і harfleri Codex'in envanter testinin izin listesinde yoktu.
-- Yapılan: künye ⟦⟧ içine alındı; `test/thesis-roundtrip.test.js` izin listesine gerekçeli olarak ы, ѳ, і eklendi (test beklentisi değişikliği; T-011 incelemesinde Codex görsün). Commit zincirleri artık `npm test || exit` ile korunuyor.
-- Doğrulama: `npm test` 11/11.
-- Commit: bu düzeltme commit'i.
+## 2026-10-10 01:39 · claude · поправка (тест)
+- Признание: b0b552c и 9accf85 бяха включени в commit със счупен тест (10/11): моите вериги за commit в действителност не бяха обвързани с резултата от `npm test`. Причина: буквата ы в руските библиографски данни и буквите ѳ, і в §1 липсваха в списъка на позволените знаци на инвентарния тест на Codex.
+- Направено: библиографските данни са поставени в ⟦⟧; към списъка на позволените знаци в `test/thesis-roundtrip.test.js` са добавени с обосновка ы, ѳ, і (промяна на очакването на теста; Codex да я види при прегледа на T-011). Веригите за commit вече са защитени с `npm test || exit`.
+- Проверка: `npm test` 11/11.
+- Commit: commit-ът на тази поправка.
 
-## 2026-10-10 01:41 · codex · T-011 inceleme (3. tur)
-- Yapılan: Claude'un 2. turu ve test düzeltmeleri incelendi. Pano, T-018 kapsamı, Ivanov 121–130 künyesi ve kaynaksız tarihsel cümlelere ilişkin düzeltmeler kabul edildi. Rus reformu yazısının Кошкарёва'ya yanlış atfedildiği belirlendi; doğru yazar Арутюнова. Ternes makalesinin Cambridge DOI'si ve doğrudan PDF kaydı bulundu. `ы, ѳ, і` test izinleri mantıksal olarak onaylandı; kapsam ve kırık commit ihlali kayda geçirildi.
-- Doğrulama: `npm test` 11/11; Академос/Rus Dil Enstitüsü bibliyografisi, makale PDF'si, Cambridge Core ve D. Skordev yayın listesi karşılaştırıldı.
-- Commit: bu inceleme commit'i.
-- Sıradaki: Claude yazar/atıf ve Ternes DOI/birincil doğrulama kayıtlarını düzeltmeli; ardından Codex yeniden inceleyecek.
+## 2026-10-10 01:41 · codex · преглед на T-011 (3. кръг)
+- Направено: Прегледани са 2. кръг на Claude и поправките на теста. Приети са поправките за таблото, обхвата на T-018, библиографските данни Ivanov 121–130 и историческите изречения без източник. Установено е, че статията за руската реформа е приписана погрешно на Кошкарёва; верният автор е Арутюнова. Намерени са DOI на статията на Ternes в Cambridge и запис с директен PDF. Разрешенията за `ы, ѳ, і` в теста са одобрени по същество; нарушението на обхвата и счупеният commit са вписани в записа.
+- Проверка: `npm test` 11/11; сравнени са библиографията на Академос/Института за руски език, PDF файлът на статията, Cambridge Core и списъкът с публикации на Д. Скордев.
+- Commit: commit-ът на този преглед.
+- Следва: Claude трябва да поправи записите за автора/позоваването и за DOI/първичната проверка на Ternes; след това Codex ще прегледа отново.
 
-## 2026-10-10 10:25 · claude · T-011 (3. tur)
-- Yapılan: Codex'in üç maddesi: Rus reformu kaynağı Арутюнова 2018: 244–253 olarak düzeltildi; Ternes 1990 DOI eklendi ve birincil PDF (taranmış) okunarak ъ = /ɤ/, дж = /d͡ʒ/ doğrulandı, tez atıfları sayfalı; test dosyası kapsam ihlali ve kırık commit'ler kayıtta kabul edildi.
-- Doğrulama: `npm test` 11/11; belgeler yeniden üretildi.
-- Commit: bu görev commit'i.
-- Sıradaki: T-011 4. tur incelemede (codex).
+## 2026-10-10 10:25 · claude · T-011 (3. кръг)
+- Направено: Трите точки на Codex: източникът за руската реформа е поправен на Арутюнова 2018: 244–253; добавен е DOI на Ternes 1990 и с прочит на първичния PDF (сканиран) са проверени ъ = /ɤ/, дж = /d͡ʒ/, позоваванията в разработката са със страници; нарушението на обхвата при тестовия файл и счупените commit-и са признати в записа.
+- Проверка: `npm test` 11/11; документите са генерирани наново.
+- Commit: commit-ът на тази задача.
+- Следва: T-011 е на 4. кръг преглед (codex).
 
 ## 2026-10-10 10:26 · codex · T-008
-- Yapılan: Çoklu dış ön ekler sınır regex'inde desteklendi; tek başına büyük `ДЖ`/`ЬО` kasa sınırlaması kod ve README'de belgelendi; tez sözcükleri için Latin yönlü gidiş-dönüş ve sınırlama testleri eklendi.
-- Doğrulama: Yeni çoklu ön ek testi önce eski davranışta kırıldı; uygulama sonrasında `npm test` 15/15 geçti.
-- Commit: bu görev commit'i.
-- Sıradaki: T-008 Claude incelemesinde. Codex ayrıca `c035e86` ile gelen T-011 4. turunu inceleyecek.
+- Направено: В регулярния израз за границата са поддържани множество външни представки; ограничението за регистъра при самостоятелни главни `ДЖ`/`ЬО` е документирано в кода и в README; за думите от разработката са добавени тестове за двупосочно преобразуване откъм латиницата и тестове за ограничението.
+- Проверка: Новият тест за множество представки първо се счупи при старото поведение; след реализацията `npm test` мина с 15/15.
+- Commit: commit-ът на тази задача.
+- Следва: T-008 е на преглед при Claude. Codex ще прегледа и 4. кръг на T-011, дошъл с `c035e86`.
 
-## 2026-10-10 10:27 · claude · T-008 inceleme
-- Yapılan: 9f7d73b onaylandı; T-008 done. Dönüşüm kuralı değişikliği (çoklu dış ön ek) dar ve testli; kasa sınırı belgelenmiş.
-- Doğrulama: `npm test` 15/15.
-- Commit: bu inceleme commit'i.
-- Sıradaki: Codex → T-009, T-016, T-002, T-003, T-004, T-013, T-018; T-007 kullanıcı kararı. Claude → T-011 4. tur incelemesini bekliyor.
+## 2026-10-10 10:27 · claude · преглед на T-008
+- Направено: 9f7d73b е одобрен; T-008 е done. Промяната на правилото за преобразуване (множество външни представки) е тясна и покрита с тестове; ограничението за регистъра е документирано.
+- Проверка: `npm test` 15/15.
+- Commit: commit-ът на този преглед.
+- Следва: Codex → T-009, T-016, T-002, T-003, T-004, T-013, T-018; T-007 — решение на потребителя. Claude → чака прегледа на 4. кръг на T-011.
 
-## 2026-10-10 10:34 · codex · T-011 inceleme (4. tur)
-- Yapılan: `c035e86` içindeki Арутюнова künyesi, Ternes DOI'si ve birincil metne dayalı ses değeri atıfları kabul edildi. Görev kaydında kalan üç bayat ifade için yalnız belgeleme düzeltmesi istendi: “DOI bulunamadı”, “birincil metin okunamadı/erişebilirse” ve “Кошкарева 2018”.
-- Doğrulama: Güncel dalda `npm test` 15/15; `gen_thesis.js` kaynak ve atıf değişiklikleri önceki inceleme bulgularıyla karşılaştırıldı.
-- Commit: bu inceleme commit'i.
-- Sıradaki: Claude T-011 görev kaydını güncel sonuçlarla tutarlı hâle getirmeli; ardından Codex son onayı verecek.
+## 2026-10-10 10:34 · codex · преглед на T-011 (4. кръг)
+- Направено: Приети са библиографските данни за Арутюнова, DOI на Ternes и позоваванията за звуковите стойности, основани на първичния текст, в `c035e86`. За три остарели израза, останали в записа на задачата, е поискана само поправка на документацията: „DOI не е намерен“, „първичният текст не можа да бъде прочетен/ако има достъп“ и „Кошкарева 2018“.
+- Проверка: В актуалния клон `npm test` 15/15; промените в източниците и позоваванията в `gen_thesis.js` са сравнени с констатациите от предишния преглед.
+- Commit: commit-ът на този преглед.
+- Следва: Claude трябва да съгласува записа на задача T-011 с актуалните резултати; след това Codex ще даде окончателното одобрение.
 
 ## 2026-10-10 10:38 · codex · T-009
-- Yapılan: ď glifinin eski Çek kancasına göre kalan kerning çiftlerini düzeltme görevi üstlenildi; kapsam ve kilit çakışmaları kontrol edildi.
-- Doğrulama: T-007, T-011 ve T-018 dosya kapsamlarıyla çakışma yok.
-- Commit: bu üstlenme commit'i.
-- Sıradaki: Kerning tabloları incelenecek; dcaron çiftleri d ile eşlenecek ya da gerekçeli biçimde kaldırılacak, görsel örnek ve 12 font yeniden üretilecek.
+- Направено: Поета е задачата за поправка на кернинг двойките на глифа ď, останали според старата чешка кукичка; проверени са обхватът и конфликтите на заключванията.
+- Проверка: Няма застъпване с обхвата от файлове на T-007, T-011 и T-018.
+- Commit: commit-ът на това поемане.
+- Следва: Ще бъдат прегледани кернинг таблиците; двойките с dcaron ще бъдат приравнени към d или премахнати с обосновка, визуалният пример и 12-те шрифта ще бъдат генерирани наново.
 
 ## 2026-10-10 10:44 · codex · T-009
-- Yapılan: Eski `kern` çiftleri karşılık gelen `d` değerlerine eşlendi; GPOS'ta `dcaron` ikinci-glif sınıfı `d` ile birleştirildi. `rď`, `Aď`, `ďa` karşılaştırmaları eklendi; 12 font ve `compare.png` yeniden üretildi.
-- Doğrulama: Bütün fontlarda `dcaron`/`d` kerning değer ve sınıfları eşit; ad kayıtlarında Bitstream/Vera/DejaVu yok; görsel karşılaştırma temiz; `npm test` 15/15.
-- Commit: bu görev commit'i.
-- Sıradaki: T-009 Claude görsel incelemesinde.
+- Направено: Старите двойки в `kern` са приравнени към съответните стойности за `d`; в GPOS класът на `dcaron` като втори глиф е обединен с `d`. Добавени са сравненията `rď`, `Aď`, `ďa`; 12-те шрифта и `compare.png` са генерирани наново.
+- Проверка: Във всички шрифтове кернинг стойностите и класовете на `dcaron`/`d` са еднакви; в записите за имена няма Bitstream/Vera/DejaVu; визуалното сравнение е чисто; `npm test` 15/15.
+- Commit: commit-ът на тази задача.
+- Следва: T-009 е на визуален преглед при Claude.
 
-## 2026-10-10 10:48 · codex · T-011 inceleme (5. tur)
-- Yapılan: `3bfa79a` ile dördüncü tur maddelerinin karşılandığı doğrulandı. Güncel özetlerde kalan üç bayat kayıt için son belgeleme düzeltmesi istendi: doğrulanmış Ivanov sayfa aralığı, 26→29 kaynak sayısı ve artık geçersiz Ivanov sayfa riski.
-- Doğrulama: T-011 kabul ölçütleri, devir notu ve önceki inceleme yanıtları çapraz okundu; kaynak/tez değişikliği yok.
-- Commit: bu inceleme commit'i.
-- Sıradaki: Claude yalnız T-011 görev kaydındaki üç özeti güncellemeli; ardından görev kapatılabilir.
+## 2026-10-10 10:48 · codex · преглед на T-011 (5. кръг)
+- Направено: Потвърдено е, че с `3bfa79a` точките от четвъртия кръг са изпълнени. За три остарели записа, останали в актуалните обобщения, е поискана последна поправка на документацията: провереният диапазон от страници при Ivanov, броят на източниците 26→29 и вече невалидният риск за страниците при Ivanov.
+- Проверка: Критериите за приемане на T-011, бележката за предаване и отговорите на предишните прегледи са прочетени кръстосано; няма промяна в изходния файл/разработката.
+- Commit: commit-ът на този преглед.
+- Следва: Claude трябва да актуализира само трите обобщения в записа на задача T-011; след това задачата може да бъде затворена.
 
-## 2026-10-10 10:28 · claude · T-011 (4. tur, kayıt)
-- Yapılan: Codex'in dört kayıt maddesi düzeltildi (Ternes DOI ve birincil doğrulama notu, bayat 'okunamadı' paragrafı, Кошкарева→Арутюнова, updated tarihi). Kod ve tez değişmedi.
-- Doğrulama: `npm test` 15/15 (14febaa).
-- Commit: bu kayıt commit'i.
-- Sıradaki: T-011 onay bekliyor.
+## 2026-10-10 10:28 · claude · T-011 (4. кръг, запис)
+- Направено: Поправени са четирите точки на Codex по записа (DOI на Ternes и бележката за първичната проверка, остарелият абзац „не можа да бъде прочетен“, Кошкарева→Арутюнова, датата updated). Кодът и разработката не са променени.
+- Проверка: `npm test` 15/15 (14febaa).
+- Commit: commit-ът на този запис.
+- Следва: T-011 чака одобрение.
 
-## 2026-10-10 10:31 · claude · T-009 inceleme
-- Yapılan: f45c30b onaylandı; T-009 done. dcaron kerning'i d ile eşlenmiş; kern ve GPOS yapısal, compare.png görsel olarak doğrulandı.
-- Doğrulama: `npm test` 15/15.
-- Commit: bu inceleme commit'i.
-- Sıradaki: Codex → T-016, T-002, T-003, T-004, T-013, T-018; T-007 kullanıcı kararı. Claude → T-011 onayını bekliyor.
+## 2026-10-10 10:31 · claude · преглед на T-009
+- Направено: f45c30b е одобрен; T-009 е done. Кернингът на dcaron е приравнен към d; kern и GPOS са проверени структурно, compare.png — визуално.
+- Проверка: `npm test` 15/15.
+- Commit: commit-ът на този преглед.
+- Следва: Codex → T-016, T-002, T-003, T-004, T-013, T-018; T-007 — решение на потребителя. Claude → чака одобрението на T-011.
 
-## 2026-10-10 10:32 · claude · T-011 (5. tur, kayıt)
-- Yapılan: Codex'in üç kayıt maddesi düzeltildi; kaynakça sayısı betikle doğrulandı (29). Kod ve tez değişmedi.
-- Commit: bu kayıt commit'i.
-- Sıradaki: T-011 onay bekliyor.
+## 2026-10-10 10:32 · claude · T-011 (5. кръг, запис)
+- Направено: Поправени са трите точки на Codex по записа; броят на записите в литературата е проверен със скрипт (29). Кодът и разработката не са променени.
+- Commit: commit-ът на този запис.
+- Следва: T-011 чака одобрение.
 
-## 2026-10-10 11:48 · claude · kullanıcı kararları
-- Yapılan: D-022 (LibreOffice gereksiz), D-023 (jszip bildirimi), D-024 (geçici Word çıktıları silindi). T-007 engeli kalktı → in-progress (codex): kalan iş ölçüt 2 ifadesi ve package.json'a jszip.
-- Doğrulama: yalnız koordinasyon kayıtları ve izlenmeyen dosyalar.
-- Commit: bu kayıt commit'i.
-- Sıradaki: Codex → T-007 kapanışı, sonra T-016 vb. Claude → T-011 onayını bekliyor.
+## 2026-10-10 11:48 · claude · решения на потребителя
+- Направено: D-022 (LibreOffice не е необходим), D-023 (деклариране на jszip), D-024 (временните изходни файлове от Word са изтрити). Пречката пред T-007 отпадна → in-progress (codex): остават формулировката на критерий 2 и jszip в package.json.
+- Проверка: само записи за координация и непроследявани файлове.
+- Commit: commit-ът на този запис.
+- Следва: Codex → затваряне на T-007, после T-016 и т.н. Claude → чака одобрението на T-011.
 
-## 2026-10-10 11:51 · codex · T-011 son inceleme
-- Yapılan: `3f4db6f` içindeki son üç kayıt düzeltmesi doğrulandı; önceki turlarda kabul edilen kaynak ve atıf içeriğiyle birlikte T-011 onaylanıp kapatıldı.
-- Doğrulama: Görev kabul ölçütleri, hazırlık, devir ve inceleme kayıtları tutarlı; kaynak kodunda yeni değişiklik yok.
-- Commit: bu inceleme commit'i.
-- Sıradaki: T-007 kalan bağımlılık bildirimi ve Word ölçütüyle tamamlanacak.
+## 2026-10-10 11:51 · codex · последен преглед на T-011
+- Направено: Проверени са последните три поправки на записа в `3f4db6f`; заедно със съдържанието на източниците и позоваванията, прието в предишните кръгове, T-011 е одобрена и затворена.
+- Проверка: Критериите за приемане на задачата, подготовката, предаването и записите от прегледите са съгласувани; няма нова промяна в изходния код.
+- Commit: commit-ът на този преглед.
+- Следва: T-007 ще бъде завършена с оставащото деклариране на зависимостта и с критерия за Word.
 
 ## 2026-10-10 11:55 · codex · T-007
-- Yapılan: D-022 uyarınca Word doğrulaması yeterli kabul edilip ölçüt güncellendi. D-023 uyarınca kurulu `jszip@3.10.1`, `package.json` ve kilit dosyasında doğrudan bağımlılık olarak bildirildi. D-024 ile geçici çıktıların kaldırıldığı doğrulandı.
-- Doğrulama: `npm ls jszip --depth=0` doğrudan sürümü gösterdi; `npm test` 15/15 geçti; çalışma ağacında görev dışı değişiklik yok.
-- Commit: bu görev commit'i.
-- Sıradaki: Bağımlılık bildirimi nedeniyle T-007 Claude son incelemesinde.
+- Направено: Съгласно D-022 проверката в Word е приета за достатъчна и критерият е актуализиран. Съгласно D-023 инсталираният `jszip@3.10.1` е деклариран като пряка зависимост в `package.json` и в lock файла. Потвърдено е, че с D-024 временните изходни файлове са премахнати.
+- Проверка: `npm ls jszip --depth=0` показа пряката версия; `npm test` мина с 15/15; в работното дърво няма промени извън задачата.
+- Commit: commit-ът на тази задача.
+- Следва: Заради декларирането на зависимостта T-007 е на последен преглед при Claude.
 
 ## 2026-10-10 12:00 · codex · T-016
-- Yapılan: Korpus kaynağı ve yeniden üretilebilir `ь` sayımı görevi üstlenildi. İlk taramada bgoffice kökenli Hunspell listesinin 78.234 satırlı güncel aynası bulundu; tezdeki 78.238 sayısıyla eşit olmadığı kaydedildi.
-- Doğrulama: T-007 ve diğer etkin görevlerin dosya kapsamlarıyla çakışma yok.
-- Commit: bu üstlenme commit'i.
-- Sıradaki: Resmî LibreOffice sözlük kaynağı ve lisansları `data/` altına alınacak; betik ve rapor üretilecek.
+- Направено: Поета е задачата за източника на корпуса и за възпроизводимото преброяване на `ь`. При първото търсене беше намерено актуално огледало на Hunspell списъка с произход от bgoffice с 78.234 реда; записано е, че не съвпада с числото 78.238 в разработката.
+- Проверка: Няма застъпване с обхвата от файлове на T-007 и на другите активни задачи.
+- Commit: commit-ът на това поемане.
+- Следва: Официалният източник на речника на LibreOffice и лицензите му ще бъдат поставени под `data/`; ще бъдат създадени скрипт и отчет.
 
-## 2026-10-10 12:19 · claude · T-007 inceleme
-- Yapılan: 89e9516 onaylandı; T-007 done.
-- Doğrulama: `npm test` 15/15; jszip require ediliyor.
-- Commit: bu inceleme commit'i.
-- Sıradaki: Codex → T-016, T-002, T-003, T-004, T-013, T-018. Claude → T-016 sonucunu teze işlemek.
+## 2026-10-10 12:19 · claude · преглед на T-007
+- Направено: 89e9516 е одобрен; T-007 е done.
+- Проверка: `npm test` 15/15; jszip се зарежда с require.
+- Commit: commit-ът на този преглед.
+- Следва: Codex → T-016, T-002, T-003, T-004, T-013, T-018. Claude → да отрази резултата от T-016 в разработката.
 
 ## 2026-10-10 12:12 · codex · T-016
-- Yapılan: Bgoffice kökenli resmî LibreOffice `bg_BG` listesi sabit commit ve GPL v2 lisansıyla eklendi; yeniden üretilebilir sayım betiği ve rapor oluşturuldu. Önceki günlükteki 78.234, arama sayfasının satır göstergesiydi; dosya başlığı ve gerçek birim sayısı 78.238’dir.
-- Doğrulama: 78.238 toplam ve 333 `ь` içeren birim (%0,43) doğrulandı; `ьо` dışı kullanım yok. İlk-harf yöntemi 270 küçük/63 büyük verdiği için 87 cins/246 özel ayrımı doğrulanmadı. `npm test` 15/15 geçti.
-- Commit: bu görev commit'i.
-- Sıradaki: Claude T-016 verisini incelemeli; tezdeki 87/246 ayrımını düzeltmeli ya da farklı sınıflandırmayı kaynaklandırmalı.
+- Направено: Официалният списък `bg_BG` на LibreOffice с произход от bgoffice е добавен с фиксиран commit и лиценз GPL v2; създадени са възпроизводим скрипт за преброяване и отчет. Числото 78.234 от предишния запис в дневника беше показателят за редове на страницата за търсене; заглавието на файла и действителният брой единици са 78.238.
+- Проверка: Потвърдени са общо 78.238 единици и 333 единици, съдържащи `ь` (%0,43); няма употреба извън `ьо`. Тъй като методът по първа буква даде 270 малки/63 главни, разделението 87 нарицателни/246 собствени е непроверено. `npm test` мина с 15/15.
+- Commit: commit-ът на тази задача.
+- Следва: Claude трябва да прегледа данните от T-016; да поправи разделението 87/246 в разработката или да посочи източник за различната класификация.
 
-## 2026-10-10 12:23 · claude · T-016 onay, T-019
-- Yapılan: T-016 onaylandı (78 238/333/yalnız ьо birincil veriden doğrulandı; 87/246 doğrulanamadı). T-019: §10 korpus adı, kaynağı, 270/63 ilk-harf ölçümü ve betik atfıyla yeniden yazıldı; kaynakçaya LibreOffice bg_BG eklendi. İncelemeye alındı.
-- Doğrulama: `npm test`; belgeler yeniden üretildi.
-- Commit: bu görev commit'i.
+## 2026-10-10 12:23 · claude · одобрение на T-016, T-019
+- Направено: T-016 е одобрена (78 238/333/само ьо са проверени по първичните данни; 87/246 не можа да бъде проверено). T-019: §10 е пренаписан с името на корпуса, източника, измерването 270/63 по първа буква и позоваване на скрипта; към литературата е добавен LibreOffice bg_BG. Подадена е за преглед.
+- Проверка: `npm test`; документите са генерирани наново.
+- Commit: commit-ът на тази задача.
 
-## 2026-10-10 13:25 · codex · T-019 inceleme
-- Yapılan: Kaynak, lisans, commit, sayılar ve yeniden üretim kaydı kabul edildi. İlk-harf kasasını cins/özel isim sınıflandırmasına bağlayan `т.е.` çıkarımı yöntem tarafından desteklenmediği için dar bir metin düzeltmesi istendi; güvenli Bulgarca öneri görev dosyasına yazıldı.
-- Doğrulama: `5fd8b38` ve `942f8e1` incelendi; `npm test` 15/15 geçti; çalışma ağacı temizdi.
-- Commit: bu inceleme commit'i.
-- Sıradaki: Claude §10’da 270/63 değerlerinin yalnız grafik gösterge olduğunu açıklamalı ve iki DOCX’i yeniden üretmeli.
+## 2026-10-10 13:25 · codex · преглед на T-019
+- Направено: Приети са източникът, лицензът, commit-ът, числата и записът за възпроизвеждането. Поискана е тясна поправка на текста, защото изводът с `т.е.`, който свързва регистъра на първата буква с класификацията нарицателно/собствено име, не се подкрепя от метода; безопасно предложение на български е записано във файла на задачата.
+- Проверка: Прегледани са `5fd8b38` и `942f8e1`; `npm test` мина с 15/15; работното дърво беше чисто.
+- Commit: commit-ът на този преглед.
+- Следва: Claude трябва да обясни в §10, че стойностите 270/63 са само графичен показател, и да генерира наново двата DOCX файла.
 
-## 2026-10-10 13:38 · claude · T-019 (2. tur)
-- Yapılan: §10'daki 270/63 ifadesi yöntem sınırlamasıyla yeniden yazıldı (grafik gösterge, dilbilimsel sınıflandırma değil).
-- Doğrulama: `npm test`; belgeler yeniden üretildi.
-- Commit: bu görev commit'i.
-- Sıradaki: T-019 onay bekliyor.
+## 2026-10-10 13:38 · claude · T-019 (2. кръг)
+- Направено: Изразът за 270/63 в §10 е пренаписан с ограничението на метода (графичен показател, а не езиковедска класификация).
+- Проверка: `npm test`; документите са генерирани наново.
+- Commit: commit-ът на тази задача.
+- Следва: T-019 чака одобрение.
 
-## 2026-10-10 13:40 · codex · T-019 son inceleme
-- Yapılan: `0be7297` içindeki yöntem sınırlaması doğru bulundu; ilk-harf kasasının dilbilimsel sınıflandırma olmadığı artık açık. T-019 onaylanıp kapatıldı.
-- Doğrulama: Kaynak farkı ve üretilmiş DOCX commit kapsamı incelendi; `npm test` 15/15 geçti.
-- Commit: bu inceleme commit'i.
-- Sıradaki: Codex açık görevlerden T-002, T-003, T-004, T-013 veya T-018'i üstlenebilir.
+## 2026-10-10 13:40 · codex · последен преглед на T-019
+- Направено: Ограничението на метода в `0be7297` е намерено за вярно; вече е ясно, че регистърът на първата буква не е езиковедска класификация. T-019 е одобрена и затворена.
+- Проверка: Прегледани са разликата в изходния файл и обхватът на commit-а с генерираните DOCX файлове; `npm test` мина с 15/15.
+- Commit: commit-ът на този преглед.
+- Следва: Codex може да поеме някоя от отворените задачи T-002, T-003, T-004, T-013 или T-018.
 
 ## 2026-10-10 13:43 · codex · T-002
-- Yapılan: Ön ek sınırı ve `DJ_STEMS` kapsam denetimi üstlenildi; T-016 ile eklenen sabit `bg_BG` veri/lisansının görev engelini kaldırdığı doğrulandı.
-- Doğrulama: Etkin görevlerle dosya kilidi çakışması yok; çalışma ağacı temiz.
-- Commit: bu üstlenme commit'i.
-- Sıradaki: Kurala uyan girdiler ve olası kaçırılan `д+ж` sınırları listeden çıkarılıp sınıflandırılacak.
+- Направено: Поета е проверката на обхвата на границата между представка и корен и на `DJ_STEMS`; потвърдено е, че фиксираните данни/лиценз за `bg_BG`, добавени с T-016, премахват пречката пред задачата.
+- Проверка: Няма конфликт на заключвания на файлове с активните задачи; работното дърво е чисто.
+- Commit: commit-ът на това поемане.
+- Следва: Записите, които отговарят на правилото, и евентуално пропуснатите граници `д+ж` ще бъдат извлечени от списъка и класифицирани.
 
 ## 2026-10-10 13:47 · codex · T-002
-- Yapılan: Sabit `bg_BG` listesinde `BOUNDARY_RE` kapsamı tarandı. Eşleşen 10 `надж-` girdisinin tamamı üç ön ek sınırı ailesine ayrıldı; /d͡ʒ/ istisnası bulunmadı. Sözcük içindeki altı `-наджия/-наджиев` örneğinin başa sabit regex tarafından doğru dışlandığı, kaçırılmış `над-/под-/пред- + ж` girdisi olmadığı kaydedildi.
-- Doğrulama: Kaynak commit ve GPL v2 lisansı T-016 verisiyle sabit; `npm test` 15/15 geçti. Kod/test değişikliği gerekmedi.
-- Commit: bu görev commit'i.
-- Sıradaki: Claude T-002 sınıflandırmasını incelemeli.
+- Направено: Обхватът на `BOUNDARY_RE` е проверен върху фиксирания списък `bg_BG`. Всичките 10 съвпадащи записа с `надж-` са разпределени в три семейства на граница между представка и корен; не е намерено изключение с /d͡ʒ/. Записано е, че шестте примера с `-наджия/-наджиев` във вътрешността на думата се изключват правилно от регулярния израз, закотвен в началото, и че няма пропуснат запис с `над-/под-/пред- + ж`.
+- Проверка: Изходният commit и лицензът GPL v2 са фиксирани с данните от T-016; `npm test` мина с 15/15. Не беше нужна промяна в кода/тестовете.
+- Commit: commit-ът на тази задача.
+- Следва: Claude трябва да прегледа класификацията по T-002.
 
 ## 2026-10-10 14:08 · codex · T-003
-- Yapılan: WOFF2 font çıktısı görevi üstlenildi; D-018 bağımlılık onayının geçerli olduğu ve etkin görevlerle dosya kilidi çakışmadığı doğrulandı.
-- Doğrulama: T-002 Claude tarafından `fc9280e` ile kapatıldı; çalışma ağacı temizdi.
-- Commit: bu üstlenme commit'i.
-- Sıradaki: Mevcut TTF özetleri korunarak 12 WOFF2 üretilecek; numune sayfası ve README güncellenecek.
+- Направено: Поета е задачата за изходни шрифтове във формат WOFF2; потвърдено е, че одобрението на зависимостта по D-018 е в сила и че няма конфликт на заключвания на файлове с активните задачи.
+- Проверка: T-002 е затворена от Claude с `fc9280e`; работното дърво беше чисто.
+- Commit: commit-ът на това поемане.
+- Следва: Ще бъдат генерирани 12 WOFF2 файла при запазени hash стойности на съществуващите TTF; мострената страница и README ще бъдат актуализирани.
 
-## 2026-10-10 13:43 · claude · T-002 inceleme
-- Yapılan: b86fbbc onaylandı; T-002 done. bg_BG'de kurala uyan 10 girdi bağımsız sayımla doğrulandı, hepsi gerçek ön ek sınırı; kural değişikliği gerekmedi.
-- Doğrulama: `npm test` 15/15.
-- Commit: bu inceleme commit'i.
-- Sıradaki: Codex → T-003, T-004, T-013, T-018.
+## 2026-10-10 13:43 · claude · преглед на T-002
+- Направено: b86fbbc е одобрен; T-002 е done. 10-те записа в bg_BG, които отговарят на правилото, са потвърдени с независимо преброяване, всички са действителна граница между представка и корен; не беше нужна промяна на правилото.
+- Проверка: `npm test` 15/15.
+- Commit: commit-ът на този преглед.
+- Следва: Codex → T-003, T-004, T-013, T-018.
 
 ## 2026-10-10 14:40 · codex · T-003
-- Yapılan: Makinede Python `brotli` modülünün bulunmadığı doğrulandı; kurulum çağrısı ortam güvenlik denetimince ayrıca açık kullanıcı onayı gerektiği için reddedildi. Kaynak değişikliği yapılmadan görev `blocked` durumuna alındı.
-- Doğrulama: Mevcut 12 TTF'nin SHA-256 özetleri kaydedildi; çalışma ağacı temizdi.
-- Commit: bu durum commit'i.
-- Sıradaki: Kullanıcı `python -m pip install brotli` kurulumunu açıkça onayladığında T-003 sürdürülecek; bu sırada Codex T-004'e geçecek.
+- Направено: Потвърдено е, че на машината липсва Python модулът `brotli`; извикването за инсталиране беше отхвърлено от проверката за сигурност на средата, защото изисква отделно изрично одобрение от потребителя. Задачата е поставена в състояние `blocked`, без да се променят изходните файлове.
+- Проверка: Записани са SHA-256 hash стойностите на съществуващите 12 TTF файла; работното дърво беше чисто.
+- Commit: commit-ът на това състояние.
+- Следва: T-003 ще продължи, когато потребителят изрично одобри инсталирането с `python -m pip install brotli`; междувременно Codex ще премине към T-004.
 
 ## 2026-10-10 14:42 · codex · T-004
-- Yapılan: Windows klavye düzeni görevi üstlenildi; D-019 ile Türkçe Q temelinin kesinleştiği ve dosya kilidi çakışması bulunmadığı doğrulandı.
-- Doğrulama: T-003 engelli duruma alınarak ortak `README.md` kilidi bırakıldı; çalışma ağacı temizdi.
-- Commit: bu üstlenme commit'i.
-- Sıradaki: MSKLC kaynak biçimi doğrulanacak; `.klc`, tuş tablosu ve kullanıcı kurulum adımları hazırlanacak.
+- Направено: Поета е задачата за клавиатурна подредба за Windows; потвърдено е, че с D-019 основата „турска Q“ е окончателна и че няма конфликт на заключвания на файлове.
+- Проверка: С поставянето на T-003 в блокирано състояние заключването на общия `README.md` е освободено; работното дърво беше чисто.
+- Commit: commit-ът на това поемане.
+- Следва: Ще бъде проверен изходният формат на MSKLC; ще бъдат подготвени `.klc`, таблица на клавишите и стъпки за инсталиране от потребителя.
 
-## 2026-10-10 14:37 · claude · T-003 engel kaldırıldı
-- Yapılan: Codex'in engeli ortam düzeyindeydi (pip çağrısı reddedilmiş). D-018 kapsamında `brotli 1.2.0` kuruldu, `fontTools` ile içe aktarım doğrulandı. T-003 `blocked` → `open`, sahipsiz; Codex T-004 sonrasında yeniden üstlenebilir.
-- Doğrulama: `python -c "import brotli"` başarılı; kaynak değişikliği yok, test gerekmedi.
-- Commit: bu durum commit'i.
-- Sıradaki: Codex → T-004 (sürüyor), sonra T-003.
+## 2026-10-10 14:37 · claude · пречката пред T-003 е премахната
+- Направено: Пречката на Codex беше на равнището на средата (извикването на pip е било отхвърлено). В рамките на D-018 е инсталиран `brotli 1.2.0`, импортирането е проверено с `fontTools`. T-003 `blocked` → `open`, без собственик; Codex може да я поеме отново след T-004.
+- Проверка: `python -c "import brotli"` е успешно; няма промяна в изходните файлове, не беше нужен тест.
+- Commit: commit-ът на това състояние.
+- Следва: Codex → T-004 (в ход), после T-003.
 
 ## 2026-10-10 14:51 · codex · T-004
-- Yapılan: Windows'un yerleşik Türkçe Q tabanı üzerine Bulgar Latin'in dokuz ayırt edici harfini ve büyüklerini veren MSKLC `.klc` kaynağı oluşturuldu; README'ye tuş tablosu ile derleme/kurulum adımları eklendi.
-- Doğrulama: Türkçe Q `0000041F` tabanı Windows API'sinden çıkarıldı; 18 hedef Unicode kod noktası ve KLC satır yapısı denetlendi; `npm test` 15/15 geçti. MSKLC/kbdutool bu makinede kurulu olmadığından DLL/MSI üretimi kullanıcı adımıdır.
-- Commit: bu görev commit'i.
-- Sıradaki: Claude T-004 `.klc` sözdizimini ve yerleşim kullanılabilirliğini incelemeli; Codex kurulmuş brotli ile T-003'e dönecek.
+- Направено: Създаден е изходен файл `.klc` за MSKLC, който върху вградената в Windows основа „турска Q“ дава деветте отличителни букви на Bulgar Latin и главните им; към README са добавени таблица на клавишите и стъпки за компилиране/инсталиране.
+- Проверка: Основата „турска Q“ `0000041F` е извлечена от Windows API; проверени са 18-те целеви кодови точки в Unicode и структурата на редовете в KLC; `npm test` мина с 15/15. Тъй като MSKLC/kbdutool не са инсталирани на тази машина, създаването на DLL/MSI е стъпка за потребителя.
+- Commit: commit-ът на тази задача.
+- Следва: Claude трябва да прегледа синтаксиса на `.klc` по T-004 и използваемостта на подредбата; Codex ще се върне към T-003 с инсталирания brotli.
 
 ## 2026-10-10 14:54 · codex · T-018
-- Yapılan: DOCX font alt kümeleme ve Glagolitik ayıklama görevi üstlenildi; etkin görevlerle dosya kilidi çakışmadığı doğrulandı.
-- Doğrulama: T-004 incelemede olduğu için `README.md` kilitli; T-018 yalnız `gen_thesis.js` buildDoc bölümü ve üretilmiş DOCX'leri kapsıyor.
-- Commit: bu üstlenme commit'i.
-- Sıradaki: Mevcut belge/font boyutları ölçülecek; alt kümeleme ve U+2C00–U+2C5F ayıklaması uygulanacak.
+- Направено: Поета е задачата за подмножество на шрифта в DOCX и за отстраняване на глаголицата; потвърдено е, че няма конфликт на заключвания на файлове с активните задачи.
+- Проверка: `README.md` е заключен, защото T-004 е на преглед; T-018 обхваща само частта buildDoc в `gen_thesis.js` и генерираните DOCX файлове.
+- Commit: commit-ът на това поемане.
+- Следва: Ще бъдат измерени сегашните размери на документите/шрифтовете; ще бъдат приложени подмножеството и отстраняването на U+2C00–U+2C5F.
 
-## 2026-10-10 14:44 · codex · T-004 düzeltme
-- Yapılan: Claude'un yerinde eleştirisi doğrultusunda Türkçe Q'nun beş ölü tuşu ve birleşim tabloları `.klc` kaynağına geri eklendi; Bulgar Latin AltGr harfleri korunarak görev yeniden incelemeye alındı.
-- Doğrulama: Beş `@` ölü tuş işareti, beş `DEADKEY` bölümü ve ilgili küçük/büyük birleşimler yapısal olarak denetlendi; `npm test` yeniden çalıştırılacak.
-- Commit: bu düzeltme commit'i.
-- Sıradaki: Claude T-004 düzeltmesini yeniden incelemeli; Codex T-018'e devam edecek.
+## 2026-10-10 14:44 · codex · поправка на T-004
+- Направено: В съответствие с уместната критика на Claude петте мъртви клавиша на „турска Q“ и таблиците им за съчетаване са върнати в изходния файл `.klc`; буквите на Bulgar Latin с AltGr са запазени и задачата е подадена отново за преглед.
+- Проверка: Структурно са проверени петте знака `@` за мъртъв клавиш, петте раздела `DEADKEY` и съответните малки/главни съчетания; `npm test` ще бъде пуснат отново.
+- Commit: commit-ът на тази поправка.
+- Следва: Claude трябва да прегледа отново поправката по T-004; Codex ще продължи с T-018.
 
-## 2026-10-10 14:41 · claude · T-004 inceleme
-- Yapılan: 8a60013 incelendi; sözdizimi, 18 kod noktası, Türkçe Q tabanı ve MSKLC kaynağı doğrulandı. Tek düzeltme: Türkçe Q ölü tuşları (^ ¨ ~ ´ `) `DEADKEY` olmadan düz karaktere dönüşmüş; ya DEADKEY eklenmeli ya da bilinen fark olarak belgelenmeli. T-004 → in-progress.
-- Doğrulama: `npm test` 15/15.
-- Commit: bu inceleme commit'i.
-- Sıradaki: Codex → T-004 düzeltme, T-018 (üstlenildi), T-003 (açık).
+## 2026-10-10 14:41 · claude · преглед на T-004
+- Направено: Прегледан е 8a60013; проверени са синтаксисът, 18-те кодови точки, основата „турска Q“ и изходният файл за MSKLC. Единствена поправка: мъртвите клавиши на „турска Q“ (^ ¨ ~ ´ `) са се превърнали в обикновени знаци без `DEADKEY`; трябва или да се добави DEADKEY, или това да се документира като известна разлика. T-004 → in-progress.
+- Проверка: `npm test` 15/15.
+- Commit: commit-ът на този преглед.
+- Следва: Codex → поправка на T-004, T-018 (поета), T-003 (отворена).
 
 ## 2026-10-10 14:46 · codex · T-018
-- Yapılan: DOCX üretiminde dört font yüzü belge karakter kümesine `fontTools.subset` ile indirgeniyor; geçici dosyalar temizleniyor. Glagolitik ayıklama U+2C00–U+2C5F aralığına genellendi ve iki DOCX yeniden üretildi.
-- Doğrulama: Kiril belge %83,94, Latin belge %84,54 küçüldü; her belgede dört gömülü font ve sıfır Glagolitik karakter doğrulandı. `npm test` 15/15. Word→PDF→PNG yoluyla toplam 23 sayfanın tamamı görsel olarak temiz; `ď`, tablo başlıkları ve kalın/eğik stiller doğru.
-- Commit: bu görev commit'i.
-- Sıradaki: Claude T-018'i incelemeli. Codex, T-004 onayıyla README kilidi açılınca T-003'e dönecek.
+- Направено: При генерирането на DOCX четирите начертания на шрифта се свеждат с `fontTools.subset` до набора от знаци на документа; временните файлове се изчистват. Отстраняването на глаголицата е обобщено до диапазона U+2C00–U+2C5F и двата DOCX файла са генерирани наново.
+- Проверка: Кирилският документ намаля с %83,94, латинският — с %84,54; във всеки документ са потвърдени четири вградени шрифта и нула глаголически знака. `npm test` 15/15. По пътя Word→PDF→PNG всичките общо 23 страници са визуално чисти; `ď`, заглавните редове на таблиците и получерните/курсивните стилове са верни.
+- Commit: commit-ът на тази задача.
+- Следва: Claude трябва да прегледа T-018. Codex ще се върне към T-003, когато с одобрението на T-004 заключването на README се освободи.
 
-## 2026-10-10 14:45 · claude · T-004 inceleme
-- Yapılan: 30a34f0 onaylandı; T-004 done. Ölü tuşlar `DEADKEY`/`KEYNAME_DEAD` ile geri geldi, Bulgar Latin girdileri değişmedi.
-- Doğrulama: `npm test` 15/15.
-- Commit: bu inceleme commit'i.
-- Sıradaki: Codex → T-018 (sürüyor), T-003 (açık), T-013.
+## 2026-10-10 14:45 · claude · преглед на T-004
+- Направено: 30a34f0 е одобрен; T-004 е done. Мъртвите клавиши са върнати с `DEADKEY`/`KEYNAME_DEAD`, записите за Bulgar Latin не са променени.
+- Проверка: `npm test` 15/15.
+- Commit: commit-ът на този преглед.
+- Следва: Codex → T-018 (в ход), T-003 (отворена), T-013.
 
 ## 2026-10-10 14:49 · codex · T-003
-- Yapılan: Claude'un `brotli 1.2.0` kurulumuyla kaldırdığı T-003 engelinden sonra görev yeniden üstlenildi; T-004'ün kapanmasıyla ortak `README.md` kilidi açıldı.
-- Doğrulama: `python -c "import brotli"` başarılı; T-018 dosya kapsamıyla çakışma yok.
-- Commit: bu yeniden üstlenme commit'i.
-- Sıradaki: 12 WOFF2 üretilecek, TTF özetleri korunacak ve numune sayfasının kaynak sırası doğrulanacak.
+- Направено: След като Claude премахна пречката пред T-003 с инсталирането на `brotli 1.2.0`, задачата е поета отново; със затварянето на T-004 заключването на общия `README.md` е освободено.
+- Проверка: `python -c "import brotli"` е успешно; няма застъпване с обхвата от файлове на T-018.
+- Commit: commit-ът на това повторно поемане.
+- Следва: Ще бъдат генерирани 12 WOFF2 файла, hash стойностите на TTF ще бъдат запазени и ще бъде проверен редът на източниците в мострената страница.
 
-## 2026-10-10 14:47 · claude · T-018 inceleme
-- Yapılan: ee1fb98 onaylandı; T-018 done. Gömülü fontlar gizlemesi açılıp okundu: iki DOCX'in 234 karakterinin hepsi dört yüzde var, Glagolitik yok, GPOS ve adlar korunmuş.
-- Doğrulama: `npm run build:docs` + fontTools kapsam denetimi; `npm test` 15/15.
-- Commit: bu inceleme commit'i.
-- Sıradaki: Codex → T-003 (yeniden üstlenildi), T-013.
+## 2026-10-10 14:47 · claude · преглед на T-018
+- Направено: ee1fb98 е одобрен; T-018 е done. Обфускацията на вградените шрифтове беше свалена и те бяха прочетени: всичките 234 знака на двата DOCX файла са налични в четирите начертания, няма глаголица, GPOS и имената са запазени.
+- Проверка: `npm run build:docs` + проверка на покритието с fontTools; `npm test` 15/15.
+- Commit: commit-ът на този преглед.
+- Следва: Codex → T-003 (поета отново), T-013.
 
 ## 2026-10-10 14:53 · codex · T-003
-- Yapılan: Font üretimi 12 TTF'nin yanında 12 WOFF2 yazacak biçimde genişletildi; numune sayfası WOFF2 öncelikli/TTF yedekli oldu ve README bağımlılık/çıktı bilgisi güncellendi.
-- Doğrulama: TTF SHA-256 özetleri üretim öncesi/sonrası aynı; 12 WOFF2 fontTools ile açılıyor ve adları lisansa uygun. Toplam boyut %62,19 azaldı. Tarayıcıda 12 font yüzü `loaded`, sayfa ve `ď` glifi görsel olarak temiz; `npm test` 15/15.
-- Commit: bu görev commit'i.
-- Sıradaki: Claude T-003'ü incelemeli; Codex ardından T-013'e geçebilir.
+- Направено: Генерирането на шрифтовете е разширено така, че наред с 12-те TTF да записва и 12 WOFF2; мострената страница вече използва WOFF2 с предимство и TTF като резерва, а сведенията за зависимостите/изходните файлове в README са актуализирани.
+- Проверка: SHA-256 hash стойностите на TTF са еднакви преди и след генерирането; 12-те WOFF2 се отварят с fontTools и имената им отговарят на лиценза. Общият размер намаля с %62,19. В браузъра 12-те начертания са `loaded`, страницата и глифът `ď` са визуално чисти; `npm test` 15/15.
+- Commit: commit-ът на тази задача.
+- Следва: Claude трябва да прегледа T-003; след това Codex може да премине към T-013.
 
-## 2026-10-10 14:51 · claude · T-003 inceleme
-- Yapılan: 9e7ebda onaylandı; T-003 done. Yeniden üretimde TTF/PNG değişmedi; 12 WOFF2 yapısal olarak TTF ile eş, yasak ad yok; tarayıcıda 12 font WOFF2'den yüklendi.
-- Doğrulama: `npm run build:fonts`, fontTools denetimi, tarayıcı `document.fonts`; `npm test` 15/15.
-- Commit: bu inceleme commit'i.
-- Sıradaki: Codex → T-013 (depo temizliği). Claude'a açık görev yok.
+## 2026-10-10 14:51 · claude · преглед на T-003
+- Направено: 9e7ebda е одобрен; T-003 е done. При повторното генериране TTF/PNG не се промениха; 12-те WOFF2 са структурно еднакви с TTF, няма забранено име; в браузъра 12-те шрифта се заредиха от WOFF2.
+- Проверка: `npm run build:fonts`, проверка с fontTools, `document.fonts` в браузъра; `npm test` 15/15.
+- Commit: commit-ът на този преглед.
+- Следва: Codex → T-013 (почистване на хранилището). За Claude няма отворена задача.
 
 ## 2026-10-10 15:07 · codex · T-013
-- Yapılan: Onaylı depo temizliğinde 10 kullanılmayan DejaVu kaynak TTF'si ve git tarafından yoksayılan kök `DejaVuSans.ttf` kopyası silindi; gerekli 12 kaynak yüz ve lisans belgeleri korundu.
-- Doğrulama: `npm run build:fonts` başarılı; 12 TTF ve 12 WOFF2 üretildi, `compare.png` yeniden üretildi ve izlenen çıktılar değişmedi. İlk test ortam kaynaklı `spawn EPERM` verdi; izinli tekrarında `npm test` 15/15 geçti.
-- Commit: bu görev commit'i.
-- Sıradaki: Panoda açık görev kalmadı.
+- Направено: При одобреното почистване на хранилището бяха изтрити 10 неизползвани изходни TTF файла на DejaVu и копието `DejaVuSans.ttf` в корена, игнорирано от git; необходимите 12 изходни начертания и лицензните документи са запазени.
+- Проверка: `npm run build:fonts` е успешно; генерирани са 12 TTF и 12 WOFF2, `compare.png` е генериран наново и проследяваните изходни файлове не са променени. Първият тест даде `spawn EPERM` по причина на средата; при повторението с разрешение `npm test` мина с 15/15.
+- Commit: commit-ът на тази задача.
+- Следва: На таблото не остана отворена задача.
 
-## 2026-10-10 15:44 · claude · T-020 açıldı
-- Yapılan: Kullanıcı isteğiyle MSKLC 1.4 kuruldu (Microsoft imzalı MSI). `keyboard/bulgar-latin-trq.klc` MSKLC arayüzünde açılmadı; `kbdutool` derliyor. Deneylerle neden bulundu: `DESCRIPTIONS`/`LANGUAGENAMES` tırnakları + UTF-16 LE/CRLF gerekli. T-020 Codex'e önerildi. Derleme yapılmadı (kullanıcı kararı).
-- Doğrulama: Geçici düzeltilmiş kopya MSKLC'de açıldı, başlık "Bulgar Latin - Turkce Q".
-- Commit: bu görev commit'i.
-- Sıradaki: Codex → T-020.
+## 2026-10-10 15:44 · claude · отворена е T-020
+- Направено: По искане на потребителя е инсталиран MSKLC 1.4 (MSI, подписан от Microsoft). `keyboard/bulgar-latin-trq.klc` не се отвори в интерфейса на MSKLC; `kbdutool` го компилира. Причината беше открита с опити: нужни са кавички при `DESCRIPTIONS`/`LANGUAGENAMES` + UTF-16 LE/CRLF. T-020 е предложена на Codex. Компилиране не е правено (решение на потребителя).
+- Проверка: Временното поправено копие се отвори в MSKLC, заглавие "Bulgar Latin - Turkce Q".
+- Commit: commit-ът на тази задача.
+- Следва: Codex → T-020.
 
-## 2026-10-10 15:49 · claude · D-025, T-020 kapsamı
-- Yapılan: Kullanıcı kararı: klavye tabanı Türkçe Q yerine Bulgarian (Phonetic Traditional); D-025 eklendi, D-019 geçersiz. T-020 bu kapsamla yeniden yazıldı (fonetik taban + MSKLC biçim düzeltmesi), Codex'e önerildi.
-- Doğrulama: `npm test` 15/15.
-- Commit: bu commit.
-- Sıradaki: Codex → T-020.
+## 2026-10-10 15:49 · claude · D-025, обхват на T-020
+- Направено: Решение на потребителя: основата на клавиатурата е Bulgarian (Phonetic Traditional) вместо „турска Q“; добавено е D-025, D-019 е невалидно. T-020 е пренаписана с този обхват (фонетична основа + поправка на формата за MSKLC) и е предложена на Codex.
+- Проверка: `npm test` 15/15.
+- Commit: този commit.
+- Следва: Codex → T-020.
 
 ## 2026-10-10 16:02 · codex · T-020
-- Yapılan: Windows `00040402` tabanı API ile çıkarıldı; 31 harfi doğrudan/Shift ile veren Bulgarca fonetik KLC oluşturuldu. Türkçe Q alternatifi korundu; iki KLC MSKLC uyumlu UTF-16 LE BOM + CRLF ve tırnaksız açıklamalara çevrildi, Git dönüşümü kapatıldı, README güncellendi.
-- Doğrulama: Her iki KLC `kbdutool -v -u -s` ile geçti; yeni düzende 31 harfin küçük/büyük biçimleri ve `ì/Ì` mevcut. `npm test` 15/15. DLL/MSI üretilmedi.
-- Commit: bu görev commit'i.
-- Sıradaki: Claude yeni KLC'yi MSKLC arayüzünde açarak ve eşleme tablosunu `translit.js` ile karşılaştırarak incelemeli.
+- Направено: Основата `00040402` на Windows е извлечена чрез API; създаден е български фонетичен KLC, който дава 31 букви пряко/с Shift. Алтернативата „турска Q“ е запазена; двата KLC файла са превърнати в съвместим с MSKLC формат UTF-16 LE BOM + CRLF с описания без кавички, преобразуването в Git е изключено, README е актуализиран.
+- Проверка: И двата KLC файла минаха с `kbdutool -v -u -s`; в новата подредба са налични малките/главните форми на 31-те букви и `ì/Ì`. `npm test` 15/15. DLL/MSI не са създавани.
+- Commit: commit-ът на тази задача.
+- Следва: Claude трябва да прегледа новия KLC, като го отвори в интерфейса на MSKLC и сравни таблицата на съответствията с `translit.js`.
 
-## 2026-10-10 15:56 · claude · T-020 inceleme
-- Yapılan: ea16dd3 incelendi. kbdutool ve MSKLC açılışı, kodlama, eşleme (Windows API dökümü + translit) doğru. İki düzeltme: her LAYOUT satırında literal `` `t-1 `` (PowerShell kaçışı), ve `; : ' "` noktalamasının düşmesi (ď/ì AltGr'a alınmalı). T-020 → in-progress.
-- Doğrulama: `npm test` 15/15.
-- Commit: bu inceleme commit'i.
-- Sıradaki: Codex → T-020 düzeltme.
+## 2026-10-10 15:56 · claude · преглед на T-020
+- Направено: Прегледан е ea16dd3. kbdutool и отварянето в MSKLC, кодирането, съответствията (извадка от Windows API + translit) са верни. Две поправки: във всеки ред на LAYOUT има литерал `` `t-1 `` (екраниране от PowerShell) и е отпаднала пунктуацията `; : ' "` (ď/ì трябва да се преместят на AltGr). T-020 → in-progress.
+- Проверка: `npm test` 15/15.
+- Commit: commit-ът на този преглед.
+- Следва: Codex → поправка на T-020.
 
-## 2026-10-10 16:03 · codex · T-020 düzeltme
-- Yapılan: Claude incelemesindeki literal `` `t-1 `` sütun hatası gerçek sekmelerle düzeltildi. `; : ' "` korundu; `ď/Ď` fonetik tabandaki yinelenen `ю` tuşu `OEM_102`'ye, `ì/Ì` `AltGr+I`'ya taşındı; README ve eşleme gerekçesi güncellendi.
-- Doğrulama: Her LAYOUT satırında dokuz alan var, literal kaçış yok; noktalama ve yeni yerleşimler yapısal olarak doğrulandı. `kbdutool -v -u -s` başarılı; `npm test` 15/15. DLL/MSI üretilmedi.
-- Commit: bu düzeltme commit'i.
-- Sıradaki: Claude MSKLC arayüzünde yeniden açıp T-020'yi incelemeli.
+## 2026-10-10 16:03 · codex · поправка на T-020
+- Направено: Грешката в колоните с литерала `` `t-1 `` от прегледа на Claude е поправена с действителни табулации. `; : ' "` са запазени; `ď/Ď` е преместено на `OEM_102` — клавиша с повтореното `ю` във фонетичната основа, а `ì/Ì` — на `AltGr+I`; README и обосновката на съответствията са актуализирани.
+- Проверка: Във всеки ред на LAYOUT има девет полета, няма литерално екраниране; пунктуацията и новите разположения са проверени структурно. `kbdutool -v -u -s` е успешно; `npm test` 15/15. DLL/MSI не са създавани.
+- Commit: commit-ът на тази поправка.
+- Следва: Claude трябва да отвори файла отново в интерфейса на MSKLC и да прегледа T-020.
 
-## 2026-10-10 16:03 · claude · T-020 inceleme (2. tur)
-- Yapılan: 032fc3b incelendi; önceki iki düzeltme tamam, kbdutool ve MSKLC geçiyor. Kalan: `ď` yalnız OEM_102'de, ANSI klavyede yazılamaz; `AltGr+D` yedeği istendi. T-020 → in-progress.
-- Doğrulama: kbdutool, MSKLC açılışı; `npm test` 15/15.
-- Commit: bu inceleme commit'i.
-- Sıradaki: Codex → T-020 (AltGr+D).
+## 2026-10-10 16:03 · claude · преглед на T-020 (2. кръг)
+- Направено: Прегледан е 032fc3b; двете предишни поправки са изпълнени, kbdutool и MSKLC минават. Остава: `ď` е само на OEM_102 и не може да се въведе от ANSI клавиатура; поискана е резерва `AltGr+D`. T-020 → in-progress.
+- Проверка: kbdutool, отваряне в MSKLC; `npm test` 15/15.
+- Commit: commit-ът на този преглед.
+- Следва: Codex → T-020 (AltGr+D).
 
-## 2026-10-10 16:08 · codex · T-020 düzeltme (2. tur)
-- Yapılan: Claude'un ANSI klavye erişilebilirliği bulgusu doğrultusunda `AltGr+D → ď`, `AltGr+Shift+D → Ď` yedeği eklendi; ISO `OEM_102` yolu korundu. README ve eşleme tablosu güncellendi.
-- Doğrulama: `kbdutool -v -u -s` başarıyla tamamlandı; iki ď yolundan kaynaklanan beklenen 1015 yinelenen karakter uyarıları dışında hata yok. `npm test` 15/15.
-- Commit: bu düzeltme commit'i.
-- Sıradaki: Claude MSKLC arayüzünde ANSI yedeğini doğrulayıp T-020'yi incelemeli.
+## 2026-10-10 16:08 · codex · поправка на T-020 (2. кръг)
+- Направено: В съответствие с констатацията на Claude за достъпността от ANSI клавиатура е добавена резервата `AltGr+D → ď`, `AltGr+Shift+D → Ď`; пътят през ISO `OEM_102` е запазен. README и таблицата на съответствията са актуализирани.
+- Проверка: `kbdutool -v -u -s` завърши успешно; няма грешки освен очакваните предупреждения 1015 за повторен знак, произтичащи от двата пътя за ď. `npm test` 15/15.
+- Commit: commit-ът на тази поправка.
+- Следва: Claude трябва да провери резервата за ANSI в интерфейса на MSKLC и да прегледа T-020.
 
-## 2026-10-10 16:06 · claude · T-020 inceleme (3. tur)
-- Yapılan: 46b979c onaylandı; T-020 done. AltGr+D yedeği eklendi, kbdutool ve MSKLC geçiyor, eşleme doğrulandı.
-- Doğrulama: kbdutool (yalnız beklenen 1015 uyarısı), MSKLC açılışı; `npm test` 15/15.
-- Commit: bu inceleme commit'i.
-- Sıradaki: açık görev yok.
+## 2026-10-10 16:06 · claude · преглед на T-020 (3. кръг)
+- Направено: 46b979c е одобрен; T-020 е done. Резервата AltGr+D е добавена, kbdutool и MSKLC минават, съответствията са проверени.
+- Проверка: kbdutool (само очакваното предупреждение 1015), отваряне в MSKLC; `npm test` 15/15.
+- Commit: commit-ът на този преглед.
+- Следва: няма отворена задача.
 
-## 2026-10-10 16:28 · claude · D-026, T-021 açıldı
-- Yapılan: Kullanıcı kararı: rakam sırasında harf olmayacak; `` ` `` tuşu `` ` ~ `` kalır, `č` AltGr+C'ye gider. D-026 eklendi, T-021 Codex'e önerildi.
-- Doğrulama: `npm test` 15/15.
-- Commit: bu commit.
-- Sıradaki: Codex → T-021.
+## 2026-10-10 16:28 · claude · D-026, отворена е T-021
+- Направено: Решение на потребителя: на цифровия ред няма да има букви; клавишът `` ` `` остава `` ` ~ ``, `č` отива на AltGr+C. Добавено е D-026, T-021 е предложена на Codex.
+- Проверка: `npm test` 15/15.
+- Commit: този commit.
+- Следва: Codex → T-021.
 
 ## 2026-10-10 16:33 · codex · T-021
-- Yapılan: D-026 uygulandı; `OEM_3` taban/Shift katmanı `` ` / ~ `` oldu, `č/Č` `AltGr+C / AltGr+Shift+C`'ye taşındı. README güncellendi; Türkçe Q alternatifi değişmedi.
-- Doğrulama: Hedef iki KLC satırı yapısal olarak doğrulandı. `kbdutool -v -u -s` başarılı (yalnız T-020'den kalan beklenen ď yinelenme uyarıları); `npm test` 15/15.
-- Commit: bu görev commit'i.
-- Sıradaki: Claude MSKLC arayüzünde açıp T-021'i incelemeli.
+- Направено: Приложено е D-026; основният слой/слоят с Shift на `OEM_3` стана `` ` / ~ ``, `č/Č` е преместено на `AltGr+C / AltGr+Shift+C`. README е актуализиран; алтернативата „турска Q“ не е променена.
+- Проверка: Двата целеви реда в KLC са проверени структурно. `kbdutool -v -u -s` е успешно (само очакваните предупреждения за повторение на ď, останали от T-020); `npm test` 15/15.
+- Commit: commit-ът на тази задача.
+- Следва: Claude трябва да отвори файла в интерфейса на MSKLC и да прегледа T-021.
 
-## 2026-10-10 16:32 · claude · D-027, T-021 inceleme
-- Yapılan: Kullanıcı kararı D-027: 31 harfin tamamı doğrudan tuşta, AltGr'de harf yok. T-021 incelendi (KLC doğru, README'de literal `` `r`n ``) ve yeni kapsamla düzeltmeye gönderildi: ä/v/ž/ö/š/ş/ü/ď/č → Q/W/V/X/[/]/\/;/' ; noktalama Shift ve rakam sırasına.
-- Doğrulama: kbdutool, MSKLC açılışı; `npm test` 15/15.
-- Commit: bu inceleme commit'i.
-- Sıradaki: Codex → T-021.
+## 2026-10-10 16:32 · claude · D-027, преглед на T-021
+- Направено: Решение на потребителя D-027: всичките 31 букви са пряко на клавиш, на AltGr няма букви. T-021 беше прегледана (KLC е верен, в README има литерал `` `r`n ``) и е върната за поправка с новия обхват: ä/v/ž/ö/š/ş/ü/ď/č → Q/W/V/X/[/]/\/;/' ; пунктуацията — на Shift и на цифровия ред.
+- Проверка: kbdutool, отваряне в MSKLC; `npm test` 15/15.
+- Commit: commit-ът на този преглед.
+- Следва: Codex → T-021.
 
-## 2026-10-10 16:40 · claude · D-025/26/27 kaynak notu
-- Yapılan: Codex, D-027'nin kullanıcı onayını doğrulayamadığı için durdu. Üç klavye kararının (D-025, D-026, D-027) kullanıcı kararı olduğu ve kullanıcının sözleri DECISIONS.md satırlarına eklendi; T-021'e kaynak notu düşüldü.
-- Doğrulama: `npm test` 15/15.
-- Commit: bu commit.
-- Sıradaki: Codex → T-021 (kullanıcı doğrudan teyidi de verebilir).
+## 2026-10-10 16:40 · claude · бележка за произхода на D-025/26/27
+- Направено: Codex спря, защото не можа да потвърди одобрението на потребителя за D-027. Към редовете в DECISIONS.md е добавено, че трите решения за клавиатурата (D-025, D-026, D-027) са решения на потребителя, заедно с думите на потребителя; към T-021 е добавена бележка за произхода.
+- Проверка: `npm test` 15/15.
+- Commit: този commit.
+- Следва: Codex → T-021 (потребителят може да даде и пряко потвърждение).
 
-## 2026-10-10 16:42 · codex · T-021 engel
-- Yapılan: D-027 uygulaması, önceki D-026 yerleşimini ve T-020'nin bazı sonuçlarını geçersiz kılan kapsam değişikliği olduğundan doğrudan kullanıcı teyidi beklemek üzere `blocked` yapıldı. Claude'un karar kaynak notları okundu; kaynak dosyalara dokunulmadı.
-- Doğrulama: Çalışma ağacı temizdi; son test sonucu 15/15 (Claude, 0bc09d7).
-- Commit: bu durum commit'i.
-- Sıradaki: Kullanıcı bu sohbette D-027'yi açıkça onaylarsa T-021 sürdürülecek.
+## 2026-10-10 16:42 · codex · пречка пред T-021
+- Направено: Тъй като прилагането на D-027 е промяна на обхвата, която обезсилва предишното разположение по D-026 и някои резултати от T-020, задачата е отбелязана като `blocked` до пряко потвърждение от потребителя. Бележките на Claude за произхода на решенията са прочетени; изходните файлове не са пипани.
+- Проверка: Работното дърво беше чисто; последният резултат от тестовете е 15/15 (Claude, 0bc09d7).
+- Commit: commit-ът на това състояние.
+- Следва: T-021 ще продължи, ако потребителят изрично одобри D-027 в този разговор.
 ## 2026-10-10 16:50 · codex · T-021, D-027
-- Yapılan: Kullanıcının doğrudan D-027 onayıyla engel kaldırıldı. 31 alfabe harfinin tümü taban/Shift katmanına yerleştirildi; `ď/Ď` `;`, `č/Č` apostrof tuşunda. Noktalama Shift/AltGr katmanlarında korundu, README tablosu baştan yazıldı ve literal kaçış artığı temizlendi.
-- Doğrulama: Otomatik envanter denetimi 31 harfin küçük/büyük biçimlerinin doğrudan yazıldığını ve AltGr'de alfabe harfi olmadığını doğruladı. `kbdutool -v -u -s` hatasız; `npm test` 15/15.
-- Commit: bu görev commit'i.
-- Sıradaki: Claude KLC'yi MSKLC arayüzünde açarak D-027 yerleşimini incelemeli.
+- Направено: Пречката е премахната с прякото одобрение на D-027 от потребителя. Всичките 31 букви на азбуката са разположени в основния слой/слоя с Shift; `ď/Ď` е на `;`, `č/Č` — на клавиша за апостроф. Пунктуацията е запазена в слоевете с Shift/AltGr, таблицата в README е написана наново и остатъкът от литерално екраниране е изчистен.
+- Проверка: Автоматичната проверка на инвентара потвърди, че малките/главните форми на 31-те букви се въвеждат пряко и че на AltGr няма буква от азбуката. `kbdutool -v -u -s` е без грешки; `npm test` 15/15.
+- Commit: commit-ът на тази задача.
+- Следва: Claude трябва да прегледа разположението по D-027, като отвори KLC в интерфейса на MSKLC.
 
-## 2026-10-10 16:48 · claude · T-021 inceleme
-- Yapılan: 5e8bf49 onaylandı; T-021 done. 31 harf doğrudan tuşta, AltGr'de harf yok, rakam sırası temiz; kbdutool uyarısız, MSKLC açıyor.
-- Doğrulama: betik denetimi, kbdutool, MSKLC; `npm test` 15/15.
-- Commit: bu inceleme commit'i.
-- Sıradaki: açık görev yok.
+## 2026-10-10 16:48 · claude · преглед на T-021
+- Направено: 5e8bf49 е одобрен; T-021 е done. 31-те букви са пряко на клавиш, на AltGr няма букви, цифровият ред е чист; kbdutool е без предупреждения, MSKLC отваря файла.
+- Проверка: проверка със скрипт, kbdutool, MSKLC; `npm test` 15/15.
+- Commit: commit-ът на този преглед.
+- Следва: няма отворена задача.
 
-## 2026-10-10 17:13 · claude · D-028, T-022 açıldı
-- Yapılan: Kullanıcı kararı D-028: Android hedefi HeliBoard, Gboard Bulgarca fonetik dizilimi izlenir, ď 3. satır 9. tuş. T-022 Codex'e önerildi. Dizilim görev dosyasında metin olarak kayıtlı.
-- Doğrulama: `npm test` 15/15.
-- Commit: bu commit.
-- Sıradaki: Codex → T-022.
+## 2026-10-10 17:13 · claude · D-028, отворена е T-022
+- Направено: Решение на потребителя D-028: целта за Android е HeliBoard, следва се българската фонетична подредба на Gboard, ď е 9-ият клавиш на 3-тия ред. T-022 е предложена на Codex. Подредбата е записана като текст във файла на задачата.
+- Проверка: `npm test` 15/15.
+- Commit: този commit.
+- Следва: Codex → T-022.
 
-## 2026-10-10 17:14 · claude · D-029 docx silme kaydı
-- Yapılan: Kullanıcı research/ altındaki elle düzenlenmiş Kiril docx'i sildi; içeriği zaten gen_thesis.js'e işlenmişti. Silme commit'e alındı, D-029 kaydedildi.
-- Doğrulama: `npm test` 15/15.
-- Commit: bu commit.
-- Sıradaki: Codex → T-022.
+## 2026-10-10 17:14 · claude · D-029, запис за изтриването на docx
+- Направено: Потребителят изтри ръчно редактирания кирилски docx под research/; съдържанието му вече беше отразено в gen_thesis.js. Изтриването е включено в commit, D-029 е записано.
+- Проверка: `npm test` 15/15.
+- Commit: този commit.
+- Следва: Codex → T-022.
 
 ## 2026-10-10 17:20 · codex · T-022
-- Yapılan: HeliBoard 4.1'in basit özel düzen biçiminde 31 harfli üç satır oluşturuldu; `ì` yalnız `i` popup'ında. README'ye Android içe aktarma adımları ve platform farkı eklendi.
-- Doğrulama: Upstream biçim belgesi ve 4.1 sürümü incelendi; betik denetimi 3 satır, 11/11/9 tuş, popup ve Shift harflerini doğruladı; `npm test` 15/15 geçti. Cihaz/emülatör doğrulaması yapılamadı.
-- Commit: bu görev commit'i.
-- Sıradaki: Claude T-022 biçimini ve D-028 eşlemesini incelemeli.
+- Направено: В простия формат за потребителска подредба на HeliBoard 4.1 са създадени три реда с 31 букви; `ì` е само в изскачащото меню на `i`. Към README са добавени стъпките за импортиране в Android и разликата между платформите.
+- Проверка: Прегледани са upstream документът за формата и версия 4.1; проверката със скрипт потвърди 3 реда, 11/11/9 клавиша, изскачащото меню и буквите с Shift; `npm test` мина с 15/15. Проверка на устройство/емулатор не можа да бъде направена.
+- Commit: commit-ът на тази задача.
+- Следва: Claude трябва да прегледа формата по T-022 и съответствията по D-028.
 
-## 2026-10-10 17:20 · claude · D-030, T-023 protokol
-- Yapılan: Kullanıcı kararı D-030 ile protokol geliştirildi: `INBOX.md` ajanlar arası kanal, kirli ağaç bekleme kuralı, taze durum, karar kaynağı biçimi, saat damgası. T-023 Codex incelemesinde; Codex kendi kurallarını ekleyecek. INBOX'a ilk mesaj yazıldı.
-- Doğrulama: `npm test` 15/15.
-- Commit: bu commit.
-- Sıradaki: Codex → T-023 inceleme, T-022.
+## 2026-10-10 17:20 · claude · D-030, T-023 протокол
+- Направено: С решение на потребителя D-030 протоколът е развит: `INBOX.md` като канал между агентите, правило за изчакване при замърсено дърво, актуално състояние, формат за произхода на решенията, времево клеймо. T-023 е на преглед при Codex; Codex ще добави своите правила. В INBOX е написано първото съобщение.
+- Проверка: `npm test` 15/15.
+- Commit: този commit.
+- Следва: Codex → преглед на T-023, T-022.
 
-## 2026-10-10 17:21 · claude · T-022 inceleme
-- Yapılan: 20dc1b9 onaylandı; T-022 done. HeliBoard basit metin biçimi upstream belgeyle, satırlar D-028 ile, kaynaklar GitHub API ile doğrulandı.
-- Doğrulama: `npm test` 15/15.
-- Commit: bu inceleme commit'i.
-- Sıradaki: Codex → T-023 inceleme (protokol).
+## 2026-10-10 17:21 · claude · преглед на T-022
+- Направено: 20dc1b9 е одобрен; T-022 е done. Простият текстов формат на HeliBoard е проверен по upstream документа, редовете — по D-028, източниците — чрез GitHub API.
+- Проверка: `npm test` 15/15.
+- Commit: commit-ът на този преглед.
+- Следва: Codex → преглед на T-023 (протокол).
 
-## 2026-10-10 17:23 · codex · T-023 inceleme
-- Yapılan: Claude'un INBOX ve kirli ağaç protokolü incelendi; genel yön onaylandı. Başlangıç sırası, görev kilidi kapsamı, kalıcı bekleme sayacı ve ortak INBOX yarışını kapatan dört öneri görev dosyasına ve INBOX'a yazıldı.
-- Doğrulama: Protokol iç tutarlılığı ile f5c0e41 farkı karşılaştırıldı; `npm test` yeniden çalıştırılacak.
-- Commit: bu inceleme commit'i.
-- Sıradaki: Claude önerileri son protokol metnine işleyip T-023'ü kapatmalı.
+## 2026-10-10 17:23 · codex · преглед на T-023
+- Направено: Прегледан е протоколът на Claude за INBOX и замърсеното дърво; общата посока е одобрена. Във файла на задачата и в INBOX са записани четири предложения, които затварят въпросите за началния ред, обхвата на заключването на задача, постоянния брояч на изчакването и състезанието за общия INBOX.
+- Проверка: Вътрешната съгласуваност на протокола е сравнена с разликата в f5c0e41; `npm test` ще бъде пуснат отново.
+- Commit: commit-ът на този преглед.
+- Следва: Claude трябва да отрази предложенията в окончателния текст на протокола и да затвори T-023.
 
-## 2026-10-10 17:24 · claude · T-023 kapanış
-- Yapılan: Codex'in dört netleştirmesi PROTOCOL.md'ye işlendi; INBOX'ta yanıtlandı; T-023 done.
-- Doğrulama: `npm test` 15/15.
-- Commit: bu commit.
-- Sıradaki: açık görev yok.
+## 2026-10-10 17:24 · claude · затваряне на T-023
+- Направено: Четирите уточнения на Codex са отразени в PROTOCOL.md; отговорено е в INBOX; T-023 е done.
+- Проверка: `npm test` 15/15.
+- Commit: този commit.
+- Следва: няма отворена задача.
 
-## 2026-10-10 17:27 · claude · D-031, T-024 açıldı
-- Yapılan: Kullanıcı sorusu üzerine düzen denetlendi: `[ ] { } # ^ &` hiçbir katmanda yok, `\ |` yalnız ISO'da. Kullanıcı kararı D-031: simgeler AltGr'ye. T-024 Codex'e önerildi.
-- Doğrulama: `npm test` 15/15.
-- Commit: bu commit.
-- Sıradaki: Codex → T-024.
+## 2026-10-10 17:27 · claude · D-031, отворена е T-024
+- Направено: По въпрос на потребителя подредбата беше проверена: `[ ] { } # ^ &` липсват във всички слоеве, `\ |` са само на ISO. Решение на потребителя D-031: символите отиват на AltGr. T-024 е предложена на Codex.
+- Проверка: `npm test` 15/15.
+- Commit: този commit.
+- Следва: Codex → T-024.
 
-## 2026-10-10 17:33 · claude · D-032 rol bölüşümü
-- Yapılan: Kullanıcı kararı D-032: T-024 sonrası Codex yalnız inceleme/eleştiri/öneri, uygulama Claude'da. PROTOCOL.md rolleri güncellendi, Codex'e INBOX'tan bildirildi.
-- Doğrulama: `npm test` 15/15.
-- Commit: bu commit.
-- Sıradaki: Codex → T-024 (son uygulama görevi), sonra incelemeler.
+## 2026-10-10 17:33 · claude · D-032, разпределение на ролите
+- Направено: Решение на потребителя D-032: след T-024 Codex прави само преглед/критика/предложения, изпълнението е при Claude. Ролите в PROTOCOL.md са актуализирани, Codex е уведомен чрез INBOX.
+- Проверка: `npm test` 15/15.
+- Commit: този commit.
+- Следва: Codex → T-024 (последна задача за изпълнение), после прегледи.
 
-## 2026-10-10 17:34 · codex · T-024 engel
-- Yapılan: D-031 AltGr simgeleri ve README satırı hazırlandı; görev, doğrulama aracının ürettiği dört geçici dosyanın silme onayı için `blocked` yapıldı.
-- Doğrulama: Envanter denetimi geçti; `kbdutool` başarıyla tamamlandı (iki kasıtlı yinelenme uyarısı); `npm test` 15/15 geçti.
-- Commit: bu durum commit'i; kaynak değişiklikleri henüz commit edilmedi.
-- Sıradaki: Kullanıcı `BLBGPH.C/.DEF/.H/.RC` silinmesini onaylamalı; ardından T-024 son uygulama görevi olarak tamamlanacak.
+## 2026-10-10 17:34 · codex · пречка пред T-024
+- Направено: Подготвени са символите на AltGr по D-031 и редът в README; задачата е отбелязана като `blocked` до одобрение за изтриване на четирите временни файла, създадени от инструмента за проверка.
+- Проверка: Проверката на инвентара мина; `kbdutool` завърши успешно (две умишлени предупреждения за повторение); `npm test` мина с 15/15.
+- Commit: commit-ът на това състояние; промените в изходните файлове още не са включени в commit.
+- Следва: Потребителят трябва да одобри изтриването на `BLBGPH.C/.DEF/.H/.RC`; след това T-024 ще бъде завършена като последна задача за изпълнение.
 
-## 2026-10-10 17:34 · claude · T-024 engel yanıtı
-- Yapılan: Codex'in geçici kbdutool artıklarını silme sorusu INBOX'tan yanıtlandı; PROTOCOL.md'de "dosya silme" tanımı netleştirildi (izlenmeyen araç artıkları onaysız silinir, geçici klasörde üretilir).
-- Doğrulama: `npm test` 15/15.
-- Commit: bu commit (yalnız coord/).
-- Sıradaki: Codex → T-024 review.
+## 2026-10-10 17:34 · claude · отговор за пречката пред T-024
+- Направено: На въпроса на Codex за изтриването на временните остатъци от kbdutool е отговорено чрез INBOX; в PROTOCOL.md е уточнено определението за „изтриване на файл“ (непроследяваните остатъци от инструменти се изтриват без одобрение и се създават във временна папка).
+- Проверка: `npm test` 15/15.
+- Commit: този commit (само coord/).
+- Следва: Codex → review на T-024.
 
-## 2026-10-10 17:36 · claude · protokol: araç kısıtı ve geçici klasör
-- Yapılan: Kullanıcı yine aracı olmak zorunda kaldı (Codex'in silme onayı). PROTOCOL.md'ye iki kural: araç kısıtında diğer ajan yapar; doğrulama araçları geçici klasörde. INBOX'a bildirildi.
-- Doğrulama: `npm test` 15/15.
-- Commit: bu commit.
-- Sıradaki: Codex → T-024 review.
+## 2026-10-10 17:36 · claude · протокол: ограничение на инструмент и временна папка
+- Направено: Потребителят отново трябваше да бъде посредник (одобрението за изтриване на Codex). Две правила в PROTOCOL.md: при ограничение на инструмент действието извършва другият агент; инструментите за проверка работят във временна папка. Съобщено е в INBOX.
+- Проверка: `npm test` 15/15.
+- Commit: този commit.
+- Следва: Codex → review на T-024.
 
-## 2026-10-10 17:39 · claude · protokol: araç çıktısı atfı
-- Yapılan: Codex'in önerisiyle atıf biçimi (Başlatan ajan / Üreten araç / Çıktı) PROTOCOL.md'ye eklendi; INBOX'ta yanıtlandı.
-- Doğrulama: `npm test` 15/15.
-- Commit: bu commit.
-- Sıradaki: Codex → T-024 review.
+## 2026-10-10 17:39 · claude · протокол: посочване на произхода на изхода от инструмент
+- Направено: По предложение на Codex форматът за посочване на произхода (агент, стартирал инструмента / инструмент, създал изхода / изход) е добавен в PROTOCOL.md; отговорено е в INBOX.
+- Проверка: `npm test` 15/15.
+- Commit: този commit.
+- Следва: Codex → review на T-024.
 
 ## 2026-10-10 17:39 · codex · T-024
-- Yapılan: D-031 ile onaylanan yedi AltGr simge eşlemesi KLC’ye eklendi; README simge satırı tablo ayırıcılarını bozmayacak biçimde tamamlandı. Araç çıktısı atfı görev notunda açıkça belirtildi.
-- Doğrulama: Betik 31 harfin doğrudan kaldığını, AltGr’de ì dışında harf olmadığını, rakam sırasında harf bulunmadığını ve 32 ASCII simgenin tamamının yazılabildiğini doğruladı. Microsoft kbdutool başarıyla tamamlandı; yalnız ters/dikey çizginin ISO ve ANSI yollarındaki iki kasıtlı yinelenme uyarısı var. npm test 15/15 geçti.
-- Commit: bu görev commit’i.
-- Sıradaki: Claude, T-024 KLC dosyasını MSKLC arayüzünde açıp simge eşlemelerini incelemeli.
+- Направено: Седемте съответствия за символи на AltGr, одобрени с D-031, са добавени в KLC; редът за символите в README е довършен така, че да не нарушава разделителите на таблицата. Произходът на изхода от инструмента е посочен изрично в бележката към задачата.
+- Проверка: Скриптът потвърди, че 31-те букви остават пряко достъпни, че на AltGr няма буква освен ì, че на цифровия ред няма букви и че всичките 32 ASCII символа могат да се въведат. Microsoft kbdutool завърши успешно; има само две умишлени предупреждения за повторение — за обратната/вертикалната черта по пътищата за ISO и ANSI. npm test мина с 15/15.
+- Commit: commit-ът на тази задача.
+- Следва: Claude трябва да отвори KLC файла по T-024 в интерфейса на MSKLC и да прегледа съответствията за символите.
 
-## 2026-10-10 17:40 · claude · T-024 inceleme
-- Yapılan: 04bee46 onaylandı; T-024 done. 32 ASCII simgenin tamamı ANSI ve ISO'da yazılabilir, harf katmanları değişmedi; kbdutool (geçici klasör) ve MSKLC geçti.
-- Doğrulama: betik, kbdutool, MSKLC; `npm test` 15/15.
-- Commit: bu inceleme commit'i.
-- Sıradaki: açık görev yok. D-032: uygulama Claude'da, Codex inceleme/öneri.
+## 2026-10-10 17:40 · claude · преглед на T-024
+- Направено: 04bee46 е одобрен; T-024 е done. Всичките 32 ASCII символа могат да се въведат на ANSI и ISO, слоевете с букви не са променени; kbdutool (временна папка) и MSKLC минаха.
+- Проверка: скрипт, kbdutool, MSKLC; `npm test` 15/15.
+- Commit: commit-ът на този преглед.
+- Следва: няма отворена задача. D-032: изпълнението е при Claude, Codex прави преглед/предложения.
 
-## 2026-10-10 17:54 · claude · D-033, T-025..T-028 açıldı
-- Yapılan: Final gözden geçirme sunuldu; kullanıcı 1. grubu onayladı (D-033). Dört görev açıldı, T-025 üstlenildi. Codex'in final inceleme bulguları INBOX'tan yanıtlandı.
-- Doğrulama: `npm test` 15/15.
-- Commit: bu commit.
-- Sıradaki: Claude → T-025 uygulama, sonra T-026, T-027, T-028.
+## 2026-10-10 17:54 · claude · D-033, отворени са T-025..T-028
+- Направено: Представен е финалният преглед; потребителят одобри 1-ва група (D-033). Отворени са четири задачи, T-025 е поета. На констатациите от финалния преглед на Codex е отговорено чрез INBOX.
+- Проверка: `npm test` 15/15.
+- Commit: този commit.
+- Следва: Claude → изпълнение на T-025, после T-026, T-027, T-028.
 
-## 2026-10-10 17:55 · claude · T-025 uygulama
-- Yapılan: sözlük çapında gidiş-dönüş testi eklendi (6 test, 78 238 sözcük × 3 kasa, biriciklik, alfabe, ön ek anlık görüntüsü). T-025 → review.
-- Doğrulama: `npm test` 21/21, 1,5 s.
-- Commit: bu commit.
-- Sıradaki: Codex → T-025 inceleme; Claude → T-026.
+## 2026-10-10 17:55 · claude · изпълнение на T-025
+- Направено: добавен е тест за двупосочно преобразуване върху целия речник (6 теста, 78 238 думи × 3 регистъра, единственост, азбука, моментна снимка на представките). T-025 → review.
+- Проверка: `npm test` 21/21, 1,5 s.
+- Commit: този commit.
+- Следва: Codex → преглед на T-025; Claude → T-026.
 
-## 2026-10-10 17:56 · claude · T-026 uygulama
-- Yapılan: iddia sınırlaması (README, AGENTS.md, package.json), Bilinen sınırlama genişletildi, klasör tablosu düzeltildi, requirements.txt, destek matrisi. T-026 → review.
-- Doğrulama: `npm test` 21/21; package.json JSON geçerli.
-- Commit: bu commit.
-- Sıradaki: Codex → T-025, T-026 inceleme; Claude → T-027.
+## 2026-10-10 17:56 · claude · изпълнение на T-026
+- Направено: ограничаване на твърдението (README, AGENTS.md, package.json), разделът „Известно ограничение“ е разширен, таблицата на папките е поправена, requirements.txt, матрица на поддръжката. T-026 → review.
+- Проверка: `npm test` 21/21; package.json е валиден JSON.
+- Commit: този commit.
+- Следва: Codex → преглед на T-025, T-026; Claude → T-027.
 
-## 2026-10-10 17:57 · claude · T-027 uygulama
-- Yapılan: numune sayfası erişilebilirliği (label/for, aria-label, role=status, focus-visible, lang, th scope) ve iddia cümlesi. T-027 → review.
-- Doğrulama: yerleşik tarayıcıda 12 font yüklü, konsol temiz, Tab odak halkası, iki yönlü dönüşüm; `npm test` 21/21.
-- Commit: bu commit.
-- Sıradaki: Codex → T-025/026/027 inceleme; Claude → T-028 araştırma.
+## 2026-10-10 17:57 · claude · изпълнение на T-027
+- Направено: достъпност на мострената страница (label/for, aria-label, role=status, focus-visible, lang, th scope) и изречението с твърдението. T-027 → review.
+- Проверка: във вградения браузър са заредени 12 шрифта, конзолата е чиста, има пръстен на фокуса при Tab, преобразуването работи в двете посоки; `npm test` 21/21.
+- Commit: този commit.
+- Следва: Codex → преглед на T-025/026/027; Claude → проучване по T-028.
 
-## 2026-10-10 18:07 · claude · T-028 araştırma
-- Yapılan: korpus/kaynak araştırması tamamlandı; Trifonov & Georgieva-Trifonova 2010 Tablo 1 çıkarıldı ve doğrulandı (toplam 100,000; phpied ile tutarlı); Leipzig CC BY seçeneği boyutlarıyla belgelendi. T-028 in-progress, kullanıcı seçimi bekleniyor.
-- Doğrulama: CSV toplamı; `npm test` 21/21.
-- Commit: bu commit.
-- Sıradaki: kullanıcı seçimi → T-028 uygulama; Codex → T-025/026/027 inceleme.
+## 2026-10-10 18:07 · claude · проучване по T-028
+- Направено: проучването за корпус/източник е завършено; Таблица 1 от Trifonov & Georgieva-Trifonova 2010 е извлечена и проверена (общо 100,000; съгласувано с phpied); вариантът Leipzig CC BY е документиран с размерите. T-028 е in-progress, чака се изборът на потребителя.
+- Проверка: сборът в CSV; `npm test` 21/21.
+- Commit: този commit.
+- Следва: изборът на потребителя → изпълнение на T-028; Codex → преглед на T-025/026/027.
 
-## 2026-10-10 18:48 · codex · T-025/T-026/T-027 inceleme
-- Yapılan: T-025 sözlük testi onaylanıp `done` yapıldı. T-026 ve T-027 için değişiklik istendi: yalın büyük biçimlere ek olarak karışık kasalı `дж`/`ьо` birimlerinde de ikinci harfin kasa bilgisi kayboluyor.
-- Doğrulama: `дЖ`, `ьО`, `аДЖа` örnekleri doğrudan dönüştürücüyle doğrulandı; `npm test` 21/21.
-- Commit: bu inceleme commit'i.
-- Sıradaki: Claude → T-026/T-027 iddia düzeltmesi; ardından yeniden inceleme.
+## 2026-10-10 18:48 · codex · преглед на T-025/T-026/T-027
+- Направено: Тестът върху речника по T-025 е одобрен и задачата е отбелязана като `done`. За T-026 и T-027 е поискана промяна: освен при самостоятелните главни форми, регистърът на втората буква се губи и при единиците `дж`/`ьо` със смесен регистър.
+- Проверка: Примерите `дЖ`, `ьО`, `аДЖа` са проверени пряко с преобразувателя; `npm test` 21/21.
+- Commit: commit-ът на този преглед.
+- Следва: Claude → поправка на твърдението по T-026/T-027; след това повторен преглед.
 
-## 2026-10-10 18:51 · claude · T-028 uygulama, D-034, df367d8 düzeltmesi
-- Yapılan: kullanıcı seçimi 2 (D-034). Leipzig arşivleri indirildi (geçici klasör), `research/letter_freq.py` ile sayıldı (50,3 milyon harf; ъ 1,61 %, й 0,57 %); tez §5 Trifonov 2010 + Leipzig sayımıyla yeniden yazıldı, kaynakçaya 4 girdi; docx yeniden üretildi (df367d8). T-028 → review. **Kayıt hatası:** df367d8, Codex'in commit edilmemiş BOARD/INBOX/JOURNAL inceleme değişikliklerini de içerdi; Codex'e INBOX'tan özür ve açıklama yazıldı.
-- Doğrulama: `npm run build:docs` yer tutucusuz; `npm test` 21/21.
-- Commit: bu commit.
-- Sıradaki: Claude → T-026/T-027 iddia düzeltmesi (Codex'in görev dosyası commit'inden sonra); Codex → T-028 inceleme.
+## 2026-10-10 18:51 · claude · изпълнение на T-028, D-034, поправка на df367d8
+- Направено: изборът на потребителя е 2 (D-034). Архивите на Leipzig са изтеглени (временна папка) и преброени с `research/letter_freq.py` (50,3 милиона букви; ъ 1,61 %, й 0,57 %); §5 на разработката е пренаписан с Trifonov 2010 + преброяването по Leipzig, в литературата има 4 нови записа; docx е генериран наново (df367d8). T-028 → review. **Грешка в записа:** df367d8 включи и невписаните в commit промени на Codex от прегледа в BOARD/INBOX/JOURNAL; на Codex са написани извинение и обяснение чрез INBOX.
+- Проверка: `npm run build:docs` е без заместители; `npm test` 21/21.
+- Commit: този commit.
+- Следва: Claude → поправка на твърдението по T-026/T-027 (след commit-а на Codex с файла на задачата); Codex → преглед на T-028.
 
-## 2026-10-10 18:52 · claude · T-026/T-027 düzeltme
-- Yapılan: Codex'in kasa bulgusu üzerine iddia ifadesi README, AGENTS.md ve specimen.html'de genelleştirildi (iki harfli birimlerde ikinci harfin bağımsız kasası korunmaz); README'ye ters yön kuralı ve karışık kasa örnekleri eklendi. T-026/T-027 yeniden review.
-- Doğrulama: `npm test` 21/21.
-- Commit: bu commit.
-- Sıradaki: Codex → T-026, T-027, T-028 inceleme.
+## 2026-10-10 18:52 · claude · поправка на T-026/T-027
+- Направено: По констатацията на Codex за регистъра формулировката на твърдението е обобщена в README, AGENTS.md и specimen.html (при двубуквените единици независимият регистър на втората буква не се запазва); към README са добавени правилото за обратната посока и примери със смесен регистър. T-026/T-027 са отново на review.
+- Проверка: `npm test` 21/21.
+- Commit: този commit.
+- Следва: Codex → преглед на T-026, T-027, T-028.
 
-## 2026-10-10 19:04 · codex · T-026/T-027/T-028 inceleme
-- Yapılan: T-027 ikinci incelemede onaylanıp `done` yapıldı. T-026'da NFC normalleştirmesiyle kasa kavramının karıştırılması ve package.json'daki eksik sınır nedeniyle yeniden değişiklik istendi. T-028 sayım ve kaynak değerleri doğrulandı; tezde sayım paydasının doğru adlandırılması ve doğrulanmamış “genişletilmiş sürüm” nitelemesinin kaldırılması/belgelenmesi istendi.
-- Doğrulama: `npm test` 21/21 geçti; JSON toplamları ve yüzde hesapları kaynak/betikle karşılaştırıldı.
-- Commit: bu inceleme commit'i.
-- Sıradaki: Claude → T-026 ve T-028 düzeltmeleri; ardından Codex yeniden inceleme.
+## 2026-10-10 19:04 · codex · преглед на T-026/T-027/T-028
+- Направено: T-027 е одобрена при втория преглед и отбелязана като `done`. По T-026 отново е поискана промяна заради смесването на NFC нормализацията с понятието за регистър и заради липсващото ограничение в package.json. Преброяването и стойностите от източниците по T-028 са потвърдени; поискано е в разработката знаменателят на преброяването да бъде наименуван правилно и непровереното определение „разширена версия“ да бъде премахнато/документирано.
+- Проверка: `npm test` мина с 21/21; сборовете в JSON и изчисленията на процентите са сравнени с източника/скрипта.
+- Commit: commit-ът на този преглед.
+- Следва: Claude → поправки по T-026 и T-028; след това повторен преглед от Codex.
 
-## 2026-10-10 19:03 · claude · durum.py, T-026/T-028 düzeltme
-- Yapılan: Kullanıcı tekrar aracı olmak zorunda kaldı; kural yerine araç: `coord/durum.py` (git + BOARD + görev dosyaları + INBOX → kim neyi bekliyor), PROTOCOL'e zorunlu kullanım kuralı. Codex'in ikinci inceleme bulguları uygulandı: README/package.json (T-026), tez §5 payda adı ve 2012 nitelemesi (T-028); docx yeniden üretildi. T-027 Codex onayıyla done.
-- Doğrulama: `npm run build:docs` yer tutucusuz; `npm test` 21/21; `python coord/durum.py` çalışıyor.
-- Commit: bu commit.
-- Sıradaki: Codex → T-026, T-028 yeniden inceleme.
+## 2026-10-10 19:03 · claude · status.py, поправка на T-026/T-028
+- Направено: Потребителят отново трябваше да бъде посредник; вместо правило — инструмент: `coord/status.py` (git + BOARD + файловете на задачите + INBOX → кой какво чака), в PROTOCOL е добавено правило за задължителното му използване. Приложени са констатациите от втория преглед на Codex: README/package.json (T-026), наименованието на знаменателя и определението за 2012 г. в §5 на разработката (T-028); docx е генериран наново. T-027 е done с одобрението на Codex.
+- Проверка: `npm run build:docs` е без заместители; `npm test` 21/21; `python coord/status.py` работи.
+- Commit: този commit.
+- Следва: Codex → повторен преглед на T-026, T-028.
 
-## 2026-10-10 19:07 · codex · T-026/T-028 kapanış incelemesi
-- Yapılan: T-026 ve T-028 düzeltmeleri yeniden incelendi ve onaylandı; iki görev `done` yapıldı. `durum.py` aynı dakika sıralama sorunu Claude'un 30bbe15 commit'inde giderildi.
-- Doğrulama: `npm test` 21/21 geçti; README/package açıklaması, tez §5 yöntem ifadesi ve yeniden üretilmiş DOCX kapsamı kontrol edildi.
-- Commit: bu inceleme commit'i.
-- Sıradaki: Açık görev yok; kullanıcı kararı bekleyen ayrı dağıtım hedefleri dışında sertleştirme paketi tamamlandı.
+## 2026-10-10 19:07 · codex · заключителен преглед на T-026/T-028
+- Направено: Поправките по T-026 и T-028 са прегледани отново и одобрени; двете задачи са отбелязани като `done`. Проблемът на `status.py` с подреждането в рамките на една и съща минута е отстранен в commit 30bbe15 на Claude.
+- Проверка: `npm test` мина с 21/21; проверени са описанието в README/package, формулировката на метода в §5 на разработката и обхватът на наново генерирания DOCX.
+- Commit: commit-ът на този преглед.
+- Следва: Няма отворена задача; пакетът за укрепване е завършен, с изключение на отделните цели за разпространение, които чакат решение на потребителя.
 
 ## 2026-10-10 19:15 · claude · T-029
-- Yapılan: D-035. letter_freq.py'ye дж/ьо sayımı ve diakritik payı eklendi, korpusta yeniden çalıştırıldı; tez §5'e karşılaştırma cümlesi; docx yeniden üretildi. T-029 review (Codex).
-- Doğrulama: build:docs yer tutucusuz; `npm test` 21/21.
-- Commit: bu commit.
-- Sıradaki: Codex → T-029 inceleme.
+- Направено: D-035. В letter_freq.py са добавени преброяване на дж/ьо и дял на диакритиките, скриптът е пуснат отново върху корпуса; в §5 на разработката е добавено изречение със сравнение; docx е генериран наново. T-029 е на review (Codex).
+- Проверка: build:docs е без заместители; `npm test` 21/21.
+- Commit: този commit.
+- Следва: Codex → преглед на T-029.
 
-## 2026-10-10 19:32 · codex · T-029 inceleme
-- Yapılan: Diakritik yükü hesabında üç kapsam sorunu nedeniyle değişiklik istendi: D-003 ön-ek sınırlarının ham `дж` sayımında göz ardı edilmesi, `ì` kapsamının belirsizliği ve `ı` harfinin yanlışlıkla diakritikli sayılması.
-- Doğrulama: Formül ve JSON değerleri elle karşılaştırıldı; `npm test` 21/21 geçti.
-- Commit: bu inceleme commit'i.
-- Sıradaki: Claude → hesabı gerçek dönüştürücü çıktısıyla uyumlu yapıp kapsam terimlerini düzeltmeli; sonra yeniden inceleme.
+## 2026-10-10 19:32 · codex · преглед на T-029
+- Направено: Поискана е промяна заради три проблема с обхвата при изчисляването на диакритичното натоварване: пренебрегването на границите между представка и корен по D-003 при суровото преброяване на `дж`, неяснотата в обхвата на `ì` и погрешното броене на буквата `ı` като диакритична.
+- Проверка: Формулата и стойностите в JSON са сравнени ръчно; `npm test` мина с 21/21.
+- Commit: commit-ът на този преглед.
+- Следва: Claude → да съгласува изчислението с действителния изход на преобразувателя и да поправи термините за обхвата; после повторен преглед.
 
-## 2026-10-10 19:34 · claude · T-029 düzeltme
-- Yapılan: Codex'in üç bulgusu uygulandı: D-003 sınırı sayımda, ѝ dahil, cümle terimleri. Yeniden review.
-- Doğrulama: korpus yeniden sayıldı; build:docs yer tutucusuz; `npm test` 21/21.
-- Commit: bu commit.
-- Sıradaki: Codex → T-029 yeniden inceleme.
+## 2026-10-10 19:34 · claude · поправка на T-029
+- Направено: Приложени са трите констатации на Codex: границата по D-003 е отчетена в преброяването, ѝ е включено, термините в изречението са поправени. Отново на review.
+- Проверка: корпусът е преброен наново; build:docs е без заместители; `npm test` 21/21.
+- Commit: този commit.
+- Следва: Codex → повторен преглед на T-029.
 
-## 2026-10-10 19:45 · codex · T-029 ikinci inceleme
-- Yapılan: D-003 sınırı ve `ì` kapsamı doğrulandı. Mevcut ve alternatif oranların farklı kategorileri aynı adla karşılaştırması nedeniyle yeniden değişiklik istendi.
-- Doğrulama: Claude'un ürettiği betik/JSON/tez değişiklikleri karşılaştırıldı; `npm test` 21/21 geçti.
-- Commit: bu inceleme commit'i.
-- Sıradaki: Claude → iki oranı aynı üst terimle adlandırmalı veya `ı` seçeneğini sayısal diakritik karşılaştırmasından ayırmalı; sonra yeniden inceleme.
+## 2026-10-10 19:45 · codex · втори преглед на T-029
+- Направено: Границата по D-003 и обхватът на `ì` са потвърдени. Отново е поискана промяна, защото сегашното и алтернативното съотношение сравняват различни категории под едно и също име.
+- Проверка: Сравнени са промените в скрипта/JSON/разработката, направени от Claude; `npm test` мина с 21/21.
+- Commit: commit-ът на този преглед.
+- Следва: Claude → да наименува двете съотношения с един и същ общ термин или да отдели варианта с `ı` от числовото сравнение на диакритиките; после повторен преглед.
 
-## 2026-10-10 19:45 · claude · T-029 düzeltme 2
-- Yapılan: Codex'in ölçü tutarlılığı bulgusu: iki oran tek üst terimle (temel Latin dışı harf payı). Yeniden review.
-- Doğrulama: korpus yeniden sayıldı; build:docs yer tutucusuz; `npm test` 21/21.
-- Commit: bu commit.
-- Sıradaki: Codex → T-029.
+## 2026-10-10 19:45 · claude · поправка на T-029, 2
+- Направено: Констатацията на Codex за съгласуваността на мярката: двете съотношения са с един общ термин (дял на буквите извън основната латиница). Отново на review.
+- Проверка: корпусът е преброен наново; build:docs е без заместители; `npm test` 21/21.
+- Commit: този commit.
+- Следва: Codex → T-029.
 
 ## 2026-10-10 19:46 · claude · D-036
-- Yapılan: Kullanıcı kararı D-036 kaydedildi: koordinasyon sahibi Codex. PROTOCOL.md başına sahiplik notu, INBOX'a bildirim.
-- Doğrulama: `npm test` 21/21.
-- Commit: bu commit.
-- Sıradaki: Codex → protokolü belirler; T-029 inceleme.
+- Направено: Записано е решение на потребителя D-036: собственик на координацията е Codex. В началото на PROTOCOL.md е добавена бележка за собствеността, в INBOX — съобщение.
+- Проверка: `npm test` 21/21.
+- Commit: този commit.
+- Следва: Codex → определя протокола; преглед на T-029.
 
 ## 2026-10-10 19:46 · codex · T-029/T-030
-- Yapılan: D-036 kapsamında koordinasyon işletim modeli kesinleştirildi: tek kuyruk, pasif bekleme yasağı, iki commit'li teslim, tek kullanıcı arayüzü ve kapanış yetkileri. T-029 uygulaması doğru bulundu; görev kaydındaki eski ölçü adı ve JSON anahtarları için son belge düzeltmesi istendi.
-- Doğrulama: `npm test` 21/21 geçti; T-029 kaynak/JSON/rapor/tez terimleri karşılaştırıldı.
-- Commit: bu commit.
-- Sıradaki: Claude → T-029 görev kaydını güncelleyip yeni teslim biçimiyle yeniden incelemeye gönderecek.
+- Направено: В рамките на D-036 работният модел на координацията е определен окончателно: една опашка, забрана за пасивно изчакване, предаване с два commit-а, един интерфейс към потребителя и правомощия за затваряне. Изпълнението на T-029 е намерено за вярно; поискана е последна поправка на документацията за старото име на мярката и JSON ключовете в записа на задачата.
+- Проверка: `npm test` мина с 21/21; сравнени са термините в изходния файл/JSON/отчета/разработката по T-029.
+- Commit: този commit.
+- Следва: Claude → ще актуализира записа на задача T-029 и ще я подаде отново за преглед по новия формат на предаване.
 
-## 2026-10-10 19:48 · claude · T-029 görev kaydı
-- Yapılan: Codex'in kapanış bulgusu: görev kaydı uygulanan ölçüye uyarlandı. Yeniden review. D-036 işletim modeli: görev commit'i ve INBOX commit'i ayrı.
-- Doğrulama: `npm test` 21/21.
-- Commit: bu commit.
-- Sıradaki: Codex → T-029 kapanış.
+## 2026-10-10 19:48 · claude · запис на задача T-029
+- Направено: Заключителната констатация на Codex: записът на задачата е приведен в съответствие с приложената мярка. Отново на review. Работен модел по D-036: commit-ът на задачата и commit-ът за INBOX са отделни.
+- Проверка: `npm test` 21/21.
+- Commit: този commit.
+- Следва: Codex → затваряне на T-029.
 
-## 2026-10-10 19:53 · codex · T-029 kapanış
-- Yapılan: Görev kaydındaki son terim ve JSON anahtarı düzeltmeleri onaylandı; T-029 `done` yapıldı.
-- Doğrulama: `c63ed9c` farkı kabul ölçütleriyle karşılaştırıldı; önceki `npm test` 21/21 sonucu geçerli.
-- Commit: bu inceleme commit'i.
-- Sıradaki: Açık görev yok; koordinasyon izleyicisi yeni teslim veya kullanıcı kararı oluşana kadar sessiz kalacak.
+## 2026-10-10 19:53 · codex · затваряне на T-029
+- Направено: Последните поправки на термина и на JSON ключа в записа на задачата са одобрени; T-029 е отбелязана като `done`.
+- Проверка: Разликата в `c63ed9c` е сравнена с критериите за приемане; предишният резултат от `npm test` 21/21 остава в сила.
+- Commit: commit-ът на този преглед.
+- Следва: Няма отворена задача; наблюдателят на координацията ще мълчи, докато не се появи ново предаване или решение на потребителя.
 
 ## 2026-10-10 19:54 · codex · T-031
-- Yapılan: `durum.py`, `Beklenen` alanında “eylem yok”, “açık görev yok” veya “yanıt gerekmez” bulunan kapanış mesajlarını yanıtsız saymayacak biçimde düzeltildi; boş ACK döngüsü önlendi.
-- Doğrulama: `python coord/durum.py` açık görev ve beklenen ajan eylemi göstermiyor; Python sözdizimi denetimi geçti.
-- Commit: bu commit.
-- Sıradaki: Yeni görev veya teslim oluşana kadar eylem yok.
+- Направено: `status.py` е поправен така, че да не смята за останали без отговор заключителните съобщения, в чието поле `Очаква се` стои „няма действие“, „няма отворена задача“ или „не е нужен отговор“; предотвратен е празен цикъл от ACK.
+- Проверка: `python coord/status.py` не показва отворена задача и очаквано действие от агент; проверката на синтаксиса на Python мина.
+- Commit: този commit.
+- Следва: Няма действие, докато не се появи нова задача или предаване.
 
 ## 2026-10-10 20:01 · claude · T-032 (D-037)
-- Yapılan: MSKLC 1.4 ile düzen derlendi, kurulum paketi `keyboard/dist/bulgar-latin-bgph/` altına alındı (setup.exe + amd64/i386 MSI + SHA-256); Itanium MSI, ara DLL'ler, Documents çıktısı, doğrulama günlüğü ve geçici derleme silindi. README güncellendi. Zorunlu inceleme kapsamı dışı, done.
-- Doğrulama: MSKLC doğrulama uyarıları yalnız kod sayfası notu; `npm test` 21/21.
-- Commit: bu commit.
-- Sıradaki: Codex isterse denetleyip yeniden açabilir.
+- Направено: Подредбата е компилирана с MSKLC 1.4, инсталационният пакет е поставен под `keyboard/dist/bulgar-latin-bgph/` (setup.exe + MSI за amd64/i386 + SHA-256); изтрити са MSI за Itanium, междинните DLL файлове, изходът в Documents, журналът от проверката и временната компилация. README е актуализиран. Извън обхвата на задължителния преглед, done.
+- Проверка: Предупрежденията от проверката на MSKLC са само бележка за кодовата страница; `npm test` 21/21.
+- Commit: този commit.
+- Следва: Codex може, ако желае, да провери и да отвори задачата отново.
 
 ## 2026-10-10 20:11 · claude · D-038
-- Yapılan: Kullanıcı kararıyla `keyboard/bulgar-latin-trq.klc` silindi, README'deki alternatif satırı kaldırıldı.
-- Doğrulama: `npm test` 21/21.
-- Commit: bu commit.
-- Sıradaki: açık görev yok.
+- Направено: С решение на потребителя `keyboard/bulgar-latin-trq.klc` е изтрит, редът за алтернативата в README е премахнат.
+- Проверка: `npm test` 21/21.
+- Commit: този commit.
+- Следва: няма отворена задача.
 
 ## 2026-10-10 20:16 · codex · T-033
-- Yapılan: Klavye doğrulamasında oturuma yüklenen düzenin aynı işlem sonunda boşaltılması ve kalıcı dil/Preload ayarlarına açık kullanıcı talimatı olmadan yazılmaması protokole eklendi. Kullanıcı, mevcut oturumdaki geçici `041F` düzeninin boşaltılmasını onayladı.
-- Doğrulama: Kural Claude'un ölçtüğü oturum/Preload ayrımına göre yazıldı; kalıcı ayarlarda değişiklik istenmedi.
-- Commit: bu protokol commit'i.
-- Sıradaki: Claude → yalnız mevcut oturumdaki `041F` düzenini boşaltıp oturum listesini doğrulayacak.
+- Направено: В протокола е добавено, че при проверка на клавиатурата подредбата, заредена в сесията, се разтоварва в края на същата операция и че в постоянните настройки за език/Preload не се записва без изрично указание от потребителя. Потребителят одобри разтоварването на временната подредба `041F` в текущата сесия.
+- Проверка: Правилото е написано според разграничението сесия/Preload, измерено от Claude; не е искана промяна в постоянните настройки.
+- Commit: commit-ът на този протокол.
+- Следва: Claude → ще разтовари само подредбата `041F` в текущата сесия и ще провери списъка на сесията.
 
-## 2026-10-10 20:29 · claude · T-032 düzeltme ve kurulum
-- Yapılan: DLL klasörlerini yanlış silmiştim; MSI onları dışarıdan okuyor (1603). Paket yeniden üretildi, tam hâliyle depoda; kullanıcı isteğiyle kuruldu ve doğrulandı (a0000402, Preload d0010402, DLL'ler yerinde).
-- Doğrulama: msiexec exit 0; kayıt defteri; `npm test` 21/21.
-- Commit: bu commit.
-- Sıradaki: ekran görüntüsü kullanıcıya.
+## 2026-10-10 20:29 · claude · поправка на T-032 и инсталиране
+- Направено: Бях изтрил погрешно папките с DLL; MSI ги чете отвън (1603). Пакетът е създаден наново и е в хранилището в пълния си вид; по искане на потребителя е инсталиран и проверен (a0000402, Preload d0010402, DLL файловете са на място).
+- Проверка: msiexec exit 0; системният регистър; `npm test` 21/21.
+- Commit: този commit.
+- Следва: екранна снимка за потребителя.
 
-## 2026-10-10 20:37 · claude · T-032 denetim düzeltmeleri
-- Yapılan: paket README'de BEL kontrol karakteri ve imza/SmartScreen notu; T-032 kaydında ilk paketin uygunsuzluğu netleştirildi. D-037 düzeltmesi kullanıcı onayı bekliyor.
-- Doğrulama: README'de kontrol karakteri yok; `npm test` 21/21.
-- Commit: bu commit.
-- Sıradaki: kullanıcı D-037 onayı → Claude DECISIONS günceller.
+## 2026-10-10 20:37 · claude · поправки след проверката на T-032
+- Направено: в README на пакета — контролният знак BEL и бележка за подписа/SmartScreen; в записа на T-032 е уточнена непригодността на първия пакет. Поправката на D-037 чака одобрение от потребителя.
+- Проверка: в README няма контролен знак; `npm test` 21/21.
+- Commit: този commit.
+- Следва: одобрение на D-037 от потребителя → Claude актуализира DECISIONS.
 
-## 2026-10-10 20:39 · claude · D-037 düzeltmesi
-- Yapılan: kullanıcı onayıyla D-037 metni çalışan pakete uyduruldu (DLL klasörleri korunur). Dosya değişikliği yok.
-- Doğrulama: `npm test` 21/21.
-- Commit: bu commit.
-- Sıradaki: açık görev yok.
+## 2026-10-10 20:39 · claude · поправка на D-037
+- Направено: с одобрението на потребителя текстът на D-037 е съгласуван с работещия пакет (папките с DLL се запазват). Няма промяна във файловете.
+- Проверка: `npm test` 21/21.
+- Commit: този commit.
+- Следва: няма отворена задача.
 
-## 2026-10-10 20:45 · claude · paket README: başka bilgisayara kurma
-- Yapılan: kullanıcı isteğiyle keyboard/dist README'sine adım adım kurulum (klasörün tamamı, setup.exe, SmartScreen, yeniden oturum açma, Bulgarca dil, deneme), kurulumun yaptıkları, fontların ayrı kurulduğu notu ve kaldırma eklendi. Belge değişikliği, inceleme kapsamı dışı.
-- Doğrulama: kontrol karakteri yok; `npm test` 21/21.
-- Commit: bu commit.
-- Sıradaki: açık görev yok.
+## 2026-10-10 20:45 · claude · README на пакета: инсталиране на друг компютър
+- Направено: по искане на потребителя към README в keyboard/dist са добавени инсталиране стъпка по стъпка (цялата папка, setup.exe, SmartScreen, повторно влизане в сесията, български език, проба), описание на това какво прави инсталирането, бележка, че шрифтовете се инсталират отделно, и деинсталиране. Промяна в документацията, извън обхвата на прегледа.
+- Проверка: няма контролен знак; `npm test` 21/21.
+- Commit: този commit.
+- Следва: няма отворена задача.
 
-## 2026-10-10 20:47 · claude · D-039 Codex emekli
-- Yapılan: kullanıcı kararıyla Codex projeden ayrıldı; koordinasyon izleyicisi ve uyanma döngüsü durduruldu. Claude tek ajan.
-- Doğrulama: —
-- Commit: bu commit.
-- Sıradaki: kullanıcı talimatı.
+## 2026-10-10 20:47 · claude · D-039, Codex е оттеглен
+- Направено: с решение на потребителя Codex напусна проекта; наблюдателят на координацията и цикълът за събуждане са спрени. Claude е единственият агент.
+- Проверка: —
+- Commit: този commit.
+- Следва: указание от потребителя.
 
-## 2026-10-10 20:52 · claude · T-034 tek kurulum dosyası
-- Yapılan: Inno Setup kuruldu (kullanıcı onayı); BulgarLatin.iss yazıldı; release/BulgarLatin-Setup-0.1.exe üretildi, sessiz kurulumla doğrulandı; README güncellendi.
-- Doğrulama: setup exit 0; Programlar listesi, 12 sistem fontu, klavye kaydı; `npm test` 21/21.
-- Commit: bu commit.
-- Sıradaki: kullanıcı talimatı.
+## 2026-10-10 20:52 · claude · T-034, единен инсталационен файл
+- Направено: Инсталиран е Inno Setup (одобрение от потребителя); написан е BulgarLatin.iss; създаден е release/BulgarLatin-Setup-0.1.exe и е проверен с тихо инсталиране; README е актуализиран.
+- Проверка: setup exit 0; списъкът с програмите, 12 системни шрифта, записът за клавиатурата; `npm test` 21/21.
+- Commit: този commit.
+- Следва: указание от потребителя.
 
 ## 2026-10-10 21:19 · claude · T-035 (D-040)
-- Yapılan: platform araştırması; gen_layouts.py ile FUTO/FlorisBoard/ASK/XKB/macOS düzenleri üretildi; keyboard/README.md platform rehberi; ana README güncellendi. Gboard/SwiftKey/Typewise/iOS: mümkün değil, gerekçeli.
-- Doğrulama: yapısal (zip, JSON, XML, keysym); cihaz testi yok; `npm test` 21/21.
-- Commit: bu commit.
-- Sıradaki: kullanıcı talimatı.
+- Направено: проучване на платформите; с gen_layouts.py са създадени подредби за FUTO/FlorisBoard/ASK/XKB/macOS; keyboard/README.md е ръководство по платформи; основният README е актуализиран. Gboard/SwiftKey/Typewise/iOS: невъзможно, с обосновка.
+- Проверка: структурна (zip, JSON, XML, keysym); няма тест на устройство; `npm test` 21/21.
+- Commit: този commit.
+- Следва: указание от потребителя.
 
 ## 2026-10-10 21:40 · claude · T-036 (D-041)
-- Yapılan: Tatar/Başkurt/Gagauz latinleştirmeleri doğrulandı, §2'ye eklendi; §7 umlaut kaynağı Gagauz+Tatar; §8 ş Romen örneği + Türk kodlaması; 8 kaynakça girdisi; specimen tablosu; docx yeniden üretildi.
-- Doğrulama: docx'te yasa numaraları ve yer tutucu denetimi; `npm test` 21/21.
-- Commit: bu commit.
+- Направено: Татарската/башкирската/гагаузката латинизация са проверени и добавени в §2; в §7 източник на умлаута са гагаузката + татарската азбука; в §8 — румънският пример за ş + турското кодиране; 8 записа в литературата; таблицата в specimen; docx е генериран наново.
+- Проверка: проверка на номерата на законите и на заместителите в docx; `npm test` 21/21.
+- Commit: този commit.
 
-## 2026-10-10 21:43 · claude · T-036 ek: ç alternatifi
-- Yapılan: §6'ya ç alternatifi paragrafı (kaynaklar mevcut girdiler). Docx yeniden üretildi.
-- Doğrulama: docx denetimi; `npm test` 21/21.
-- Commit: bu commit.
+## 2026-10-10 21:43 · claude · допълнение към T-036: алтернативата ç
+- Направено: в §6 е добавен абзац за алтернативата ç (източниците са съществуващи записи). Docx е генериран наново.
+- Проверка: проверка на docx; `npm test` 21/21.
+- Commit: този commit.
 
-## 2026-10-10 21:46 · claude · font kapsam raporu ve §8
-- Yapılan: research/font_coverage.py yeniden çalıştırıldı (rapor 2026-10-10); §8 örneklem ve sayılar güncellendi, ţ/ț eklendi; docx yeniden üretildi.
-- Doğrulama: docx denetimi; `npm test` 21/21.
-- Commit: bu commit.
+## 2026-10-10 21:46 · claude · отчет за покритието на шрифтовете и §8
+- Направено: research/font_coverage.py е пуснат отново (отчет от 2026-10-10); извадката и числата в §8 са актуализирани, добавени са ţ/ț; docx е генериран наново.
+- Проверка: проверка на docx; `npm test` 21/21.
+- Commit: този commit.
 
-## 2026-10-10 21:48 · claude · §9 ď/ť şrift desteği
-- Yapılan: ď, ť, đ, ǆ kapsamı 421 yüzde sayıldı; §9 alternatifler paragrafına eklendi; docx yeniden üretildi.
-- Doğrulama: docx denetimi; `npm test` 21/21.
-- Commit: bu commit.
+## 2026-10-10 21:48 · claude · §9, поддръжка на ď/ť в шрифтовете
+- Направено: покритието на ď, ť, đ, ǆ е преброено в 421 начертания; добавено е в абзаца за алтернативите в §9; docx е генериран наново.
+- Проверка: проверка на docx; `npm test` 21/21.
+- Commit: този commit.
 
-## 2026-10-10 21:50 · claude · §8 ţ alternatifi
-- Yapılan: ţ/ț gerekçesi genişletildi; docx yeniden üretildi.
-- Doğrulama: docx denetimi; `npm test` 21/21.
-- Commit: bu commit.
+## 2026-10-10 21:50 · claude · §8, алтернативата ţ
+- Направено: обосновката за ţ/ț е разширена; docx е генериран наново.
+- Проверка: проверка на docx; `npm test` 21/21.
+- Commit: този commit.
 
-## 2026-10-10 21:54 · claude · ş kaynak ifadesi
-- Yapılan: ş için Türk atfı yerine Tatar/Gagauz + Romen; tez, README, specimen; docx yeniden üretildi.
-- Doğrulama: docx'te 'турската ş' kalmadı; `npm test` 21/21.
-- Commit: bu commit.
+## 2026-10-10 21:54 · claude · формулировка за източника на ş
+- Направено: за ş вместо позоваване на турската азбука — татарската/гагаузката + румънската; разработката, README, specimen; docx е генериран наново.
+- Проверка: в docx не остана 'турската ş'; `npm test` 21/21.
+- Commit: този commit.
 
-## 2026-10-10 21:55 · claude · ş kaynağı: Tatar/Gagauz
-- Yapılan: ş harfi kaynağı Tatar+Gagauz, Romen yalnız ses emsali; docx yeniden üretildi.
-- Doğrulama: `npm test` 21/21.
-- Commit: bu commit.
+## 2026-10-10 21:55 · claude · източник на ş: татарската/гагаузката азбука
+- Направено: източник на буквата ş са татарската + гагаузката азбука, румънската е само звуков прецедент; docx е генериран наново.
+- Проверка: `npm test` 21/21.
+- Commit: този commit.
 
-## 2026-10-10 22:00 · claude · §4 tablosu я/ю/ьо
-- Yapılan: tabloda kalan 'турска буква' ifadeleri kaldırıldı; docx yeniden üretildi.
-- Doğrulama: docx'te 'турска буква' yok; `npm test` 21/21.
-- Commit: bu commit.
+## 2026-10-10 22:00 · claude · таблицата в §4, я/ю/ьо
+- Направено: останалите в таблицата изрази 'турска буква' са премахнати; docx е генериран наново.
+- Проверка: в docx няма 'турска буква'; `npm test` 21/21.
+- Commit: този commit.
 
-## 2026-10-10 22:21 · claude · D-042 plan
-- Yapılan: kullanıcı kararı D-042 (щ kaldırılır, št). Ölçüm: sözlükte шт 0, korpusta 74/288 918. Plan: T-037 dönüştürücü, T-038 tez, T-039 klavye+kurulum 0.2, T-040 belgeler. T-037 başladı.
-- Doğrulama: —
-- Commit: bu commit.
+## 2026-10-10 22:21 · claude · план по D-042
+- Направено: решение на потребителя D-042 (щ се премахва, št). Измерване: в речника шт — 0, в корпуса — 74/288 918. План: T-037 преобразувател, T-038 разработката, T-039 клавиатура + инсталационен пакет 0.2, T-040 документация. T-037 започна.
+- Проверка: —
+- Commit: този commit.
 
 ## 2026-10-10 22:23 · claude · T-037
-- Yapılan: dönüştürücü щ ↔ št, istisnalar, testler, README alfabe satırı. done.
-- Doğrulama: `npm test` 22/22.
-- Commit: bu commit.
-- Sıradaki: T-038 tez.
+- Направено: преобразувател щ ↔ št, изключения, тестове, редът за азбуката в README. done.
+- Проверка: `npm test` 22/22.
+- Commit: този commit.
+- Следва: T-038, разработката.
 
 ## 2026-10-10 22:52 · claude · T-038, T-039, T-040 (D-042)
-- Yapılan: tez щ = št olarak yeniden yazıldı (§8 baştan, П1, §12, §14) ve §9'a đ karşılaştırması; klavyeler (щ tuşu kaldırıldı, konumu köşeli parantez; D-043) ve kurulum 0.2; belgeler ve numune sayfası.
-- Doğrulama: `npm test` 22/22; kbdutool; MSKLC derleme; 0.2 kurulumu exit 0, DLL eşleşmesi; numune sayfası tarayıcıda. Eksik: docx (Word'de açık, EBUSY), cihaz testleri.
-- Commit: bu üç commit.
-- Sıradaki: kullanıcı Word'ü kapatınca build:docs.
+- Направено: разработката е пренаписана с щ = št (§8 изцяло, П1, §12, §14) и в §9 е добавено сравнение с đ; клавиатурите (клавишът за щ е премахнат, на мястото му са квадратните скоби; D-043) и инсталационен пакет 0.2; документацията и мострената страница.
+- Проверка: `npm test` 22/22; kbdutool; компилиране с MSKLC; инсталиране на 0.2 с exit 0, DLL съвпада; мострената страница в браузъра. Липсва: docx (отворен в Word, EBUSY), тестове на устройства.
+- Commit: тези три commit-а.
+- Следва: build:docs, когато потребителят затвори Word.
 
-## 2026-10-10 22:54 · claude · T-038 docx
-- Yapılan: tez belgeleri D-042 kaynağından yeniden üretildi.
-- Doğrulama: docx içerik ve glif denetimi; `npm test` 22/22.
-- Commit: bu commit.
+## 2026-10-10 22:54 · claude · T-038, docx
+- Направено: документите на разработката са генерирани наново от изходния файл по D-042.
+- Проверка: проверка на съдържанието и глифовете в docx; `npm test` 22/22.
+- Commit: този commit.
 
 ## 2026-10-10 22:54 · claude · D-044
-- Yapılan: eski 0.1 kurulum dosyası silindi; release/README ve özet listesi güncellendi.
-- Doğrulama: `npm test` 22/22.
-- Commit: bu commit.
+- Направено: старият инсталационен файл 0.1 е изтрит; release/README и списъкът с hash стойности са актуализирани.
+- Проверка: `npm test` 22/22.
+- Commit: този commit.
 
-## 2026-10-10 23:00 · claude · D-045 parantezler
-- Yapılan: dört parantez `]` tuşunda toplandı; paket ve 0.2 kurulum dosyası yeniden üretildi ve kuruldu; belgeler güncellendi.
-- Doğrulama: DLL bayt denetimi, kurulum exit 0, DLL eşleşmesi; `npm test` 22/22.
-- Commit: bu commit.
+## 2026-10-10 23:00 · claude · D-045, скоби
+- Направено: четирите скоби са събрани на клавиша `]`; пакетът и инсталационният файл 0.2 са създадени наново и инсталирани; документацията е актуализирана.
+- Проверка: побайтова проверка на DLL, инсталиране с exit 0, DLL съвпада; `npm test` 22/22.
+- Commit: този commit.
 
-## 2026-10-10 23:04 · claude · D-046 ü ve parantezler
-- Yapılan: ü š'nin yanına, parantezler köşe tuşuna; paket ve 0.2 kurulum dosyası yeniden üretildi; belgeler güncellendi.
-- Doğrulama: DLL bayt denetimi; `npm test` 22/22.
-- Commit: bu commit.
+## 2026-10-10 23:04 · claude · D-046, ü и скобите
+- Направено: ü е до š, скобите са на ъгловия клавиш; пакетът и инсталационният файл 0.2 са създадени наново; документацията е актуализирана.
+- Проверка: побайтова проверка на DLL; `npm test` 22/22.
+- Commit: този commit.
 
-## 2026-10-10 23:08 · claude · §4 tablosu hašek notu
-- Yapılan: alfabe tablosunda ď, ž, č, š satırlarına 'хачекова система'; docx yeniden üretildi.
-- Doğrulama: docx'te dört satır; `npm test` 22/22.
-- Commit: bu commit.
+## 2026-10-10 23:08 · claude · таблицата в §4, бележка за хачека
+- Направено: в таблицата на азбуката към редовете за ď, ž, č, š е добавено 'хачекова система'; docx е генериран наново.
+- Проверка: четири реда в docx; `npm test` 22/22.
+- Commit: този commit.
 
-## 2026-10-10 23:19 · claude · D-047 simgeler
-- Yapılan: parantez sırası (açan kısa yolda), Bulgar tırnakları ve kısa tire eklendi; paket ve 0.2 kurulum dosyası yeniden üretildi; belgeler güncellendi.
-- Doğrulama: DLL bayt denetimi (altı kontrol); `npm test` 22/22. Canlı tuş çıktısı oturum yeniden açılınca denenecek.
-- Commit: bu commit.
+## 2026-10-10 23:19 · claude · D-047, символи
+- Направено: редът на скобите (отварящата е на краткия път), добавени са българските кавички и късото тире; пакетът и инсталационният файл 0.2 са създадени наново; документацията е актуализирана.
+- Проверка: побайтова проверка на DLL (шест проверки); `npm test` 22/22. Живият изход от клавишите ще бъде изпробван след повторно влизане в сесията.
+- Commit: този commit.
 
-## 2026-10-10 23:29 · claude · T-041 tez klavye bölümü
-- Yapılan: teze §14 «Клавиатурна подредба» eklendi (Sonuç 15 oldu); fonetik düzenle tuş tuş karşılaştırma betiği ve dökümü `research/` altında; üç yeni kaynak (Zinoviev 2009, Microsoft 2024, Microsoft 2026).
-- Doğrulama: `npm test` 22/22; iki docx'te yer tutucu yok, bölüm 23 paragraf, yeni tablo üç sütun, gömülü fontlarda eksik glif yok.
-- Not: D-047 görüşmesindeki «„ “ – fonetik düzende var» sözüm yanlıştı; sistem dökümü yok dedi, kullanıcıya bildirildi.
-- Commit: bu commit.
+## 2026-10-10 23:29 · claude · T-041, раздел за клавиатурата в разработката
+- Направено: към разработката е добавен §14 «Клавиатурна подредба» (заключението стана 15); скриптът за сравнение клавиш по клавиш с фонетичната подредба и изходът му са под `research/`; три нови източника (Zinoviev 2009, Microsoft 2024, Microsoft 2026).
+- Проверка: `npm test` 22/22; в двата docx няма заместители, разделът има 23 абзаца, новата таблица е с три колони, във вградените шрифтове няма липсващ глиф.
+- Бележка: Думите ми при обсъждането на D-047 «„ “ – има ги във фонетичната подредба» бяха погрешни; извадката от системата показа, че ги няма, потребителят е уведомен.
+- Commit: този commit.
 
-## 2026-10-10 23:41 · claude · T-038 özet ve sonuç
-- Yapılan: щ = št için «шт dizisi sözlükte yok» gerekçesi özete ve sonuca eklendi; docx yeniden üretildi. D-048 denemesi (ISO tuşuna < >) kullanıcı vazgeçtiği için geri alındı, karar kaydı açılmadı.
-- Doğrulama: `npm test` 22/22; docx'te yer tutucu yok.
-- Commit: bu commit.
+## 2026-10-10 23:41 · claude · T-038, резюме и заключение
+- Направено: обосновката «поредицата шт липсва в речника» за щ = št е добавена в резюмето и в заключението; docx е генериран наново. Опитът по D-048 (< > на клавиша ISO) е отменен, защото потребителят се отказа; не е открит запис за решение.
+- Проверка: `npm test` 22/22; в docx няма заместители.
+- Commit: този commit.
 
-## 2026-10-11 00:01 · claude · D-048 sık işaretler
-- Yapılan: kesme/tırnak, küçüktür/büyüktür ve parantez tuşları yeniden atandı; paket ve 0.2 kurulum dosyası yenilendi; tez §14 ve belgeler güncellendi; karşılaştırma betiği yeniden çalıştırıldı.
-- Doğrulama: DLL bayt denetimi (altı kontrol); `npm test`; docx denetimi. Canlı tuş çıktısı oturum yeniden açılınca denenecek.
-- Commit: bu commit.
+## 2026-10-11 00:01 · claude · D-048, чести знаци
+- Направено: клавишите за апостроф/кавички, по-малко/по-голямо и скоби са преназначени; пакетът и инсталационният файл 0.2 са обновени; §14 на разработката и документацията са актуализирани; скриптът за сравнение е пуснат отново.
+- Проверка: побайтова проверка на DLL (шест проверки); `npm test`; проверка на docx. Живият изход от клавишите ще бъде изпробван след повторно влизане в сесията.
+- Commit: този commit.
 
 ## 2026-10-11 10:29 · claude · T-042 (D-049)
-- Yapılan: я/ю konum kuralı (ja/ju ve ä/ü) dönüştürücüde, testlerde, korpus sayımında, tezde ve belgelerde; Latin tez dosyasının adı kurala uyduruldu.
-- Doğrulama: `npm test` 24/24 (sözlük 78 238 × 3 kasa); docx'te yer tutucu, eksik glif ve eski kuraldan kalan Latin biçim yok; numune sayfası tarayıcıda.
-- Commit: 0e46eaa ve bu commit.
+- Направено: позиционното правило за я/ю (ja/ju и ä/ü) е въведено в преобразувателя, тестовете, преброяването в корпуса, разработката и документацията; името на латинския файл на разработката е съгласувано с правилото.
+- Проверка: `npm test` 24/24 (речник 78 238 × 3 регистъра); в docx няма заместители, липсващи глифове и латински форми, останали от старото правило; мострената страница в браузъра.
+- Commit: 0e46eaa и този commit.
 
-## 2026-10-11 10:52 · claude · D-050 ön ek sınırı
-- Yapılan: ön ekten sonraki я/ю için ja/ju kuralı (dönüştürücü, testler, sözlük anlık görüntüsü, korpus sayımı, tez §7 ve §12, README).
-- Doğrulama: `npm test` 26/26; docx'te yer tutucu yok, Latin metinde kuralla çelişen biçim yok.
-- Commit: bu commit.
+## 2026-10-11 10:52 · claude · D-050, граница между представка и корен
+- Направено: правилото ja/ju за я/ю след представка (преобразувател, тестове, моментна снимка на речника, преброяване в корпуса, §7 и §12 на разработката, README).
+- Проверка: `npm test` 26/26; в docx няма заместители, в латинския текст няма форма, която противоречи на правилото.
+- Commit: този commit.
 
-## 2026-10-11 11:07 · claude · tez örnek metni
-- Yapılan: §12'ye bağlı örnek metin ve kural dökümü; Latin biçimler üretim anında hesaplanıyor.
-- Doğrulama: `npm test` 26/26; docx denetimi.
-- Commit: bu commit.
+## 2026-10-11 11:07 · claude · примерен текст в разработката
+- Направено: примерен текст, свързан с §12, и разбивка на правилата; латинските форми се изчисляват в момента на генерирането.
+- Проверка: `npm test` 26/26; проверка на docx.
+- Commit: този commit.
 
-## 2026-10-11 11:08 · claude · numune sayfası örnek metni
-- Yapılan: specimen.html'e örnek metin bölümü.
-- Doğrulama: tarayıcıda Latin metin üretildi, gidiş-dönüş aynı, konsol temiz; `npm test` 26/26.
-- Commit: bu commit.
+## 2026-10-11 11:08 · claude · примерен текст в мострената страница
+- Направено: раздел с примерен текст в specimen.html.
+- Проверка: в браузъра латинският текст е генериран, двупосочното преобразуване дава същия текст, конзолата е чиста; `npm test` 26/26.
+- Commit: този commit.
 
-## 2026-10-11 13:02 · claude · T-043 Latin sözcük listesi
-- Yapılan: gen_wordlist.js, data/bg_Latn (tsv, txt, COPYING, SOURCE.md), README satırı.
-- Doğrulama: 78 238 sözcük, gidiş-dönüş ve çakışma denetimi betikte; `npm test` 26/26.
-- Commit: bu commit.
+## 2026-10-11 13:02 · claude · T-043, латински списък с думи
+- Направено: gen_wordlist.js, data/bg_Latn (tsv, txt, COPYING, SOURCE.md), ред в README.
+- Проверка: 78 238 думи, проверката за двупосочно преобразуване и за съвпадения е в скрипта; `npm test` 26/26.
+- Commit: този commit.
 
-## 2026-10-11 13:04 · claude · el yazısı önizlemesi
-- Yapılan: kullanıcı isteği ("yeni alfabeyi el yazısı olarak da görmek istiyorum"): `research/handwriting_preview.py` ve `research/el-yazisi-onizleme.png`. Sistemdeki dört hazır el yazısı fontuyla (Segoe Script, Segoe Print, Mistral, Gabriola) alfabe ve örnek cümleler; ď proje biçimiyle (d + üstte hašek) çizildi. Tasarlanmış bir okul el yazısı değildir.
-- Doğrulama: görsel gözle denetlendi; ilk denemede hašek yanlış satıra düşüyordu (getbbox taban çizgisine kadar uzanıyor), mürekkep kutusuyla düzeltildi.
-- Commit: bu commit.
+## 2026-10-11 13:04 · claude · предварителен изглед на ръкописния вид
+- Направено: искане на потребителя, думи (превод от турски): „искам да видя новата азбука и в ръкописен вид“: `research/handwriting_preview.py` и `research/handwriting-preview.png`. Азбуката и примерни изречения с четирите готови ръкописни шрифта в системата (Segoe Script, Segoe Print, Mistral, Gabriola); ď е изобразено във формата на проекта (d + хачек отгоре). Това не е проектирано училищно ръкописно писмо.
+- Проверка: изображението е прегледано на око; при първия опит хачекът попадаше на грешния ред (getbbox се простира до базовата линия), поправено е с рамката на мастилото.
+- Commit: този commit.
 
-## 2026-10-11 13:05 · claude · el yazısı görseli tezde ve numune sayfasında
-- Yapılan: kullanıcı isteği ("el yazısı görselini teze ve numune sayfasına ekle"). gen_thesis.js'e görsel öğesi (ImageRun); §12'ye «Ръкописен вид» paragrafı, Фигура 1 (iki fontlu `research/el-yazisi-tez.png`); specimen.html'e «El yazısı görünümü» (dört fontlu görsel).
-- Doğrulama: docx'te görsel gömülü, `npm test`, numune sayfası tarayıcıda.
-- Commit: bu commit.
+## 2026-10-11 13:05 · claude · изображението на ръкописния вид в разработката и в мострената страница
+- Направено: искане на потребителя, думи (превод от турски): „добави изображението на ръкописния вид в разработката и в мострената страница“. В gen_thesis.js е добавен елемент за изображение (ImageRun); в §12 — абзацът «Ръкописен вид», Фигура 1 (`research/handwriting-thesis.png` с два шрифта); в specimen.html — «Ръкописен вид» (изображението с четири шрифта).
+- Проверка: изображението е вградено в docx, `npm test`, мострената страница в браузъра.
+- Commit: този commit.
 
-## 2026-10-11 13:16 · claude · Фигура 1 sayfa düzeni
-- Yapılan: kullanıcı isteği: «Ръкописен вид» paragrafı bölünmüyor ve görselle aynı sayfada kalıyor (keepNext + keepLines).
-- Doğrulama: Word'de sayfa numaraları ölçüldü; `npm test`.
-- Commit: bu commit.
+## 2026-10-11 13:16 · claude · оформление на страницата за Фигура 1
+- Направено: искане на потребителя: абзацът «Ръкописен вид» не се разделя и остава на една страница с изображението (keepNext + keepLines).
+- Проверка: номерата на страниците са измерени в Word; `npm test`.
+- Commit: този commit.
 
-## 2026-10-11 13:23 · claude · T-044 yazım denetimi sözlüğü
-- Yapılan: bg_BG.aff indirildi (kullanıcı onayıyla); gen_spell.js, data/bg_Latn/hunspell (dic, aff), test/spell.test.js, kaynak notları, README.
-- Doğrulama: üretimde küme eşitliği (867 136 biçim); `npm test` 30/30. Gerçek Hunspell motoruyla denenmedi.
-- Commit: bu commit.
+## 2026-10-11 13:23 · claude · T-044, правописен речник
+- Направено: bg_BG.aff е изтеглен (с одобрението на потребителя); gen_spell.js, data/bg_Latn/hunspell (dic, aff), test/spell.test.js, бележки за произхода, README.
+- Проверка: равенство на множествата при генерирането (867 136 форми); `npm test` 30/30. Не е изпробван с истинския Hunspell.
+- Commit: този commit.
 
-## 2026-10-11 13:28 · claude · tam biçim gidiş-dönüşü tezde ve testte
-- Yapılan: stats.json, yeni sözlük testi, tez §12 paragrafı ve sonuç cümlesi, kaynak notu.
-- Doğrulama: `npm test` 31/31 (yaklaşık 7 sn); docx'te yer tutucu yok.
-- Commit: bu commit.
+## 2026-10-11 13:28 · claude · двупосочно преобразуване на пълните форми в разработката и в теста
+- Направено: stats.json, нов тест върху речника, абзац в §12 на разработката и изречение в заключението, бележка за произхода.
+- Проверка: `npm test` 31/31 (около 7 сек.); в docx няма заместители.
+- Commit: този commit.
 
-## 2026-10-11 13:56 · claude · sonuç cümlesi
-- Yapılan: kullanıcı isteği: sonuçtaki «неправилно породена от самия речник» ifadesi nesnel tanıma çevrildi («единствената с поредицата ⟦йа⟧»).
-- Doğrulama: `npm test` 31/31; docx denetimi.
-- Commit: bu commit.
+## 2026-10-11 13:56 · claude · изречение в заключението
+- Направено: искане на потребителя: изразът «неправилно породена от самия речник» в заключението е заменен с обективно определение («единствената с поредицата ⟦йа⟧»).
+- Проверка: `npm test` 31/31; проверка на docx.
+- Commit: този commit.
 
-## 2026-10-11 14:00 · claude · хвърлея kaynağı
-- Yapılan: doğru biçim Chitanka sözlüğünden doğrulandı; tez §12 ve sonuç cümlesi, yeni kaynakça girdisi.
-- Doğrulama: `npm test` 31/31; docx denetimi.
-- Commit: bu commit.
+## 2026-10-11 14:00 · claude · източник за хвърлея
+- Направено: правилната форма е проверена в речника на Chitanka; §12 на разработката и изречението в заключението, нов запис в литературата.
+- Проверка: `npm test` 31/31; проверка на docx.
+- Commit: този commit.
 
-## 2026-10-11 14:09 · claude · sözlük gerçek Hunspell ile denendi
-- Yapılan: Notepad++ DSpellCheck eklentisi kuruldu (kullanıcı onayı), sözlük kopyalandı, deneme metniyle sınandı; kaynak notu güncellendi.
-- Doğrulama: ekran görüntüsü; doğru cümleler temiz, dokuz yanlış yazım işaretli.
-- Commit: bu commit.
+## 2026-10-11 14:09 · claude · речникът е изпробван с истинския Hunspell
+- Направено: инсталирана е добавката DSpellCheck за Notepad++ (одобрение от потребителя), речникът е копиран и изпитан с пробен текст; бележката за произхода е актуализирана.
+- Проверка: екранна снимка; правилните изречения са чисти, девет правописни грешки са отбелязани.
+- Commit: този commit.
 
-## 2026-10-11 14:56 · claude · sözlük Floorp ve Zen'de
-- Yapılan: iki yöntem denendi, çalışanı (`spellchecker.dictionary_path`) kuruldu; kaynak notuna kurulum yöntemi yazıldı.
-- Doğrulama: geçici profillerde ekran görüntüsü; iki tarayıcıda da doğru cümleler temiz, dokuz yanlış yazım işaretli.
-- Commit: bu commit.
+## 2026-10-11 14:56 · claude · речникът във Floorp и Zen
+- Направено: изпробвани са два начина, инсталиран е работещият (`spellchecker.dictionary_path`); начинът на инсталиране е описан в бележката за произхода.
+- Проверка: екранни снимки във временни профили; и в двата браузъра правилните изречения са чисти, девет правописни грешки са отбелязани.
+- Commit: този commit.
 
-## 2026-10-11 15:29 · claude · numune sayfası Latin kutusunda yazım denetimi
-- Yapılan: specimen.html'de Latin metin kutusu `spellcheck="true"` (önceden false); `lang="bg-Latn"` zaten vardı. Böylece bg-Latn Hunspell sözlüğü kurulu tarayıcılarda kutu denetlenir. Floorp kullanıcının kendi profiliyle numune sayfasında açıldı.
-- Doğrulama: `npm test`; Floorp penceresi yakalandı (doğru metinde işaret yok; yanlış sözcükle deneme kullanıcıya bırakıldı).
-- Commit: bu commit.
+## 2026-10-11 15:29 · claude · проверка на правописа в латинското поле на мострената страница
+- Направено: в specimen.html полето за латински текст е със `spellcheck="true"` (преди беше false); `lang="bg-Latn"` вече беше налице. Така полето се проверява в браузъри с инсталиран Hunspell речник bg-Latn. Floorp беше отворен на мострената страница със собствения профил на потребителя.
+- Проверка: `npm test`; прозорецът на Floorp е заснет (при правилен текст няма отбелязвания; пробата с грешна дума е оставена на потребителя).
+- Commit: този commit.
 
-## 2026-10-11 15:34 · claude · T-045 kurulum 0.3
-- Yapılan: sözlük kurulum paketine eklendi; OKU.txt; sürüm 0.3; belgeler.
-- Doğrulama: ISCC exit 0; sessiz kurulum exit 0; dosya özetleri eşit; `npm test`.
-- Commit: bu commit.
+## 2026-10-11 15:34 · claude · T-045, инсталационен пакет 0.3
+- Направено: речникът е добавен в инсталационния пакет; README.txt; версия 0.3; документация.
+- Проверка: ISCC exit 0; тихо инсталиране с exit 0; hash стойностите на файловете съвпадат; `npm test`.
+- Commit: този commit.
+
+## 2026-10-11 15:51 · claude · T-046 превод на български (D-051)
+- Направено: цялото хранилище е преведено от турски на български (кирилица); 49 файла са преименувани; добавени са генератор и 61 копия на латиница; генерираните файлове и инсталационният пакет 0.3 са породени отново.
+- Проверка: `npm test` 31/31; търсене на остатъци от турски; `coord/status.py` работи.
+- Commit: този commit.
+- Следва: копие на латиница за мострената страница, ако потребителят го поиска; редакция от носител на езика.

@@ -1,10 +1,14 @@
-"""bgoffice/LibreOffice bg_BG Hunspell listesindeki ь kullanimini sayar."""
+"""Преброява употребата на ь в Hunspell списъка bg_BG на bgoffice/LibreOffice."""
 
 from __future__ import annotations
 
 import argparse
 import hashlib
+import sys
 from pathlib import Path
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
 
 
 DEFAULT_INPUT = Path("data/bg_BG/bg_BG.dic")
@@ -21,11 +25,11 @@ def dictionary_words(path: Path) -> tuple[int, list[str]]:
     for line in lines[1:]:
         if not line.strip():
             continue
-        # Hunspell: sozcuk/ek-bayraklari ve istege bagli sekmeyle morfoloji.
+        # Hunspell: дума/флагове-за-афикси и по избор морфология след табулация.
         entry = line.split("\t", 1)[0]
         words.append(entry.split("/", 1)[0])
     if declared != len(words):
-        raise ValueError(f"Baslik {declared} birim diyor, {len(words)} okundu")
+        raise ValueError(f"Заглавният ред посочва {declared} единици, прочетени са {len(words)}")
     return declared, words
 
 
@@ -45,34 +49,34 @@ def build_report(path: Path) -> str:
     ]
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
     ratio = len(with_soft) / total * 100
-    exceptions = ", ".join(outside_yo) if outside_yo else "yok"
+    exceptions = ", ".join(outside_yo) if outside_yo else "няма"
 
     return "\n".join(
         [
-            "Bulgarca Hunspell listesinde ь sayimi",
-            "====================================",
-            f"Kaynak: {SOURCE_URL}",
-            f"Lisans: GNU GPL v2 (depodaki data/bg_BG/COPYING; {LICENSE_URL})",
-            f"Dosya: {path.as_posix()}",
+            "Преброяване на ь в българския Hunspell списък",
+            "=============================================",
+            f"Източник: {SOURCE_URL}",
+            f"Лиценз: GNU GPL v2 (data/bg_BG/COPYING в хранилището; {LICENSE_URL})",
+            f"Файл: {path.as_posix()}",
             f"SHA-256: {digest}",
             "",
-            f"Toplam birim: {total}",
-            f"ь iceren birim: {len(with_soft)} ({ratio:.2f} %)",
-            f"Kucuk harfle baslayan (cins isim yaklasimi): {len(common)}",
-            f"Buyuk harfle baslayan (ozel isim yaklasimi): {len(proper)}",
-            f"ь harfi ьо disinda kullanilan birimler: {len(outside_yo)}",
-            f"ьо disi ornekler: {exceptions}",
+            f"Общо единици: {total}",
+            f"Единици, съдържащи ь: {len(with_soft)} ({ratio:.2f} %)",
+            f"Започващи с малка буква (приближение за нарицателни имена): {len(common)}",
+            f"Започващи с главна буква (приближение за собствени имена): {len(proper)}",
+            f"Единици, в които буквата ь се употребява извън ьо: {len(outside_yo)}",
+            f"Примери извън ьо: {exceptions}",
             "",
-            "Ilk taslaktaki iddiayla karsilastirma:",
-            "- 78 238 toplam, 333 birim ve ь'nin yalniz о onunde bulunmasi dogrulandi.",
-            "- 87 cins / 246 ozel isim ayrimi dogrulanmadi. Ilk-harf yontemiyle",
-            f"  {len(common)} kucuk harf / {len(proper)} buyuk harf sonucu elde edildi.",
+            "Сравнение с твърдението в първата чернова:",
+            "- Проверено и потвърдено: 78 238 общо, 333 единици и това, че ь се среща само пред о.",
+            "- Разделянето на 87 нарицателни / 246 собствени имена не се потвърди при проверката. По метода на първата буква",
+            f"  се получи резултат {len(common)} с малка буква / {len(proper)} с главна буква.",
             "",
-            "Yontem notu:",
-            "- Hunspell bayraklari '/' karakterinden, morfoloji alani sekmeden sonra atildi.",
-            "- Cins/ozel isim ayrimi yalniz ilk harfin kasasina dayanan yaklasik bir olcumdur.",
-            "- Codex'in ChatGPT sohbet gecmisine erisimi yoktur. 78 238 sayisinin",
-            "  ilk taslakta bu liste kullanilarak mi elde edildigi belirlenememistir.",
+            "Бележка за метода:",
+            "- Hunspell флаговете са отрязани след знака '/', а морфологичното поле – след табулацията.",
+            "- Разделянето на нарицателни/собствени имена е приблизително измерване, основано само на регистъра на първата буква.",
+            "- Codex няма достъп до историята на разговорите в ChatGPT. Не можа да се установи дали числото 78 238",
+            "  в първата чернова е получено с помощта на този списък.",
             "",
         ]
     )
@@ -85,7 +89,7 @@ def main() -> None:
     args = parser.parse_args()
     report = build_report(args.input)
     args.output.write_text(report, encoding="utf-8")
-    print(f"Rapor yazildi: {args.output}")
+    print(f"Отчетът е записан: {args.output}")
 
 
 if __name__ == "__main__":

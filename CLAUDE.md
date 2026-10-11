@@ -1,6 +1,6 @@
 @AGENTS.md
 
-## Claude Code'a özel
+## Специфично за Claude Code
 
-- Commit mesajlarının sonuna, oturumun verdiği `Co-Authored-By` satırını ekle.
-- Proje kararlarını kişisel belleğe değil `coord/DECISIONS.md` dosyasına yaz, böylece Codex de görür. Kişisel bellek yalnızca kullanıcı tercihleri içindir.
+- Добавяй в края на commit съобщенията реда `Co-Authored-By`, зададен от сесията.
+- Записвай решенията по проекта не в личната памет, а във файла `coord/DECISIONS.md`, за да ги вижда и Codex. Личната памет е само за предпочитанията на потребителя.

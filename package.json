@@ -1,7 +1,7 @@
 {
   "name": "bulgar-latin",
   "version": "1.0.0",
-  "description": "Bulgarca için 30 harfli, tek fonem için digraf kullanmayan Latin alfabesi (щ = št); normalleştirilmiş çağdaş Bulgarca metin için kirilceye geri çevrilebilir (iki harfli дж/ьо birimlerinde ikinci harfin bağımsız kasası korunmaz): dönüştürücü, font ailesi ve bilimsel gerekçe",
+  "description": "Латинска азбука за българския език с 30 букви, без диграфи за единична фонема (щ = št); обратима към кирилицата за нормализиран съвременен български текст (при двубуквените единици дж/ьо независимият регистър на втората буква не се запазва): преобразувател, шрифтово семейство и научна обосновка",
   "private": true,
   "main": "src/translit.js",
   "bin": { "bglat": "src/cli.js" },
@@ -10,6 +10,7 @@
     "build:docs": "node gen_thesis.js",
     "build:wordlist": "node gen_wordlist.js",
     "build:spell": "node gen_spell.js",
+    "build:lat": "node gen_latn_docs.js",
     "build:fonts": "python build_fonts.py && python render_compare.py",
     "build": "npm run build:fonts && npm run build:docs"
   },

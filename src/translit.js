@@ -1,26 +1,26 @@
 /*
- * Bulgar Latin alfabesi: Kiril <-> Latin donusturucu (iki yonlu, biyektif).
- * Node (require) ve tarayici (window.BulgarLatin) icin UMD.
+ * Азбука Bulgar Latin: преобразувател кирилица <-> латиница (двупосочен, биективен).
+ * UMD за Node (require) и за браузър (window.BulgarLatin).
  *
- * Kurallar:
- *  - Bir Kiril harf -> bir Latin harf; "дж" (/d͡ʒ/) -> ď, "ьо" -> ö.
- *  - Onek siniri: над-/под-/пред- + ж (ör. надживея) iki ayri ses /d/+/ʒ/
- *    oldugundan d+ž yazilir, ď yazilmaz. Ters yonde "dž" daima д+ж olur.
- *  - "щ" = /ʃt/ iki fonemdir ve "št" yazilir (D-042, Romen "șt" modeli); ters yonde "št"
- *    daima щ'dir, ST_STEMS istisnalari (пустош-та) haric. Yabanci adlardaki шт (Кшиштоф)
- *    bilinen sinirlamadir. Eski ş / ș girdide щ olarak kabul edilir, ciktida uretilmez.
- *  - "я" ve "ю" konuma gore yazilir (D-049; Kiril ьо/йо ayriminin а ve у icin karsiligi):
- *    unsuzden sonra tek unludur ve ä / ü olur (няма -> näma); sozcuk basinda, unluden,
- *    й ve ь'den sonra iki sestir ve ja / ju olur (ябълка -> jabylka, София -> Sofija).
- *    Ters yonde "ja" -> я, "ju" -> ю; ä / ü her konumda я / ю olarak kabul edilir.
- *    Sozlukte йа ve йу dizisi yoktur; yabanci adlardaki й+а (Кайафа) bilinen sinirlamadir,
- *    opts.jaStems ile korunabilir.
- *  - On ek siniri (D-050): on ekten sonra gelen я / ю (об-ява, из-ясня, раз-юздан) kokun
- *    basindadir, yani iki sestir ve ja / ju yazilir (objava). Kural bir on ek ve kok listesine
- *    dayanir (JA_BOUNDARY_RE); "надявам", "изразява" gibi sozcukler sinir degildir.
- *  - Bilinen kasa siniri: tek basina tamami buyuk iki harfli "ДЖ" ve "ЬО",
- *    tek Latin harfte ikinci harfin buyukluk bilgisini tasiyamaz (Ď -> Дж, Ö -> Ьо).
- *    Ayni sekilde tek basina "JA" / "JU" geri donuste "Ja" / "Ju" olur.
+ * Правила:
+ *  - Една кирилска буква -> една латинска буква; "дж" (/d͡ʒ/) -> ď, "ьо" -> ö.
+ *  - Граница между представка и корен: над-/под-/пред- + ж (напр. надживея) са два отделни звука
+ *    /d/+/ʒ/, затова се пише d+ž, а не ď. В обратната посока "dž" винаги е д+ж.
+ *  - "щ" = /ʃt/ е две фонеми и се пише "št" (D-042, по румънския модел "șt"); в обратната посока
+ *    "št" винаги е щ, освен изключенията в ST_STEMS (пустош-та). шт в чужди имена (Кшиштоф)
+ *    е известно ограничение. Старите ş / ș се приемат на входа като щ, но не се извеждат.
+ *  - "я" и "ю" се пишат според позицията (D-049; съответствие за а и у на кирилското разграничение ьо/йо):
+ *    след съгласна са една гласна и стават ä / ü (няма -> näma); в началото на думата, след гласна,
+ *    след й и след ь са два звука и стават ja / ju (ябълка -> jabylka, София -> Sofija).
+ *    В обратната посока "ja" -> я, "ju" -> ю; ä / ü се приемат като я / ю във всяка позиция.
+ *    В речника няма последователности йа и йу; й+а в чужди имена (Кайафа) е известно ограничение,
+ *    може да се запази с opts.jaStems.
+ *  - Граница между представка и корен (D-050): я / ю след представка (об-ява, из-ясня, раз-юздан) са
+ *    в началото на корена, тоест са два звука и се пишат ja / ju (objava). Правилото се опира на списък
+ *    от представки и корени (JA_BOUNDARY_RE); думи като "надявам", "изразява" не са граница.
+ *  - Известно ограничение за регистъра: самостоятелните изцяло главни двубуквени "ДЖ" и "ЬО"
+ *    не могат да пренесат в една латинска буква регистъра на втората буква (Ď -> Дж, Ö -> Ьо).
+ *    По същия начин самостоятелните "JA" / "JU" при връщане стават "Ja" / "Ju".
  */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory();
@@ -38,33 +38,33 @@
   for (const [c, l] of Object.entries(CYR2LAT)) if (l.length === 1) LAT2CYR[l] = c;
   LAT2CYR["ď"] = "дж";
   LAT2CYR["ö"] = "ьо";
-  // Eski bicimler (D-042 oncesi): ş / ș girdide hala щ olarak kabul edilir, ciktida uretilmez.
+  // Стари форми (преди D-042): ş / ș все още се приемат на входа като щ, но не се извеждат.
   LAT2CYR["ş"] = "щ";
   LAT2CYR["ș"] = "щ";
 
-  // "št" ters yonde varsayilan olarak щ'dir (sozlukte шт dizisi yok). Gercek ш+т: ш ile biten
-  // disil ad + belirli clen -та (пустош-та). Yabanci adlardaki шт (Кшиштоф) bilinen sinirlama.
+  // В обратната посока "št" по подразбиране е щ (в речника няма последователност шт). Истинско ш+т: съществително
+  // от женски род на ш + определителен член -та (пустош-та). шт в чужди имена (Кшиштоф) е известно ограничение.
   const ST_STEMS = ["pustoš"];
 
-  // я / ю'dan once gelince onlari tek unlu (ä / ü) yapan Kiril unsuzleri. й ve ь burada yoktur:
-  // onlardan sonra я / ю iki sestir (майя -> majja).
+  // Кирилски съгласни, след които я / ю стават една гласна (ä / ü). й и ь не са тук:
+  // след тях я / ю са два звука (майя -> majja).
   const CONSONANTS = new Set("бвгджзклмнпрстфхцчшщ");
-  // Gercek й+а / й+у iceren kokler (Latin, kucuk harf). Bulgarca sozlukte yoktur; yabanci adlar
-  // icin opts.jaStems ile verilir.
+  // Корени с истинско й+а / й+у (латиница, малки букви). В българския речник няма такива; за чужди
+  // имена се подават с opts.jaStems.
   const JA_STEMS = [];
 
-  // over-prefix + над/под/пред + ж  => sinir
+  // over-prefix + над/под/пред + ж  => граница
   const BOUNDARY_RE = /^((?:не|пре|по|за|из|раз|без|въз)*(?:над|под|пред))(ж)/i;
 
-  // on ek + я/ю ile baslayan kok => sinir: я/ю kokun ilk harfidir (ja/ju). Liste sozlukteki
-  // eslesmelerle sinanir (test/dictionary-roundtrip.test.js).
+  // представка + корен, започващ с я/ю => граница: я/ю е първата буква на корена (ja/ju). Списъкът се
+  // проверява спрямо съвпаденията в речника (test/dictionary-roundtrip.test.js).
   const JA_BOUNDARY_RE = /^((?:не|пре|по|за|до|на|при|про)*(?:(?:об|из|пред|от)(?=яв)|(?:об|из|раз|над|пред)(?=ясн)|(?:об|из|раз|под|над|пред|от|без)(?=яд|яж|ям$|ял[аио]?$|яли$)|(?:об|из|раз|под)(?=язд|яжд)|(?:об|раз|из)(?=юзд)|из(?=ящ)|пред(?=яст)|раз(?=яр)|об(?=ят)))([яю])/i;
 
   const isUpper = ch => !!ch && ch !== ch.toLowerCase() && ch === ch.toUpperCase();
   const isLower = ch => !!ch && ch !== ch.toUpperCase() && ch === ch.toLowerCase();
   const applyCase = (src, out) => (isUpper(src) ? out.charAt(0).toUpperCase() + out.slice(1) : out);
 
-  // Iki harfli Kiril birimin buyuk/kucuk durumunu tek Latin harfe tasir.
+  // Пренася регистъра на двубуквена кирилска единица върху една латинска буква.
   const caseOf2 = (a, out) => (isUpper(a) ? out.toUpperCase() : out);
 
   function wordToLatin(w, warn) {
@@ -75,7 +75,7 @@
       if (al === "д" && bl === "ж") { out += caseOf2(a, "ď"); i++; continue; }
       if (al === "ь" && bl === "о") { out += caseOf2(a, "ö"); i++; continue; }
       if (al === "щ") {
-        // Щ -> "ŠT" tumu buyuk baglamda (ЩЪРКЕЛ), aksi halde "Št" (Щъркел)
+        // Щ -> "ŠT" в контекст изцяло с главни букви (ЩЪРКЕЛ), иначе "Št" (Щъркел)
         if (!isUpper(a)) { out += "št"; continue; }
         const prev = w[i - 1];
         const allCaps = isUpper(b) || (isUpper(prev) && !isLower(b));
@@ -86,24 +86,24 @@
         const prev = w[i - 1];
         const soft = !!prev && CONSONANTS.has(prev.toLowerCase());
         if (soft) { out += applyCase(a, al === "я" ? "ä" : "ü"); continue; }
-        // iki ses: j + a / j + u. Я -> "JA" tumu buyuk baglamda (СОФИЯ), aksi halde "Ja" (Ябълка)
+        // два звука: j + a / j + u. Я -> "JA" в контекст изцяло с главни букви (СОФИЯ), иначе "Ja" (Ябълка)
         const v = al === "я" ? "a" : "u";
         if (!isUpper(a)) { out += "j" + v; continue; }
         const allCaps = isUpper(b) || (isUpper(prev) && !isLower(b));
         out += allCaps ? "J" + v.toUpperCase() : "J" + v;
         continue;
       }
-      if (al === "ь") { warn && warn(`açıkta kalan ь: "${w}"`); out += a; continue; }
+      if (al === "ь") { warn && warn(`ь извън съчетанието ьо: "${w}"`); out += a; continue; }
       const m = CYR2LAT[al];
       out += m ? applyCase(a, m) : a;
     }
     return out;
   }
 
-  // Bicimce sinir kuralina uyup gercekte /d͡ʒ/ iceren kokler (kucuk harf onekleri).
-  // Ör. "наджиг..." gibi sozcukler bulundukca buraya eklenir.
+  // Корени, които по форма отговарят на правилото за граница, но всъщност съдържат /d͡ʒ/ (с представката, малки букви).
+  // Думи като "наджиг..." се добавят тук, когато бъдат открити.
   const DJ_STEMS = [];
-  // Bicimce я/ю on ek siniri kuralina uyup gercekte sinir olmayan kokler (Kiril, kucuk harf).
+  // Корени, които по форма отговарят на правилото за граница при я/ю, но всъщност не са граница (кирилица, малки букви).
   const JA_BOUNDARY_STEMS = [];
 
   function toLatin(text, opts = {}) {
@@ -112,11 +112,11 @@
     const jaStems = JA_BOUNDARY_STEMS.concat(opts.jaBoundaryStems || []);
     return text.normalize("NFC").replace(/\p{L}+/gu, w => {
       const lw = w.toLowerCase();
-      // iki sinir kurali da sozcugun basindaki on eke baglidir; en fazla biri eslesir
+      // и двете правила за граница зависят от представката в началото на думата; съвпада най-много едно
       let m = stems.some(st => lw.startsWith(st)) ? null : w.match(BOUNDARY_RE);
       if (!m && !jaStems.some(st => lw.startsWith(st))) m = w.match(JA_BOUNDARY_RE);
       if (m) {
-        const cut = m[1].length; // on ekten sonra kes
+        const cut = m[1].length; // разрез след представката
         return wordToLatin(w.slice(0, cut), warn) + wordToLatin(w.slice(cut), warn);
       }
       return wordToLatin(w, warn);
@@ -136,11 +136,11 @@
     let out = "";
     for (let i = 0; i < s.length; i++) {
       const ch = s[i], low = ch.toLowerCase();
-      // "št" -> щ (kasa: Š ise Щ), istisna koklerde ш+т
+      // "št" -> щ (регистър: при Š става Щ), в корените изключения остава ш+т
       if (low === "š" && s[i + 1] && s[i + 1].toLowerCase() === "t" && !keepSt) {
         out += isUpper(ch) ? "Щ" : "щ"; i++; continue;
       }
-      // "ja" -> я, "ju" -> ю (kasa: J ise Я / Ю), istisna koklerde й+а / й+у
+      // "ja" -> я, "ju" -> ю (регистър: при J става Я / Ю), в корените изключения остава й+а / й+у
       if (low === "j" && s[i + 1] && !keepJa) {
         const nl = s[i + 1].toLowerCase();
         if (nl === "a" || nl === "u") {
@@ -152,7 +152,7 @@
       if (!cyr) { out += ch; continue; }
       if (!isUpper(ch)) { out += cyr; continue; }
       if (cyr.length === 1) { out += cyr.toUpperCase(); continue; }
-      // Ď / Ö: komsular buyukse tumu buyuk (ДЖОБ), degilse baslik (Джоб)
+      // Ď / Ö: ако съседните букви са главни, всичко е с главни (ДЖОБ), иначе само първата (Джоб)
       const prev = s[i - 1], next = s[i + 1];
       const allCaps = isUpper(next) || (isUpper(prev) && !isLower(next));
       out += allCaps ? cyr.toUpperCase() : cyr[0].toUpperCase() + cyr.slice(1);

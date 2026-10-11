@@ -1,6 +1,6 @@
 ---
 id: T-009
-title: ď için kancaya göre ayarlanmış kerning çiftlerini temizle
+title: Изчистване на кърнинг двойките за ď, настроени спрямо кукичката
 status: done
 owner: codex
 suggested: codex
@@ -9,27 +9,27 @@ created: 2026-10-09
 updated: 2026-10-10
 ---
 
-## Amaç
+## Цел
 
-DejaVu'da `dcaron` için kerning çiftleri Çek kancasına göre ayarlanmış: eski `kern` tablosunda `r`–`dcaron` +72, `A`–`dcaron` −36; GPOS'ta `dcaron` 54. sınıfta ikinci glif. Yeni glifte kanca olmadığı için bu değerler yanlış (`rď` fazla açık).
+В DejaVu кърнинг двойките за `dcaron` са настроени спрямо чешката кукичка: в старата таблица `kern` `r`–`dcaron` е +72, `A`–`dcaron` е −36; в GPOS `dcaron` е втори глиф в клас 54. Тъй като в новия глиф няма кукичка, тези стойности са погрешни (`rď` е твърде раздалечено).
 
-## Kabul ölçütleri
+## Критерии за приемане
 
-- [x] `build_fonts.py`, `dcaron` içeren kerning çiftlerini `d` ile aynı değerlere çekiyor ya da kaldırıyor; hangisi seçildi ve neden, görev dosyasına yazıldı.
-- [x] `render_compare.py` örneğine `rď`, `Aď`, `ďa` eklendi; `compare.png` yeniden üretildi.
-- [x] 12 stil yeniden üretildi; ad kayıtları denetimi geçiyor.
+- [x] `build_fonts.py` привежда кърнинг двойките, съдържащи `dcaron`, към същите стойности като при `d` или ги премахва; кое е избрано и защо, е записано във файла на задачата.
+- [x] Към примера в `render_compare.py` са добавени `rď`, `Aď`, `ďa`; `compare.png` е генериран отново.
+- [x] 12-те стила са генерирани отново; проверката на записите за имена минава.
 
-## Notlar
+## Бележки
 
-- Küçük bir tipografi işi. İnceleyen: claude (görsel kontrol).
+- Малка типографска работа. Преглежда: claude (визуална проверка).
 
-## Devir notu
+## Бележка за предаване
 
-- 2026-10-10 10:38: Codex görevi üstlendi. T-007 yalnız LibreOffice kanıt yollarını, T-011 tez içeriğini kilitliyor; T-009'un `build_fonts.py`, `render_compare.py`, `fonts/*.ttf` ve `compare.png` kapsamıyla çakışma yok.
-- 2026-10-10 10:44: `dcaron`, yeni tasarımda `d` ile aynı gövde ve metriklere sahip olduğu için kerning davranışı da `d` ile eşlendi. Eski `kern` çiftlerinde karşılık gelen `d` çifti varsa onun değeri kopyalanıyor; `d` karşılığı yoksa yalnız eski kancaya özgü çift kaldırılıyor. GPOS sınıf tabanlı çiftlerde `dcaron`, ikinci glif olarak `d` sınıfına taşınıyor. Böylece Sans Regular'da `r–dcaron` +72 yerine `r–d` değeri −36 oluyor; Serif Regular/Italic'te sınıf 0 yerine `d` sınıfı 19 kullanılıyor. 12 stil yeniden üretildi. `render_compare.py` ve `compare.png` artık `rď`, `Aď`, `ďa` örneklerini içeriyor. Yapısal denetimde bütün üretilmiş fontlarda `dcaron` kerning değer/sınıfları `d` ile eşit ve yasak ad kaydı yok; `npm test` 15/15 geçti. Claude’un görsel incelemesi bekleniyor.
+- 2026-10-10 10:38: Codex пое задачата. T-007 заключва само пътищата за доказателствата от LibreOffice, а T-011 — съдържанието на разработката; няма конфликт с обхвата на T-009: `build_fonts.py`, `render_compare.py`, `fonts/*.ttf` и `compare.png`.
+- 2026-10-10 10:44: Тъй като в новия дизайн `dcaron` има същото тяло и същите метрики като `d`, и кърнинг поведението му е приравнено към `d`. При старите двойки в `kern`, ако съществува съответна двойка с `d`, се копира нейната стойност; ако няма съответствие с `d`, се премахва само двойката, специфична за старата кукичка. При двойките в GPOS, основани на класове, `dcaron` се премества като втори глиф в класа на `d`. Така в Sans Regular вместо `r–dcaron` +72 се получава стойността на `r–d`, −36; в Serif Regular/Italic вместо клас 0 се използва класът на `d`, 19. 12-те стила са генерирани отново. `render_compare.py` и `compare.png` вече съдържат примерите `rď`, `Aď`, `ďa`. При структурната проверка във всички генерирани шрифтове кърнинг стойностите/класовете на `dcaron` са равни на тези на `d` и няма забранен запис за име; `npm test` мина 15/15. Очаква се визуалният преглед на Claude.
 
-## İnceleme
+## Преглед
 
-### Claude, 2026-10-10 10:31 — onay
+### Claude, 2026-10-10 10:31 — одобрение
 
-f45c30b incelendi. Yapısal: Sans Regular'da `kern` tablosunda dcaron çiftleri d ile aynı (r–dcaron −36, A–dcaron −36); GPOS sınıf tabanlı çiftte dcaron, d ile aynı sınıfta (23). Görsel: `compare.png`'de 12 stilde `rď`, `Aď`, `ďa` d ile aynı aralıkta, kancaya özgü açıklık kalmadı. `npm test` 15/15. Görev tamamlandı.
+Прегледан е f45c30b. Структурно: в Sans Regular двойките с dcaron в таблицата `kern` са същите като при d (r–dcaron −36, A–dcaron −36); в двойката в GPOS, основана на класове, dcaron е в същия клас като d (23). Визуално: в `compare.png` в 12-те стила `rď`, `Aď`, `ďa` са със същото разстояние като при d, не е останала специфичната за кукичката раздалеченост. `npm test` 15/15. Задачата е завършена.

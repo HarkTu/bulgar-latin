@@ -1,6 +1,6 @@
-// Bulgar Latin - BG Phonetic: XKB symbols (keyboard/gen_layouts.py üretti)
-// Yerleşim keyboard/bulgar-latin-bgph.klc ile aynı: Bulgarian Phonetic Traditional tabanı, 30 harf doğrudan tuşta; щ ayrı harf değil, št iki tuşla yazılır; щ konumu ] } verir,
-// simgeler AltGr (level3). Kurulum: README.md
+// Bulgar Latin - BG Phonetic: XKB symbols (генерирано от keyboard/gen_layouts.py)
+// Разположението е същото като в keyboard/bulgar-latin-bgph.klc: на основата на Bulgarian Phonetic Traditional, 30 букви направо на клавишите; щ не е отделна буква, št се въвежда с два клавиша; позицията на щ дава ] },
+// символите са на AltGr (level3). Инсталиране: README.md
 default partial alphanumeric_keys
 xkb_symbols "basic" {
     name[Group1]= "Bulgarian (Bulgar Latin, phonetic)";

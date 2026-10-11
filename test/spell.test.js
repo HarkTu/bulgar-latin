@@ -1,7 +1,7 @@
-// Üretilmiş Bulgar Latin yazım denetimi sözlüğünü (data/bg_Latn/hunspell) sınar.
-// Buradaki denetleyici gen_spell.js'ten bağımsızdır ve Hunspell'in ek denetimini taklit eder:
-// biçimin sonundan "ekle" parçası atılır, "sök" parçası geri konur, koşul köke uyuyorsa
-// kök o bayrakla sözlükte aranır. Gerçek Hunspell motoruyla ayrıca denenmemiştir.
+// Проверява генерирания правописен речник за Bulgar Latin (data/bg_Latn/hunspell).
+// Проверяващият код тук е независим от gen_spell.js и имитира афиксната проверка на Hunspell:
+// от края на формата се маха частта „добави“, връща се частта „премахни“ и ако условието отговаря на основата,
+// основата се търси в речника с този флаг. Не е изпробвано отделно с истинския Hunspell.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -12,7 +12,7 @@ const DIR = path.join(__dirname, "..", "data", "bg_Latn", "hunspell");
 const aff = fs.readFileSync(path.join(DIR, "bg_Latn.aff"), "utf8").split(/\r?\n/);
 const dicLines = fs.readFileSync(path.join(DIR, "bg_Latn.dic"), "utf8").split(/\r?\n/);
 
-const dic = new Map(); // sözcük -> bayraklar
+const dic = new Map(); // дума -> флагове
 for (const l of dicLines.slice(1)) {
   if (!l) continue;
   const [w, fl = ""] = l.split("/");
@@ -41,7 +41,7 @@ function checkExact(w) {
   }
   return false;
 }
-// Hunspell büyük harf kuralı: küçük harfli sözlük sözcüğü Baş Harfi Büyük ve TÜMÜ BÜYÜK biçimde de kabul edilir.
+// Правило на Hunspell за главните букви: речникова дума с малки букви се приема и с Главна Първа Буква, и ИЗЦЯЛО С ГЛАВНИ.
 function check(w) {
   if (checkExact(w)) return true;
   const lower = w.toLowerCase();
@@ -50,18 +50,18 @@ function check(w) {
   return false;
 }
 
-test("sozluk dosyalari tutarli: baslik sayisi ve kural basliklari", () => {
+test("файловете на речника са съгласувани: брой в заглавния ред и заглавни редове на правилата", () => {
   assert.equal(Number(dicLines[0]), dic.size);
   assert.ok(dic.size > 100000 && rules.length > 5000);
   for (const l of aff) {
     const p = l.split(/\s+/);
     if (p[0] === "SFX" && /^[YN]$/.test(p[2])) {
-      assert.equal(rules.filter(r => r.flag === p[1]).length, Number(p[3]), `SFX ${p[1]} kural sayisi`);
+      assert.equal(rules.filter(r => r.flag === p[1]).length, Number(p[3]), `SFX ${p[1]}: брой правила`);
     }
   }
 });
 
-test("ornek metnin butun sozcukleri sozlukte", () => {
+test("всички думи от примерния текст са в речника", () => {
   const text = "София е столицата на България. Всяка сутрин Юлия яде ябълка и пие чай, а после отива на работа с метрото. " +
     "Шофьорът на автобуса обяви, че спирката пред пощата няма да работи до юли. " +
     "Вчера на обяд тя обясни на приятелите си защо джуджето в приказката не се надява на щастие. " +
@@ -72,14 +72,14 @@ test("ornek metnin butun sozcukleri sozlukte", () => {
   assert.deepEqual(unknown, []);
 });
 
-test("cekimli bicimler ve buyuk harf", () => {
+test("словоформи и главни букви", () => {
   for (const w of ["jabylka", "jabylkata", "jabylki", "Jabylka", "JABYLKA", "kyšta", "kyštata", "kyšti",
     "objasni", "objasnenie", "objasnenieto", "Sofija", "SOFIJA", "näma", "štastie", "štastieto", "ďuďe", "ďuďeta"]) {
     assert.ok(check(w), w);
   }
 });
 
-test("yanlis ve eski yazimlar reddedilir", () => {
+test("грешните и старите изписвания се отхвърлят", () => {
   for (const w of ["Sofiä", "äbylka", "obäva", "obäsni", "şastie", "shtastie", "kashta", "jabilka", "stolitsa",
     "Bulgaria", "ďuďetoto", "xyz", "kyštta", "hvyrleja"]) {
     assert.ok(!check(w), w);

@@ -1,7 +1,7 @@
 "use strict";
-// Sozluk capinda gidis-donus testi (T-025).
-// Kaynak: data/bg_BG/bg_BG.dic (hunspell bg_BG, bgoffice; bkz. data/bg_BG/SOURCE.md).
-// Iddia: NFC'ye normallestirilmis cagdas Bulgarca metin icin toCyrillic(toLatin(w)) === w.
+// Тест за двупосочно преобразуване върху целия речник (T-025).
+// Източник: data/bg_BG/bg_BG.dic (hunspell bg_BG, bgoffice; вж. data/bg_BG/SOURCE.md).
+// Твърдение: за съвременен български текст, нормализиран до NFC, toCyrillic(toLatin(w)) === w.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -16,48 +16,48 @@ const WORDS = lines
   .map(l => l.split("/")[0].trim())
   .filter(w => w && /^[Ѐ-ӿ]+$/u.test(w));
 
-// Latin cikti alfabesi: 31 harf (buyuk + kucuk) ve alfabe disi vurgulu i (ѝ -> ì).
+// Латинска изходна азбука: 30 букви (главни + малки) и извън азбуката i с ударение (ѝ -> ì).
 const LATIN_LETTERS = new Set();
 for (const L of ALPHABET) { LATIN_LETTERS.add(L); LATIN_LETTERS.add(L.toLowerCase()); }
 LATIN_LETTERS.add("Ì"); LATIN_LETTERS.add("ì");
 
-// T-002'de tek tek dogrulanan on ek siniri eslesmeleri (над-/под-/пред- + ж = /d/ + /ʒ/).
-// Liste degisirse kural ya da sozluk degismis demektir; yeni girdiler gozle dogrulanmali.
+// Съвпадения на правилото за граница между представка и корен, проверени едно по едно в T-002 (над-/под-/пред- + ж = /d/ + /ʒ/).
+// Ако списъкът се промени, значи се е променило правилото или речникът; новите записи трябва да се проверят на око.
 const BOUNDARY_SNAPSHOT = [
   "наджасвам", "наджасване", "наджасквам", "наджаскване",
   "надживея", "надживявам", "надживяване",
   "наджъна", "наджънвам", "наджънване",
 ];
 
-test("sozluk okunabildi ve beklenen buyuklukte", () => {
+test("речникът е прочетен и е с очаквания размер", () => {
   assert.equal(declared, 78238);
   assert.equal(WORDS.length, declared);
 });
 
-test("sozlukteki her sozcuk gidis-donuste korunur (kucuk harf)", () => {
+test("всяка дума от речника се запазва при двупосочно преобразуване (малки букви)", () => {
   const bad = [];
   for (const w of WORDS) {
     const back = toCyrillic(toLatin(w));
     if (back !== w) bad.push(`${w} -> ${toLatin(w)} -> ${back}`);
   }
-  assert.deepEqual(bad.slice(0, 20), [], `${bad.length} hata`);
+  assert.deepEqual(bad.slice(0, 20), [], `${bad.length} грешки`);
 });
 
-test("tamami buyuk ve bas harfi buyuk bicimler de korunur", () => {
+test("формите изцяло с главни букви и с главна първа буква също се запазват", () => {
   const bad = [];
   for (const w of WORDS) {
     const upper = w.toUpperCase();
     const title = w[0].toUpperCase() + w.slice(1);
-    // Yalin iki harfli ДЖ/ЬО bilinen kasa siniridir (bkz. README); sozlukte bu tur girdi yoktur.
+    // Самостоятелните двубуквени ДЖ/ЬО са известно ограничение за регистъра (вж. README); в речника няма такива записи.
     for (const v of [upper, title]) {
       const back = toCyrillic(toLatin(v));
       if (back !== v) bad.push(`${v} -> ${toLatin(v)} -> ${back}`);
     }
   }
-  assert.deepEqual(bad.slice(0, 20), [], `${bad.length} hata`);
+  assert.deepEqual(bad.slice(0, 20), [], `${bad.length} грешки`);
 });
 
-test("iki farkli Kiril sozcuk ayni Latin bicime dusmez", () => {
+test("две различни кирилски думи не дават една и съща латинска форма", () => {
   const seen = new Map();
   const collisions = [];
   for (const w of WORDS) {
@@ -68,20 +68,20 @@ test("iki farkli Kiril sozcuk ayni Latin bicime dusmez", () => {
   assert.deepEqual(collisions, []);
 });
 
-test("Latin ciktida 30 harf ve ì disinda harf yok", () => {
+test("в латинския изход няма букви извън 30-те букви и ì", () => {
   const foreign = new Set();
   for (const w of WORDS) for (const ch of toLatin(w)) if (!LATIN_LETTERS.has(ch)) foreign.add(ch);
   assert.deepEqual([...foreign], []);
 });
 
-test("on ek siniri kuralinin sozlukteki eslesmeleri sabit", () => {
+test("съвпаденията в речника на правилото за граница между представка и корен са фиксирани", () => {
   const hits = WORDS.filter(w => BOUNDARY_RE.test(w.toLowerCase())).sort();
   assert.deepEqual(hits, BOUNDARY_SNAPSHOT);
-  for (const w of hits) assert.ok(toLatin(w).includes("dž"), `${w} -> ${toLatin(w)} d+ž bekleniyor`);
+  for (const w of hits) assert.ok(toLatin(w).includes("dž"), `${w} -> ${toLatin(w)}: очаква се d+ž`);
 });
 
-// D-050: on ekten sonra gelen я/ю (обява, изясня) iki sestir ve ja/ju yazilir. Kuralin sozlukteki
-// eslesmeleri sabittir; liste degisirse yanlis eslesme girmedigi elle dogrulanip burasi guncellenir.
+// D-050: я/ю след представка (обява, изясня) са два звука и се пишат ja/ju. Съвпаденията на правилото в речника
+// са фиксирани; ако списъкът се промени, ръчно се проверява, че не е влязло грешно съвпадение, и се обновява тук.
 const JA_BOUNDARY_SNAPSHOT = [
   "безядрен", "доизяждам", "доизяждане", "доизям", "доизясненост", "доизясня", "доизяснявам", "доизясняване",
   "дообясня", "дообяснявам", "дообясняване", "заобяснявам", "изява", "изявител", "изявителен", "изявление",
@@ -99,14 +99,14 @@ const JA_BOUNDARY_SNAPSHOT = [
   "разяснителен", "разясня", "разяснявам", "разясняване",
 ];
 
-test("я/ю on ek siniri kuralinin sozlukteki eslesmeleri sabit", () => {
+test("съвпаденията в речника на правилото за граница при я/ю са фиксирани", () => {
   const hits = [...new Set(WORDS.filter(w => JA_BOUNDARY_RE.test(w.toLowerCase())))].sort();
   assert.deepEqual(hits, [...JA_BOUNDARY_SNAPSHOT].sort());
 });
 
-// Bütün çekimli biçimler: sözlük kökleri bg_BG.aff ek kurallarıyla açılır (yalnız SFX; PFX yok) ve her biçim
-// gidiş-dönüşte sınanır. Açılım gen_spell.js'ten bağımsız yazılmıştır; sayılar onun ürettiği stats.json ile karşılaştırılır.
-test("butun cekimli bicimler gidis-donuste korunur ve cakismaz", () => {
+// Всички словоформи: речниковите основи се разгръщат с афиксните правила от bg_BG.aff (само SFX; няма PFX) и всяка форма се проверява
+// при двупосочно преобразуване. Разгръщането е написано независимо от gen_spell.js; числата се сравняват със stats.json, който той създава.
+test("всички словоформи се запазват при двупосочно преобразуване и няма колизии", () => {
   const dir = path.join(__dirname, "..", "data", "bg_BG");
   const rules = new Map();
   for (const line of fs.readFileSync(path.join(dir, "bg_BG.aff"), "utf8").normalize("NFC").split(/\r?\n/)) {
@@ -133,7 +133,7 @@ test("butun cekimli bicimler gidis-donuste korunur ve cakismaz", () => {
     if (owner.has(l) && owner.get(l) !== c) collisions.push(`${owner.get(l)} / ${c} -> ${l}`);
     owner.set(l, c);
   }
-  // Tek istisna kaynak sözlüğün kendi hatasıdır: -й ile biten ada körlemesine eklenen -а (doğrusu хвърлея).
+  // Единственото изключение е грешка на самия изходен речник: -а, сляпо добавено към съществително на -й (правилно е хвърлея).
   assert.deepEqual(notRestored, ["хвърлейа"]);
   assert.deepEqual(collisions, []);
   assert.deepEqual([...forms].filter(w => w.toLowerCase().includes("шт")), ["пустошта"]);

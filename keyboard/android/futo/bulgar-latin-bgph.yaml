@@ -1,8 +1,8 @@
-# Bulgar Latin - BG Phonetic: FUTO Keyboard özel düzeni (keyboard/gen_layouts.py üretti)
-# Ekleme: Help & Feedback → sürüm koduna 8 kez dokun → Developer Settings → Custom layouts → Create new layout →
-# bu metni yapıştır → Save. Dil listesinden seç (boşluk tuşuna uzun bas).
+# Bulgar Latin - BG Phonetic: персонализирана подредба за FUTO Keyboard (генерирана от keyboard/gen_layouts.py)
+# Добавяне: Help & Feedback → докоснете кода на версията 8 пъти → Developer Settings → Custom layouts → Create new layout →
+# поставете този текст → Save. Изберете подредбата от списъка с езици (продължително натискане на клавиша за интервал).
 name: Bulgar Latin
-description: Bulgarca fonetik dizilimde 30 harfli Latin alfabesi
+description: Латинска азбука от 30 букви във фонетичната подредба за български
 languages: [bg]
 attributes: {moreKeyMode: OnlyExplicit}
 rows:
