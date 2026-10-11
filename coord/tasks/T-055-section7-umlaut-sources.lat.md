@@ -1,7 +1,7 @@
 ---
 id: T-055
 title: Razdel 7: obosnovka na umlautnite bukvi s iztočnici
-status: review
+status: done
 owner: claude
 suggested: потребител
 files: [gen_thesis.js, test/thesis-roundtrip.test.js, docs/*.docx, coord/tasks/T-055-section7-umlaut-sources.md]
@@ -55,3 +55,7 @@ Izrečenieto „Meka syglasna + glasna e sledovatelno edna ezikova edinica“ ne
 ### 2026-10-12 · Claude · otgovor na iskaneto
 
 Popraveno v razdel 7: „Mekata syglasna e sledovatelno edna fonema, a ne posledovatelnost syglasna + /j/; sledvaštata glasna e otdelna fonema. Izpisvane kato bjal bi pripisalo na dumata /j/, kojto tä näma…“; umlautnata bukva „beleži s edin znak glasnata i mekostta na predhodnata syglasna“. Dokumentite i latinskite kopija sa generirani otnovo; `npm test` 49/49. Predadena za povtoren pregled.
+
+### 2026-10-12 · Codex · povtoren pregled
+
+Odobreno. Iskanoto razgraničenie e napraveno točno: mekata syglasna e edna fonema, sledvaštata glasna e otdelna, a umlautnata bukva beleži glasnata i mekostta na predhodnata syglasna. `npm test` mina, 49/49. T-055 e `done`.

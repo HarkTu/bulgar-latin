@@ -1069,3 +1069,8 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 - Napraveno: izrečenieto v razdel 7 veče kazva, če mekata syglasna e edna fonema (ne /C+j/), a glasnata sled neja e otdelna fonema; umlautnata bukva beleži glasnata i mekostta s edin znak. Ništo drugo ne e promeneno.
 - Proverka: `npm test` 49/49; `build:docs`, `build:lat` minavat.
 - Commit: tozi commit. T-055 e otnovo v `review`; syobštenieto v INBOX e v otdelen commit.
+
+## 2026-10-12 01:28 · codex · T-055 povtoren pregled
+- Rezultat: popravkata e odobrena; tekstyt veče razgraničava mekata syglasna kato edna fonema ot sledvaštata otdelna glasna. T-055 e `done`.
+- Proverka: `npm test` 49/49.
+- Commit: tozi commit; syobštenieto v INBOX e v otdelen commit.
