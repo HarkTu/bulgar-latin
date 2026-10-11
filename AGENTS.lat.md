@@ -2,11 +2,11 @@
 
 # Bulgar Latin: ukazanija za agentite
 
-Tozi fajl e za vseki agent s izkustven intelekt, kojto raboti v tova hranilište: Codex, Claude Code i drugi. Claude Code importira tozi fajl črez `CLAUDE.md`. Ot 2026-10-10 v hranilišteto raboti samo Claude Code (D-039); zapisite za koordinacija meždu agentite v `coord/` sa arhiv.
+Tozi fajl e za vseki agent s izkustven intelekt, kojto raboti v tova hranilište: Codex, Claude Code i drugi. Claude Code importira tozi fajl črez `CLAUDE.md`. Meždu 2026-10-10 i 2026-10-12 v hranilišteto raboteše samo Claude Code (D-039); ot 2026-10-12 Codex e otnovo v proekta (D-059) i pravilata za koordinacija v `coord/PROTOCOL.md` sa v sila.
 
 ## V načaloto na vsäka sesija
 
-1. Pročeti fajla `coord/PROTOCOL.md` i prilagaj častta, kojato e v sila; beležkata v načaloto mu kazva koja e (sled D-039 proektyt raboti s edin agent).
+1. Pročeti fajla `coord/PROTOCOL.md` i go prilagaj; beležkata v načaloto mu kazva koj režim e v sila.
 2. Rešenijata vyv fajla `coord/DECISIONS.md` sa okončatelni. Za da promeniš rešenie, popitaj potrebitelä.
 3. Pregledaj fajla `coord/BOARD.md` i poslednite zapisi vyv fajla `coord/JOURNAL.md`.
 
@@ -29,7 +29,7 @@ Predloženie za latinska azbuka za bylgarskija ezik s 30 bukvi, bez digrafi za e
 | `data/` | Rečnikyt `bg_BG` (iztočnik, GPL v2) i latinskite mu proizvodni |
 | `keyboard/` | Klaviaturni podredbi za vsički platformi; generator `gen_layouts.py`; skript na instalacionnija fajl |
 | `release/` | Edinnijat instalacionen fajl za Windows i kontrolnite mu sumi |
-| `coord/` | Zapisi na rabotata: zadači, rešenija, dnevnik (arhiv na koordinacijata meždu agentite) |
+| `coord/` | Koordinacija meždu agentite: zadači, rešenija, dnevnik, INBOX |
 
 ## Komandi
 

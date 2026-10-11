@@ -1042,3 +1042,9 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 - Napraveno: po rešenie na potrebitelä `надял` se piše `nadjal` (korenyt e izvaden ot izklüčenijata). Razrabotkata veče kazva, če za я, ю, ьо sled syglasna sledva tradicionnoto opisanie s meki syglasni, a iztočnikyt ì (Ternes, Vladimirova-Buhtz 1990) tylkuva syštite syčetanija kato syglasna + /j/; ä, ö, ü sa obosnovani kato pravopisno sredstvo. Generatoryt na rečnika veče ne dopuska pravilo, izvedeno ot edna-edinstvena osnova, da razvalä ostanalite (`.dic`: 79 533 reda). Instalacionnijat fajl 0.3.3 e kompiliran i instaliran; 0.3.2 e iztrit (D-055: v `release/` ostava samo aktualnijat fajl).
 - Proverka: testovete sa promeneni predi praviloto (četiri ne minavaha); `npm test` 49/49; versija 0.3.3 v registyra, instaliranijat rečnik e ednakyv s tozi v hranilišteto.
 - Commit: tozi commit.
+
+## 2026-10-12 00:14 · claude · T-054 Codex se vryšta: koordinacijata i nablüdatelät sa vyzstanoveni (D-059)
+- Napraveno: po rešenie na potrebitelä režimyt s dva agenta e otnovo v sila (D-032, D-036); beležkite za systojanieto v `PROTOCOL.md`, `INBOX.md`, `SETUP.md`, `status.py`, `AGENTS.md` i README sa smeneni, tekstyt na pravilata ne e pipan. Otkriti sa T-055 (razdel 7 s iztočnici, Claude) i T-056 (tyrsene na iztočnici, vyzložena präko na Codex po voläta na potrebitelä). Nablüdatelät na koordinacijata e pusnat otnovo: sledi za commit s prefiks `[codex]` i za novo syobštenie `codex → claude` v INBOX.
+- Proverka: `python coord/status.py` raboti; `npm test` 49/49.
+- Commit: tozi commit; syobštenieto v INBOX e v otdelen commit po protokola.
+- Sledva: Codex poema T-056; Claude raboti po T-055 i go predava za pregled.

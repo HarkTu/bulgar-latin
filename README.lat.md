@@ -37,7 +37,7 @@ A B V G D Ď E Ž Z I J K L M N O P R S T U F H C Č Š Y Ö Ü Ä
 | `data/bg_BG/` | Rečnik Hunspell `bg_BG` (GPL v2); za testa za dvuposočno preobrazuvane i za korpusnite prebrojavanija |
 | `data/bg_Latn/` | Syštijat rečnik, izpisan na Bulgar Latin (GPL v2): spisyk s dumi (78 238 dumi; `npm run build:wordlist`) i pravopisen rečnik za Hunspell `hunspell/bg_Latn.dic` + `.aff` (867 137 slovoformi; `npm run build:spell`). Vž. `data/bg_Latn/SOURCE.md` |
 | `research/` | Skriptove, dokladi i vizualni dokazatelstva v podkrepa na rešenijata |
-| `coord/` | Zapisi na rabotata: zadači, rešenija, dnevnik (arhiv na koordinacijata meždu agentite, D-039) |
+| `coord/` | Koordinacija meždu agentite: zadači, rešenija, dnevnik, INBOX |
 | `dejavu-fonts-ttf-2.37/` | Izhodnite šriftove DejaVu, ot koito se generira semejstvoto (licenz v `fonts/LICENSE-DejaVu.txt`) |
 | `requirements.txt`, `package.json` | Zavisimosti za Python (`fonttools`, `pillow`, `brotli`) i za Node (`docx`, `jszip`) |
 | `LICENSE` | Licenzyt MIT za koda |
@@ -202,7 +202,7 @@ pravena.
 
 ## Rabota s agenti s izkustven intelekt
 
-V tova hranilište raboti Claude Code; Codex e otteglen ot proekta (D-039) i zapisite mu ostavat kato arhiv. Obštite pravila sa vyv fajla `AGENTS.md`. Zadačite, rešenijata i beležkite za predavane sa v papkata `coord/`. Rykovodstvoto za instalirane na paketa za Windows e vyv fajla `release/README.md`; `coord/SETUP.md` e arhivnijat dokument za rabotata s dva agenta.
+V tova hranilište rabotät dva agenta, Claude Code i Codex (D-059; meždu 2026-10-10 i 2026-10-12 Codex beše otteglen, D-039). Obštite pravila sa vyv fajla `AGENTS.md`. Zadačite, rešenijata i beležkite za predavane sa v papkata `coord/`. Rykovodstvoto za instalirane na paketa za Windows e vyv fajla `release/README.md`; `coord/SETUP.md` e arhivnijat dokument za rabotata s dva agenta.
 
 ## Pri rabota po razrabotkata
 

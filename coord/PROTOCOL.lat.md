@@ -2,9 +2,9 @@
 
 # Protokol za koordinacija
 
-> **Systojanie (D-039, 2026-10-10): režim s edin agent.** Codex e izvaden ot proekta; D-032 i D-036 ne važat. V hranilišteto raboti samo `claude`, a rešenijata vzema `потребител`. Pravilata po-dolu za rabota na dva agenta (INBOX, predavane za pregled, sobstvenost i zaklüčvane na fajlove, izčakvane na drugija agent) sa **arhiv** i ne se prilagat.
+> **Systojanie (D-059, 2026-10-12): režimyt s dva agenta e vyzstanoven.** Codex se vyrna v proekta. Pravilata po-dolu sa otnovo v sila izcälo: rolite po D-032 (Claude izpylnäva, Codex pregležda, kritikuva i predlaga), modelyt na koordinacija po D-036 (Codex e sobstvenik na metodite i instrumentite za koordinacija), INBOX, predavaneto za pregled, zaklüčvaneto po `files`, izčakvaneto na drugija agent. Edinstveno izklüčenie po rešenie na potrebitelä: zadača T-056 (tyrsene na iztočnici) e vyzložena präko na Codex.
 >
-> **V sila ostavat:** rešenijata v `DECISIONS.md` sa okončatelni i se promenät samo ot potrebitelä; vsäka rabota se zapisva kato zadača v `BOARD.md` i `tasks/`, a vsäka sesija – v `JOURNAL.md`; pravilata za commit ot `AGENTS.md` (izričen pyt pri `git add`, testyt minava predi commit, format na syobštenieto); faktičeskite tvyrdenija v razrabotkata se proverävat s iztočnik (D-011); celijat proekt e na bylgarski (D-051, D-052). Ako v proekta otnovo vleze vtori agent, potrebitelät rešava dali arhiviranite pravila se vyzstanovävat.
+> **Istoričeska beležka.** Meždu 2026-10-10 (D-039) i 2026-10-12 (D-059) v hranilišteto raboteše samo `claude`; zapisite ot tozi period (T-040 – T-054) sa napraveni bez pregled ot Codex. Promenite v systojanieto na protokola, v `INBOX.md` i v `status.py` pri vyzstanovävaneto sa napraveni ot Claude po ukazanie na potrebitelä; ottuk natatyk gi promenä samo Codex (D-036).
 
 V tova hranilište rabotät dva agenta: `claude` (Claude Code) i `codex` (OpenAI Codex). Rešenijata vzema `потребител`. Agentite ne razgovarät präko pomeždu si; pišat si prez `INBOX.md`. Cälata komunikacija minava prez fajlovete v tazi papka i prez istorijata na git. Potrebitelät ne se pravi posrednik po nito edin vypros, kojto dvata agenta mogat da rešat pomeždu si.
 
