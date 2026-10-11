@@ -4,15 +4,15 @@ const { toLatin, toCyrillic } = require("../src/translit");
 
 const PAIRS = [
   ["джудже", "ďuďe"], ["Джоб", "Ďob"], ["ДЖОБ", "ĎOB"], ["джезве", "ďezve"],
-  ["мениджър", "meniďyr"], ["джамия", "ďamiä"],
+  ["мениджър", "meniďyr"], ["джамия", "ďamija"],
   // onek siniri: d + ž, ď degil
-  ["надживея", "nadživeä"], ["подживявам", "podživävam"],
-  ["Надживях", "Nadživäh"], ["пренадживея", "prenadživeä"],
+  ["надживея", "nadživeja"], ["подживявам", "podživävam"],
+  ["Надживях", "Nadživäh"], ["пренадживея", "prenadživeja"],
   // ьо / йо ayrimi
   ["актьор", "aktör"], ["синьо", "sinö"], ["Кольо", "Kolö"], ["АКТЬОР", "AKTÖR"],
   ["Йордан", "Jordan"], ["майор", "major"],
   ["щастлива", "štastliva"], ["Щъркел", "Štyrkel"], ["ЩАСТИЕ", "ŠTASTIE"], ["пустошта", "pustošta"],
-  ["България", "Bylgariä"], ["ѝ", "ì"],
+  ["България", "Bylgarija"], ["ѝ", "ì"],
   ["Жълтата дюля беше щастлива, че пухът, който цъфна, замръзна като гьон.",
    "Žyltata dülä beše štastliva, če puhyt, kojto cyfna, zamryzna kato gön."],
 ];
@@ -28,7 +28,7 @@ test("sinir kurali istisna kokleriyle asilir", () => {
 });
 
 test("sinir kurali birden cok dis on eki kabul eder", () => {
-  assert.equal(toLatin("непренадживея"), "neprenadživeä");
+  assert.equal(toLatin("непренадживея"), "neprenadživeja");
   assert.equal(toLatin("безпреподживявам"), "bezprepodživävam");
 });
 
@@ -48,7 +48,7 @@ test("Kiril -> Latin -> Kiril gidis-donus", () => {
 });
 
 test("Latin -> Kiril -> Latin gidis-donus", () => {
-  const text = "Ďuďe ďobove nadživeä, aktörite pödat? Štastie, Üli, ÄBYLKA, ĎOB, ŠTYRKEL, pustošta.";
+  const text = "Ďuďe ďobove nadživeja, aktörite pödat? Štastie, Juli, JABYLKA, ĎOB, ŠTYRKEL, pustošta, näma.";
   assert.equal(toLatin(toCyrillic(text)), text);
 });
 
@@ -81,4 +81,35 @@ test("acikta kalan ь uyarilir ve korunur", () => {
 
 test("Latin disi harfler ve isaretler degismez", () => {
   assert.equal(toLatin("ISO 9, 2009 г.!"), "ISO 9, 2009 g.!");
+});
+
+test("я ve ю konuma gore: unsuzden sonra ä/ü, aksi halde ja/ju (D-049)", () => {
+  const pairs = [
+    ["ябълка", "jabylka"], ["Ябълка", "Jabylka"], ["ЯБЪЛКА", "JABYLKA"],
+    ["моя", "moja"], ["София", "Sofija"], ["СОФИЯ", "SOFIJA"], ["която", "kojato"],
+    ["няма", "näma"], ["бял", "bäl"], ["тя", "tä"], ["ТЯ", "TÄ"], ["щях", "štäh"],
+    ["юли", "juli"], ["Юлия", "Julija"], ["съюз", "syjuz"], ["СЪЮЗ", "SYJUZ"],
+    ["бюджет", "büďet"], ["включително", "vklüčitelno"], ["дюля", "dülä"],
+    ["я", "ja"], ["Я", "Ja"],
+  ];
+  for (const [c, l] of pairs) {
+    assert.equal(toLatin(c), l, c);
+    assert.equal(toCyrillic(l), c, l);
+  }
+});
+
+test("ja/ju: eski yazim, sinirlamalar ve istisna kokleri (D-049)", () => {
+  // eski (D-049 oncesi) yazim girdide kabul edilir, cikti yeni kurala gore normallesir
+  assert.equal(toCyrillic("äbylka Sofiä üli"), "ябълка София юли");
+  assert.equal(toLatin(toCyrillic("äbylka Sofiä üli")), "jabylka Sofija juli");
+  // й + я ve ь + я
+  assert.equal(toLatin("майя"), "majja");
+  assert.equal(toCyrillic("majja"), "майя");
+  // bilinen sinirlama: yabanci adlardaki й+а, й+у
+  assert.equal(toLatin("Кайафа"), "Kajafa");
+  assert.equal(toCyrillic("Kajafa"), "Каяфа");
+  assert.equal(toCyrillic("Kajafa", { jaStems: ["kajafa"] }), "Кайафа");
+  // tek basina tamami buyuk: JA -> Я -> Ja
+  assert.equal(toCyrillic("JA"), "Я");
+  assert.equal(toLatin("Я"), "Ja");
 });

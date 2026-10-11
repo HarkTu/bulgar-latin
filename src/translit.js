@@ -9,8 +9,15 @@
  *  - "щ" = /ʃt/ iki fonemdir ve "št" yazilir (D-042, Romen "șt" modeli); ters yonde "št"
  *    daima щ'dir, ST_STEMS istisnalari (пустош-та) haric. Yabanci adlardaki шт (Кшиштоф)
  *    bilinen sinirlamadir. Eski ş / ș girdide щ olarak kabul edilir, ciktida uretilmez.
+ *  - "я" ve "ю" konuma gore yazilir (D-049; Kiril ьо/йо ayriminin а ve у icin karsiligi):
+ *    unsuzden sonra tek unludur ve ä / ü olur (няма -> näma); sozcuk basinda, unluden,
+ *    й ve ь'den sonra iki sestir ve ja / ju olur (ябълка -> jabylka, София -> Sofija).
+ *    Ters yonde "ja" -> я, "ju" -> ю; ä / ü her konumda я / ю olarak kabul edilir.
+ *    Sozlukte йа ve йу dizisi yoktur; yabanci adlardaki й+а (Кайафа) bilinen sinirlamadir,
+ *    opts.jaStems ile korunabilir.
  *  - Bilinen kasa siniri: tek basina tamami buyuk iki harfli "ДЖ" ve "ЬО",
  *    tek Latin harfte ikinci harfin buyukluk bilgisini tasiyamaz (Ď -> Дж, Ö -> Ьо).
+ *    Ayni sekilde tek basina "JA" / "JU" geri donuste "Ja" / "Ju" olur.
  */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory();
@@ -36,6 +43,13 @@
   // disil ad + belirli clen -та (пустош-та). Yabanci adlardaki шт (Кшиштоф) bilinen sinirlama.
   const ST_STEMS = ["pustoš"];
 
+  // я / ю'dan once gelince onlari tek unlu (ä / ü) yapan Kiril unsuzleri. й ve ь burada yoktur:
+  // onlardan sonra я / ю iki sestir (майя -> majja).
+  const CONSONANTS = new Set("бвгджзклмнпрстфхцчшщ");
+  // Gercek й+а / й+у iceren kokler (Latin, kucuk harf). Bulgarca sozlukte yoktur; yabanci adlar
+  // icin opts.jaStems ile verilir.
+  const JA_STEMS = [];
+
   // over-prefix + над/под/пред + ж  => sinir
   const BOUNDARY_RE = /^((?:не|пре|по|за|из|раз|без|въз)*(?:над|под|пред))(ж)/i;
 
@@ -59,6 +73,17 @@
         const prev = w[i - 1];
         const allCaps = isUpper(b) || (isUpper(prev) && !isLower(b));
         out += allCaps ? "ŠT" : "Št";
+        continue;
+      }
+      if (al === "я" || al === "ю") {
+        const prev = w[i - 1];
+        const soft = !!prev && CONSONANTS.has(prev.toLowerCase());
+        if (soft) { out += applyCase(a, al === "я" ? "ä" : "ü"); continue; }
+        // iki ses: j + a / j + u. Я -> "JA" tumu buyuk baglamda (СОФИЯ), aksi halde "Ja" (Ябълка)
+        const v = al === "я" ? "a" : "u";
+        if (!isUpper(a)) { out += "j" + v; continue; }
+        const allCaps = isUpper(b) || (isUpper(prev) && !isLower(b));
+        out += allCaps ? "J" + v.toUpperCase() : "J" + v;
         continue;
       }
       if (al === "ь") { warn && warn(`açıkta kalan ь: "${w}"`); out += a; continue; }
@@ -88,19 +113,28 @@
 
   function toCyrillic(text, opts = {}) {
     const stems = ST_STEMS.concat(opts.stStems || []);
+    const jaStems = JA_STEMS.concat(opts.jaStems || []);
     return text.normalize("NFC").replace(/\p{L}+/gu, w => {
       const lw = w.toLowerCase();
-      return wordToCyrillic(w, stems.some(st => lw.startsWith(st)));
+      return wordToCyrillic(w, stems.some(st => lw.startsWith(st)), jaStems.some(st => lw.startsWith(st)));
     });
   }
 
-  function wordToCyrillic(s, keepSt) {
+  function wordToCyrillic(s, keepSt, keepJa) {
     let out = "";
     for (let i = 0; i < s.length; i++) {
       const ch = s[i], low = ch.toLowerCase();
       // "št" -> щ (kasa: Š ise Щ), istisna koklerde ш+т
       if (low === "š" && s[i + 1] && s[i + 1].toLowerCase() === "t" && !keepSt) {
         out += isUpper(ch) ? "Щ" : "щ"; i++; continue;
+      }
+      // "ja" -> я, "ju" -> ю (kasa: J ise Я / Ю), istisna koklerde й+а / й+у
+      if (low === "j" && s[i + 1] && !keepJa) {
+        const nl = s[i + 1].toLowerCase();
+        if (nl === "a" || nl === "u") {
+          const cy = nl === "a" ? "я" : "ю";
+          out += isUpper(ch) ? cy.toUpperCase() : cy; i++; continue;
+        }
       }
       const cyr = LAT2CYR[low];
       if (!cyr) { out += ch; continue; }
@@ -115,5 +149,5 @@
   }
 
   const ALPHABET = "A B V G D Ď E Ž Z I J K L M N O P R S T U F H C Č Š Y Ö Ü Ä".split(" ");
-  return { toLatin, toCyrillic, ALPHABET, BOUNDARY_RE, DJ_STEMS, ST_STEMS };
+  return { toLatin, toCyrillic, ALPHABET, BOUNDARY_RE, DJ_STEMS, ST_STEMS, JA_STEMS };
 });
