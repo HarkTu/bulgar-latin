@@ -9,7 +9,7 @@
   research/kbd_compare_report.txt четим отчет
 Употреба: python -I research/kbd_compare.py
 """
-import json, os, re, sys
+import datetime, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -93,6 +93,7 @@ def main():
 
     sym = lambda d: {c for v in d.values() for c in v if c != NONE and not c.isalpha() and not c.isspace()}
     result = {
+        "generated": datetime.date.today().isoformat(),
         "phonetic_layout": "Bulgarian (Phonetic Traditional), KLID 00040402, KBDBGPH1.DLL",
         "alphabet_letters": len(ALPHABET),
         "same_key": len(same),
@@ -127,7 +128,8 @@ def main():
               f"ASCII символи, които не могат да се въведат на ANSI клавиатура (от общо {len(ASCII_SYMBOLS)}): {ascii_missing or 'няма'}",
               "Знаци, които ги има само в подредбата Bulgar Latin: " + " ".join(result["symbols_only_in_ours"]),
               "Знаци, които ги има само във фонетичната подредба: " + (" ".join(result["symbols_only_in_phonetic"]) or "няма"),
-              "Цифрови клавиши, чийто Shift слой остава същият: " + " ".join(result["digit_row_shift_same"])]
+              "Цифрови клавиши, чийто Shift слой остава същият: " + " ".join(result["digit_row_shift_same"]),
+              f"Генерирано: {result['generated']}"]
     with open(os.path.join(HERE, "kbd_compare_report.txt"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write("\n".join(l.rstrip() for l in lines) + "\n")
     sys.stdout.reconfigure(encoding="utf-8")

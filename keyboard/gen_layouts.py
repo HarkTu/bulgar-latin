@@ -121,9 +121,13 @@ def gen_floris():
                                     "authors": ["Bulgar Latin"], "direction": "ltr"}]},
     }
     os.makedirs("android/florisboard", exist_ok=True)
+    # Фиксирана дата на записите: архивът се възпроизвежда байт по байт при същото съдържание.
     with zipfile.ZipFile("android/florisboard/bulgar-latin-bgph.flex", "w", zipfile.ZIP_DEFLATED) as z:
-        z.writestr("extension.json", json.dumps(ext, ensure_ascii=False, indent=2) + "\n")
-        z.writestr("layouts/characters/bulgar_latin_bgph.json", json.dumps(layout, ensure_ascii=False, indent=2) + "\n")
+        for name, data in (("extension.json", json.dumps(ext, ensure_ascii=False, indent=2) + "\n"),
+                           ("layouts/characters/bulgar_latin_bgph.json", json.dumps(layout, ensure_ascii=False, indent=2) + "\n")):
+            info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            z.writestr(info, data)
     write("android/florisboard/layouts/characters/bulgar_latin_bgph.json", json.dumps(layout, ensure_ascii=False, indent=2) + "\n")
     write("android/florisboard/extension.json", json.dumps(ext, ensure_ascii=False, indent=2) + "\n")
 

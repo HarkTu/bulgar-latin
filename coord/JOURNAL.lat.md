@@ -982,3 +982,8 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 - Napraveno: preobrazuvatelät zapazva udarenijata i priema spisyci s glavni bukvi; `наджасвам` e izklüčenie ot praviloto za granicata (Rečnik na bylgarskija ezik, BAN); praviloto za `изял` obhvašta cälata paradigma; komandnijat red ima `--help` i kodove za greška; primernijat tekst e v `src/sample-text.js`; rečnikyt e poroden otnovo (103 874 reda, 6 636 pravila).
 - Proverka: `npm test` 38/38; `npm run build:spell` dava syštija rečnik.
 - Commit: tozi commit.
+
+## 2026-10-11 20:40 · claude · T-048 partija 2: tekst i generator na razrabotkata
+- Napraveno: popraveni sa konstataciite po teksta (Turcija v jerarhijata na iztočnicite – obrazec sa gagauzkata (2) i tatarskata (4), turskata azbuka näma ä; pylnoto pravilo za я/ю; „četiri sistemni rešenija“; „rečnikova edinica“; čestotata na ъ s čisla; ruskoto ь; izklüčenijata naďasvam/naďaskvam s iztočnik; literatura). Vsički čisla ot rečnika i ot šriftovata izvadka sa zamestiteli s proverki; docx i .flex se vyzproizveždat bajt po bajt; skriptovete v `research/` izbrojavat dumite s шт/йа/йу i zapisvat datata.
+- Proverka: `npm test` 39/39; dve poredni generiranija na docx i .flex davat ednakvi kontrolni sumi.
+- Commit: tozi commit.

@@ -8,7 +8,7 @@
 Вход: формат на Leipzig (*-sentences.txt: "ID<TAB>изречение"). Архивите само се четат, нищо
 не се изпълнява. Преброяване: текстът на изречението се превръща в малки букви и се броят буквите а–я и ѝ
 (небългарските кирилски букви ы, э, ё, і, є и др. се пазят в отделен брояч „друга кирилица“ и
-не влизат в процентите). Изходният JSON е за генерирането на разработката (gen_thesis.js), отчетът е за читател човек.
+не влизат в процентите). Думите с поредиците шт, йа и йу се изброяват с оригиналния регистър (bigram_words). Изходният JSON е за генерирането на разработката (gen_thesis.js), отчетът е за читател човек.
 Колона за сравнение: research/trifonov2010_table1.csv (Trifonov, Georgieva-Trifonova 2010).
 """
 import argparse, csv, hashlib, io, json, os, re, sys, tarfile, datetime
@@ -16,8 +16,9 @@ from collections import Counter
 
 BG = "абвгдежзийклмнопрстуфхцчшщъьюя"
 BG_SET = set(BG) | {"ѝ"}
-# Същото като D-003 / BOUNDARY_RE в src/translit.js: на тази граница дж става d+ž, а не ď (DJ_STEMS е празен).
+# Същото като D-003 / BOUNDARY_RE и DJ_STEMS в src/translit.js: на тази граница дж става d+ž, а не ď, освен в корените от DJ_STEMS.
 BOUNDARY_RE = re.compile(r"^((?:не|пре|по|за|из|раз|без|въз)*(?:над|под|пред))(ж)")
+DJ_STEMS = ("наджас",)
 WORD_RE = re.compile(r"[\u0400-\u04ff]+")
 
 def sha256(path):
@@ -53,14 +54,19 @@ POS_KEYS = ["я_boundary", "ю_boundary", "я_initial", "я_after_vowel", "я_af
 def count_file(path):
     c = Counter(); other = Counter(); sentences = 0
     bg = Counter()  # дж, ьо (в латиницата една буква: ď, ö)
+    ex = {k: Counter() for k in ("шт", "йа", "йу")}  # думите с тези поредици, в оригиналния регистър (разработката, раздели 8 и 12)
     for line in iter_sentences(path):
         parts = line.rstrip("\n").split("\t", 1)
         text = parts[1] if len(parts) == 2 else parts[0]
         sentences += 1
         low = text.lower(); bg['дж'] += low.count('дж'); bg['ьо'] += low.count('ьо'); bg['шт'] += low.count('шт')
         bg['йа'] += low.count('йа'); bg['йу'] += low.count('йу')
+        for w in WORD_RE.findall(text):
+            lw = w.lower()
+            for k in ex:
+                if k in lw: ex[k][w] += lw.count(k)
         for w in WORD_RE.findall(low):
-            if 'дж' in w and BOUNDARY_RE.match(w): bg['дж_boundary'] += 1
+            if 'дж' in w and BOUNDARY_RE.match(w) and not w.startswith(DJ_STEMS): bg['дж_boundary'] += 1
             if 'я' in w or 'ю' in w:
                 jb = JA_BOUNDARY_RE.match(w)
                 cut = jb.end(1) if jb else -1
@@ -77,7 +83,9 @@ def count_file(path):
                 other[ch] += 1
     c['дж'] = bg['дж']; c['ьо'] = bg['ьо']; c['дж_boundary'] = bg['дж_boundary']; c['шт'] = bg['шт']
     for k in POS_KEYS: c[k] = bg[k]
-    return c, other, sentences
+    for k in ex:
+        assert sum(ex[k].values()) == bg[k], (k, sum(ex[k].values()), bg[k])
+    return c, other, sentences, ex
 
 def diacritic_shares(c):
     """Дял на буквите извън основната латиница в латинския текст (ä ü č š ž ö ď ì; всички са с диакритичен знак).
@@ -111,8 +119,10 @@ def main():
     a = ap.parse_args()
 
     corpora = []; combined = Counter(); combined_other = Counter(); combined_sent = 0
+    combined_ex = {k: Counter() for k in ("шт", "йа", "йу")}
     for p in a.inputs:
-        c, other, s = count_file(p)
+        c, other, s, ex = count_file(p)
+        for k in ex: combined_ex[k].update(ex[k])
         total, pct = pct_table(c)
         corpora.append({
             "id": os.path.basename(p).replace(".tar.gz", ""), "file": os.path.basename(p),
@@ -132,6 +142,7 @@ def main():
                       "percent": {ch: round(v, 3) for ch, v in pct.items()},
                       "ratio_y_to_j": round(combined["ъ"] / combined["й"], 2) if combined["й"] else None,
                       "bigrams": {"дж": combined.get("дж", 0), "дж_prefix_boundary": combined.get("дж_boundary", 0), "ьо": combined.get("ьо", 0), "шт": combined.get("шт", 0)},
+                      "bigram_words": {k: dict(v.most_common()) for k, v in combined_ex.items()},
                       "non_basic_latin_share_percent": diacritic_shares(combined)[0],
                       "non_basic_latin_share_if_y_for_j_percent": diacritic_shares(combined)[1],
                       "latin_letters": diacritic_shares(combined)[2],
@@ -156,12 +167,14 @@ def main():
         lines.append(f"{cp['id']}: {fmt(cp['sentences'])} изречения, {fmt(cp['letters'])} букви, sha256 {cp['sha256']}, {fmt(cp['bytes'])} байта")
     lines.append(f"обединено: {fmt(combined_sent)} изречения, {fmt(total)} букви; отношение ъ/й {out['combined']['ratio_y_to_j']}")
     cur, alt, lt, old = diacritic_shares(combined)
-    lines.append(f"дж {combined.get('дж',0):,} (на граница между представка и корен по D-003, d+ž: {combined.get('дж_boundary',0):,}) · ьо {combined.get('ьо',0):,} · брой латински букви {lt:,}".replace(",", " "))
+    lines.append(f"дж {fmt(combined.get('дж',0))} (на граница между представка и корен по D-003, d+ž: {fmt(combined.get('дж_boundary',0))}) · ьо {fmt(combined.get('ьо',0))} · брой латински букви {fmt(lt)}")
     lines.append(f"Дял на буквите извън основната латиница в латинския текст (ä ü č š ž ö ď ì; щ = št; я/ю стават ä/ü само след съгласна): {cur} % · ако и ъ получеше буква извън основната латиница (ă/ŭ/ı; й = y): {alt} %")
     lines.append(f"Дял по правилото отпреди D-049 (я/ю във всяка позиция са ä/ü): {old} %")
     for ch in "яю":
-        lines.append(f"{ch}: в началото на думата {combined.get(ch+'_initial',0):,} · след гласна {combined.get(ch+'_after_vowel',0):,} · след съгласна {combined.get(ch+'_after_consonant',0):,} · други (след й, ь) {combined.get(ch+'_other',0):,} · на граница между представка и корен (ja/ju) {combined.get(ch+'_boundary',0):,}".replace(",", " "))
+        lines.append(f"{ch}: в началото на думата {fmt(combined.get(ch+'_initial',0))} · след гласна {fmt(combined.get(ch+'_after_vowel',0))} · след съгласна {fmt(combined.get(ch+'_after_consonant',0))} · други (след й, ь) {fmt(combined.get(ch+'_other',0))} · на граница между представка и корен (ja/ju) {fmt(combined.get(ch+'_boundary',0))}")
     lines.append(f"йа {combined.get('йа',0)} · йу {combined.get('йу',0)} (поредици, които в обратната посока се смесват с ja/ju)")
+    for k, v in combined_ex.items():
+        lines.append(f"думи с {k} ({sum(v.values())} употреби, {len(v)} различни): " + ", ".join(f"{w} {n}" for w, n in v.most_common(12)))
     lines.append("")
     head = "буква | " + " | ".join(cp["id"] for cp in corpora) + " | обединено | Trifonov 2010"
     lines.append(head); lines.append("-" * len(head))

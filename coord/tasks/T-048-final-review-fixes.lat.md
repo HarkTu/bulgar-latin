@@ -18,7 +18,7 @@ Potrebitelät poiska pregled na okončatelnoto systojanie na proekta ot vsički 
 ## Kriterii za priemane
 
 - [x] Partija 1: preobrazuvatel, rečnik, testove, komanden red
-- [ ] Partija 2: tekst i generator na razrabotkata; statističeskite skriptove
+- [x] Partija 2: tekst i generator na razrabotkata; statističeskite skriptove
 - [ ] Partija 3: generator na kopijata na latinica
 - [ ] Partija 4: zapisi i dokumenti; adresyt v GitHub e premahnat
 - [ ] Partija 5: iztrivane na odobrenite fajlove
@@ -36,9 +36,16 @@ Potrebitelät poiska pregled na okončatelnoto systojanie na proekta ot vsički 
 - Testove: 38 (udarenija, parametri, `наджасвам`, paradigmata na `изял`, komanden red); proverkata na rečnika fiksira izklüčenijata na granicata.
 - Rečnikyt e poroden otnovo: 103 874 reda, 6 636 pravila.
 
+### Partija 2: tekst i generator na razrabotkata, statističeskite skriptove
+
+- Tekst. Turcija v jerarhijata na iztočnicite: razdel 7 veče izvežda ⟦ä, ö, ü⟧ ot gagauzkata latinica (prioritet 2) s tatarskata kato paralel (prioritet 4) i kazva, če turskata azbuka ne može da e obrazec, zaštoto näma ä; premahnato e „ot prioritet 3“ (P2 ne e promenän). Pylnoto pravilo za я/ю (sled syglasna ä, ü; v načaloto na dumata, sled glasna, sled й i na granica meždu predstavka i koren ja, ju) e v rezümeto, v P1, v tablicata na razdel 4, v razdel 7 i v zaklüčenieto; „četiri sistemni rešenija“. „Rečnikova edinica“ vmesto „duma“ pri шт/йа/йу. Čestotata na ъ e dadena s čisla (1,61 % sreštu 0,57 % za й; narastvaneto na dela pri ă/ŭ/ı e izčisleno: 43 %). щ e „edinstvenata bukva, kojato vyv vsäka pozicija beleži syčetanie ot dve syglasni fonemi“. Ruskoto ь e opisano točno (mekost v kraja na dumata i pred syglasna; razdelitelno /j/ pred glasna). Premahnati sa dovodyt s „maďar“ i dvojkata göl/göl. ç ima po-široka šriftova poddryžka ot č (419 sreštu 254) i tova e kazano; razlikata š/č e objasnena s kodovata tablica Windows-1252 (Unicode Consortium 1998). „Dva bukveni diakritični znaka“; ì v razdel 13; izklüčenijata naďasvam/naďaskvam sa posočeni s iztočnik (Rečnik na bylgarskija ezik 2026b). Redakcionni popravki: Rill 1866, ednakvi zaglavija na tablicite, „Syrbohyrvatskata“, „orientiranata kym anglijskija/frenskija pravopis“, 06.07.1930, po-malko „edinstven“, ugovorkata za džem, predstavkite pred predstavkata pri я/ю, „po vyzmožnost“ v pravilo (2) za klaviaturata, datite 10.10 → 11.10. Literatura: Wikipedia (ru), edinna forma „(pregledan na …)“, DOI na Šimáčková et al. 2012, Unicode Consortium 1998.
+- Generator (`gen_thesis.js`). Vsički čisla ot rečnika (ь: 333/270/63/0,43 %; тс 629; дж 581) i ot šriftovata izvadka sa zamestiteli, izčisleni pri generiraneto, s proverki: шт, йа i йу lipsvat v rečnika; ь stoi samo pred o; primerite Kšištof, Maharaštra, Kajafa, Skajuokyr sa v izvadkata; ç > č. Zamestitelite se popylvat i v tablicite; nepoznat, neizpolzvan ili nečislov zamestitel spira generiraneto. Vložena ili nezatvorena skoba ⟦⟧ spira generiraneto (i ima test). Proverka na podpisa na PNG. Slivaneto na zapisite za šriftovete se proveräva. docx se vyzproizvežda bajt po bajt: fiksirana data v core.xml i v zip zapisite; klüčovete na vgradenite šriftove se izveždat ot sydyržanieto im (razmaskirane, SHA-256, povtorno maskirane).
+- Skriptove. `research/letter_freq.py` izbrojava dumite s шт, йа i йу s originalnija registyr (`bigram_words`) i začita DJ_STEMS; `research/font_coverage_dj.py` broi i ç i zapisva `font_coverage_dj.json`; `research/kbd_compare.py` zapisva datata; `keyboard/gen_layouts.py` piše `.flex` s fiksirana data na zapisite.
+
 ## Proverka
 
-- `npm test`: 38 ot 38 sled partija 1.
+- `npm test`: 38 ot 38 sled partija 1; 39 ot 39 sled partija 2.
+- Partija 2: dve poredni generiranija na dvata docx fajla i na `.flex` davat ednakvi SHA-256.
 
 ## Beležki
 
