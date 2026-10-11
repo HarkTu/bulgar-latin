@@ -888,3 +888,8 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Yapılan: gen_wordlist.js, data/bg_Latn (tsv, txt, COPYING, SOURCE.md), README satırı.
 - Doğrulama: 78 238 sözcük, gidiş-dönüş ve çakışma denetimi betikte; `npm test` 26/26.
 - Commit: bu commit.
+
+## 2026-10-11 13:04 · claude · el yazısı önizlemesi
+- Yapılan: kullanıcı isteği ("yeni alfabeyi el yazısı olarak da görmek istiyorum"): `research/handwriting_preview.py` ve `research/el-yazisi-onizleme.png`. Sistemdeki dört hazır el yazısı fontuyla (Segoe Script, Segoe Print, Mistral, Gabriola) alfabe ve örnek cümleler; ď proje biçimiyle (d + üstte hašek) çizildi. Tasarlanmış bir okul el yazısı değildir.
+- Doğrulama: görsel gözle denetlendi; ilk denemede hašek yanlış satıra düşüyordu (getbbox taban çizgisine kadar uzanıyor), mürekkep kutusuyla düzeltildi.
+- Commit: bu commit.
