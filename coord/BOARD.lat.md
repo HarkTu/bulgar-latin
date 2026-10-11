@@ -54,3 +54,4 @@ Systojanija: `open`, `claimed`, `in-progress`, `review`, `done`, `blocked`. Podr
 | T-046 | [Prevod na hranilišteto na bylgarski i kopija na latinica](tasks/T-046-bulgarian-translation.lat.md) | done | claude | claude | 2026-10-11 |
 | T-047 | [Popravki sled pregleda na Codex](tasks/T-047-codex-review-fixes.lat.md) | done | claude | claude | 2026-10-11 |
 | T-048 | [Popravki sled okončatelnija pregled na proekta](tasks/T-048-final-review-fixes.lat.md) | done | claude | potrebitel | 2026-10-11 |
+| T-049 | [P2 – prigodnost na iztočnika vmesto jerarhija](tasks/T-049-p2-source-fitness.lat.md) | done | claude | potrebitel | 2026-10-11 |

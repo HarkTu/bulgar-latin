@@ -52,3 +52,4 @@
 | T-046 | [Превод на хранилището на български и копия на латиница](tasks/T-046-bulgarian-translation.md) | done | claude | claude | 2026-10-11 |
 | T-047 | [Поправки след прегледа на Codex](tasks/T-047-codex-review-fixes.md) | done | claude | claude | 2026-10-11 |
 | T-048 | [Поправки след окончателния преглед на проекта](tasks/T-048-final-review-fixes.md) | done | claude | потребител | 2026-10-11 |
+| T-049 | [П2 – пригодност на източника вместо йерархия](tasks/T-049-p2-source-fitness.md) | done | claude | потребител | 2026-10-11 |

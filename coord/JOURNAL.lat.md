@@ -1003,3 +1003,8 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 - Napraveno: po rešenie na potrebitelä (D-053) `release/BulgarLatin-Setup-0.3.exe` e iztrit; v `release/` ostava samo 0.3.1; `SHA256SUMS.txt`, `release/README.md` i zapisyt na T-048 sa obnoveni.
 - Proverka: `npm test` 39/39.
 - Commit: tozi commit.
+
+## 2026-10-11 21:35 · claude · T-049 P2 – prigodnost na iztočnika (D-054)
+- Napraveno: po rešenie na potrebitelä princip P2 e preformuliran ot jerarhija na iztočnicite v prigodnost na iztočnika (pylen nabor pod edno pravilo, nepodveždašta stojnost, tehničeska poddryžka; blizost pri ravna prigodnost); vsički pozovavanija na „prioritet N“ v razrabotkata sa preraboteni; razdel 7 utočnäva, če ä, ö, ü obrazuvat edin klas v türkskite latinici na Evropa i če nemskijat i estonskijat imat syštata trojka.
+- Proverka: `npm test` 39/39; docx sa porodeni otnovo; v izhodnija fajl ne ostava „prioritet“.
+- Commit: tozi commit.
