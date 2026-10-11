@@ -58,7 +58,8 @@ user_pref("spellchecker.dictionary_path", "C:\\ProgramData\\BulgarLatin\\hunspel
 
 `lang="bg-Latn"` taşıyan bir metin alanında sözlük kendiliğinden seçilir; başka sayfalarda sağ tık →
 Diller menüsünden seçilir. Geçici profillerle denendi: doğru iki cümlede işaret yok, dokuz yanlış ya
-da eski yazımın hepsi işaretli. Çalışmayan yöntem: dosyaları tarayıcının kurulum klasöründeki
+da eski yazımın hepsi işaretli. Kullanıcının kendi Floorp profilinde, numune sayfasının Latin kutusunda
+da doğrulandı: `Sofiä` işaretlendi (kullanıcı bildirimi, 2026-10-11). Çalışmayan yöntem: dosyaları tarayıcının kurulum klasöründeki
 `dictionaries/` altına koymak (Floorp'ta denendi; sözlük yüklenmedi, İngilizce sözlük kullanıldı).
 
 **Sınırlar.** Otomatik test (`test/spell.test.js`) gerçek motoru değil, bağımsız bir denetleyiciyi
