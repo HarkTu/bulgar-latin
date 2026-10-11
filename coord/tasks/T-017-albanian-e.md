@@ -6,7 +6,7 @@ owner: claude
 suggested: claude
 files: [gen_thesis.js, docs/*.docx]
 created: 2026-10-09
-updated: 2026-10-09
+updated: 2026-10-10
 ---
 
 ## Цел

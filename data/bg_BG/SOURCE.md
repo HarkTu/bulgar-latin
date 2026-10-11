@@ -8,7 +8,7 @@
 - Лиценз: GNU GPL v2 от файла `COPYING`, разпространяван заедно с източника.
 
 Първият ред на файла `bg_BG.dic` обявява 78 238 речникови единици. Файлът
-се чете директно от `research/corpus_yo.py`, `gen_spell.js`, `gen_thesis.js` (числата за ь, тс и дж в разработката)
+се чете директно от `research/corpus_yo.py`, `gen_spell.js`, `gen_wordlist.js`, `gen_thesis.js` (числата за ь, тс и дж в разработката)
 и `test/dictionary-roundtrip.test.js`; при броенето на единиците афиксните флагове на Hunspell не участват.
 
 `bg_BG.aff` (афиксни правила; 58 189 байта, 1 626 правила SFX, без PFX) е изтеглен от същия commit

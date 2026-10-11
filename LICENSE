@@ -22,14 +22,20 @@ SOFTWARE.
 
 ---
 
-Scope: this MIT license covers the source code in this repository
-(src/, test/, gen_thesis.js, build_fonts.py, render_compare.py,
-research/*.py, specimen.html).
+Обхват: лицензът MIT по-горе се отнася за изходния код в това хранилище –
+преобразувателя (src/), тестовете (test/), генераторите и скриптовете
+(gen_*.js, build_fonts.py, render_compare.py, research/*.py,
+keyboard/gen_layouts.py, keyboard/installer/BulgarLatin.iss, coord/status.py)
+и мострената страница (specimen.html).
 
-The thesis text (the Bulgarian content inside gen_thesis.js and the
-generated documents in docs/) is licensed under Creative Commons
+Текстът на разработката (българското съдържание в gen_thesis.js и
+генерираните документи в docs/) е с лиценз Creative Commons
 Attribution 4.0 International (CC BY 4.0):
 https://creativecommons.org/licenses/by/4.0/
 
-The fonts in fonts/ are derived from DejaVu and are covered by the
-Bitstream Vera / DejaVu license in fonts/LICENSE-DejaVu.txt.
+Шрифтовете във fonts/ са производни на DejaVu и за тях важи лицензът
+Bitstream Vera / DejaVu във fonts/LICENSE-DejaVu.txt.
+
+Речникът в data/bg_BG/ (bgOffice, от хранилището с речници на LibreOffice)
+и производните му в data/bg_Latn/ са с лиценз GNU GPL v2; текстът му е в
+data/bg_BG/COPYING и data/bg_Latn/COPYING.

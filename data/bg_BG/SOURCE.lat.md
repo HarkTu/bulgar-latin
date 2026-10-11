@@ -10,7 +10,7 @@
 - Licenz: GNU GPL v2 ot fajla `COPYING`, razprostranävan zaedno s iztočnika.
 
 Pyrvijat red na fajla `bg_BG.dic` objaväva 78 238 rečnikovi edinici. Fajlyt
-se čete direktno ot `research/corpus_yo.py`, `gen_spell.js`, `gen_thesis.js` (čislata za ь, тс i дж v razrabotkata)
+se čete direktno ot `research/corpus_yo.py`, `gen_spell.js`, `gen_wordlist.js`, `gen_thesis.js` (čislata za ь, тс i дж v razrabotkata)
 i `test/dictionary-roundtrip.test.js`; pri broeneto na edinicite afiksnite flagove na Hunspell ne učastvat.
 
 `bg_BG.aff` (afiksni pravila; 58 189 bajta, 1 626 pravila SFX, bez PFX) e izteglen ot syštija commit

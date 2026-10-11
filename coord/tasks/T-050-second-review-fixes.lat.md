@@ -18,8 +18,8 @@ Potrebitelät poiska vtori cälosten pregled (dumi (prevod ot turski): „naprav
 ## Kriterii za priemane
 
 - [x] Partija 1: preobrazuvatel, komanden red, pomoštni skriptove, generator na kopijata na latinica
-- [ ] Partija 2: tekstyt na razrabotkata
-- [ ] Partija 3: dokumenti i zapisi; mostrenata stranica
+- [x] Partija 2: dokumenti i zapisi; mostrenata stranica
+- [ ] Partija 3: tekstyt na razrabotkata
 - [ ] `npm test` minava sled vsäka partija
 
 ## Napraveno
@@ -37,6 +37,14 @@ Potrebitelät poiska vtori cälosten pregled (dumi (prevod ot turski): „naprav
 - **Nov test** `test/generated.test.js`: spisykyt s dumi i osnovite v rečnika träbva da sa vyv vida, kojto dava preobrazuvatelät; kopieto na pravilata v `letter_freq.py` träbva da syvpada s `src/translit.js`. Taka ostaräl generiran fajl spira testovete.
 - **Generatoryt na kopijata na latinica:** kletka na tablica s edna bukva ostava bukva (predi malkite a, b, v … se preobrazuvaha), a „Zašto ja ima“ veče ne se priema za bukva; bukva pred procent (`я 1,957 %`); syčetanija s `+` i `~` (`ш+т`, `т~щ`); bukva sled točka v sykraštenie (`мн.ч.`) se preobrazuva; adresi bez `http://` se pazät; primeri v kavički ot dvete strani na strelka; čužd tekst na kirilica se ogražda s `<span lang="ru">`. Popraveni sa i izhodnite redove s nepravilno zatvoreni kodovi fragmenti (JOURNAL, T-020, T-021, T-041).
 - Drebni: ostaräl komentar i nedostižimi klonove v `keyboard/gen_layouts.py`; opisanijata v `research/font_coverage.py` (istoričeski skript) i `research/letter_freq.py`; `research/corpus_yo.py` veče ne tvyrdi „potvyrdeno“, bez da e sravnil čislata; edin red ot starija komentar v testa, ostanal ot prevoda.
+
+### Partija 2: dokumenti, zapisi, mostrena stranica
+
+- **Mostrenata stranica** ošte pokazvaše jerarhijata na iztočnicite, otmenena s D-054: zaglavieto na kolonata, nomerata (1), (2, 4) v redovete i beležkata pod tablicata. Privedena e v syotvetstvie s razdel 4 na razrabotkata („Iztočnik i osnovanie“); pravilata za я/ю i izklüčenieto `наджасвам` sa dopylneni. Proverena e v brauzyr v dvata si vida.
+- **README:** izvestnite ograničenija sa v edin razdel (registyryt na дж/ьо; čuždite imena s шт/йа/йу; imena kato Nadžib pri praviloto za дж); praviloto za я/ю vklüčva „sled й“; opisani sa izklüčenijata (`наджасвам`, `надясно`, `надял се`); v „Programi i komponenti“ zapisite sa dva, ne edin (provereno v registyra); brojat na testovete veče ne se piše na ryka; Node 22+ (komandata za testovete izpolzva šablon, kojto po-starite versii ne razgryštat) i pole `engines` v `package.json`; častite na proekta; licenzyt na rečnika (GNU GPL v2).
+- `LICENSE`: beležkata za obhvata e na bylgarski i izbrojava celija kod; dobaven e licenzyt na rečnika. Tekstyt na samija licenz MIT ne e promenän.
+- `coord/DECISIONS.md`: beležki kym D-016 (nomerata na prioritetite otpadat, D-054), D-020 (D-029), D-024 (ostava edin PNG fajl), D-050 (`надясно`, pričastijata), D-051 (dvata fajla bez kopie); popylnena e kolonata „Mästo v razrabotkata“ za D-025, D-027, D-028, D-034, D-035, D-041. Tekstyt na rešenijata ne e promenän.
+- Drebni: `keyboard/README.md` (fajlyt za HeliBoard e pisan na ryka), `keyboard/dist/…/README.md` (versija i data), `release/README.md` (kyde e `COPYING`), `data/bg_BG/SOURCE.md` (koj čete rečnika), `AGENTS.md` (spisykyt na generiranite fajlove), datata v T-017, brojat na kopijata v T-046 i v dnevnika (62, ne 61).
 
 ## Proverka
 

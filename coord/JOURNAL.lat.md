@@ -947,7 +947,7 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 - Commit: tozi commit.
 
 ## 2026-10-11 15:51 · claude · T-046 prevod na bylgarski (D-051)
-- Napraveno: cäloto hranilište e prevedeno ot turski na bylgarski (kirilica); 49 fajla sa preimenuvani; dobaveni sa generator i 61 kopija na latinica; generiranite fajlove i instalacionnijat paket 0.3 sa porodeni otnovo.
+- Napraveno: cäloto hranilište e prevedeno ot turski na bylgarski (kirilica); 49 fajla sa preimenuvani; dobaveni sa generator i 62 kopija na latinica; generiranite fajlove i instalacionnijat paket 0.3 sa porodeni otnovo.
 - Proverka: `npm test` 31/31; tyrsene na ostatyci ot turski; `coord/status.py` raboti.
 - Commit: tozi commit.
 - Sledva: kopie na latinica za mostrenata stranica, ako potrebitelät go poiska; redakcija ot nositel na ezika.
@@ -1013,4 +1013,9 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 - Napraveno: po iskane na potrebitelä e napraven vtori cälosten pregled (mehanični proverki i četirima nezavisimi pregleždašti). Popraveni sa greški v preobrazuvatelä: `надясно` (na + däsno) i pričastijata `надял`, `предял`, `заразял`, `поразял` veče sa s ä; udarenie vyrhu ю, я, ьо i e se zapazva i ne otmenä granicata; izklüčenijata važat i sled vynšna predstavka. Komandnijat red maha BOM i priema `--`. Rečnikyt i spisykyt s dumi sa generirani otnovo (`.dic` 79 482 reda); kopieto na pravilata v `research/letter_freq.py` e izravneno; generatoryt na kopijata na latinica e podobren.
 - Proverka: testovete sa napisani predi popravkata (sedem ne minavaha); `npm test` 48/48; nov test spira testovete pri ostaräl generiran fajl.
 - Ostava: praviloto za дж na granica se zadejstva pri imena (Nadžib, Podžo) – rešenie na potrebitelä; tekstyt na razrabotkata i dokumentite sa v sledvaštite partii.
+- Commit: tozi commit.
+
+## 2026-10-11 22:50 · claude · T-050 partija 2: dokumenti, zapisi, mostrena stranica
+- Napraveno: mostrenata stranica veče ne pokazva otmenenata s D-054 jerarhija na iztočnicite; README opisva pravilata i ograničenijata kakto gi prilaga preobrazuvatelät (sled й, izklüčenijata, dvata zapisa v „Programi i komponenti“, Node 22+); `LICENSE` izbrojava celija kod i licenza na rečnika; beležki v `DECISIONS.md` kym D-016, D-020, D-024, D-050, D-051 i popylnena kolona za šest rešenija; drebni popravki v rykovodstvata i zapisite.
+- Proverka: `npm test` 48/48; dvete mostreni stranici sa provereni v brauzyr (bez „prioritet“, preobrazuvatelät dava `nadäsno`, `nadäl se`, `lǘbä`, konzolata e čista).
 - Commit: tozi commit.

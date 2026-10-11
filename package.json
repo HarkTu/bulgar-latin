@@ -5,6 +5,9 @@
   "private": true,
   "main": "src/translit.js",
   "bin": { "bglat": "src/cli.js" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "test": "node --test \"test/**/*.test.js\"",
     "build:docs": "node gen_thesis.js",

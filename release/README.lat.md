@@ -12,7 +12,7 @@ sys `SHA256SUMS.txt`. Sled instaliraneto **izlezte ot profila si i vlezte otnovo
 Klaviaturi i se izbira s Win+interval. Ako e instalirana vyrhu stara versija, novoto povedenie na klavišite
 syšto se aktivira edva sled povtorno vlizane v profila.
 
-Fajlovete na rečnika se razprostranävat s GNU GPL v2 (`COPYING` v syštata papka); instaliraneto ne promenä nastrojkite na nikoja programa.
+Fajlovete na rečnika se razprostranävat s GNU GPL v2 (`COPYING` do instaliranija rečnik v `C:\ProgramData\BulgarLatin\hunspell\`; v hranilišteto: `data/bg_Latn/COPYING`); instaliraneto ne promenä nastrojkite na nikoja programa.
 
 Premahvane: „Programi i komponenti“ → „Bulgar Latin (šriftove, klaviatura i rečnik)“. Klaviaturnata podredba i fajlovete na rečnika se premahvat;
 šriftovete se ostavät na mästo po pravilo na Windows (šrift v upotreba ne može da se iztrie), pri želanie

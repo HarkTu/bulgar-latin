@@ -6,7 +6,7 @@ owner: claude
 suggested: claude
 files: [gen_thesis.js, docs/*.docx]
 created: 2026-10-09
-updated: 2026-10-09
+updated: 2026-10-10
 ---
 
 <!-- Генерирано копие на латиница (Bulgar Latin) от T-017-albanian-e.md; не редактирай на ръка: npm run build:lat -->
