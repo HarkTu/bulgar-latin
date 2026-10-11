@@ -898,3 +898,8 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Yapılan: kullanıcı isteği ("el yazısı görselini teze ve numune sayfasına ekle"). gen_thesis.js'e görsel öğesi (ImageRun); §12'ye «Ръкописен вид» paragrafı, Фигура 1 (iki fontlu `research/el-yazisi-tez.png`); specimen.html'e «El yazısı görünümü» (dört fontlu görsel).
 - Doğrulama: docx'te görsel gömülü, `npm test`, numune sayfası tarayıcıda.
 - Commit: bu commit.
+
+## 2026-10-11 13:16 · claude · Фигура 1 sayfa düzeni
+- Yapılan: kullanıcı isteği: «Ръкописен вид» paragrafı bölünmüyor ve görselle aynı sayfada kalıyor (keepNext + keepLines).
+- Doğrulama: Word'de sayfa numaraları ölçüldü; `npm test`.
+- Commit: bu commit.
