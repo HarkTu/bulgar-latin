@@ -56,3 +56,4 @@ Systojanija: `open`, `claimed`, `in-progress`, `review`, `done`, `blocked`. Podr
 | T-048 | [Popravki sled okončatelnija pregled na proekta](tasks/T-048-final-review-fixes.lat.md) | done | claude | potrebitel | 2026-10-11 |
 | T-049 | [P2 – prigodnost na iztočnika vmesto jerarhija](tasks/T-049-p2-source-fitness.lat.md) | done | claude | potrebitel | 2026-10-11 |
 | T-050 | [Popravki sled vtorija cälosten pregled](tasks/T-050-second-review-fixes.lat.md) | done | claude | potrebitel | 2026-10-11 |
+| T-051 | [Instalacionen fajl 0.3.2; podzaglavie; bukvata ü v primernija tekst](tasks/T-051-installer-032-subtitle-sample.lat.md) | done | claude | potrebitel | 2026-10-11 |

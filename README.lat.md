@@ -33,7 +33,7 @@ A B V G D Ď E Ž Z I J K L M N O P R S T U F H C Č Š Y Ö Ü Ä
 | `specimen.html` | Mostra na šrifta, preobrazuvatel na živo, tablica na bukvite i pravopisno rykovodstvo |
 | `keyboard/` | Klaviaturni podredbi: Windows (`.klc`, paket na MSKLC), Linux (XKB), macOS (`.keylayout`), Android (HeliBoard, FUTO, FlorisBoard, AnySoftKeyboard); generator `gen_layouts.py`; rykovodstvo po platformi `keyboard/README.md` |
 | `docs/` | Generirani dokumenti na razrabotkata |
-| `release/` | Edinen instalacionen fajl: šriftove + klaviatura za Windows (`BulgarLatin-Setup-0.3.1.exe`, Inno Setup; izhoden fajl v `keyboard/installer/`) |
+| `release/` | Edinen instalacionen fajl: šriftove + klaviatura za Windows (`BulgarLatin-Setup-0.3.2.exe`, Inno Setup; izhoden fajl v `keyboard/installer/`) |
 | `data/bg_BG/` | Rečnik Hunspell `bg_BG` (GPL v2); za testa za dvuposočno preobrazuvane i za korpusnite prebrojavanija |
 | `data/bg_Latn/` | Syštijat rečnik, izpisan na Bulgar Latin (GPL v2): spisyk s dumi (78 238 dumi; `npm run build:wordlist`) i pravopisen rečnik za Hunspell `hunspell/bg_Latn.dic` + `.aff` (867 137 slovoformi; `npm run build:spell`). Vž. `data/bg_Latn/SOURCE.md` |
 | `research/` | Skriptove, dokladi i vizualni dokazatelstva v podkrepa na rešenijata |
@@ -115,7 +115,7 @@ Sled tova otvorete v brauzyra adresa `http://localhost:8765/specimen.html`.
 
 ## Edinen instalacionen fajl (Windows)
 
-`release/BulgarLatin-Setup-0.3.1.exe` kopira i pravopisnija rečnik v `C:\ProgramData\BulgarLatin\hunspell\` (ne promenä nastrojki; za upotrebata vž. `README.txt` tam). Osven tova instalira 12-te šrifta za cälata sistema i sled tova tiho instalira
+`release/BulgarLatin-Setup-0.3.2.exe` kopira i pravopisnija rečnik v `C:\ProgramData\BulgarLatin\hunspell\` (ne promenä nastrojki; za upotrebata vž. `README.txt` tam). Osven tova instalira 12-te šrifta za cälata sistema i sled tova tiho instalira
 MSI paketa na klaviaturnata podredba; v „Programi i komponenti“ se pojavävat dva zapisa – „Bulgar Latin (šriftove, klaviatura i rečnik)“ i „Bulgar Latin - BG Phonetic“ (samata podredba); premahvaneto na pyrvija premahva i vtorija. Izhodnijat skript
 `keyboard/installer/BulgarLatin.iss` se kompilira s Inno Setup 6. Paketyt ne e podpisan (vyzmožno e predupreždenie
 ot SmartScreen); kontrolnata suma e v `release/SHA256SUMS.txt`. Sled instaliraneto izlezte ot profila si i vlezte otnovo.
@@ -192,7 +192,7 @@ pravena.
 |---|---|---|
 | Preobrazuvatel | Node 22+ (vgraden izpylnitel na testove), brauzyr (UMD), CLI | avtomatični testove (`npm test`): dvuposočno preobrazuvane na 78 238 dumi v tri registyra i na vsičkite 867 136 slovoformi na rečnika |
 | Šriftove | 12 stila, TTF i WOFF2; podmnožestvo, vgradeno v DOCX | proverka na imenata i glifovete, `compare.png`, mostrena stranica |
-| Klaviatura za Windows | izhoden fajl `.klc`, paket na MSKLC (`keyboard/dist/`) i edinen instalacionen fajl (`release/`) | kompilirana s MSKLC 1.4 (2026-10-11, sled D-048); edinnijat instalacionen fajl 0.3.1 e instaliran tiho na mašinata na razrabotčika na 2026-10-11 (provereni sa zapisyt v registyra i fajlovete); proba s klavišite sled D-048 ne e zapisana |
+| Klaviatura za Windows | izhoden fajl `.klc`, paket na MSKLC (`keyboard/dist/`) i edinen instalacionen fajl (`release/`) | kompilirana s MSKLC 1.4 (2026-10-11, sled D-048); edinnijat instalacionen fajl 0.3.2 e instaliran tiho na mašinata na razrabotčika na 2026-10-11 (provereni sa zapisyt v registyra i fajlovete); proba s klavišite sled D-048 ne e zapisana |
 | Klaviatura za Android | HeliBoard, FUTO, FlorisBoard (.flex), AnySoftKeyboard (XML na podredbata; APK ne e kompiliran) | formatite sa provereni po dokumentacijata na upstream; ne e izprobvano na ustrojstvo. Gboard, SwiftKey, Typewise ne priemat personalizirana podredba |
 | Klaviatura za Linux | XKB symbols (`keyboard/linux/xkb/bglatin`) | generirana; ne e izprobvana na mašina s Linux |
 | Klaviatura za macOS | `.keylayout` (format na Ukelele) | generirana; ne e izprobvana na Mac |

@@ -3,7 +3,7 @@
 ; Резултат: release\BulgarLatin-Setup-<версия>.exe (неподписан)
 
 #define AppName "Bulgar Latin"
-#define AppVersion "0.3.1"
+#define AppVersion "0.3.2"
 #define KbdProductCode "{{A2FD4C9F-23E2-416A-876C-371B9EC240DF}"
 ; Продуктов код на MSI пакета на версия 0.1 (стара подредба с буквата ş): при надграждане се премахва първо.
 #define OldKbdProductCode "{{9F53282A-A775-4CAD-A66B-BE57FB5869B9}"
@@ -32,7 +32,7 @@ Name: "bg"; MessagesFile: "compiler:Languages\Bulgarian.isl"
 Name: "en"; MessagesFile: "compiler:Default.isl"
 
 [Messages]
-bg.FinishedLabel=Инсталацията завърши. Инсталирани са 12 шрифта Bulgar Latin и клавиатурната подредба „Bulgar Latin - BG Phonetic“ е добавена към българския език. Правописният речник е копиран в C:\ProgramData\BulgarLatin\hunspell; указанията са във файла README.txt там.%n%nЗа да се покаже името ѝ в Настройки, излезте от профила си и влезте отново; след това я изберете с Win+Space.
+bg.FinishedLabel=Инсталацията завърши. Инсталирани са 12 шрифта Bulgar Latin и клавиатурната подредба „Bulgar Latin - BG Phonetic“ е добавена към българския език. Правописният речник е копиран в C:\ProgramData\BulgarLatin\hunspell; указанията са във файла README.txt там.%n%nЗа да се покаже името на подредбата в Настройки, излезте от профила си и влезте отново; след това я изберете с Win+интервал.
 en.FinishedLabel=Setup is complete. The 12 Bulgar Latin fonts are installed and the "Bulgar Latin - BG Phonetic" keyboard layout has been added under Bulgarian. The spell-checking dictionary was copied to C:\ProgramData\BulgarLatin\hunspell; see README.txt there for how to enable it.%n%nSign out and back in so the layout shows its name in Settings; then pick it with Win+Space.
 
 [CustomMessages]

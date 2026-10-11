@@ -45,3 +45,11 @@ test("копието на правилата в research/letter_freq.py съвп
   assert.ok(T.BOUNDARY_RE.source.startsWith("^(" + outer("OUTER_DJ")));
   assert.ok(T.JA_BOUNDARY_RE.source.startsWith("^(" + outer("OUTER_JA")));
 });
+
+test("примерният текст съдържа всичките 30 букви и е същият в мострената страница", () => {
+  const { SAMPLE } = require("../src/sample-text.js");
+  const latin = T.toLatin(SAMPLE).toLowerCase();
+  const missing = T.ALPHABET.map(l => l.toLowerCase()).filter(l => !latin.includes(l));
+  assert.deepEqual(missing, []);
+  assert.ok(read("specimen.html").includes(SAMPLE), "примерният текст в specimen.html се различава от src/sample-text.js");
+});

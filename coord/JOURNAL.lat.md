@@ -1025,3 +1025,9 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 - Proverka: `npm test` 48/48 (testovete za pravilata sa pisani predi popravkata); dvata docx fajla sa pregledani sled generiraneto.
 - Ostava za rešenie na potrebitelä: vidyt na praviloto za дж na granica (imena kato Nadžib); novijat instalacionen fajl; podzaglavieto; bukvata ü v primernija tekst. Zadačata e zavyršena.
 - Commit: tozi commit.
+
+## 2026-10-11 22:57 · claude · T-051 instalacionen fajl 0.3.2; podzaglavie; ü v primernija tekst (D-055, D-056)
+- Napraveno: po rešenie na potrebitelä e kompiliran i instaliran instalacionnijat fajl 0.3.2 s obnovenija rečnik, a 0.3.1 e iztrit; podzaglavieto na razrabotkata nazovava četirite sistemni rešenija; v primernija tekst e dobaveno „vzema klüčovete“, taka če tekstyt sydyrža vsičkite 30 bukvi (i v mostrenata stranica).
+- Proverka: `npm test` 49/49 (novijat test za 30-te bukvi e pisan predi promänata); versija 0.3.2 v registyra; instaliranite rečnik, `README.txt` i DLL sa ednakvi s fajlovete v hranilišteto.
+- Ostava: praviloto za дж na granica i omografyt `надял` – objasneni sa na potrebitelä.
+- Commit: tozi commit.
