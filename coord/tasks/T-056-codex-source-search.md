@@ -1,8 +1,8 @@
 ---
 id: T-056
 title: Източници за изговора на я, ю след представка и за меките съгласни
-status: open
-owner: —
+status: in-progress
+owner: codex
 suggested: потребител
 files: [coord/tasks/T-056-codex-source-search.md, coord/INBOX.md]
 created: 2026-10-12
