@@ -893,3 +893,8 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Yapılan: kullanıcı isteği ("yeni alfabeyi el yazısı olarak da görmek istiyorum"): `research/handwriting_preview.py` ve `research/el-yazisi-onizleme.png`. Sistemdeki dört hazır el yazısı fontuyla (Segoe Script, Segoe Print, Mistral, Gabriola) alfabe ve örnek cümleler; ď proje biçimiyle (d + üstte hašek) çizildi. Tasarlanmış bir okul el yazısı değildir.
 - Doğrulama: görsel gözle denetlendi; ilk denemede hašek yanlış satıra düşüyordu (getbbox taban çizgisine kadar uzanıyor), mürekkep kutusuyla düzeltildi.
 - Commit: bu commit.
+
+## 2026-10-11 13:05 · claude · el yazısı görseli tezde ve numune sayfasında
+- Yapılan: kullanıcı isteği ("el yazısı görselini teze ve numune sayfasına ekle"). gen_thesis.js'e görsel öğesi (ImageRun); §12'ye «Ръкописен вид» paragrafı, Фигура 1 (iki fontlu `research/el-yazisi-tez.png`); specimen.html'e «El yazısı görünümü» (dört fontlu görsel).
+- Doğrulama: docx'te görsel gömülü, `npm test`, numune sayfası tarayıcıda.
+- Commit: bu commit.

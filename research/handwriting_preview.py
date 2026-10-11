@@ -52,10 +52,10 @@ def draw_text(d, x, y, text, font, xfrac, slant):
     return x
 
 
-def main():
+def render(faces, out_name):
     label = ImageFont.truetype(os.path.join(FONTS_DIR, "segoeui.ttf"), 26)
     blocks = []
-    for name, file, xfrac, slant in FACES:
+    for name, file, xfrac, slant in faces:
         path = os.path.join(FONTS_DIR, file)
         if not os.path.exists(path):
             continue
@@ -76,9 +76,14 @@ def main():
         for line in LINES:
             draw_text(d, PAD, y, line, txt, xfrac, slant); y += int(txt.size * 1.85)
         y += 20; d.line((PAD, y, W - PAD, y), fill=(225, 228, 232), width=2); y += 38
-    out = os.path.join(HERE, "el-yazisi-onizleme.png")
+    out = os.path.join(HERE, out_name)
     img.save(out)
     print("yazildi:", os.path.basename(out), img.size, "font sayisi:", len(blocks))
+
+
+def main():
+    render(FACES, "el-yazisi-onizleme.png")      # dört font: numune sayfası
+    render(FACES[:2], "el-yazisi-tez.png")       # iki font: tez (sayfaya sığması için)
 
 
 if __name__ == "__main__":

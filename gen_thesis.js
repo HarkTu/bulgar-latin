@@ -4,7 +4,7 @@ const JSZip = require("jszip");
 const {
   Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell,
   HeadingLevel, AlignmentType, BorderStyle, WidthType, ShadingType,
-  Footer, PageNumber,
+  Footer, PageNumber, ImageRun,
 } = require("docx");
 const { toLatin: translit, toCyrillic: untranslit } = require("./src/translit");
 
@@ -24,6 +24,7 @@ const h2 = t => C.push({ k: "h2", t });
 const p  = (t, o) => C.push({ k: "p", t, ...o });
 const li = t => C.push({ k: "li", t });
 const ref = t => C.push({ k: "ref", t });
+const img = (file, width, height) => C.push({ k: "img", file, width, height, t: "" });   // gorsel (piksel olculeri)
 const tbl = (rows, w) => C.push({ k: "tbl", rows, w });   // w: istege bagli sutun genislikleri (toplam 9026)
 
 h1("Латинска азбука за българския език");
@@ -167,6 +168,14 @@ p("Свързан текст. Следният кратък текст пока�
 p(`⟦${SAMPLE}⟧`);
 p(`⟦${translit(SAMPLE)}⟧`);
 p(`В текста се виждат всички правила: ja и ju в началото на думата и след гласна (${ex("ябълка", "София", "юли", "моят")}); ä след съгласна (${ex("няма", "бялата", "хиляди")}); ja на граница между представка и корен (${ex("обяви", "обяд", "изясня")}) срещу ä в корен, който завършва на ⟦я⟧ (${ex("надява")}); št за ⟦щ⟧, включително пред ⟦т⟧ (${ex("пощата", "нощта")}); ď и ö (${ex("джуджето", "шофьорът", "синьото")}).`);
+p("Ръкописен вид. Фигурата показва азбуката и изречения от същия текст, изписани с два готови ръкописни шрифта от Windows – Segoe Script (свързано писмо) и Segoe Print (несвързано писмо). Шрифтовете не са проектирани за настоящата азбука и не представляват учебен образец за ръкописно писане; те показват само как изглеждат буквите в ръкописен почерк. Буквата ď е съставена от d и хачек над него, както в придружаващото семейство шрифтове (раздел 9), тъй като собственият глиф на тези шрифтове е в чешката форма. Изображението се поражда със скрипта ⟦research/handwriting_preview.py⟧.");
+{
+  // olculer dosyadan okunur (PNG IHDR), elle yazilmaz
+  const buf = fs.readFileSync(path.join(__dirname, "research", "el-yazisi-tez.png"));
+  const w = buf.readUInt32BE(16), h = buf.readUInt32BE(20), W = 600;
+  img("research/el-yazisi-tez.png", W, Math.round(W * h / w));
+}
+p("Фигура 1. Азбуката и примерен текст в ръкописен вид (Segoe Script, Segoe Print).", { italic: true, center: true });
 
 h2("13. Кодиране");
 p("Всички букви на азбуката принадлежат на стандартния Unicode и не изискват частни кодове или съчетаващи знаци: Ď ď (U+010E, U+010F), Č č (U+010C, U+010D), Š š (U+0160, U+0161), Ž ž (U+017D, U+017E), Ä ä (U+00C4, U+00E4), Ö ö (U+00D6, U+00F6), Ü ü (U+00DC, U+00FC), Ì ì (U+00CC, U+00EC). Текстът се съхранява в нормализационна форма NFC; разложени последователности (напр. d + U+030C) се нормализират до единичния знак.");
@@ -300,6 +309,10 @@ function buildDoc(tf, fonts) {
     if (item.k === "h2") return new Paragraph({ heading: HeadingLevel.HEADING_2, children: [new TextRun(docText(tf, item.t))] });
     if (item.k === "ref") return new Paragraph({ spacing: { after: 80 }, indent: { left: 360, hanging: 360 }, children: [new TextRun({ text: docText(tf, item.t), size: 20 })] });
     if (item.k === "li") return new Paragraph({ numbering: { reference: "bullets", level: 0 }, children: [new TextRun(docText(tf, item.t))] });
+    if (item.k === "img") {
+      return new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 120, after: 80 }, keepNext: true,
+        children: [new ImageRun({ type: "png", data: fs.readFileSync(path.join(__dirname, item.file)), transformation: { width: item.width, height: item.height } })] });
+    }
     if (item.k === "tbl") {
       return new Table({
         width: { size: 9026, type: WidthType.DXA },

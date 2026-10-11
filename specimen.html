@@ -20,7 +20,7 @@
 
   :root { --ink: #222; --mute: #6b6b6b; --line: #ddd; --accent: #1f5f8b; --bg2: #f4f6f8; }
   * { box-sizing: border-box; }
-  body { font-family: "Bulgar Latin", sans-serif; margin: 0; color: var(--ink); line-height: 1.5; }
+  body { font-family: "Bulgar Latin", sans-serif; margin: 0; color: var(--ink); background: #fff; line-height: 1.5; }
   main { max-width: 1050px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
   h1 { font-size: 1.7rem; margin: 0 0 .3rem; }
   h2 { font-size: 1.2rem; margin: 2.8rem 0 .8rem; border-bottom: 1px solid var(--line); padding-bottom: .3rem; }
@@ -54,6 +54,9 @@
   .pangram .cyr { display: block; font-size: .95rem; color: var(--mute); }
   .sample p { font-size: 1.15rem; line-height: 1.55; margin: .5rem 0; max-width: 46rem; }
   .sample p.cyr { font-size: .95rem; color: var(--mute); }
+  figure.hand { margin: 1rem 0; max-width: 56rem; }
+  figure.hand img { width: 100%; height: auto; border: 1px solid var(--line, #e2e5e9); border-radius: 6px; }
+  figure.hand figcaption { font-size: .85rem; color: var(--mute); margin-top: .4rem; }
   kbd { font-family: "Bulgar Latin Mono", monospace; background: var(--bg2); border: 1px solid var(--line); border-radius: 3px; padding: 0 .3rem; font-size: .9em; }
   @media (max-width: 760px) {
     .conv { grid-template-columns: 1fr; }
@@ -103,6 +106,12 @@
     <p id="sample-cyr" class="cyr" lang="bg">София е столицата на България. Всяка сутрин Юлия яде ябълка и пие чай, а после отива на работа с метрото. Шофьорът на автобуса обяви, че спирката пред пощата няма да работи до юли. Вчера на обяд тя обясни на приятелите си защо джуджето в приказката не се надява на щастие. Нощта беше ясна, а над града светеха хиляди звезди. Моят брат каза: „Щом изясня въпроса, ще ти се обадя.“ Синьото море, жълтият пясък и бялата къща останаха в спомените ѝ завинаги.</p>
   </div>
   <p class="note">Latin metin sayfa açılırken dönüştürücüyle üretilir. Kurallar: <em>я</em>, <em>ю</em> sözcük başında ve ünlüden sonra ja, ju (jabylka, Sofija, juli); ünsüzden sonra ä, ü (näma, bälata); ön ekten sonra kök başında ja (objavi, izjasnä); <em>щ</em> = št (poštata, Noštta).</p>
+
+  <h2 id="hand-h">El yazısı görünümü</h2>
+  <figure class="hand" aria-labelledby="hand-h">
+    <img src="research/el-yazisi-onizleme.png" width="1800" height="2632" loading="lazy" alt="Bulgar Latin alfabesinin büyük ve küçük harfleri ile dört örnek cümle, dört el yazısı fontuyla: Segoe Script, Segoe Print, Mistral ve Gabriola.">
+    <figcaption>Windows'un hazır el yazısı fontlarıyla çizilmiş önizleme; proje için tasarlanmış bir okul el yazısı değildir. ď, proje biçimiyle (d ve üstünde hašek) birleştirilmiştir. Kaynak: <code>research/handwriting_preview.py</code>.</figcaption>
+  </figure>
 
   <h2>Tüm stiller</h2>
   <div class="styles-grid" id="styles" lang="bg-Latn"></div>
