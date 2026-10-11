@@ -77,7 +77,7 @@ test("словоформи и главни букви", () => {
     // хвърлей: правилната парадигма (в изходния речник думата е с грешен флаг; вж. gen_spell.js)
     "hvyrlej", "hvyrleja", "hvyrlejat", "hvyrlei", "hvyrleite",
     // поправките от T-050: надясно, причастията на -ял
-    "nadäsno", "nadäl", "predäla", "izjal", "izjalata"]) {
+    "nadäsno", "nadjal", "nadjala", "predäla", "izjal", "izjalata"]) {
     assert.ok(check(w), w);
   }
 });
@@ -86,7 +86,7 @@ test("грешните и старите изписвания се отхвър�
   for (const w of ["Sofiä", "äbylka", "obäva", "obäsni", "şastie", "shtastie", "kashta", "jabilka", "stolitsa",
     "Bulgaria", "ďuďetoto", "xyz", "kyštta",
     // грешните форми на хвърлей от изходния речник и изписванията отпреди T-050
-    "hvyrleji", "hvyrlejite", "hvyrlejyt", "nadjasno", "nadjal", "predjala"]) {
+    "hvyrleji", "hvyrlejite", "hvyrlejyt", "nadjasno", "nadäl", "predjala"]) {
     assert.ok(!check(w), w);
   }
 });

@@ -100,12 +100,20 @@ for (const e of entries) {
       const strip = L.slice(k), add = Lf.slice(k);
       const cond = strip.length >= 2 ? strip : L.slice(-Math.min(2, L.length));
       if (!latRules.has(f)) latRules.set(f, new Map());
-      latRules.get(f).set(`${strip}\t${add}\t${cond}`, { strip, add, cond });
+      const key = `${strip}\t${add}\t${cond}`;
+      const rule = latRules.get(f).get(key) || { strip, add, cond, stems: new Set() };
+      rule.stems.add(L);
+      latRules.get(f).set(key, rule);
     }
   }
   cyrFormCount += forms.size;
   want.push({ L, flags: e.flags, forms });
 }
+
+// Правило, изведено от една-единствена основа (омограф като надял, неправилна форма), не влиза в .aff: приложено към
+// другите основи със същия край, то би им добавило несъществуващи форми и те щяха да се разгърнат без флагове.
+// Самата основа тогава не съвпада с очакваното множество и се записва без флагове, с формите си една по една.
+for (const m of latRules.values()) for (const [k, r] of m) if (r.stems.size < 2) m.delete(k);
 
 function expandLat(L, flags) {
   const out = new Set();

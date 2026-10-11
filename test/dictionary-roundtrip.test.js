@@ -148,20 +148,20 @@ test("всички словоформи се запазват при двупо�
       }
     }
   }
-  // Единственото отклонение от парадигмата са омографи: причастието на над + ям съвпада с това на надея се
-  // (надял се), което е честата дума; коренът „надял“ е в JA_BOUNDARY_STEMS и се пише с ä.
-  assert.deepEqual([...new Set(inconsistent)].sort(), ["надял", "надяла", "надялата", "надяли", "надялите", "надялия", "надялият", "надяло", "надялото"]);
+  // Парадигмата на всяка основа с граница е последователна. Омографът надял (над + ям и надея се) се пише по
+  // книжовния глагол надям (D-058), затова и тук няма отклонение.
+  assert.deepEqual(inconsistent, []);
   // Обратната посока: правилото не бива да се задейства при словоформа, чиято основа не е на граница
   // (предял от преда, заразял от заразя). Такива корени се вписват в JA_BOUNDARY_STEMS.
   const misfires = [];
   for (const x of forms) {
     const m = x.toLowerCase().match(JA_BOUNDARY_RE);
-    if (!m || boundaryForms.has(x)) continue;
+    if (!m || boundaryForms.has(x)) continue;   // надял, надяла … са и форми на надям: влизат в boundaryForms
     const cut = m[1].length;
     if (toLatin(x).toLowerCase().startsWith(toLatin(x.slice(0, cut)).toLowerCase() + "j")) misfires.push(x);
   }
   assert.deepEqual(misfires, []);
-  assert.deepEqual([...JA_BOUNDARY_STEMS], ["надял", "предял", "заразял", "поразял"]);
+  assert.deepEqual([...JA_BOUNDARY_STEMS], ["предял", "заразял", "поразял"]);
   const notRestored = [], collisions = [], owner = new Map();
   for (const c of forms) {
     const l = toLatin(c);

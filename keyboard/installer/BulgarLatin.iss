@@ -3,7 +3,7 @@
 ; Резултат: release\BulgarLatin-Setup-<версия>.exe (неподписан)
 
 #define AppName "Bulgar Latin"
-#define AppVersion "0.3.2"
+#define AppVersion "0.3.3"
 #define KbdProductCode "{{A2FD4C9F-23E2-416A-876C-371B9EC240DF}"
 ; Продуктов код на MSI пакета на версия 0.1 (стара подредба с буквата ş): при надграждане се премахва първо.
 #define OldKbdProductCode "{{9F53282A-A775-4CAD-A66B-BE57FB5869B9}"

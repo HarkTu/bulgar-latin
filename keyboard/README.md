@@ -6,7 +6,7 @@
 
 | Платформа | Файл | Състояние |
 |---|---|---|
-| Windows | `bulgar-latin-bgph.klc`, `dist/` (пакет на MSKLC), `../release/BulgarLatin-Setup-0.3.2.exe` | компилирана, инсталирана, проверена |
+| Windows | `bulgar-latin-bgph.klc`, `dist/` (пакет на MSKLC), `../release/BulgarLatin-Setup-0.3.3.exe` | компилирана, инсталирана, проверена |
 | Linux (X11/Wayland, XKB) | `linux/xkb/bglatin` | генерирана; не е изпробвана на машина с Linux |
 | macOS | `macos/Bulgar Latin - BG Phonetic.keylayout` | генерирана; не е изпробвана на Mac |
 | Android: HeliBoard | `android/heliboard/bulgar-latin-bgph.txt` (написан на ръка; не се поражда от `gen_layouts.py`) | форматът е проверен по документацията на upstream; не е изпробвано на устройство |

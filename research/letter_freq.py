@@ -57,7 +57,7 @@ VOWELS = set("аъоуеиюяѝ")
 # Същото като D-050 / JA_BOUNDARY_RE в src/translit.js: след представка я/ю в началото на корена са два звука (ja/ju).
 JA_BOUNDARY_RE = re.compile(r"^((?:не|пре|по|за|до|на|при|про|след)*(?:(?:об|из|пред|от)(?=яв)|(?:об|из|раз)(?=ясн)|(?:об|из|раз|под|над|пред|от|без)(?=яд|яж|ям$|ял(?:а|и|о|ата|ия|ият|ите|ото)?$)|(?:об|из|раз|под)(?=язд|яжд)|(?:об|раз|из)(?=юзд)|из(?=ящ|юд)|пред(?=яст)|раз(?=яр)|об(?=ят)))([яю])")
 # Същото като JA_BOUNDARY_STEMS в src/translit.js: причастия на -ял, които не са представка + ям.
-JA_BOUNDARY_STEMS = ("надял", "предял", "заразял", "поразял")
+JA_BOUNDARY_STEMS = ("предял", "заразял", "поразял")
 DJ_STEM_RE = re.compile("^" + OUTER_DJ + "(?:" + "|".join(DJ_STEMS) + ")") if DJ_STEMS else None
 JA_STEM_RE = re.compile("^" + OUTER_JA + "(?:" + "|".join(JA_BOUNDARY_STEMS) + ")")
 POS_KEYS = ["я_boundary", "ю_boundary", "я_initial", "я_after_vowel", "я_after_consonant", "я_other", "ю_initial", "ю_after_vowel", "ю_after_consonant", "ю_other", "йа", "йу"]

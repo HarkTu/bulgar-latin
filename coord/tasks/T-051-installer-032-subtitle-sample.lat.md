@@ -36,5 +36,5 @@ Tri ot vyprosite, ostaveni za rešenie sled vtorija pregled (T-050), sa rešeni 
 
 ## Ostava otvoreno
 
-- Praviloto za дж na granica (D-003) pri imena kato Naďib: rešeno s D-057 (T-052). Izboryt pri omografa `надял` e objasnen na potrebitelä i čaka rešenieto mu (vž. T-050).
+- Praviloto za дж na granica (D-003) pri imena kato Naďib: rešeno s D-057 (T-052). Izboryt pri omografa `надял`: rešen s D-058 (T-053).
 - Proba s klavišite na instaliranata podredba sled D-048 ošte ne e pravena.

@@ -1037,3 +1037,8 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 - Proverka: testovete sa promeneni predi praviloto (dva ne minavaha); `npm test` 49/49; rečnikyt i spisykyt s dumi sa syštite, zatova instalacionnijat fajl 0.3.2 ostava aktualen.
 - Ostava: izboryt pri omografa `надял` – objasnäva se na potrebitelä.
 - Commit: tozi commit.
+
+## 2026-10-11 23:48 · claude · T-053 omografyt nadjal; analizyt na я/ю sled syglasna (D-058)
+- Napraveno: po rešenie na potrebitelä `надял` se piše `nadjal` (korenyt e izvaden ot izklüčenijata). Razrabotkata veče kazva, če za я, ю, ьо sled syglasna sledva tradicionnoto opisanie s meki syglasni, a iztočnikyt ì (Ternes, Vladimirova-Buhtz 1990) tylkuva syštite syčetanija kato syglasna + /j/; ä, ö, ü sa obosnovani kato pravopisno sredstvo. Generatoryt na rečnika veče ne dopuska pravilo, izvedeno ot edna-edinstvena osnova, da razvalä ostanalite (`.dic`: 79 533 reda). Instalacionnijat fajl 0.3.3 e kompiliran i instaliran; 0.3.2 e iztrit (D-055: v `release/` ostava samo aktualnijat fajl).
+- Proverka: testovete sa promeneni predi praviloto (četiri ne minavaha); `npm test` 49/49; versija 0.3.3 v registyra, instaliranijat rečnik e ednakyv s tozi v hranilišteto.
+- Commit: tozi commit.

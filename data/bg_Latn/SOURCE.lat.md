@@ -35,8 +35,8 @@ izvedenite pravila otnovo kym syštite osnovi. Dumite, pri koito ne syvpada, se 
 Nakraja množestvoto, koeto rečnikyt razpoznava, se sravnäva edno kym edno s latinskoto syotvetstvie na množestvoto,
 koeto razpoznava kirilskijat rečnik; ako ne sa ravni, fajlyt ne se zapisva.
 
-**Čisla (2026-10-11, sled T-050).** Razpoznati formi 867 137; redove v `.dic` 79 482; latinski pravila 6 623;
-dumi, razgyrnati bez flagove, 25. Ot razgyrnatite 867 136 kirilski formi na iztočnika 867 135 se zapazvat pri dvuposočnoto preobrazuvane i nito edna
+**Čisla (2026-10-11, sled T-053).** Razpoznati formi 867 137; redove v `.dic` 79 533; latinski pravila 5 621;
+dumi, razgyrnati bez flagove, 222. Pravilo, izvedeno ot edna-edinstvena osnova, ne vliza v `.aff` (takava osnova se zapisva s formite si). Ot razgyrnatite 867 136 kirilski formi na iztočnika 867 135 se zapazvat pri dvuposočnoto preobrazuvane i nito edna
 ne syvpada s druga.
 
 **Otklonenija ot iztočnika.**

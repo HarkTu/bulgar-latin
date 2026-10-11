@@ -58,3 +58,4 @@ Systojanija: `open`, `claimed`, `in-progress`, `review`, `done`, `blocked`. Podr
 | T-050 | [Popravki sled vtorija cälosten pregled](tasks/T-050-second-review-fixes.lat.md) | done | claude | potrebitel | 2026-10-11 |
 | T-051 | [Instalacionen fajl 0.3.2; podzaglavie; bukvata ü v primernija tekst](tasks/T-051-installer-032-subtitle-sample.lat.md) | done | claude | potrebitel | 2026-10-11 |
 | T-052 | [Praviloto za дж na granica: spisyk ot koreni](tasks/T-052-dj-boundary-roots.lat.md) | done | claude | potrebitel | 2026-10-11 |
+| T-053 | [Omografyt nadjal; analizyt na я/ю sled syglasna v razrabotkata](tasks/T-053-nadjal-and-palatalization-note.lat.md) | done | claude | potrebitel | 2026-10-11 |
