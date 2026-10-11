@@ -31,7 +31,7 @@ A B V G D Ď E Ž Z I J K L M N O P R S T U F H C Č Š Y Ö Ü Ä
 | `docs/` | Üretilmiş tez belgeleri |
 | `release/` | Tek kurulum dosyası: fontlar + Windows klavyesi (`BulgarLatin-Setup-0.2.exe`, Inno Setup; kaynak `keyboard/installer/`) |
 | `data/bg_BG/` | Hunspell `bg_BG` sözlüğü (GPL v2); gidiş-dönüş testi ve korpus sayımları için |
-| `data/bg_Latn/` | Aynı sözlüğün Bulgar Latin yazımıyla sözcük listesi (78 238 sözcük; `npm run build:wordlist` ile üretilir; GPL v2). Yazım denetimi sözlüğü değildir |
+| `data/bg_Latn/` | Aynı sözlüğün Bulgar Latin yazımı (GPL v2): sözcük listesi (78 238 sözcük; `npm run build:wordlist`) ve Hunspell yazım denetimi sözlüğü `hunspell/bg_Latn.dic` + `.aff` (867 136 çekimli biçim; `npm run build:spell`). Bkz. `data/bg_Latn/SOURCE.md` |
 | `research/` | Karar destek betikleri, raporlar ve görsel kanıtlar |
 
 ## Kullanım
@@ -177,7 +177,7 @@ yapılmamıştır.
 
 | Bileşen | Durum | Doğrulama |
 |---|---|---|
-| Dönüştürücü | Node 18+ (yerleşik test koşucusu), tarayıcı (UMD), CLI | 26 test; 78 238 sözcük üç kasada gidiş-dönüş |
+| Dönüştürücü | Node 18+ (yerleşik test koşucusu), tarayıcı (UMD), CLI | 30 test; 78 238 sözcük üç kasada gidiş-dönüş |
 | Fontlar | 12 stil, TTF ve WOFF2; DOCX'e gömülü alt küme | ad ve glif denetimi, `compare.png`, numune sayfası |
 | Windows klavyesi | `.klc` kaynağı, MSKLC paketi (`keyboard/dist/`) ve tek kurulum dosyası (`release/`) | MSKLC 1.4 ile derlendi; geliştirici makinesinde kuruldu ve doğrulandı (2026-10-10) |
 | Android klavyesi | HeliBoard, FUTO, FlorisBoard (.flex), AnySoftKeyboard (düzen XML; APK derlenmedi) | biçimler upstream belgelerle doğrulandı; cihazda denenmedi. Gboard, SwiftKey, Typewise özel düzen almaz |

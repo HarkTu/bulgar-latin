@@ -9,6 +9,7 @@
     "test": "node --test \"test/**/*.test.js\"",
     "build:docs": "node gen_thesis.js",
     "build:wordlist": "node gen_wordlist.js",
+    "build:spell": "node gen_spell.js",
     "build:fonts": "python build_fonts.py && python render_compare.py",
     "build": "npm run build:fonts && npm run build:docs"
   },

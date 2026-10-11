@@ -903,3 +903,8 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Yapılan: kullanıcı isteği: «Ръкописен вид» paragrafı bölünmüyor ve görselle aynı sayfada kalıyor (keepNext + keepLines).
 - Doğrulama: Word'de sayfa numaraları ölçüldü; `npm test`.
 - Commit: bu commit.
+
+## 2026-10-11 13:23 · claude · T-044 yazım denetimi sözlüğü
+- Yapılan: bg_BG.aff indirildi (kullanıcı onayıyla); gen_spell.js, data/bg_Latn/hunspell (dic, aff), test/spell.test.js, kaynak notları, README.
+- Doğrulama: üretimde küme eşitliği (867 136 biçim); `npm test` 30/30. Gerçek Hunspell motoruyla denenmedi.
+- Commit: bu commit.

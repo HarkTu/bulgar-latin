@@ -16,3 +16,33 @@ bayrakları ve çekim kuralları (`.aff`) aktarılmamıştır.
 
 Lisans: kaynak sözlükle aynı, GNU GPL v2 (`COPYING`). Dönüştürücü kuralı değişirse liste yeniden
 üretilip kaynakla birlikte commit edilir.
+
+## Yazım denetimi sözlüğü (`hunspell/`)
+
+| Dosya | İçerik |
+|---|---|
+| `hunspell/bg_Latn.dic` | Latin yazımlı sözlük birimleri, Hunspell bayraklarıyla |
+| `hunspell/bg_Latn.aff` | Latin ek kuralları, `TRY`, `KEY`, `MAP`, `REP` |
+
+Üretim: `npm run build:spell` (`gen_spell.js`). Kaynak: `data/bg_BG/bg_BG.dic` ve `bg_BG.aff`.
+
+**Yöntem.** Kiril ek kuralları doğrudan çevrilemez: я/ю Latin'de önceki harfe göre ä/ü ya da ja/ju
+olur. Betik önce her sözcüğün bütün çekimli biçimlerini Kiril kurallarla açar, kökü ve her biçimi
+dönüştürücüden geçirir, Latin kuralı ikisinin farkından türetir ve türetilen kuralları aynı köklere
+yeniden uygulayarak sonucu denetler. Tutmayan sözcükler bayraksız yazılır, biçimleri tek tek eklenir.
+En sonda sözlüğün tanıdığı küme, Kiril sözlüğün tanıdığı kümenin Latin karşılığıyla birebir
+karşılaştırılır; eşit değilse dosya yazılmaz.
+
+**Sayılar (2026-10-11).** Tanınan biçim 867 136; `.dic` satırı 104 873; Latin kural 6 631;
+bayraksız açılan sözcük 501. Açılan 867 136 Kiril biçimin 867 135'i gidiş-dönüşte korunur ve hiçbiri
+çakışmaz.
+
+**Kaynaktan sapmalar.**
+- Dışarıda bırakılan: `хвърлейа`. Kaynak ek kuralının ürettiği hatalı biçimdir (doğrusu `хвърлея`).
+- Eklenen: `ѝ` → `ì`. Kaynak sözlükte yoktur.
+
+**Sınırlar.** Sözlük `test/spell.test.js` içindeki bağımsız bir denetleyiciyle sınanmıştır; gerçek
+Hunspell motoruyla ya da bir uygulamada (LibreOffice, Firefox) denenmemiştir. Bir uygulamaya
+kurulabilir paket (`.oxt`, `.xpi`) üretilmemiştir. Tireleme ve eş anlamlılar sözlüğü yoktur.
+
+Lisans: GNU GPL v2 (`COPYING`).
