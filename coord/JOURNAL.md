@@ -913,3 +913,8 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Yapılan: stats.json, yeni sözlük testi, tez §12 paragrafı ve sonuç cümlesi, kaynak notu.
 - Doğrulama: `npm test` 31/31 (yaklaşık 7 sn); docx'te yer tutucu yok.
 - Commit: bu commit.
+
+## 2026-10-11 13:56 · claude · sonuç cümlesi
+- Yapılan: kullanıcı isteği: sonuçtaki «неправилно породена от самия речник» ifadesi nesnel tanıma çevrildi («единствената с поредицата ⟦йа⟧»).
+- Doğrulama: `npm test` 31/31; docx denetimi.
+- Commit: bu commit.
