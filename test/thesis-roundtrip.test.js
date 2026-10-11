@@ -33,7 +33,7 @@ const KNOWN_ST_LOSS = new Set(["Кшиштоф", "Махараштра", "ШТ",
 
 // D-049: я/ю iki ses konumunda ja/ju yazilir; ters yonde ja/ju daima я/ю'dur. Tezde ornek olarak gecen
 // yabanci adlardaki ve yalin "йа"/"йу" dizilerindeki й+а, й+у bilinen sinirlamadir (Кайафа -> Kajafa -> Каяфа).
-const KNOWN_JA_LOSS = new Set(["Кайафа", "Скайуокър", "йа", "йу"]);
+const KNOWN_JA_LOSS = new Set(["Кайафа", "Скайуокър", "йа", "йу", "хвърлейа"]);   // хвърлейа: kaynak sözlüğün hatalı biçimi (§12)
 
 test("tez kaynağındaki Kiril harf envanteri açıklanmıştır", () => {
   const inventory = new Set((source.match(/\p{Script=Cyrillic}/gu) || []));

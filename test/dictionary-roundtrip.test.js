@@ -103,3 +103,42 @@ test("я/ю on ek siniri kuralinin sozlukteki eslesmeleri sabit", () => {
   const hits = [...new Set(WORDS.filter(w => JA_BOUNDARY_RE.test(w.toLowerCase())))].sort();
   assert.deepEqual(hits, [...JA_BOUNDARY_SNAPSHOT].sort());
 });
+
+// Bütün çekimli biçimler: sözlük kökleri bg_BG.aff ek kurallarıyla açılır (yalnız SFX; PFX yok) ve her biçim
+// gidiş-dönüşte sınanır. Açılım gen_spell.js'ten bağımsız yazılmıştır; sayılar onun ürettiği stats.json ile karşılaştırılır.
+test("butun cekimli bicimler gidis-donuste korunur ve cakismaz", () => {
+  const dir = path.join(__dirname, "..", "data", "bg_BG");
+  const rules = new Map();
+  for (const line of fs.readFileSync(path.join(dir, "bg_BG.aff"), "utf8").normalize("NFC").split(/\r?\n/)) {
+    const p = line.trim().split(/\s+/);
+    assert.notEqual(p[0], "PFX");
+    if (p[0] !== "SFX" || p.length < 5 || /^[YN]$/.test(p[2])) continue;
+    const strip = p[2] === "0" ? "" : p[2], add = p[3] === "0" ? "" : p[3];
+    if (!rules.has(p[1])) rules.set(p[1], []);
+    rules.get(p[1]).push({ strip, add, re: new RegExp((p[4] === "." ? "" : p[4]) + "$", "u") });
+  }
+  const forms = new Set();
+  for (const l of lines.slice(1)) {
+    if (!l.trim()) continue;
+    const [w, fl = ""] = l.trim().split("/");
+    forms.add(w);
+    for (const f of fl) for (const r of rules.get(f)) {
+      if (w.endsWith(r.strip) && r.re.test(w)) forms.add(w.slice(0, w.length - r.strip.length) + r.add);
+    }
+  }
+  const notRestored = [], collisions = [], owner = new Map();
+  for (const c of forms) {
+    const l = toLatin(c);
+    if (toCyrillic(l) !== c) notRestored.push(c);
+    if (owner.has(l) && owner.get(l) !== c) collisions.push(`${owner.get(l)} / ${c} -> ${l}`);
+    owner.set(l, c);
+  }
+  // Tek istisna kaynak sözlüğün kendi hatasıdır: -й ile biten ada körlemesine eklenen -а (doğrusu хвърлея).
+  assert.deepEqual(notRestored, ["хвърлейа"]);
+  assert.deepEqual(collisions, []);
+  assert.deepEqual([...forms].filter(w => w.toLowerCase().includes("шт")), ["пустошта"]);
+  const stats = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "bg_Latn", "hunspell", "stats.json"), "utf8"));
+  assert.equal(forms.size, stats.cyrillic_forms);
+  assert.equal(forms.size - notRestored.length, stats.roundtrip_ok);
+  assert.deepEqual(stats.not_restored, notRestored);
+});

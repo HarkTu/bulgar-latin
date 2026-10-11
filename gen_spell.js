@@ -61,7 +61,8 @@ const skipped = [];
 // Kaynak sözlükte bulunmayan, ama Latin sözlüğe eklenen sözcükler (Kiril).
 // "ѝ": çok sık kullanılan kısa zamir; bgOffice sözlüğünde yok (yalnız "и" var).
 const SUPPLEMENT = ["ѝ"];
-for (const w of SUPPLEMENT) entries.push({ w, flags: [] });
+const sourceEntryCount = entries.length;
+for (const w of SUPPLEMENT) entries.push({ w, flags: [], sup: true });
 
 const lat = w => {
   const l = toLatin(w);
@@ -73,15 +74,22 @@ const lat = w => {
 const latRules = new Map(); // bayrak -> Map(anahtar -> {strip, add, cond})
 const want = [];            // her giriş için: {L, flags, forms:Set(Latin)}
 let cyrFormCount = 0;
+const cyrAll = new Set();   // kaynak sözlüğün açılmış bütün Kiril biçimleri (ek sözcükler hariç)
+const latOwner = new Map(); // Latin biçim -> Kiril biçim (çakışma denetimi)
+const own = (L, c) => { if (latOwner.has(L) && latOwner.get(L) !== c) throw new Error(`çakışma: ${latOwner.get(L)} / ${c} -> ${L}`); latOwner.set(L, c); };
 for (const e of entries) {
   const L = lat(e.w);
+  if (!e.sup) cyrAll.add(e.w);
+  own(L, e.w);
   const forms = new Set();
   for (const f of e.flags) {
     for (const r of rules.get(f) || (() => { throw new Error(`tanımsız bayrak ${f}`); })()) {
       if (!e.w.endsWith(r.strip) || !r.re.test(e.w)) continue;
       const cf = e.w.slice(0, e.w.length - r.strip.length) + r.add;
+      if (!e.sup) cyrAll.add(cf);
       if (SOURCE_ARTIFACTS.has(cf)) { skipped.push(cf); continue; }
       const Lf = lat(cf);
+      own(Lf, cf);
       forms.add(Lf);
       let k = 0;
       while (k < L.length && k < Lf.length && L[k] === Lf[k]) k++;
@@ -168,6 +176,15 @@ const dic = [...dicOut.entries()].sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0]
 fs.mkdirSync(OUT, { recursive: true });
 fs.writeFileSync(path.join(OUT, "bg_Latn.aff"), aff.join("\n"), "utf8");
 fs.writeFileSync(path.join(OUT, "bg_Latn.dic"), dic.length + "\n" + dic.join("\n") + "\n", "utf8");
+// Tezin ve testin okuduğu sayılar (gidiş-dönüş yukarıda her biçim için denetlendi; çakışma olsaydı betik dururdu).
+const notRestored = [...new Set(skipped)].sort();
+const withSeq = s => [...cyrAll].filter(w => w.toLowerCase().includes(s)).sort();
+fs.writeFileSync(path.join(OUT, "stats.json"), JSON.stringify({
+  source: "data/bg_BG/bg_BG.dic + bg_BG.aff", script: "gen_spell.js",
+  source_entries: sourceEntryCount, cyrillic_forms: cyrAll.size, roundtrip_ok: cyrAll.size - notRestored.length,
+  not_restored: notRestored, collisions: 0, supplement: SUPPLEMENT, recognized_latin_forms: expected.size,
+  forms_with: { "шт": withSeq("шт"), "йа": withSeq("йа"), "йу": withSeq("йу") },
+}, null, 1) + "\n", "utf8");
 const ruleCount = [...latRules.values()].reduce((n, m) => n + m.size, 0);
 console.log(`giriş ${entries.length}; tanınan biçim ${expected.size}; .dic satırı ${dic.length}; Latin kural ${ruleCount} (${latRules.size} bayrak); ` +
   `bayraksız açılan sözcük ${fallback}; ek sözcük ${SUPPLEMENT.length}; atlanan kaynak hatası ${skipped.length} (${skipped.join(", ")}); Kiril kural ${[...rules.values()].reduce((n, r) => n + r.length, 0)}`);

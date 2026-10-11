@@ -45,4 +45,6 @@ bayraksız açılan sözcük 501. Açılan 867 136 Kiril biçimin 867 135'i gidi
 Hunspell motoruyla ya da bir uygulamada (LibreOffice, Firefox) denenmemiştir. Bir uygulamaya
 kurulabilir paket (`.oxt`, `.xpi`) üretilmemiştir. Tireleme ve eş anlamlılar sözlüğü yoktur.
 
+`hunspell/stats.json`: üretim sırasında yazılan sayılar (kaynak birim, açılmış Kiril biçim, gidiş-dönüşte korunan, geri dönmeyenler, шт/йа/йу içeren biçimler). Tez §12 ve `test/dictionary-roundtrip.test.js` bu dosyayı okur; test aynı sayıları bağımsız hesaplayıp karşılaştırır.
+
 Lisans: GNU GPL v2 (`COPYING`).

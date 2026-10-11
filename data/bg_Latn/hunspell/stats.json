@@ -1,0 +1,24 @@
+{
+ "source": "data/bg_BG/bg_BG.dic + bg_BG.aff",
+ "script": "gen_spell.js",
+ "source_entries": 78238,
+ "cyrillic_forms": 867136,
+ "roundtrip_ok": 867135,
+ "not_restored": [
+  "хвърлейа"
+ ],
+ "collisions": 0,
+ "supplement": [
+  "ѝ"
+ ],
+ "recognized_latin_forms": 867136,
+ "forms_with": {
+  "шт": [
+   "пустошта"
+  ],
+  "йа": [
+   "хвърлейа"
+  ],
+  "йу": []
+ }
+}

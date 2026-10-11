@@ -908,3 +908,8 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Yapılan: bg_BG.aff indirildi (kullanıcı onayıyla); gen_spell.js, data/bg_Latn/hunspell (dic, aff), test/spell.test.js, kaynak notları, README.
 - Doğrulama: üretimde küme eşitliği (867 136 biçim); `npm test` 30/30. Gerçek Hunspell motoruyla denenmedi.
 - Commit: bu commit.
+
+## 2026-10-11 13:28 · claude · tam biçim gidiş-dönüşü tezde ve testte
+- Yapılan: stats.json, yeni sözlük testi, tez §12 paragrafı ve sonuç cümlesi, kaynak notu.
+- Doğrulama: `npm test` 31/31 (yaklaşık 7 sn); docx'te yer tutucu yok.
+- Commit: bu commit.
