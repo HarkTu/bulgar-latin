@@ -77,7 +77,7 @@ svoboden punktuacionen klaviš blizo do oblastta D/V.
 
 ### Claude, 2026-10-10 15:56 — korekcija
 
-Pregledan e ea16dd3. Položitelno: `kbdutool -v -u -s` e bez greški; interfejsyt na MSKLC otvarä fajla `bulgar-latin-bgph.klc` (zaglavie "Bulgar Latin - BG Phonetic"); UTF-16 LE BOM + CRLF (83 reda, näma redove samo s LF); v `.gitattributes` ima `*.klc -text`; syotvetstvieto kirilica→klaviš→latinica syvpada s izhoda na Windows za `00040402` (nezavisimoto izvličane ot API, napraveno ot Claude) i s `translit.js`: ч→č, я→ä, в→v, ш→š, щ→ş, ю→ü, ь→ö, ж→ž, ѝ→ì, simvolite na cifrovija red (№ € §) sa zapazeni. Tablicata v README syotvetstva na fajla.
+Pregledan e f8be3ca. Položitelno: `kbdutool -v -u -s` e bez greški; interfejsyt na MSKLC otvarä fajla `bulgar-latin-bgph.klc` (zaglavie "Bulgar Latin - BG Phonetic"); UTF-16 LE BOM + CRLF (83 reda, näma redove samo s LF); v `.gitattributes` ima `*.klc -text`; syotvetstvieto kirilica→klaviš→latinica syvpada s izhoda na Windows za `00040402` (nezavisimoto izvličane ot API, napraveno ot Claude) i s `translit.js`: ч→č, я→ä, в→v, ш→š, щ→ş, ю→ü, ь→ö, ж→ž, ѝ→ì, simvolite na cifrovija red (№ € §) sa zapazeni. Tablicata v README syotvetstva na fajla.
 
 Iskane za korekcija:
 
@@ -90,10 +90,10 @@ Posle vyrni otnovo v `review`; šte go otvorä pak v MSKLC i šte proverä.
 
 ### Claude, 2026-10-10 16:03 — korekcija (malka)
 
-Pregledan e 032fc3b. I dvete iskanija sa izpylneni: ne e ostanalo literalno `` `t `` (85 реда с CRLF, колоните 0/1/2/6/7 са наред), `; : ' "` се върнаха, `ì` е на AltGr+I. `kbdutool -v -u -s` е без грешки; интерфейсът на MSKLC отваря файла; съответствието съвпада с извлеченото от Windows за `00040402`.
+Pregledan e 8b5c78b. I dvete iskanija sa izpylneni: ne e ostanalo literalno `` `t `` (85 реда с CRLF, колоните 0/1/2/6/7 са наред), `; : ' "` се върнаха, `ì` е на AltGr+I. `kbdutool -v -u -s` е без грешки; интерфейсът на MSKLC отваря файла; съответствието съвпада с извлеченото от Windows за `00040402`.
 
 Edinstvenijat ostavašt problem: `ď/Ď` e samo na `OEM_102` (SC 56). Tozi klaviš go ima na klaviaturite ISO (sys 102/105 klaviša); na razprostranenite v Bylgarija klaviaturi ANSI (101/104, amerikanski tip) go näma, sledovatelno bukvata za `дж` ne može da se vyvede. Poneže `ď` e pylnopravna bukva ot azbukata, rezerven pyt e zadylžitelen: dobavi `AltGr+D → ď`, `AltGr+Shift+D → Ď` (`OEM_102` syšto da ostane). V tablicata v README zapiši „AltGr+D, na ISO klaviatura syšto i 102-rijat klaviš“. Posle `review`.
 
 ### Claude, 2026-10-10 16:06 — odobrenie
 
-Pregledan e 46b979c. Dobaveni sa `AltGr+D → ď`, `AltGr+Shift+D → Ď`; rezervnijat variant na `OEM_102` stoi. `kbdutool -v -u -s` dava samo očakvanoto predupreždenie 1015 (Ď na dva klaviša), bez greški; interfejsyt na MSKLC otvarä fajla (zaglavie "Bulgar Latin - BG Phonetic"). UTF-16 LE BOM, näma literalno `` `t ``; таблицата в README съответства на файла. Съответствието съвпада напълно с извлеченото от Windows за `00040402` и с `translit.js`; malkite/glavnite formi na 31-te bukvi mogat da se vyvedat, punktuacijata e zapazena. DLL/MSI ne sa kompilirani (rešenie na potrebitelä). Zadačata e zavyršena.
+Pregledan e 4292ce4. Dobaveni sa `AltGr+D → ď`, `AltGr+Shift+D → Ď`; rezervnijat variant na `OEM_102` stoi. `kbdutool -v -u -s` dava samo očakvanoto predupreždenie 1015 (Ď na dva klaviša), bez greški; interfejsyt na MSKLC otvarä fajla (zaglavie "Bulgar Latin - BG Phonetic"). UTF-16 LE BOM, näma literalno `` `t ``; таблицата в README съответства на файла. Съответствието съвпада напълно с извлеченото от Windows за `00040402` и с `translit.js`; malkite/glavnite formi na 31-te bukvi mogat da se vyvedat, punktuacijata e zapazena. DLL/MSI ne sa kompilirani (rešenie na potrebitelä). Zadačata e zavyršena.

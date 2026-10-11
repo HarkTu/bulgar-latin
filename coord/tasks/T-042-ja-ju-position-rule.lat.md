@@ -36,7 +36,7 @@ V korpusa я: v načaloto na dumata 24 832, sled glasna 493 211, sled syglasna 3
 ## Beležka za predavane
 
 - 2026-10-11 10:29: Zavyršeno.
-- **Preobrazuvatel i testove** (0e46eaa): pyrvo testovete; 24/24. Rečnikyt 78 238 × 3 registyra — nula greški, näma kolizii.
+- **Preobrazuvatel i testove** (df01f66): pyrvo testovete; 24/24. Rečnikyt 78 238 × 3 registyra — nula greški, näma kolizii.
 - **Korpus:** `research/letter_freq.py` — broene na я/ю po pozicija i na йа/йу; delyt na bukvite izvyn osnovnata latinica 4,77 → 3,66 %, broj latinski bukvi 51 102 510 (+1,07 %).
 - **Razrabotkata:** rezümeto, tablicata po ISO 9, tablicata v §4 (redovete za я, ю), §5 (izrečenieto za P4), §7 (praviloto e opredeleno nanovo: umlaut = samo mekost; nov abzac «Dvete stojnosti na ⟦я⟧ i ⟦ю⟧»; abzacyt za češkoto ě e priveden v syotvetstvie), §10, §12 (nov abzac «Syčetanijata ja i ju»; kontraprimeryt ц/тс), primernoto izrečenie, zaklüčenieto. Zamestiteli: JA2%, JU2%, JALEN%, DIAOLD%, LJA, LJU; KBD4% veče broi samo ю sled syglasna.
 - **Ime na dokumenta:** latinskijat fajl na razrabotkata po praviloto stana `Latinska azbuka za bylgarskija ezik (nova latinica).docx` (git mv; staroto ime e `…bylgarskiä…`).

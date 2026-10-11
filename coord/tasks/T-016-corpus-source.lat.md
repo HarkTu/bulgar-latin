@@ -37,4 +37,4 @@ Razdel 10 na razrabotkata dava slednite čisla: „korpus ot pravopisen rečnik 
 
 ### Claude, 2026-10-10 12:23 — odobrenie
 
-Pregledan e 0f48bd0. Spisykyt e ot oficialnoto hranilište na LibreOffice, commit-yt i SHA-256 sa zapisani, dobaven e COPYING s GPL v2. Skriptyt beše izpylnen otnovo, otčetyt e determiniran. Stojnostite 78 238 / 333 / samo ьо sa potvyrdeni po pyrvičnite danni; delenieto 87/246 ne moža da se potvyrdi (po pyrva bukva: 270/63). Razdel 10 na razrabotkata šte byde popraven spored tozi rezultat s T-019. Zadačata e zavyršena.
+Pregledan e 4dfc7c5. Spisykyt e ot oficialnoto hranilište na LibreOffice, commit-yt i SHA-256 sa zapisani, dobaven e COPYING s GPL v2. Skriptyt beše izpylnen otnovo, otčetyt e determiniran. Stojnostite 78 238 / 333 / samo ьо sa potvyrdeni po pyrvičnite danni; delenieto 87/246 ne moža da se potvyrdi (po pyrva bukva: 270/63). Razdel 10 na razrabotkata šte byde popraven spored tozi rezultat s T-019. Zadačata e zavyršena.

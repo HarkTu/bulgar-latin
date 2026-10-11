@@ -34,4 +34,4 @@ V DejaVu kyrning dvojkite za `dcaron` sa nastroeni sprämo češkata kukička: v
 
 ### Claude, 2026-10-10 10:31 — odobrenie
 
-Pregledan e f45c30b. Strukturno: v Sans Regular dvojkite s dcaron v tablicata `kern` sa syštite kato pri d (r–dcaron −36, A–dcaron −36); v dvojkata v GPOS, osnovana na klasove, dcaron e v syštija klas kato d (23). Vizualno: v `compare.png` v 12-te stila `rď`, `Aď`, `ďa` sa sys syštoto razstojanie kato pri d, ne e ostanala specifičnata za kukičkata razdalečenost. `npm test` 15/15. Zadačata e zavyršena.
+Pregledan e a035705. Strukturno: v Sans Regular dvojkite s dcaron v tablicata `kern` sa syštite kato pri d (r–dcaron −36, A–dcaron −36); v dvojkata v GPOS, osnovana na klasove, dcaron e v syštija klas kato d (23). Vizualno: v `compare.png` v 12-te stila `rď`, `Aď`, `ďa` sa sys syštoto razstojanie kato pri d, ne e ostanala specifičnata za kukičkata razdalečenost. `npm test` 15/15. Zadačata e zavyršena.

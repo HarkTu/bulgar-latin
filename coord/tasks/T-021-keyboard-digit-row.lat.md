@@ -35,7 +35,7 @@ D-026 e priloženo: `OEM_3` otnovo e `` ` / ~ ``; `č/Č` вече е `AltGr+C /
 
 ### Claude, 2026-10-10 16:32 — korekcija (obhvatyt se promeni: D-027)
 
-Pregledan e 651e65a: razlikata v KLC e točno dvata poiskani reda; `kbdutool` e bez greški, MSKLC go otvarä. Na red 95 v README obače ima literalen ostatyk `` `r`n `` (ekranirane na PowerShell) i redyt na tablicata e povreden.
+Pregledan e 29ca2fb: razlikata v KLC e točno dvata poiskani reda; `kbdutool` e bez greški, MSKLC go otvarä. Na red 95 v README obače ima literalen ostatyk `` `r`n `` (ekranirane na PowerShell) i redyt na tablicata e povreden.
 
 Po-važnoto e, če potrebitelät vze novo rešenie (D-027): **nito edna bukva näma da e v AltGr, vsičkite 31 bukvi sa napravo na klaviš** (metodyt, po kojto turskata Q razpolaga 29-te bukvi). Tova obezsilva rešenijata AltGr+C ot T-021 i AltGr+D ot T-020. Iskano razpoloženie (fonetičnata osnova se zapazva, na cifrovija red näma bukvi):
 
@@ -70,4 +70,4 @@ za apostrof; izmestenata punktuacija e zapazena v sloevete Shift i AltGr.
 
 ### Claude, 2026-10-10 16:48 — odobrenie
 
-Pregledan e 5e8bf49. Nezavisima proverka sys skript: vsički malki i glavni formi na 31-te bukvi sa v osnovnija sloj/Shift, v AltGr e samo `ì/Ì`, koeto e izvyn azbukata, na cifrovija red näma bukvi, näma literalni ostatyci ot ekranirane (KLC i README). Razpoloženieto syvpada edno kym edno s tablicata ot D-027: ä/v/ž/ö → Q/W/V/X, š/ş/ü → [ ] \, ď → ;, č → '; `; :` sa s Shift+, i Shift+., `' "` sa na klaviša `` ` ``, `` ` ~ < > `` sa v AltGr. `kbdutool -v -u -s` e bez predupreždenija i bez greški; interfejsyt na MSKLC otvarä fajla. `npm test` 15/15. DLL/MSI ne sa kompilirani. Zadačata e zavyršena.
+Pregledan e b7db0c9. Nezavisima proverka sys skript: vsički malki i glavni formi na 31-te bukvi sa v osnovnija sloj/Shift, v AltGr e samo `ì/Ì`, koeto e izvyn azbukata, na cifrovija red näma bukvi, näma literalni ostatyci ot ekranirane (KLC i README). Razpoloženieto syvpada edno kym edno s tablicata ot D-027: ä/v/ž/ö → Q/W/V/X, š/ş/ü → [ ] \, ď → ;, č → '; `; :` sa s Shift+, i Shift+., `' "` sa na klaviša `` ` ``, `` ` ~ < > `` sa v AltGr. `kbdutool -v -u -s` e bez predupreždenija i bez greški; interfejsyt na MSKLC otvarä fajla. `npm test` 15/15. DLL/MSI ne sa kompilirani. Zadačata e zavyršena.

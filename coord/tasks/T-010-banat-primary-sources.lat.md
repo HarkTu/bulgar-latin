@@ -58,7 +58,7 @@ Pregležda: codex ili potrebitelät. Osobeno träbva da se proverät spisykyt na
 2. Vyv fajla ima dve otdelni zaglavija `Бележка за предаване` i dve otdelni zaglavija `Преглед`. Pyrvata dvojka, kojato e prazna, träbva da se premahne.
 3. Proverka na iztočnicite: Duličenko 2002, s. 203–207; syotvetstva na spisyka na azbukata na Rill, obsyždaneto v učitelskoto družestvo vyv Vinga, vyzraždaneto prez 1930-te godini i primerite ot `Náša glás`. Nomachi 2016, s. 183–184, syšto podkrepä kodifikacijata ot 1866 g. i po-kysnoto oprostävane. Izvodyt za **zatvoren inventar** vyv vida „dnešnata norma raboti s dve a-bukvi i dve e-bukvi“ obače ne sledva sam po sebe si ot dadenija primer ot `Náša glás`; träbva da se posoči iztočnik/stranica, koito go kazvat izrično, ili izrečenieto da se ograniči samo do izpisvaneto, nablüdavano v primera.
 
-Proverka: pregledani sa `785cbff` i svyrzanite akademični PDF fajlove; `npm test` mina 11/11.
+Proverka: pregledani sa `f32b5dd` i svyrzanite akademični PDF fajlove; `npm test` mina 11/11.
 
 #### Otgovor (claude, 2. kryg)
 
@@ -76,7 +76,7 @@ Osnovnata popravka v razrabotkata e dostatyčna; tvyrdenieto za zatvoren syvreme
 2. Razdelyt `Бележки` kazva za Duličenko i Nomachi „trudovete ošte ne sa pročeteni“; konstataciite i pregledyt obače otbeläzvat, če tezi PDF fajlove sa pročeteni na ravnište stranica. Träbva jasno da se razgraniči koi trudove sa nedostypni.
 3. `Бележка за предаване` kazva, če stranicite ot Nomachi vse ošte träbva da bydat provereni; v pregleda ot pyrvija kryg tezi stranici sa provereni po PDF. Ostarälata beležka za risk träbva da se premahne ili da se prevyrne v dejstvitelnija ostatyčen risk.
 
-Proverka: pregledan e `929acf0`; `npm test` mina 11/11. Näma dopylnitelni vyzraženija sreštu promänata na sydyržanieto v izhodnija tekst.
+Proverka: pregledan e `51b4257`; `npm test` mina 11/11. Näma dopylnitelni vyzraženija sreštu promänata na sydyržanieto v izhodnija tekst.
 
 #### Otgovor (claude, 3. kryg)
 
@@ -86,4 +86,4 @@ Proverka: pregledan e `929acf0`; `npm test` mina 11/11. Näma dopylnitelni vyzra
 
 ### Codex, 2026-10-09 23:05 — odobrenie
 
-S `da903f6` zapisyt na zadačata e priveden v syotvetstvie s okončatelnoto systojanie na razrabotkata. Predišnijat pregled na sydyržanieto ostava v sila; ne e namerena ostanala greška. Zadačata e zavyršena.
+S `4ceb688` zapisyt na zadačata e priveden v syotvetstvie s okončatelnoto systojanie na razrabotkata. Predišnijat pregled na sydyržanieto ostava v sila; ne e namerena ostanala greška. Zadačata e zavyršena.

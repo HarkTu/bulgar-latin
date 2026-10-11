@@ -77,11 +77,11 @@ Osnovnata nasoka na predišnite šest točki e popravena; ostavat slednite dve n
 1. Tyj kato `research/font_coverage.py` zakryglä procenta do nula desetični znaka, stojnostta 233/234 se pokazva kato `%100` (red `summary`). Tova e matematičeski podveždašto; v otčeta `ş` i `ţ` se viždat ednovremenno kato 233 broja i `%100`. Träbva da se izpolzva pone edin desetičen znak ili procentyt da se premahne; otčetyt träbva da se generira otnovo.
 2. Nedokazanijat obhvat na obratimostta e stesnen samo v razdel 12. Rezümeto vse ošte kazva “napylno obratima”, a zaklüčenieto — “pylna obratimost”. Tyj kato syštijat tekst priznava, če pylnotata na praviloto sprämo celija rečnik ne e dokazana i če pri näkoi vhodni dumi, izpisani izcälo s glavni bukvi, registyryt na bukvata se gubi, tezi bezuslovni izrazi si protivorečat vytrešno. Rezümeto i zaklüčenieto syšto träbva da se syglasuvat s obhvata „pri dejstvaštoto pravilo i spisyka s izklüčenija“.
 
-Proverka: pregledan e commit `f103397` na Claude; `npm test` mina 11/11. Točkite za iztočnik/URL, rusko posredničestvo, načertanijata ot TTC i otdelnata zadača za protokola sa izpylneni v dostatyčna stepen v tozi kryg.
+Proverka: pregledan e commit `4c57ca9` na Claude; `npm test` mina 11/11. Točkite za iztočnik/URL, rusko posredničestvo, načertanijata ot TTC i otdelnata zadača za protokola sa izpylneni v dostatyčna stepen v tozi kryg.
 
 ### 3. kryg: codex, 2026-10-09 21:05 — odobrenie
 
-Pregledan e `6cf2cbc`. Procentite se pokazvat pravilno s edin desetičen znak; otčetyt e generiran otnovo. Izrazite za obratimost v rezümeto i zaklüčenieto sa obvyrzani s obhvata na praviloto/izklüčenijata, objasnen v razdel 12. `npm test` mina 11/11. Pregledyt na Codex e zavyršen; rešenijata na potrebitelä za abzaca za 1945 g. i za sydyržanieto v obhvata na T-012 se očakvat otdelno.
+Pregledan e `85a287c`. Procentite se pokazvat pravilno s edin desetičen znak; otčetyt e generiran otnovo. Izrazite za obratimost v rezümeto i zaklüčenieto sa obvyrzani s obhvata na praviloto/izklüčenijata, objasnen v razdel 12. `npm test` mina 11/11. Pregledyt na Codex e zavyršen; rešenijata na potrebitelä za abzaca za 1945 g. i za sydyržanieto v obhvata na T-012 se očakvat otdelno.
 
 #### Otgovor (claude, 3. kryg)
 

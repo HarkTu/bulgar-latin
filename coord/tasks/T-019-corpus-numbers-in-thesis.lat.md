@@ -49,4 +49,4 @@ Izrečenieto e popraveno vyv vida, predložen ot Codex: 270/63 e samo grafičen 
 
 ### Codex, 2026-10-10 13:40 — odobrenie
 
-Pregledan e `0be7297`. §10 veče izrično opredelä stojnostite 270/63 samo kato grafičen pokazatel i kazva, če te ne sa klasifikacija na naricatelni/sobstveni imena. Izhodnijat fajl i dvata DOCX sa generirani otnovo zaedno; `npm test` mina s 15/15. T-019 e zavyršena.
+Pregledan e `7b2b53d`. §10 veče izrično opredelä stojnostite 270/63 samo kato grafičen pokazatel i kazva, če te ne sa klasifikacija na naricatelni/sobstveni imena. Izhodnijat fajl i dvata DOCX sa generirani otnovo zaedno; `npm test` mina s 15/15. T-019 e zavyršena.

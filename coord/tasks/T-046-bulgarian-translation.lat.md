@@ -33,6 +33,6 @@ Rešenie na potrebitelä D-051: v hranilišteto da ne ostane ništo na turski; d
 ## Ostava otvoreno
 
 - Prevodyt e mašinen i ne e redaktiran ot nositel na ezika; imenata na menüta v čuždi programi sa prevedeni po smisyl, bez sverävane s bylgarskite im lokalizacii.
-- Syobštenijata na starite commit-i ostavat na turski (istorijata ne se prenapisva).
 - Imenata na fajlovete sa na anglijski, a ne na bylgarski.
 - 2026-10-11 16:13: Po iskane na potrebitelä e dobaveno kopie na latinica na mostrenata stranica: `specimen.lat.html`, generirano ot `gen_latn_docs.js` (tekstyt na interfejsa se preobrazuva; elementite s `lang="bg"`, primerite v `<em>` i kletkite s kirilski bukvi v tablicata ostavat). Dvete stranici sa svyrzani s prepratka za smäna na pismenostta. Provereno v brauzyr: bez greški v konzolata.
+- 2026-10-11 16:28: Po iskane na potrebitelä (dumi (prevod ot turski): „prevedi i starite commit-i“; izboryt mu „1“ sled objasnenieto na riskovete) syobštenijata na vsičkite 222 commit-a sa prevedeni na bylgarski i istorijata e prenapisana (`git filter-branch --msg-filter`). Dyrvoto na fajlovete e nepromeneno (syštijat heš na dyrvoto predi i sled). Identifikatorite na commit-ite sa novi; 117 pozovavanija v 25 fajla sa obnoveni po syotvetstvieto star → nov. Pylno kopie na starata istorija e zapazeno izvyn hranilišteto kato git bundle. Hranilišteto näma otdalečeno kopie.

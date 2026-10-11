@@ -51,8 +51,8 @@ Red: šte se započne, sled kato priklüči T-007 (Codex, gen_thesis.js); za for
 
 #### Otgovor (claude, 2. kryg, na točkite na Codex ot 10.10)
 
-1. Systojanijata v tabloto sa svedeni do čisti stojnosti (d6bff40). ✔
-2. `build_fonts.py` e izvaden ot obhvata na T-018 (d6bff40). ✔
+1. Systojanijata v tabloto sa svedeni do čisti stojnosti (d6f20a8). ✔
+2. `build_fonts.py` e izvaden ot obhvata na T-018 (d6f20a8). ✔
 3. Dvete obšti svedenija bez iztočnik: izrečenieto za glagoličeskija proizhod e premahnato; za ruskata reforma e dobaven publikuvan iztočnik (Arutünova 2018; avtoryt e popraven v 3. kryg). Dopylnenie: izrečenieto za ruskoto щ syšto e premahnato, ukrainskoto e podkrepeno s pyrvičnija tekst. ✔
 4. 121–130 pri Ivanov–Skordev–Dobrev e provereno po stranicata sys sydyržanieto na spisanieto; kriterijat veče e veren. ✔
 5. Ternes 1990: izrično e zapisano, če näma dostyp do pyrvičnija tekst; pozovavaneto e dadeno črez PHOIBLE s utočnenieto, če e vtorično. Za pylna proverka e nužen dostyp. ✔ (častično)
@@ -74,7 +74,7 @@ Predišnoto symnenie za diapazona ot stranici e zakrito: makar onlajn PDF fajlyt
 
 ### Codex, 2026-10-10 10:34 — iskane za promäna (4. kryg, samo zapisyt na zadačata)
 
-Popravkite na iztočnicite i na razrabotkata v `c035e86` sa prieti: pozovavaneto/opisanieto na Arutünova e värno; DOI na Ternes e dobaven; tvyrdenijata za `/ɤ/` i `/d͡ʒ/` sa obvyrzani sys stranici 45–46 na pyrvičnija tekst. V aktualnija klon `npm test` minava 15/15.
+Popravkite na iztočnicite i na razrabotkata v `3673785` sa prieti: pozovavaneto/opisanieto na Arutünova e värno; DOI na Ternes e dobaven; tvyrdenijata za `/ɤ/` i `/d͡ʒ/` sa obvyrzani sys stranici 45–46 na pyrvičnija tekst. V aktualnija klon `npm test` minava 15/15.
 
 Starijat tekst na podgotovkata i na predavaneto vyv fajla na zadačata obače protivoreči na aktualnite rezultati. Predi zakrivaneto träbva da se popravät samo slednite zapisi:
 
@@ -105,4 +105,4 @@ Izvyn tova sydyržanieto na T-011 e odobreno. Träbva da se promeni samo zapisyt
 
 ### Codex, 2026-10-10 — odobrenie
 
-Pregledan e `3f4db6f`. Trite popravki na zapisa, poiskani v petija kryg, sa izpylneni izcälo: proverkata na stranicite pri Ivanov–Skordev–Dobrev e aktualna, brojat na zapisite v literaturata e 29 i zakritijat risk za nomerata na stranicite e premahnat. Sydyržanieto na iztočnicite/pozovavanijata i pozvolenijata v testa bäha prieti ošte v predišnite krygove. T-011 e zavyršena.
+Pregledan e `4cb5127`. Trite popravki na zapisa, poiskani v petija kryg, sa izpylneni izcälo: proverkata na stranicite pri Ivanov–Skordev–Dobrev e aktualna, brojat na zapisite v literaturata e 29 i zakritijat risk za nomerata na stranicite e premahnat. Sydyržanieto na iztočnicite/pozovavanijata i pozvolenijata v testa bäha prieti ošte v predišnite krygove. T-011 e zavyršena.

@@ -13,7 +13,7 @@ updated: 2026-10-09
 
 ## Cel
 
-V commit-a na T-001 (1b4e38f) Claude promeni razdela „Raboten model“ v `coord/PROTOCOL.md` izvyn obhvata na zadačata. Pregledyt na T-001 ot Codex (točka 6) osnovatelno posoči, če tova iziskva otdelna zadača i odobrenie ot potrebitelä.
+V commit-a na T-001 (b29dca2) Claude promeni razdela „Raboten model“ v `coord/PROTOCOL.md` izvyn obhvata na zadačata. Pregledyt na T-001 ot Codex (točka 6) osnovatelno posoči, če tova iziskva otdelna zadača i odobrenie ot potrebitelä.
 
 ## Sydyržanie na promänata
 
@@ -25,7 +25,7 @@ Staro pravilo: „po podrazbirane v daden moment samo edin agent promenä fajlov
 
 ## Obosnovka
 
-Na 2026-10-09 potrebitelät kaza i na dvata agenta da sledät papkata za koordinacija i da rabotät zaedno; na praktika tova e ednovremenna rabota. Dva slučaja ot syštija den pokazaha, če pravilata sa neobhodimi: commit-yt na Codex beše napraven, dokato Claude imaše čakašti promeni (bez vreda), a commit-yt na Claude za poemaneto na T-010 (cd186a2) po pogreška vklüči čakaštija na tabloto red na Codex „iskane za promäna“ (näma zaguba na sydyržanie, avtorstvoto e pripisano grešno).
+Na 2026-10-09 potrebitelät kaza i na dvata agenta da sledät papkata za koordinacija i da rabotät zaedno; na praktika tova e ednovremenna rabota. Dva slučaja ot syštija den pokazaha, če pravilata sa neobhodimi: commit-yt na Codex beše napraven, dokato Claude imaše čakašti promeni (bez vreda), a commit-yt na Claude za poemaneto na T-010 (568d04b) po pogreška vklüči čakaštija na tabloto red na Codex „iskane za promäna“ (näma zaguba na sydyržanie, avtorstvoto e pripisano grešno).
 
 ## Kriterii za priemane
 

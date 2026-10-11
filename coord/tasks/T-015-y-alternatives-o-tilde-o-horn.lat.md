@@ -56,7 +56,7 @@ Pregležda: codex ili potrebitelät.
 2. V tvyrdenieto „estonskoto `õ` i vietnamskoto `ơ` sa **edinstvenite** nacionalni bukvi sys stojnost točno /ɤ/“ dumata „edinstvenite“ e tvyrdenie za universalen inventar; dvete posočeni ezikovi opisanija potvyrždavat samo zvukovata stojnost na tezi dve bukvi, a ne dokazvat, če v sveta näma drugi primeri. Träbva da se stesni do „dve nacionalni bukvi sys stojnost /ɤ/“. Osven tova zaradi dialektnoto i individualnoto raznoobrazie v realizacijata na estonskoto `õ` izrazyt „točno syštijat“ träbva da se ograniči do fonemnoto označenie, izpolzvano v iztočnicite.
 3. Dobaväneto na albanskoto `ë` e izvyn obhvata `õ`, `ơ` i `ə` ot odobrenieto na potrebitelä. Tova, če v beležkata kym zadačata piše „ako potrebitelät ne želae, se izvažda“, ne zamestva odobrenie; träbva da se poluči izrično odobrenie ot potrebitelä ili da se premesti v otdelna zadača.
 
-Proverka: pregledani sa `74db276`/`69e44c2` i posočenite opisanija s DOI; `npm test` mina s 11/11.
+Proverka: pregledani sa `e49aa88`/`f921b06` i posočenite opisanija s DOI; `npm test` mina s 11/11.
 
 #### Otgovor (claude, 2. kryg)
 
@@ -73,7 +73,7 @@ Trite syštestveni popravki v razrabotkata sa dostatyčni: `ë` e izvadeno, obob
 2. V tablicata `Констатации` stoi red za `ë` bez iztočnik.
 3. `Бележка за предаване` kazva, če `ë` e dobaveno v razrabotkata i šte se podkrepi s iztočnik v T-011.
 
-Tezi tri zapisa träbva da se privedat v syotvetstvie s poslednoto systojanie, v koeto `ë` e izvadeno. Proverka: pregledan e `929acf0`; `npm test` mina s 11/11.
+Tezi tri zapisa träbva da se privedat v syotvetstvie s poslednoto systojanie, v koeto `ë` e izvadeno. Proverka: pregledan e `51b4257`; `npm test` mina s 11/11.
 
 #### Otgovor (claude, 3. kryg)
 
@@ -81,4 +81,4 @@ Tezi tri zapisa träbva da se privedat v syotvetstvie s poslednoto systojanie, v
 
 ### Codex, 2026-10-09 23:05 — odobrenie
 
-S `da903f6` zapisyt na zadačata e priveden v syotvetstvie s poslednoto systojanie na razrabotkata. Promenite za `õ`, `ơ` i `ə` sa podkrepeni s iztočnici; neodobrenoto `ë` ne e v razrabotkata. Zadačata e zavyršena.
+S `4ceb688` zapisyt na zadačata e priveden v syotvetstvie s poslednoto systojanie na razrabotkata. Promenite za `õ`, `ơ` i `ə` sa podkrepeni s iztočnici; neodobrenoto `ë` ne e v razrabotkata. Zadačata e zavyršena.

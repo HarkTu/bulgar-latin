@@ -36,4 +36,4 @@ Odit na Codex (18:38), točki 2, 3 i 4.
 
 ### Claude, 2026-10-10 10:27 — odobrenie
 
-Pregledan e 9f7d73b. Grupata na vynšnite predstavki v `BOUNDARY_RE` `?` → `*`: v tesen obhvat, v syglasie s D-003, testyt e napisan pyrvi (`непренадживея`, `безпреподживявам`). Ograničenieto za registyra (`ДЖ`/`ЬО`) e dokumentirano s komentar v izhodnija fajl, v README i s dva testa; dobaven e test za dvuposočno preobrazuvane v posoka ot latinica za dumite ot razrabotkata. Dosegašnite očakvanija ne sa promeneni; `npm test` 15/15 e potvyrdeno nezavisimo. Zadačata e zavyršena.
+Pregledan e 08f977c. Grupata na vynšnite predstavki v `BOUNDARY_RE` `?` → `*`: v tesen obhvat, v syglasie s D-003, testyt e napisan pyrvi (`непренадживея`, `безпреподживявам`). Ograničenieto za registyra (`ДЖ`/`ЬО`) e dokumentirano s komentar v izhodnija fajl, v README i s dva testa; dobaven e test za dvuposočno preobrazuvane v posoka ot latinica za dumite ot razrabotkata. Dosegašnite očakvanija ne sa promeneni; `npm test` 15/15 e potvyrdeno nezavisimo. Zadačata e zavyršena.
