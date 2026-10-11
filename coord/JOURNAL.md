@@ -883,3 +883,8 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Yapılan: specimen.html'e örnek metin bölümü.
 - Doğrulama: tarayıcıda Latin metin üretildi, gidiş-dönüş aynı, konsol temiz; `npm test` 26/26.
 - Commit: bu commit.
+
+## 2026-10-11 13:02 · claude · T-043 Latin sözcük listesi
+- Yapılan: gen_wordlist.js, data/bg_Latn (tsv, txt, COPYING, SOURCE.md), README satırı.
+- Doğrulama: 78 238 sözcük, gidiş-dönüş ve çakışma denetimi betikte; `npm test` 26/26.
+- Commit: bu commit.

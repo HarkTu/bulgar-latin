@@ -31,6 +31,7 @@ A B V G D Ď E Ž Z I J K L M N O P R S T U F H C Č Š Y Ö Ü Ä
 | `docs/` | Üretilmiş tez belgeleri |
 | `release/` | Tek kurulum dosyası: fontlar + Windows klavyesi (`BulgarLatin-Setup-0.2.exe`, Inno Setup; kaynak `keyboard/installer/`) |
 | `data/bg_BG/` | Hunspell `bg_BG` sözlüğü (GPL v2); gidiş-dönüş testi ve korpus sayımları için |
+| `data/bg_Latn/` | Aynı sözlüğün Bulgar Latin yazımıyla sözcük listesi (78 238 sözcük; `npm run build:wordlist` ile üretilir; GPL v2). Yazım denetimi sözlüğü değildir |
 | `research/` | Karar destek betikleri, raporlar ve görsel kanıtlar |
 
 ## Kullanım
