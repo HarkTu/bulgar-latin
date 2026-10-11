@@ -113,3 +113,26 @@ test("ja/ju: eski yazim, sinirlamalar ve istisna kokleri (D-049)", () => {
   assert.equal(toCyrillic("JA"), "Я");
   assert.equal(toLatin("Я"), "Ja");
 });
+
+test("on ek sinirinda я/ю iki sestir: ja/ju yazilir (D-050)", () => {
+  const pairs = [
+    ["обява", "objava"], ["Обява", "Objava"], ["ОБЯВА", "OBJAVA"], ["обясни", "objasni"],
+    ["изявление", "izjavlenie"], ["разяснение", "razjasnenie"], ["надясно", "nadjasno"],
+    ["обяд", "objad"], ["изям", "izjam"], ["безядрен", "bezjadren"], ["разюздан", "razjuzdan"],
+    ["необясним", "neobjasnim"], ["доизясня", "doizjasnä"], ["предястие", "predjastie"],
+    ["разярен", "razjaren"], ["необятен", "neobjaten"], ["изящен", "izjašten"],
+  ];
+  for (const [c, l] of pairs) {
+    assert.equal(toLatin(c), l, c);
+    assert.equal(toCyrillic(l), c, l);
+  }
+  // sinir degil: kok я ile bitiyor ya da on ek gorunumlu baslangic kokun parcasi
+  const same = [["надявам", "nadävam"], ["изразява", "izrazäva"], ["заразявам", "zarazävam"],
+    ["надялам", "nadälam"], ["подялба", "podälba"], ["вяра", "vära"], ["сянка", "sänka"]];
+  for (const [c, l] of same) {
+    assert.equal(toLatin(c), l, c);
+    assert.equal(toCyrillic(l), c, l);
+  }
+  // istisna kokleri: kural bicimce uysa da ä yazilsin
+  assert.equal(toLatin("обява", { jaBoundaryStems: ["обяв"] }), "obäva");
+});

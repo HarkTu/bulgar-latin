@@ -15,6 +15,9 @@
  *    Ters yonde "ja" -> я, "ju" -> ю; ä / ü her konumda я / ю olarak kabul edilir.
  *    Sozlukte йа ve йу dizisi yoktur; yabanci adlardaki й+а (Кайафа) bilinen sinirlamadir,
  *    opts.jaStems ile korunabilir.
+ *  - On ek siniri (D-050): on ekten sonra gelen я / ю (об-ява, из-ясня, раз-юздан) kokun
+ *    basindadir, yani iki sestir ve ja / ju yazilir (objava). Kural bir on ek ve kok listesine
+ *    dayanir (JA_BOUNDARY_RE); "надявам", "изразява" gibi sozcukler sinir degildir.
  *  - Bilinen kasa siniri: tek basina tamami buyuk iki harfli "ДЖ" ve "ЬО",
  *    tek Latin harfte ikinci harfin buyukluk bilgisini tasiyamaz (Ď -> Дж, Ö -> Ьо).
  *    Ayni sekilde tek basina "JA" / "JU" geri donuste "Ja" / "Ju" olur.
@@ -52,6 +55,10 @@
 
   // over-prefix + над/под/пред + ж  => sinir
   const BOUNDARY_RE = /^((?:не|пре|по|за|из|раз|без|въз)*(?:над|под|пред))(ж)/i;
+
+  // on ek + я/ю ile baslayan kok => sinir: я/ю kokun ilk harfidir (ja/ju). Liste sozlukteki
+  // eslesmelerle sinanir (test/dictionary-roundtrip.test.js).
+  const JA_BOUNDARY_RE = /^((?:не|пре|по|за|до|на|при|про)*(?:(?:об|из|пред|от)(?=яв)|(?:об|из|раз|над|пред)(?=ясн)|(?:об|из|раз|под|над|пред|от|без)(?=яд|яж|ям$|ял[аио]?$|яли$)|(?:об|из|раз|под)(?=язд|яжд)|(?:об|раз|из)(?=юзд)|из(?=ящ)|пред(?=яст)|раз(?=яр)|об(?=ят)))([яю])/i;
 
   const isUpper = ch => !!ch && ch !== ch.toLowerCase() && ch === ch.toUpperCase();
   const isLower = ch => !!ch && ch !== ch.toUpperCase() && ch === ch.toLowerCase();
@@ -96,15 +103,20 @@
   // Bicimce sinir kuralina uyup gercekte /d͡ʒ/ iceren kokler (kucuk harf onekleri).
   // Ör. "наджиг..." gibi sozcukler bulundukca buraya eklenir.
   const DJ_STEMS = [];
+  // Bicimce я/ю on ek siniri kuralina uyup gercekte sinir olmayan kokler (Kiril, kucuk harf).
+  const JA_BOUNDARY_STEMS = [];
 
   function toLatin(text, opts = {}) {
     const warn = opts.warn;
     const stems = DJ_STEMS.concat(opts.djStems || []);
+    const jaStems = JA_BOUNDARY_STEMS.concat(opts.jaBoundaryStems || []);
     return text.normalize("NFC").replace(/\p{L}+/gu, w => {
       const lw = w.toLowerCase();
-      const m = stems.some(st => lw.startsWith(st)) ? null : w.match(BOUNDARY_RE);
+      // iki sinir kurali da sozcugun basindaki on eke baglidir; en fazla biri eslesir
+      let m = stems.some(st => lw.startsWith(st)) ? null : w.match(BOUNDARY_RE);
+      if (!m && !jaStems.some(st => lw.startsWith(st))) m = w.match(JA_BOUNDARY_RE);
       if (m) {
-        const cut = m[1].length; // д'den sonra kes
+        const cut = m[1].length; // on ekten sonra kes
         return wordToLatin(w.slice(0, cut), warn) + wordToLatin(w.slice(cut), warn);
       }
       return wordToLatin(w, warn);
@@ -149,5 +161,5 @@
   }
 
   const ALPHABET = "A B V G D Ď E Ž Z I J K L M N O P R S T U F H C Č Š Y Ö Ü Ä".split(" ");
-  return { toLatin, toCyrillic, ALPHABET, BOUNDARY_RE, DJ_STEMS, ST_STEMS, JA_STEMS };
+  return { toLatin, toCyrillic, ALPHABET, BOUNDARY_RE, JA_BOUNDARY_RE, DJ_STEMS, ST_STEMS, JA_STEMS, JA_BOUNDARY_STEMS };
 });

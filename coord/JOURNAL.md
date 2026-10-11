@@ -868,3 +868,8 @@ Yalnızca sona ekleme yapılır. Biçim `PROTOCOL.md` dosyasında.
 - Yapılan: я/ю konum kuralı (ja/ju ve ä/ü) dönüştürücüde, testlerde, korpus sayımında, tezde ve belgelerde; Latin tez dosyasının adı kurala uyduruldu.
 - Doğrulama: `npm test` 24/24 (sözlük 78 238 × 3 kasa); docx'te yer tutucu, eksik glif ve eski kuraldan kalan Latin biçim yok; numune sayfası tarayıcıda.
 - Commit: 0e46eaa ve bu commit.
+
+## 2026-10-11 10:52 · claude · D-050 ön ek sınırı
+- Yapılan: ön ekten sonraki я/ю için ja/ju kuralı (dönüştürücü, testler, sözlük anlık görüntüsü, korpus sayımı, tez §7 ve §12, README).
+- Doğrulama: `npm test` 26/26; docx'te yer tutucu yok, Latin metinde kuralla çelişen biçim yok.
+- Commit: bu commit.

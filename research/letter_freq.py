@@ -46,7 +46,9 @@ def iter_sentences(path):
 # D-049 / src/translit.js CONSONANTS ile aynı: bu harflerden sonra я/ю tek ünlüdür (ä/ü); aksi hâlde iki ses (ja/ju).
 CONSONANTS = set("бвгджзклмнпрстфхцчшщ")
 VOWELS = set("аъоуеиюяѝ")
-POS_KEYS = ["я_baş", "я_ünlü", "я_ünsüz", "я_diğer", "ю_baş", "ю_ünlü", "ю_ünsüz", "ю_diğer", "йа", "йу"]
+# D-050 / src/translit.js JA_BOUNDARY_RE ile aynı: ön ekten sonra kök başındaki я/ю iki sestir (ja/ju).
+JA_BOUNDARY_RE = re.compile(r"^((?:не|пре|по|за|до|на|при|про)*(?:(?:об|из|пред|от)(?=яв)|(?:об|из|раз|над|пред)(?=ясн)|(?:об|из|раз|под|над|пред|от|без)(?=яд|яж|ям$|ял[аио]?$|яли$)|(?:об|из|раз|под)(?=язд|яжд)|(?:об|раз|из)(?=юзд)|из(?=ящ)|пред(?=яст)|раз(?=яр)|об(?=ят)))([яю])")
+POS_KEYS = ["я_sınır", "ю_sınır", "я_baş", "я_ünlü", "я_ünsüz", "я_diğer", "ю_baş", "ю_ünlü", "ю_ünsüz", "ю_diğer", "йа", "йу"]
 
 def count_file(path):
     c = Counter(); other = Counter(); sentences = 0
@@ -60,8 +62,12 @@ def count_file(path):
         for w in WORD_RE.findall(low):
             if 'дж' in w and BOUNDARY_RE.match(w): bg['дж_sınır'] += 1
             if 'я' in w or 'ю' in w:
+                jb = JA_BOUNDARY_RE.match(w)
+                cut = jb.end(1) if jb else -1
                 for i, ch in enumerate(w):
-                    if ch == 'я' or ch == 'ю':
+                    if i == cut:
+                        bg[ch + '_sınır'] += 1
+                    elif ch == 'я' or ch == 'ю':
                         p = w[i - 1] if i else ''
                         bg[ch + ('_baş' if not p else '_ünsüz' if p in CONSONANTS else '_ünlü' if p in VOWELS else '_diğer')] += 1
         for ch in low:
@@ -81,7 +87,7 @@ def diacritic_shares(c):
     İkinci değer: ъ da temel Latin dışı bir harf alsaydı (й = y senaryosu). Üçüncü: Latin harf sayısı.
     Dördüncü: D-049 öncesi kuralla (я/ю her konumda ä/ü) pay; karşılaştırma için."""
     dj_eff = c.get('дж', 0) - c.get('дж_sınır', 0); yo = c.get('ьо', 0); sht = c.get('щ', 0)
-    soft = c.get('я_ünsüz', 0) + c.get('ю_ünsüz', 0)
+    soft = c.get('я_ünsüz', 0) + c.get('ю_ünsüz', 0)   # ön ek sınırındakiler (я_sınır) burada sayılmaz: onlar ja/ju
     two = c['я'] + c['ю'] - soft
     rest = c['ч'] + c['ш'] + sht + (c['ж'] - dj_eff) + yo + dj_eff + c.get('ѝ', 0)
     base_total = sum(c[ch] for ch in BG) + c.get('ѝ', 0) - dj_eff - yo + sht
@@ -130,8 +136,8 @@ def main():
                       "non_basic_latin_share_if_y_for_j_percent": diacritic_shares(combined)[1],
                       "latin_letters": diacritic_shares(combined)[2],
                       "non_basic_latin_share_all_positions_percent": diacritic_shares(combined)[3],
-                      "ja_ju": {"я": {"initial": combined.get("я_baş", 0), "after_vowel": combined.get("я_ünlü", 0), "after_consonant": combined.get("я_ünsüz", 0), "other": combined.get("я_diğer", 0)},
-                                "ю": {"initial": combined.get("ю_baş", 0), "after_vowel": combined.get("ю_ünlü", 0), "after_consonant": combined.get("ю_ünsüz", 0), "other": combined.get("ю_diğer", 0)},
+                      "ja_ju": {"я": {"initial": combined.get("я_baş", 0), "after_vowel": combined.get("я_ünlü", 0), "after_consonant": combined.get("я_ünsüz", 0), "other": combined.get("я_diğer", 0), "prefix_boundary": combined.get("я_sınır", 0)},
+                                "ю": {"initial": combined.get("ю_baş", 0), "after_vowel": combined.get("ю_ünlü", 0), "after_consonant": combined.get("ю_ünsüz", 0), "other": combined.get("ю_diğer", 0), "prefix_boundary": combined.get("ю_sınır", 0)},
                                 "йа": combined.get("йа", 0), "йу": combined.get("йу", 0)},
                       "other_cyrillic": dict(combined_other.most_common(10))},
     }
@@ -154,7 +160,7 @@ def main():
     lines.append(f"Latin metinde temel Latin dışı harf payı (ä ü č š ž ö ď ì; щ = št; я/ю yalnız ünsüzden sonra ä/ü): {cur} % · ъ da temel Latin dışı harf alsaydı (ă/ŭ/ı; й = y): {alt} %")
     lines.append(f"D-049 öncesi kuralla (я/ю her konumda ä/ü) pay: {old} %")
     for ch in "яю":
-        lines.append(f"{ch}: sözcük başı {combined.get(ch+'_baş',0):,} · ünlüden sonra {combined.get(ch+'_ünlü',0):,} · ünsüzden sonra {combined.get(ch+'_ünsüz',0):,} · öteki (й, ь sonrası) {combined.get(ch+'_diğer',0):,}".replace(",", " "))
+        lines.append(f"{ch}: sözcük başı {combined.get(ch+'_baş',0):,} · ünlüden sonra {combined.get(ch+'_ünlü',0):,} · ünsüzden sonra {combined.get(ch+'_ünsüz',0):,} · öteki (й, ь sonrası) {combined.get(ch+'_diğer',0):,} · ön ek sınırında (ja/ju) {combined.get(ch+'_sınır',0):,}".replace(",", " "))
     lines.append(f"йа {combined.get('йа',0)} · йу {combined.get('йу',0)} (ters yönde ja/ju ile karışan diziler)")
     lines.append("")
     head = "harf | " + " | ".join(cp["id"] for cp in corpora) + " | birleşik | Trifonov 2010"

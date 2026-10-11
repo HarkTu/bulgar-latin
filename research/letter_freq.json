@@ -252,22 +252,24 @@
    "ьо": 12919,
    "шт": 74
   },
-  "non_basic_latin_share_percent": 3.66,
-  "non_basic_latin_share_if_y_for_j_percent": 5.25,
-  "latin_letters": 51102510,
+  "non_basic_latin_share_percent": 3.64,
+  "non_basic_latin_share_if_y_for_j_percent": 5.22,
+  "latin_letters": 51116079,
   "non_basic_latin_share_all_positions_percent": 4.77,
   "ja_ju": {
    "я": {
     "initial": 24827,
     "after_vowel": 493211,
-    "after_consonant": 369332,
-    "other": 65
+    "after_consonant": 355769,
+    "other": 65,
+    "prefix_boundary": 13563
    },
    "ю": {
     "initial": 17036,
     "after_vowel": 5462,
-    "after_consonant": 51638,
-    "other": 19
+    "after_consonant": 51632,
+    "other": 19,
+    "prefix_boundary": 6
    },
    "йа": 53,
    "йу": 59

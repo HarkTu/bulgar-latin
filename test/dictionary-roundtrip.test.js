@@ -6,7 +6,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { toLatin, toCyrillic, BOUNDARY_RE, ALPHABET } = require("../src/translit.js");
+const { toLatin, toCyrillic, BOUNDARY_RE, JA_BOUNDARY_RE, ALPHABET } = require("../src/translit.js");
 
 const DIC = path.join(__dirname, "..", "data", "bg_BG", "bg_BG.dic");
 const lines = fs.readFileSync(DIC, "utf8").normalize("NFC").split(/\r?\n/);
@@ -78,4 +78,28 @@ test("on ek siniri kuralinin sozlukteki eslesmeleri sabit", () => {
   const hits = WORDS.filter(w => BOUNDARY_RE.test(w.toLowerCase())).sort();
   assert.deepEqual(hits, BOUNDARY_SNAPSHOT);
   for (const w of hits) assert.ok(toLatin(w).includes("dž"), `${w} -> ${toLatin(w)} d+ž bekleniyor`);
+});
+
+// D-050: on ekten sonra gelen я/ю (обява, изясня) iki sestir ve ja/ju yazilir. Kuralin sozlukteki
+// eslesmeleri sabittir; liste degisirse yanlis eslesme girmedigi elle dogrulanip burasi guncellenir.
+const JA_BOUNDARY_SNAPSHOT = [
+  "безядрен", "доизяждам", "доизяждане", "доизям", "доизясненост", "доизясня", "доизяснявам", "доизясняване",
+  "дообясня", "дообяснявам", "дообясняване", "заобяснявам", "изява", "изявител", "изявителен", "изявление",
+  "изявя", "изявявам", "изявяване", "изяждам", "изяждане", "изям", "изяснение", "изясненост", "изяснител",
+  "изяснителен", "изясня", "изяснявам", "изясняване", "изящен", "изящество", "изящност", "надяждам",
+  "надяждане", "надям", "надясно", "наобядвам", "наобядване", "неизявен", "неизяден", "неизяснен",
+  "неизясненост", "неизясним", "неизяснимост", "неизящен", "необявен", "необядвал", "необязден", "необяснен",
+  "необясним", "необяснимост", "необятен", "необятност", "обява", "обявен", "обявител", "обявление", "обявя",
+  "обявявам", "обявяване", "обяд", "обядвам", "обядване", "обяздвам", "обяздване", "обяздя", "обяснение",
+  "обясним", "обяснител", "обяснителен", "обясня", "обяснявам", "обясняване", "обятие", "отявлен", "отядам",
+  "отям", "подядам", "подядане", "подяждам", "подяждане", "подям", "предявител", "предявителка", "предявя",
+  "предявявам", "предявяване", "предястие", "разюздан", "разюзданост", "разюздая", "разюздвам", "разюздване",
+  "разюздя", "разядка", "разядлив", "разядосам", "разядосане", "разядосвам", "разядосване", "разяждам",
+  "разяждане", "разям", "разярен", "разяря", "разярявам", "разяряване", "разяснение", "разяснител",
+  "разяснителен", "разясня", "разяснявам", "разясняване",
+];
+
+test("я/ю on ek siniri kuralinin sozlukteki eslesmeleri sabit", () => {
+  const hits = [...new Set(WORDS.filter(w => JA_BOUNDARY_RE.test(w.toLowerCase())))].sort();
+  assert.deepEqual(hits, [...JA_BOUNDARY_SNAPSHOT].sort());
 });
