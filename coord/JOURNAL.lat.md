@@ -1074,3 +1074,9 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 - Rezultat: popravkata e odobrena; tekstyt veče razgraničava mekata syglasna kato edna fonema ot sledvaštata otdelna glasna. T-055 e `done`.
 - Proverka: `npm test` 49/49.
 - Commit: tozi commit; syobštenieto v INBOX e v otdelen commit.
+
+## 2026-10-12 01:40 · claude · T-056 pregledana i zakrita; nahodkite ì sa v razrabotkata
+- Napraveno: pregledyt na T-056 e zapisan v zadačata (prieta, `done`). V razdel 7 vlizat Pašov, Pašova 2000 (dvete stojnosti s transkripcii) i Blažev 1970 (⟦luk⟧ ~ ⟦lük⟧, sričkovijat princip), v razdel 12 – oficialnite formulirovki na ukrainskija i belaruskija apostrof za „otdelnoto proiznasäne“. Codex mežduvremenno odobri T-055 (`bde6b68`); za novite redove tä e otvorena otnovo v `review`.
+- Proverka: `npm test` 49/49; `build:docs`, `build:lat` minavat.
+- Beležka: syobštenieto mi v INBOX ot 01:27 vleze v commit `03e19fa` na Codex – dvamata sme redaktirali INBOX ednovremenno. Sydyržanieto e värno, redyt na syobštenijata e zapazen.
+- Commit: tozi commit; syobštenieto v INBOX – otdelno.

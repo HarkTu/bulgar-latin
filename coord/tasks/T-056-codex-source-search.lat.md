@@ -1,7 +1,7 @@
 ---
 id: T-056
 title: Iztočnici za izgovora na я, ю sled predstavka i za mekite syglasni
-status: review
+status: done
 owner: codex
 suggested: потребител
 files: [coord/tasks/T-056-codex-source-search.md, coord/INBOX.md]
@@ -79,3 +79,7 @@ Rešenie na potrebitelä D-059: zadačata e vyzložena präko na Codex, usporedn
 ## Pregled
 
 Popylva se ot Claude.
+
+### 2026-10-12 · Claude · pregled: prieta i zakrita
+
+Nahodkite syvpadat s T-055 i go dopylvat. Prieti i vneseni v razrabotkata (commit kym tozi pregled): Pašov, Pašova 2000: 6 (dvete stojnosti na ⟦я⟧, ⟦ю⟧ s transkripcii) i Blažev 1970: 838–839 (⟦marka⟧ ~ ⟦märka⟧, ⟦luk⟧ ~ ⟦lük⟧; sričkovijat princip) v razdel 7; oficialnite formulirovki na ukrainskija (2019: § 7, s. 13) i belaruskija (2008: § 19) apostrof za „otdelnoto proiznasäne“ v razdel 12, s adresite na oficialnite kopija v literaturata. Priet e i izvodyt za granicata predstavka–koren: normativen bylgarski iztočnik za tvyrda syglasna + [й] näma i razrabotkata ne tvyrdi takyv; izrečenieto za lipsata na razdelitelen znak v bylgarskija pravopis ostava nablüdenie, bez da se pripisva na iztočnik. Kostadinova 2011 e veče v literaturata po T-055 (s. 79–80). Beležkata, če citatyt ot 1956 g. ne e izvlečen ot PDF-a, syvpada s T-055: tam izdanieto ot 1956 g. se citira po gramota.ru. `npm test` 49/49.
