@@ -25,7 +25,7 @@ const rules = new Map(); // флаг -> [{strip, add, re}]
 for (const line of affLines) {
   const p = line.trim().split(/\s+/);
   if (p[0] === "PFX") throw new Error("не се очакваше PFX правило");
-  if (p[0] !== "SFX" || p.length < 5 || /^[YN]$/.test(p[2])) continue;   // заглавен ред: SFX F Y n
+  if (p[0] !== "SFX" || p.length === 4) continue;   // заглавен ред: SFX F Y n (четири полета); правилото има пет или повече
   const [, flag, strip0, add0, cond] = p;
   if (add0.includes("/")) throw new Error("не се очакваше флаг за продължение: " + line);
   const strip = strip0 === "0" ? "" : strip0, add = add0 === "0" ? "" : add0;
@@ -76,7 +76,8 @@ const want = [];            // за всеки запис: {L, flags, forms:Set(
 let cyrFormCount = 0;
 const cyrAll = new Set();   // всички разгърнати кирилски форми от изходния речник (без добавените думи)
 const latOwner = new Map(); // латинска форма -> кирилска форма (проверка за колизии)
-const own = (L, c) => { if (latOwner.has(L) && latOwner.get(L) !== c) throw new Error(`колизия: ${latOwner.get(L)} / ${c} -> ${L}`); latOwner.set(L, c); };
+let collisionCount = 0;   // при колизия скриптът спира, затова записаната стойност е 0
+const own = (L, c) => { if (latOwner.has(L) && latOwner.get(L) !== c) { collisionCount++; throw new Error(`колизия: ${latOwner.get(L)} / ${c} -> ${L}`); } latOwner.set(L, c); };
 for (const e of entries) {
   const L = lat(e.w);
   if (!e.sup) cyrAll.add(e.w);
@@ -182,7 +183,7 @@ const withSeq = s => [...cyrAll].filter(w => w.toLowerCase().includes(s)).sort()
 fs.writeFileSync(path.join(OUT, "stats.json"), JSON.stringify({
   source: "data/bg_BG/bg_BG.dic + bg_BG.aff", script: "gen_spell.js",
   source_entries: sourceEntryCount, cyrillic_forms: cyrAll.size, roundtrip_ok: cyrAll.size - notRestored.length,
-  not_restored: notRestored, collisions: 0, supplement: SUPPLEMENT, recognized_latin_forms: expected.size,
+  not_restored: notRestored, collisions: collisionCount, supplement: SUPPLEMENT, recognized_latin_forms: expected.size,
   forms_with: { "шт": withSeq("шт"), "йа": withSeq("йа"), "йу": withSeq("йу") },
 }, null, 1) + "\n", "utf8");
 const ruleCount = [...latRules.values()].reduce((n, m) => n + m.size, 0);

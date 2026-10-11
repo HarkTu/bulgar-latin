@@ -5,7 +5,7 @@ const path = require("node:path");
 const { toLatin, toCyrillic } = require("../src/translit");
 
 const THESIS_SOURCE = path.join(__dirname, "..", "gen_thesis.js");
-const source = fs.readFileSync(THESIS_SOURCE, "utf8").normalize("NFC");
+const source = (fs.readFileSync(THESIS_SOURCE, "utf8") + "\n" + fs.readFileSync(path.join(__dirname, "..", "src", "sample-text.js"), "utf8")).normalize("NFC");
 const words = [...new Set(source.match(/\p{Script=Cyrillic}+/gu) || [])].sort();
 
 // Тези букви не са част от азбуката Bulgar Latin. В разработката се срещат като примери

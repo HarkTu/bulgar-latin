@@ -8,6 +8,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { toLatin } = require("../src/translit.js");
+const { SAMPLE } = require("../src/sample-text.js");
 
 const DIR = path.join(__dirname, "..", "data", "bg_Latn", "hunspell");
 const aff = fs.readFileSync(path.join(DIR, "bg_Latn.aff"), "utf8").split(/\r?\n/);
@@ -22,7 +23,7 @@ for (const l of dicLines.slice(1)) {
 const rules = []; // {flag, strip, add, cond}
 for (const l of aff) {
   const p = l.split(/\s+/);
-  if (p[0] !== "SFX" || p.length < 5 || /^[YN]$/.test(p[2])) continue;
+  if (p[0] !== "SFX" || p.length === 4) continue;   // заглавен ред има четири полета
   rules.push({ flag: p[1], strip: p[2] === "0" ? "" : p[2], add: p[3] === "0" ? "" : p[3], cond: p[4] });
 }
 const byAdd = new Map();
@@ -31,9 +32,11 @@ for (const r of rules) {
   byAdd.get(r.add).push(r);
 }
 
+const MAX_ADD = Math.max(...rules.map(r => r.add.length));   // най-дългото окончание в .aff, не константа
+
 function checkExact(w) {
   if (dic.has(w)) return true;
-  for (let n = 0; n <= Math.min(w.length, 8); n++) {
+  for (let n = 0; n <= Math.min(w.length, MAX_ADD); n++) {
     const add = n ? w.slice(-n) : "";
     for (const r of byAdd.get(add) || []) {
       const stem = w.slice(0, w.length - n) + r.strip;
@@ -63,12 +66,7 @@ test("файловете на речника са съгласувани: бро
 });
 
 test("всички думи от примерния текст са в речника", () => {
-  const text = "София е столицата на България. Всяка сутрин Юлия яде ябълка и пие чай, а после отива на работа с метрото. " +
-    "Шофьорът на автобуса обяви, че спирката пред пощата няма да работи до юли. " +
-    "Вчера на обяд тя обясни на приятелите си защо джуджето в приказката не се надява на щастие. " +
-    "Нощта беше ясна, а над града светеха хиляди звезди. Моят брат каза: Щом изясня въпроса, ще ти се обадя. " +
-    "Синьото море, жълтият пясък и бялата къща останаха в спомените ѝ завинаги.";
-  const words = toLatin(text).match(/\p{L}+/gu);
+  const words = toLatin(SAMPLE).match(/\p{L}+/gu);
   const unknown = [...new Set(words.filter(w => !check(w)))];
   assert.deepEqual(unknown, []);
 });

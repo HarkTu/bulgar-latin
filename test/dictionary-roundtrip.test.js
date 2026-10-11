@@ -6,7 +6,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { toLatin, toCyrillic, BOUNDARY_RE, JA_BOUNDARY_RE, ALPHABET } = require("../src/translit.js");
+const { toLatin, toCyrillic, BOUNDARY_RE, JA_BOUNDARY_RE, DJ_STEMS, ALPHABET } = require("../src/translit.js");
 
 const DIC = path.join(__dirname, "..", "data", "bg_BG", "bg_BG.dic");
 const lines = fs.readFileSync(DIC, "utf8").normalize("NFC").split(/\r?\n/);
@@ -77,7 +77,12 @@ test("в латинския изход няма букви извън 30-те б
 test("съвпаденията в речника на правилото за граница между представка и корен са фиксирани", () => {
   const hits = WORDS.filter(w => BOUNDARY_RE.test(w.toLowerCase())).sort();
   assert.deepEqual(hits, BOUNDARY_SNAPSHOT);
-  for (const w of hits) assert.ok(toLatin(w).includes("dž"), `${w} -> ${toLatin(w)}: очаква се d+ž`);
+  // Корените от DJ_STEMS (на + джасвам) са изключения от правилото: там ⟦дж⟧ е една фонема и се пише ď.
+  for (const w of hits) {
+    const exception = DJ_STEMS.some(st => w.toLowerCase().startsWith(st));
+    assert.ok(toLatin(w).includes(exception ? "ď" : "dž"), `${w} -> ${toLatin(w)}: очаква се ${exception ? "ď" : "d+ž"}`);
+  }
+  assert.deepEqual(hits.filter(w => DJ_STEMS.some(st => w.startsWith(st))), ["наджасвам", "наджасване", "наджасквам", "наджаскване"]);
 });
 
 // D-050: я/ю след представка (обява, изясня) са два звука и се пишат ja/ju. Съвпаденията на правилото в речника
@@ -112,20 +117,32 @@ test("всички словоформи се запазват при двупо�
   for (const line of fs.readFileSync(path.join(dir, "bg_BG.aff"), "utf8").normalize("NFC").split(/\r?\n/)) {
     const p = line.trim().split(/\s+/);
     assert.notEqual(p[0], "PFX");
-    if (p[0] !== "SFX" || p.length < 5 || /^[YN]$/.test(p[2])) continue;
+    if (p[0] !== "SFX" || p.length === 4) continue;   // заглавен ред има четири полета
     const strip = p[2] === "0" ? "" : p[2], add = p[3] === "0" ? "" : p[3];
     if (!rules.has(p[1])) rules.set(p[1], []);
     rules.get(p[1]).push({ strip, add, re: new RegExp((p[4] === "." ? "" : p[4]) + "$", "u") });
   }
   const forms = new Set();
+  // D-050 важи за цялата парадигма: ако основата е на граница (из-ял), всяка нейна словоформа, която запазва
+  // представката и има я/ю на същото място (изялата, изялите), също се пише с j на разреза.
+  const inconsistent = [];
   for (const l of lines.slice(1)) {
     if (!l.trim()) continue;
     const [w, fl = ""] = l.trim().split("/");
     forms.add(w);
+    const own = [];
     for (const f of fl) for (const r of rules.get(f)) {
-      if (w.endsWith(r.strip) && r.re.test(w)) forms.add(w.slice(0, w.length - r.strip.length) + r.add);
+      if (w.endsWith(r.strip) && r.re.test(w)) { const x = w.slice(0, w.length - r.strip.length) + r.add; forms.add(x); own.push(x); }
+    }
+    const m = w.toLowerCase().match(JA_BOUNDARY_RE);
+    if (m) {
+      const cut = m[1].length, latPrefix = toLatin(w.slice(0, cut)).toLowerCase();
+      for (const x of own) {
+        if (x.slice(0, cut) === w.slice(0, cut) && /[яю]/i.test(x[cut] || "") && !toLatin(x).toLowerCase().startsWith(latPrefix + "j")) inconsistent.push(`${x} -> ${toLatin(x)}`);
+      }
     }
   }
+  assert.deepEqual(inconsistent, []);
   const notRestored = [], collisions = [], owner = new Map();
   for (const c of forms) {
     const l = toLatin(c);

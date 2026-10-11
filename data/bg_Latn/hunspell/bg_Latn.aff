@@ -4023,7 +4023,7 @@ SFX P a ite ža
 SFX P 0 t zä
 SFX P 0 t ža
 
-SFX Q Y 720
+SFX Q Y 724
 SFX Q ä ejki bä
 SFX Q ä eli bä
 SFX Q ä elite bä
@@ -4722,7 +4722,11 @@ SFX Q ä iš zä
 SFX Q ä ite zä
 SFX Q ä jal zä
 SFX Q ä jala zä
+SFX Q ä jalata zä
+SFX Q ä jalija zä
+SFX Q ä jalijat zä
 SFX Q ä jalo zä
+SFX Q ä jaloto zä
 SFX Q 0 h zä
 SFX Q 0 ha zä
 SFX Q 0 hme zä
@@ -4745,7 +4749,7 @@ SFX Q 0 što zä
 SFX Q 0 štoto zä
 SFX Q 0 t zä
 
-SFX R Y 163
+SFX R Y 165
 SFX R eja ä eja
 SFX R eja äh eja
 SFX R eja äha eja
@@ -4765,7 +4769,9 @@ SFX R eja äno eja
 SFX R eja änoto eja
 SFX R eja jal eja
 SFX R eja jala eja
+SFX R eja jalata eja
 SFX R eja jalo eja
+SFX R eja jaloto eja
 SFX R era ra era
 SFX R era rah era
 SFX R era raha era
@@ -5459,7 +5465,7 @@ SFX T ja to ja
 SFX T ja toto ja
 SFX T 0 t ja
 
-SFX U Y 161
+SFX U Y 165
 SFX U a äh da
 SFX U a äha da
 SFX U a ähme da
@@ -5500,7 +5506,11 @@ SFX U a ete da
 SFX U a i da
 SFX U a jal da
 SFX U a jala da
+SFX U a jalata da
+SFX U a jalija da
+SFX U a jalijat da
 SFX U a jalo da
+SFX U a jaloto da
 SFX U a oh da
 SFX U a oha da
 SFX U a ohme da
@@ -6529,7 +6539,7 @@ SFX Y a ohte sa
 SFX Y a yl sa
 SFX Y 0 t sa
 
-SFX Z Y 185
+SFX Z Y 180
 SFX Z m däh am
 SFX Z m däh äm
 SFX Z m däha am
@@ -6679,11 +6689,6 @@ SFX Z 0 lijat ja
 SFX Z 0 lite ja
 SFX Z 0 lo ja
 SFX Z 0 loto ja
-SFX Z jam älata jam
-SFX Z jam älija jam
-SFX Z jam älijat jam
-SFX Z jam älite jam
-SFX Z jam äloto jam
 SFX Z 0 t ja
 SFX Z a ä ra
 SFX Z a äh ra

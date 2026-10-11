@@ -53,3 +53,4 @@ Systojanija: `open`, `claimed`, `in-progress`, `review`, `done`, `blocked`. Podr
 | T-045 | [Instalacionen paket 0.3: dobaven e rečnikyt](tasks/T-045-dictionary-in-installer.lat.md) | done | claude | claude | 2026-10-11 |
 | T-046 | [Prevod na hranilišteto na bylgarski i kopija na latinica](tasks/T-046-bulgarian-translation.lat.md) | done | claude | claude | 2026-10-11 |
 | T-047 | [Popravki sled pregleda na Codex](tasks/T-047-codex-review-fixes.lat.md) | done | claude | claude | 2026-10-11 |
+| T-048 | [Popravki sled okončatelnija pregled na proekta](tasks/T-048-final-review-fixes.lat.md) | in-progress | claude | potrebitel | 2026-10-11 |

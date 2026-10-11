@@ -136,3 +136,35 @@ test("на границата между представка и корен я/�
   // корени изключения: дори правилото да съвпада по форма, да се пише ä
   assert.equal(toLatin("обява", { jaBoundaryStems: ["обяв"] }), "obäva");
 });
+
+test("знаците за ударение остават на мястото си и текстът се връща (D-051 преглед)", () => {
+  for (const w of ["ма\u0301йка", "я\u0301бълка", "ъ\u0301гъл", "Со\u0301фия", "и\u0301мам", "на\u0300 масата"]) {
+    const l = toLatin(w);
+    assert.equal(toCyrillic(l), w.normalize("NFC"), `${w} -> ${l}`);
+  }
+  // изходът е в NFC: a + U+0301 става á (предварително съставена буква)
+  assert.equal(toLatin("ма\u0301йка"), "m\u00e1jka");
+  assert.equal(toCyrillic("m\u00e1jka"), "ма\u0301йка");
+});
+
+test("опциите са незадължителни и корените изключения не зависят от регистъра", () => {
+  assert.equal(toLatin("джоб", null), "ďob");
+  assert.equal(toCyrillic("ďob", null), "джоб");
+  assert.equal(toLatin("преджобен", { djStems: ["ПРЕДЖОБ"] }), "preďoben");
+  assert.equal(toLatin(123), "123");
+  assert.equal(toLatin(""), "");
+});
+
+test("на + джасвам не е граница между представка и корен: ď, не d+ž", () => {
+  for (const [c, l] of [["наджасвам", "naďasvam"], ["Наджасквам", "Naďaskvam"], ["джасвам", "ďasvam"]]) {
+    assert.equal(toLatin(c), l, c);
+    assert.equal(toCyrillic(l), c, l);
+  }
+});
+
+test("правилото за граница при я/ю обхваща и членуваните форми (D-050)", () => {
+  for (const [c, l] of [["изял", "izjal"], ["изяла", "izjala"], ["изялата", "izjalata"], ["изялият", "izjalijat"], ["изялите", "izjalite"], ["изялото", "izjaloto"]]) {
+    assert.equal(toLatin(c), l, c);
+    assert.equal(toCyrillic(l), c, l);
+  }
+});

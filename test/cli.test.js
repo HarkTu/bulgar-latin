@@ -1,0 +1,31 @@
+// Инструментът за командния ред: аргументи, stdin, кодове на изход.
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const path = require("node:path");
+const { spawnSync } = require("node:child_process");
+
+const CLI = path.join(__dirname, "..", "src", "cli.js");
+const run = (args, input) => spawnSync(process.execPath, [CLI, ...args], { input, encoding: "utf8" });
+
+test("текст от аргументите се преобразува в двете посоки", () => {
+  const a = run(["Джоб", "ябълка"]);
+  assert.equal(a.status, 0); assert.equal(a.stdout, "Ďob jabylka\n");
+  const b = run(["--cyr", "Ďob", "jabylka"]);
+  assert.equal(b.status, 0); assert.equal(b.stdout, "Джоб ябълка\n");
+});
+
+test("stdin се чете като UTF-8 и предупреждението отива в stderr", () => {
+  const r = run([], "конь\n");
+  assert.equal(r.status, 0);
+  assert.equal(r.stdout, "konь\n");
+  assert.match(r.stderr, /ПРЕДУПРЕЖДЕНИЕ/);
+});
+
+test("--help дава справка с код 0, непозната опция – код 2", () => {
+  assert.equal(run(["--help"]).status, 0);
+  assert.match(run(["--help"]).stdout, /Употреба/);
+  const bad = run(["--latin", "Джоб"]);
+  assert.equal(bad.status, 2);
+  assert.match(bad.stderr, /Непозната опция/);
+  assert.equal(bad.stdout, "");
+});

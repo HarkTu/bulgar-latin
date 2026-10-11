@@ -179,7 +179,7 @@ pravena.
 
 | Komponent | Systojanie | Proverka |
 |---|---|---|
-| Preobrazuvatel | Node 18+ (vgraden izpylnitel na testove), brauzyr (UMD), CLI | 31 testa; dvuposočno preobrazuvane na 78 238 dumi v tri registyra |
+| Preobrazuvatel | Node 18+ (vgraden izpylnitel na testove), brauzyr (UMD), CLI | 38 testa; dvuposočno preobrazuvane na 78 238 dumi v tri registyra |
 | Šriftove | 12 stila, TTF i WOFF2; podmnožestvo, vgradeno v DOCX | proverka na imenata i glifovete, `compare.png`, mostrena stranica |
 | Klaviatura za Windows | izhoden fajl `.klc`, paket na MSKLC (`keyboard/dist/`) i edinen instalacionen fajl (`release/`) | kompilirana s MSKLC 1.4; instalirana i proverena na mašinata na razrabotčika (2026-10-10) |
 | Klaviatura za Android | HeliBoard, FUTO, FlorisBoard (.flex), AnySoftKeyboard (XML na podredbata; APK ne e kompiliran) | formatite sa provereni po dokumentacijata na upstream; ne e izprobvano na ustrojstvo. Gboard, SwiftKey, Typewise ne priemat personalizirana podredba |

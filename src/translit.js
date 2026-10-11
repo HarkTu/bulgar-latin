@@ -15,12 +15,20 @@
  *    В обратната посока "ja" -> я, "ju" -> ю; ä / ü се приемат като я / ю във всяка позиция.
  *    В речника няма последователности йа и йу; й+а в чужди имена (Кайафа) е известно ограничение,
  *    може да се запази с opts.jaStems.
- *  - Граница между представка и корен (D-050): я / ю след представка (об-ява, из-ясня, раз-юздан) са
- *    в началото на корена, тоест са два звука и се пишат ja / ju (objava). Правилото се опира на списък
- *    от представки и корени (JA_BOUNDARY_RE); думи като "надявам", "изразява" не са граница.
+ *  - Граница между представка и корен (D-050): я / ю в началото на корен след представка (об-ява,
+ *    из-ясня, раз-юздан) се пишат ja / ju (objava) – правописна уговорка, обвързана с морфемната
+ *    граница, не твърдение за изговора. Правилото се опира на списък от представки и корени
+ *    (JA_BOUNDARY_RE); думи като "надявам", "изразява" не са граница. Корените в DJ_STEMS и
+ *    JA_BOUNDARY_STEMS отменят двете правила за граница (наджасвам = на + джасвам -> naďasvam).
+ *  - Знаци за ударение (U+0300, U+0301 и др.) остават на мястото си: "ма́йка" -> "májka" -> "ма́йка".
+ *    Изходът на латиница е нормализиран до NFC; при връщане предварително съставените латински
+ *    букви извън азбуката (á, é …) се разлагат, за да се възстанови кирилската буква със знака.
+ *  - Небългарски кирилски букви (ы, э, ё, і, ї, є, ђ, љ, њ, џ …) и латински букви извън азбуката
+ *    (q, w, x …) минават непроменени, без предупреждение; изходът тогава е със смесена писменост.
  *  - Известно ограничение за регистъра: самостоятелните изцяло главни двубуквени "ДЖ" и "ЬО"
  *    не могат да пренесат в една латинска буква регистъра на втората буква (Ď -> Дж, Ö -> Ьо).
- *    По същия начин самостоятелните "JA" / "JU" при връщане стават "Ja" / "Ju".
+ *    По същия начин самостоятелните "JA" / "JU" при връщане стават "Ja" / "Ju". Същото важи за
+ *    смесен регистър вътре в думата (ГЬОл) и за двубуквена единица до цифра или дефис (ДЖ1).
  */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory();
@@ -58,7 +66,7 @@
 
   // представка + корен, започващ с я/ю => граница: я/ю е първата буква на корена (ja/ju). Списъкът се
   // проверява спрямо съвпаденията в речника (test/dictionary-roundtrip.test.js).
-  const JA_BOUNDARY_RE = /^((?:не|пре|по|за|до|на|при|про)*(?:(?:об|из|пред|от)(?=яв)|(?:об|из|раз|над|пред)(?=ясн)|(?:об|из|раз|под|над|пред|от|без)(?=яд|яж|ям$|ял[аио]?$|яли$)|(?:об|из|раз|под)(?=язд|яжд)|(?:об|раз|из)(?=юзд)|из(?=ящ)|пред(?=яст)|раз(?=яр)|об(?=ят)))([яю])/i;
+  const JA_BOUNDARY_RE = /^((?:не|пре|по|за|до|на|при|про)*(?:(?:об|из|пред|от)(?=яв)|(?:об|из|раз|над|пред)(?=ясн)|(?:об|из|раз|под|над|пред|от|без)(?=яд|яж|ям$|ял(?:а|и|о|ата|ия|ият|ите|ото)?$)|(?:об|из|раз|под)(?=язд|яжд)|(?:об|раз|из)(?=юзд)|из(?=ящ)|пред(?=яст)|раз(?=яр)|об(?=ят)))([яю])/i;
 
   const isUpper = ch => !!ch && ch !== ch.toLowerCase() && ch === ch.toUpperCase();
   const isLower = ch => !!ch && ch !== ch.toUpperCase() && ch === ch.toLowerCase();
@@ -101,16 +109,22 @@
   }
 
   // Корени, които по форма отговарят на правилото за граница, но всъщност съдържат /d͡ʒ/ (с представката, малки букви).
-  // Думи като "наджиг..." се добавят тук, когато бъдат открити.
-  const DJ_STEMS = [];
+  // наджасвам, наджасквам = на + джасвам/джасквам: Речник на българския език (БАН) описва „наджасквам“ като „джаскам много,
+  // в голяма степен или напълно, докрай; наджасвам“ (ibl.bas.bg/rbe/lang/bg/наджасквам/, прегледан на 11.10.2026); в речника bg_BG няма жасвам.
+  const DJ_STEMS = ["наджас"];
   // Корени, които по форма отговарят на правилото за граница при я/ю, но всъщност не са граница (кирилица, малки букви).
   const JA_BOUNDARY_STEMS = [];
 
-  function toLatin(text, opts = {}) {
-    const warn = opts.warn;
-    const stems = DJ_STEMS.concat(opts.djStems || []);
-    const jaStems = JA_BOUNDARY_STEMS.concat(opts.jaBoundaryStems || []);
-    return text.normalize("NFC").replace(/\p{L}+/gu, w => {
+  const lowerAll = arr => arr.map(s => String(s).toLowerCase());
+  // Дума = букви със знаците за ударение между тях (знаците не прекъсват думата).
+  const WORD_RE = /[\p{L}][\p{L}\p{M}]*/gu;
+
+  function toLatin(text, opts) {
+    opts = opts || {};
+    const warn = typeof opts.warn === "function" ? opts.warn : null;
+    const stems = DJ_STEMS.concat(lowerAll(opts.djStems || []));
+    const jaStems = JA_BOUNDARY_STEMS.concat(lowerAll(opts.jaBoundaryStems || []));
+    return String(text).normalize("NFC").replace(WORD_RE, w => {
       const lw = w.toLowerCase();
       // и двете правила за граница зависят от представката в началото на думата; съвпада най-много едно
       let m = stems.some(st => lw.startsWith(st)) ? null : w.match(BOUNDARY_RE);
@@ -120,13 +134,18 @@
         return wordToLatin(w.slice(0, cut), warn) + wordToLatin(w.slice(cut), warn);
       }
       return wordToLatin(w, warn);
-    });
+    }).normalize("NFC");
   }
 
-  function toCyrillic(text, opts = {}) {
-    const stems = ST_STEMS.concat(opts.stStems || []);
-    const jaStems = JA_STEMS.concat(opts.jaStems || []);
-    return text.normalize("NFC").replace(/\p{L}+/gu, w => {
+  // Предварително съставена латинска буква извън азбуката (á, ó …) се разлага на буква + знак,
+  // за да се възстанови кирилската буква със знака за ударение.
+  const decomposeForeign = ch => (LAT2CYR[ch.toLowerCase()] ? ch : ch.normalize("NFD"));
+
+  function toCyrillic(text, opts) {
+    opts = opts || {};
+    const stems = ST_STEMS.concat(lowerAll(opts.stStems || []));
+    const jaStems = JA_STEMS.concat(lowerAll(opts.jaStems || []));
+    return String(text).normalize("NFC").replace(/[\u00C0-\u024F\u1E00-\u1EFF]/g, decomposeForeign).replace(WORD_RE, w => {
       const lw = w.toLowerCase();
       return wordToCyrillic(w, stems.some(st => lw.startsWith(st)), jaStems.some(st => lw.startsWith(st)));
     });
@@ -160,6 +179,7 @@
     return out;
   }
 
-  const ALPHABET = "A B V G D Ď E Ž Z I J K L M N O P R S T U F H C Č Š Y Ö Ü Ä".split(" ");
+  const ALPHABET = Object.freeze("A B V G D Ď E Ž Z I J K L M N O P R S T U F H C Č Š Y Ö Ü Ä".split(" "));
+  for (const a of [DJ_STEMS, ST_STEMS, JA_STEMS, JA_BOUNDARY_STEMS]) Object.freeze(a);
   return { toLatin, toCyrillic, ALPHABET, BOUNDARY_RE, JA_BOUNDARY_RE, DJ_STEMS, ST_STEMS, JA_STEMS, JA_BOUNDARY_STEMS };
 });

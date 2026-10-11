@@ -19,7 +19,7 @@ Iskane na potrebitelä (2026-10-11, dumi (prevod ot turski): „generiraj i prav
 
 - `data/bg_BG/bg_BG.aff` e izteglen (LibreOffice/dictionaries, syštijat fiksiran commit kato na rečnika; 58 189 bajta; SHA-256 e v beležkata za iztočnika).
 - `gen_spell.js` + `npm run build:spell`: razgryštane na kirilskite formi → preobrazuvane → izveždane na latinskite pravila → proverka za ravenstvo na množestvata. Podrobnosti v `data/bg_Latn/SOURCE.md`.
-- Rezultat: `data/bg_Latn/hunspell/bg_Latn.dic` (104 873 reda) i `bg_Latn.aff` (6 631 pravila; TRY, KEY, MAP, REP).
+- Rezultat: `data/bg_Latn/hunspell/bg_Latn.dic` (104 873 reda) i `bg_Latn.aff` (6 631 pravila; TRY, KEY, MAP, REP). Sled T-048 (popravkata na paradigmata na `изял` i na `наджасвам`): 103 874 reda i 6 636 pravila.
 - `test/spell.test.js`: proverävašta programa, nezavisima ot generatora; primeren tekst, slovoformi, glavni bukvi, othvyrläne na grešni i stari izpisvanija. 30/30.
 
 ## Konstatacii
