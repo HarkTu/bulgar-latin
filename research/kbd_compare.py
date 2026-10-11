@@ -129,7 +129,7 @@ def main():
               "Знаци, които ги има само във фонетичната подредба: " + (" ".join(result["symbols_only_in_phonetic"]) or "няма"),
               "Цифрови клавиши, чийто Shift слой остава същият: " + " ".join(result["digit_row_shift_same"])]
     with open(os.path.join(HERE, "kbd_compare_report.txt"), "w", encoding="utf-8", newline="\n") as fh:
-        fh.write("\n".join(lines) + "\n")
+        fh.write("\n".join(l.rstrip() for l in lines) + "\n")
     sys.stdout.reconfigure(encoding="utf-8")
     print("\n".join(lines[-9:]))
 

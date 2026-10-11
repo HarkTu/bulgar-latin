@@ -88,7 +88,7 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     args = parser.parse_args()
     report = build_report(args.input)
-    args.output.write_text(report, encoding="utf-8")
+    args.output.write_text("\n".join(l.rstrip() for l in report.split("\n")), encoding="utf-8")
     print(f"Отчетът е записан: {args.output}")
 
 

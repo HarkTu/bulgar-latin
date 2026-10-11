@@ -55,7 +55,7 @@ def main():
     g_not_d = sum(1 for cm in sample if 0x11D in cm and 0x10F not in cm)
     lines += ["", f"има ď, няма đ: {d_not_dj}; има đ, няма ď: {dj_not_d}", f"има ď, няма ĝ: {d_not_g}; има ĝ, няма ď: {g_not_d}"]
     with open(REPORT, "w", encoding="utf-8", newline="\n") as fh:
-        fh.write("\n".join(lines) + "\n")
+        fh.write("\n".join(l.rstrip() for l in lines) + "\n")
     sys.stdout.reconfigure(encoding="utf-8")
     print("\n".join(lines))
 

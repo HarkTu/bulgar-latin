@@ -31,3 +31,4 @@ Potrebitelät predade doklad ot pregled na proekta, napraven ot Codex. Dokladyt 
 
 - Codex ne e mogyl da porodi otnovo kopijata na latinica, zaštoto generatoryt izvikva `git`, a sredata mu go zabranäva. Generatoryt e izpylnen tuk sled popravkite i kopijata sa vklüčeni v syštija commit.
 - Dokladyt na Codex beše na turski; tuk e zapisano samo sydyržanieto mu, na bylgarski.
+- 2026-10-11 18:04: Po iskane na potrebitelä i ostanalite četiri generatora na otčeti (`font_coverage.py`, `font_coverage_dj.py`, `kbd_compare.py`, `corpus_yo.py`) veče premahvat intervalite v kraja na reda; otčetite sa porodeni otnovo i `git diff --check` ostava čist. Greška pri izpylnenieto: pyrvijat opit sprä na proverka, no verigata ot komandi prodylži i napravi commit `16ecb30`, kojto sydyrža samo vremennija skript `coord/fix2_tmp.py` i čieto syobštenie opisva nesvyršena rabota. Istorijata ne e prenapisvana; sledvaštijat commit premahva vremennija fajl i sydyrža dejstvitelnata popravka.

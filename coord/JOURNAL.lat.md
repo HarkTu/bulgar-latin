@@ -971,3 +971,9 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 - Napraveno: protokolyt e priveden v syotvetstvie s D-039 (režim s edin agent); popraven e ostaräl komentar v testa na rečnika; izčisteni sa prazni redove i intervali v kraja na redovete.
 - Proverka: `npm test` 31/31; `git diff --check` e čist za fajlovete na proekta.
 - Commit: tozi commit.
+
+## 2026-10-11 18:04 · claude · T-047 generatorite na otčeti
+- Napraveno: vsički generatori na otčeti v `research/` premahvat intervalite v kraja na reda; vremennijat fajl, popadnal po greška v commit `16ecb30`, e premahnat.
+- Priznanie: komandite bäha svyrzani s `;` i neuspehyt na pyrvata stypka ne sprä commit-a – syštata greška, kojato veče e zapisana v pametta. Proverkata träbva da prekysva verigata.
+- Proverka: otčetite sa porodeni otnovo; `git diff --check` e čist; `npm test` 31/31.
+- Commit: tozi commit.
