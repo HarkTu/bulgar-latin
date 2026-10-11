@@ -73,14 +73,20 @@ test("всички думи от примерния текст са в речн�
 
 test("словоформи и главни букви", () => {
   for (const w of ["jabylka", "jabylkata", "jabylki", "Jabylka", "JABYLKA", "kyšta", "kyštata", "kyšti",
-    "objasni", "objasnenie", "objasnenieto", "Sofija", "SOFIJA", "näma", "štastie", "štastieto", "ďuďe", "ďuďeta"]) {
+    "objasni", "objasnenie", "objasnenieto", "Sofija", "SOFIJA", "näma", "štastie", "štastieto", "ďuďe", "ďuďeta",
+    // хвърлей: правилната парадигма (в изходния речник думата е с грешен флаг; вж. gen_spell.js)
+    "hvyrlej", "hvyrleja", "hvyrlejat", "hvyrlei", "hvyrleite",
+    // поправките от T-050: надясно, причастията на -ял
+    "nadäsno", "nadäl", "predäla", "izjal", "izjalata"]) {
     assert.ok(check(w), w);
   }
 });
 
 test("грешните и старите изписвания се отхвърлят", () => {
   for (const w of ["Sofiä", "äbylka", "obäva", "obäsni", "şastie", "shtastie", "kashta", "jabilka", "stolitsa",
-    "Bulgaria", "ďuďetoto", "xyz", "kyštta", "hvyrleja"]) {
+    "Bulgaria", "ďuďetoto", "xyz", "kyštta",
+    // грешните форми на хвърлей от изходния речник и изписванията отпреди T-050
+    "hvyrleji", "hvyrlejite", "hvyrlejyt", "nadjasno", "nadjal", "predjala"]) {
     assert.ok(!check(w), w);
   }
 });

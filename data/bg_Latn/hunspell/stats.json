@@ -11,7 +11,10 @@
  "supplement": [
   "ѝ"
  ],
- "recognized_latin_forms": 867136,
+ "source_flag_fixes": {
+  "хвърлей": "O"
+ },
+ "recognized_latin_forms": 867137,
  "forms_with": {
   "шт": [
    "пустошта"

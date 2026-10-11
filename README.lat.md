@@ -16,7 +16,7 @@ A B V G D Ď E Ž Z I J K L M N O P R S T U F H C Č Š Y Ö Ü Ä
 - **`я` i `ю` se pišat spored pozicijata (D-049).** Sled syglasna sa edna glasna: `ä`, `ü`. V načaloto na dumata, sled glasna i sled `й` sa dva zvuka: `ja`, `ju` (`ябълка` → `jabylka`, `София` → `Sofija`, `юли` → `juli`, `майя` → `majja`). Tova e syotvetstvieto za `а` i `у` na kirilskoto razgraničenie `ьо`/`йо`. V obratnata posoka `ja` → `я`, `ju` → `ю`; v rečnika näma posledovatelnosti `йа` i `йу`. `йа`/`йу` v čuždi imena (`Кайафа`) sa izvestno ograničenie. Starijat pravopis (`äbylka`) se priema na vhoda. `я`/`ю` v načaloto na korena sled predstavka syšto sa dva zvuka i se pišat `ja`/`ju` (D-050): `обява` → `objava`, `изясня` → `izjasnä`; pri `надявам` → `nadävam` i `надясно` → `nadäsno` (na + däsno) obače näma granica. Praviloto se opira na spisyk s predstavki i koreni, a syvpadenijata mu v rečnika sa fiksirani s test; pričastija kato `надял се` i `предял` sa izklüčenija i se pišat s `ä`.
 - **`щ` = `št`.** `щ` ne e otdelna fonema, a posledovatelnostta `ш`+`т`; piše se s dve bukvi po rumynskija model `șt` i ne dobavä bukva kym azbukata (30 bukvi). V obratnata posoka `št` vinagi e `щ`; edinstvenoto bylgarsko izklüčenie e syštestvitelno ot ženski rod, zavyršvašto na `ш`, + `-та` (`пустошта`). `шт` v čuždi imena (`Кшиштоф`) e izvestno ograničenie. Starite `ş`/`ș` se priemat na vhoda kato `щ`.
 - **`y` = `ъ` /ɤ/.** Osnovna latinska bukva, opira se na polskata i belaruskata latinska norma.
-- **Granica meždu predstavka i koren:** `над-/под-/пред-` + `ж` sa dva otdelni zvuka i se pišat `d+ž`. Primer: `надживея` → `nadživeja`, no `джудже` → `ďuďe`. Dumite, koito samo po forma popadat pod praviloto, sa v spisyk ot izklüčenija: `наджасвам` (na + ďasvam) → `naďasvam`. Sobstveni imena kato `Наджиб` praviloto ne različava (izvestno ograničenie).
+- **Granica meždu predstavka i koren:** `над-/под-/пред-` + `ж` sa dva otdelni zvuka i se pišat `d+ž`. Primer: `надживея` → `nadživeja`, no `джудже` → `ďuďe`. Dumite, koito samo po forma popadat pod praviloto, sa v spisyk ot izklüčenija: `наджасквам` (na + ďaskam) → `naďaskvam`. Sobstveni imena kato `Наджиб` praviloto ne različava (izvestno ograničenie).
 
 ## Papki
 
@@ -35,7 +35,7 @@ A B V G D Ď E Ž Z I J K L M N O P R S T U F H C Č Š Y Ö Ü Ä
 | `docs/` | Generirani dokumenti na razrabotkata |
 | `release/` | Edinen instalacionen fajl: šriftove + klaviatura za Windows (`BulgarLatin-Setup-0.3.1.exe`, Inno Setup; izhoden fajl v `keyboard/installer/`) |
 | `data/bg_BG/` | Rečnik Hunspell `bg_BG` (GPL v2); za testa za dvuposočno preobrazuvane i za korpusnite prebrojavanija |
-| `data/bg_Latn/` | Syštijat rečnik, izpisan na Bulgar Latin (GPL v2): spisyk s dumi (78 238 dumi; `npm run build:wordlist`) i pravopisen rečnik za Hunspell `hunspell/bg_Latn.dic` + `.aff` (867 136 slovoformi; `npm run build:spell`). Vž. `data/bg_Latn/SOURCE.md` |
+| `data/bg_Latn/` | Syštijat rečnik, izpisan na Bulgar Latin (GPL v2): spisyk s dumi (78 238 dumi; `npm run build:wordlist`) i pravopisen rečnik za Hunspell `hunspell/bg_Latn.dic` + `.aff` (867 137 slovoformi; `npm run build:spell`). Vž. `data/bg_Latn/SOURCE.md` |
 | `research/` | Skriptove, dokladi i vizualni dokazatelstva v podkrepa na rešenijata |
 | `coord/` | Zapisi na rabotata: zadači, rešenija, dnevnik (arhiv na koordinacijata meždu agentite, D-039) |
 | `dejavu-fonts-ttf-2.37/` | Izhodnite šriftove DejaVu, ot koito se generira semejstvoto (licenz v `fonts/LICENSE-DejaVu.txt`) |
@@ -197,7 +197,7 @@ pravena.
 | Klaviatura za Linux | XKB symbols (`keyboard/linux/xkb/bglatin`) | generirana; ne e izprobvana na mašina s Linux |
 | Klaviatura za macOS | `.keylayout` (format na Ukelele) | generirana; ne e izprobvana na Mac |
 | Klaviatura za iOS | näma | sistemata ne priema personalizirana podredba; vyzmožno e samo s klaviaturno priloženie ot App Store |
-| Pravopisen rečnik | Hunspell: `data/bg_Latn/hunspell/` (867 136 slovoformi) | izpitan v Notepad++ (DSpellCheck), Floorp i Zen; vklüčen v instalacionnija paket za Windows |
+| Pravopisen rečnik | Hunspell: `data/bg_Latn/hunspell/` (867 137 slovoformi) | izpitan v Notepad++ (DSpellCheck), Floorp i Zen; vklüčen v instalacionnija paket za Windows |
 | Podreždane (collation), prenasäne na srički | näma | — |
 
 ## Rabota s agenti s izkustven intelekt

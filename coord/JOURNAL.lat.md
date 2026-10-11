@@ -1009,13 +1009,19 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 - Proverka: `npm test` 39/39; docx sa porodeni otnovo; v izhodnija fajl ne ostava „prioritet“.
 - Commit: tozi commit.
 
-## 2026-10-11 22:30 · claude · T-050 vtori pregled, partija 1: preobrazuvatel i skriptove
+## 2026-10-11 22:28 · claude · T-050 vtori pregled, partija 1: preobrazuvatel i skriptove
 - Napraveno: po iskane na potrebitelä e napraven vtori cälosten pregled (mehanični proverki i četirima nezavisimi pregleždašti). Popraveni sa greški v preobrazuvatelä: `надясно` (na + däsno) i pričastijata `надял`, `предял`, `заразял`, `поразял` veče sa s ä; udarenie vyrhu ю, я, ьо i e se zapazva i ne otmenä granicata; izklüčenijata važat i sled vynšna predstavka. Komandnijat red maha BOM i priema `--`. Rečnikyt i spisykyt s dumi sa generirani otnovo (`.dic` 79 482 reda); kopieto na pravilata v `research/letter_freq.py` e izravneno; generatoryt na kopijata na latinica e podobren.
 - Proverka: testovete sa napisani predi popravkata (sedem ne minavaha); `npm test` 48/48; nov test spira testovete pri ostaräl generiran fajl.
 - Ostava: praviloto za дж na granica se zadejstva pri imena (Nadžib, Podžo) – rešenie na potrebitelä; tekstyt na razrabotkata i dokumentite sa v sledvaštite partii.
 - Commit: tozi commit.
 
-## 2026-10-11 22:50 · claude · T-050 partija 2: dokumenti, zapisi, mostrena stranica
+## 2026-10-11 22:31 · claude · T-050 partija 2: dokumenti, zapisi, mostrena stranica
 - Napraveno: mostrenata stranica veče ne pokazva otmenenata s D-054 jerarhija na iztočnicite; README opisva pravilata i ograničenijata kakto gi prilaga preobrazuvatelät (sled й, izklüčenijata, dvata zapisa v „Programi i komponenti“, Node 22+); `LICENSE` izbrojava celija kod i licenza na rečnika; beležki v `DECISIONS.md` kym D-016, D-020, D-024, D-050, D-051 i popylnena kolona za šest rešenija; drebni popravki v rykovodstvata i zapisite.
 - Proverka: `npm test` 48/48; dvete mostreni stranici sa provereni v brauzyr (bez „prioritet“, preobrazuvatelät dava `nadäsno`, `nadäl se`, `lǘbä`, konzolata e čista).
+- Commit: tozi commit.
+
+## 2026-10-11 22:45 · claude · T-050 partija 3: tekstyt na razrabotkata
+- Napraveno: faktičeskite konstatacii sa provereni po vynšni iztočnici i popraveni (hačekyt ne e samo slavänski; obrazecyt za umlauta e gagauzkata latinica po novija P2; precedenti za št v srybskata latinica i v sistemata ot 1977 g.; tatarskijat zakon i Konstitucionnijat syd; reformata ot 1945 g. bez nedokazanoto „po iniciativa na“; tatarskoto ç; dokumentyt na Müler; češkite primeri). P1 veče nazovava izklüčenieto /d͡z/ s čisla ot rečnika; P2 kazva koj kriterij rešava. V latinskata versija ruskite zaglavija ostavat na kirilica i literaturata e azbučna. Pravila: `изюден`, `следобяд`; `хвърлей` e s pravilnite si formi v latinskija rečnik (867 137 formi). Primeryt v dokumentite e razgovornoto `наджасквам`.
+- Proverka: `npm test` 48/48 (testovete za pravilata sa pisani predi popravkata); dvata docx fajla sa pregledani sled generiraneto.
+- Ostava za rešenie na potrebitelä: vidyt na praviloto za дж na granica (imena kato Nadžib); novijat instalacionen fajl; podzaglavieto; bukvata ü v primernija tekst. Zadačata e zavyršena.
 - Commit: tozi commit.

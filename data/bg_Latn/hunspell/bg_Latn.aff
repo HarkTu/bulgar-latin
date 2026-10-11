@@ -774,7 +774,7 @@ SFX B 0 i št
 SFX B 0 ite št
 SFX B 0 ta št
 
-SFX C Y 655
+SFX C Y 652
 SFX C 0 a ab
 SFX C 0 i ab
 SFX C 0 ite ab
@@ -867,9 +867,6 @@ SFX C 0 a eh
 SFX C 0 i eh
 SFX C 0 ite eh
 SFX C 0 yt eh
-SFX C 0 i ej
-SFX C 0 ite ej
-SFX C 0 yt ej
 SFX C 0 a ek
 SFX C 0 i ek
 SFX C 0 ite ek

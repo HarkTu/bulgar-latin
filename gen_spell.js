@@ -44,6 +44,11 @@ const entries = dicLines.map(l => l.trim()).filter(Boolean).map(l => {
 // "хвърлейа": флагът C сляпо добавя "а" към съществително на -й; правилната бройна форма е "хвърлея".
 // В българския няма последователност "йа" (D-049), затова формата не може и да се преобразува обратно.
 const SOURCE_ARTIFACTS = new Set(["хвърлейа"]);
+// Грешен флаг в изходния речник: "хвърлей/C" (флагът C е за съществителни на съгласна) дава хвърлейа, хвърлейи, хвърлейите,
+// хвърлейът. Правилната парадигма е като на "славей/O": хвърлеи, хвърлеите, хвърлея, хвърлеят (Речник на българския език,
+// ibl.bas.bg/rbe/lang/bg/хвърлей/; Официален правописен речник, beron.mon.bg; прегледани на 11.10.2026).
+// Латинският речник получава формите по поправения флаг; статистиката за източника (cyrAll, stats.json) остава по неговия.
+const SOURCE_FLAG_FIXES = new Map([["хвърлей", "O"]]);
 const skipped = [];
 // Думи (на кирилица), които липсват в изходния речник, но се добавят в латинския.
 // "ѝ": много често кратко местоимение; няма го в речника на bgOffice (има само "и").
@@ -69,12 +74,23 @@ for (const e of entries) {
   const L = lat(e.w);
   if (!e.sup) cyrAll.add(e.w);
   own(L, e.w);
+  const fix = SOURCE_FLAG_FIXES.get(e.w);
+  if (fix) {
+    // формите на източника влизат само в статистиката; в латинския речник отиват формите по поправения флаг
+    for (const f of e.flags) for (const r of rules.get(f)) {
+      if (!e.w.endsWith(r.strip) || !r.re.test(e.w)) continue;
+      const cf = e.w.slice(0, e.w.length - r.strip.length) + r.add;
+      cyrAll.add(cf);
+      if (SOURCE_ARTIFACTS.has(cf)) skipped.push(cf);
+    }
+    e.flags = [...fix];
+  }
   const forms = new Set();
   for (const f of e.flags) {
     for (const r of rules.get(f) || (() => { throw new Error(`недефиниран флаг ${f}`); })()) {
       if (!e.w.endsWith(r.strip) || !r.re.test(e.w)) continue;
       const cf = e.w.slice(0, e.w.length - r.strip.length) + r.add;
-      if (!e.sup) cyrAll.add(cf);
+      if (!e.sup && !fix) cyrAll.add(cf);
       if (SOURCE_ARTIFACTS.has(cf)) { skipped.push(cf); continue; }
       const Lf = lat(cf);
       own(Lf, cf);
@@ -172,7 +188,8 @@ const withSeq = s => [...cyrAll].filter(w => w.toLowerCase().includes(s)).sort()
 fs.writeFileSync(path.join(OUT, "stats.json"), JSON.stringify({
   source: "data/bg_BG/bg_BG.dic + bg_BG.aff", script: "gen_spell.js",
   source_entries: sourceEntryCount, cyrillic_forms: cyrAll.size, roundtrip_ok: cyrAll.size - notRestored.length,
-  not_restored: notRestored, collisions: collisionCount, supplement: SUPPLEMENT, recognized_latin_forms: expected.size,
+  not_restored: notRestored, collisions: collisionCount, supplement: SUPPLEMENT,
+  source_flag_fixes: Object.fromEntries(SOURCE_FLAG_FIXES), recognized_latin_forms: expected.size,
   forms_with: { "шт": withSeq("шт"), "йа": withSeq("йа"), "йу": withSeq("йу") },
 }, null, 1) + "\n", "utf8");
 const ruleCount = [...latRules.values()].reduce((n, m) => n + m.size, 0);

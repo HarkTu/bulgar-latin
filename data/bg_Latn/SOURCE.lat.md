@@ -35,12 +35,16 @@ izvedenite pravila otnovo kym syštite osnovi. Dumite, pri koito ne syvpada, se 
 Nakraja množestvoto, koeto rečnikyt razpoznava, se sravnäva edno kym edno s latinskoto syotvetstvie na množestvoto,
 koeto razpoznava kirilskijat rečnik; ako ne sa ravni, fajlyt ne se zapisva.
 
-**Čisla (2026-10-11, sled T-050).** Razpoznati formi 867 136; redove v `.dic` 79 482; latinski pravila 6 626;
-dumi, razgyrnati bez flagove, 25. Ot razgyrnatite 867 136 kirilski formi 867 135 se zapazvat pri dvuposočnoto preobrazuvane i nito edna
+**Čisla (2026-10-11, sled T-050).** Razpoznati formi 867 137; redove v `.dic` 79 482; latinski pravila 6 623;
+dumi, razgyrnati bez flagove, 25. Ot razgyrnatite 867 136 kirilski formi na iztočnika 867 135 se zapazvat pri dvuposočnoto preobrazuvane i nito edna
 ne syvpada s druga.
 
 **Otklonenija ot iztočnika.**
-- Izklüčena: `хвърлейа`. Tova e grešna forma, porodena ot afiksno pravilo na iztočnika (pravilnata e `хвърлея`).
+- Popraven flag: `хвърлей`. V iztočnika dumata e s flaga za syštestvitelni na syglasna (`C`) i toj poražda `хвърлейа`, `хвърлейи`,
+  `хвърлейите`, `хвърлейът`. V latinskija rečnik tä e s flaga na `славей` (`O`) i dava pravilnite `хвърлеи`, `хвърлеите`, `хвърлея`,
+  `хвърлеят` (Rečnik na bylgarskija ezik, ibl.bas.bg/rbe/lang/bg/хвърлей/; Oficialen pravopisen rečnik, beron.mon.bg; 2026-10-11).
+  Zatova razpoznatite formi sa s edna poveče ot razgyrnatite ot iztočnika: −4 grešni, +4 pravilni, +1 dobavena (`ѝ`).
+  Statistikata za iztočnika (`stats.json`, razrabotkata) ostava po negovija flag: edinstvenata forma, kojato ne se vyzstanoväva, e `хвърлейа`.
 - Dobavena: `ѝ` → `ì`. Lipsva v izhodnija rečnik.
 
 **Proba s dejstvitelnija mehanizym (2026-10-11).** Izprobvano s Notepad++ 8.9.8 (x64) i pristavkata DSpellCheck 1.5.0
