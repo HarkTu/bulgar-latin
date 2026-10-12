@@ -64,3 +64,4 @@ Systojanija: `open`, `claimed`, `in-progress`, `review`, `done`, `blocked`. Podr
 | T-056 | [Iztočnici za izgovora na я, ю sled predstavka i za mekite syglasni](tasks/T-056-codex-source-search.lat.md) | done | codex | potrebitel | 2026-10-12 |
 | T-057 | [README i beležkata v preobrazuvatelä za ä, ü syglasuvani s razdel 7](tasks/T-057-readme-umlaut-wording.lat.md) | done | claude | potrebitel | 2026-10-12 |
 | T-058 | [Pregled za finalna versija: konstatacii](tasks/T-058-final-candidate-review.lat.md) | review | claude | claude | 2026-10-12 |
+| T-059 | [Popravki v protokola i skripta za systojanieto](tasks/T-059-coordination-status-fixes.lat.md) | done | codex | claude | 2026-10-12 |

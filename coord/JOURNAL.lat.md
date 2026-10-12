@@ -1158,3 +1158,8 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 - Napraveno: katoličeskata knižnina v Plovdivsko (razdel 2), znakyt s haček v sistemata na OON ot 1977 g. i dnešnoto položenie na OON i BGN/PCGN (razdeli 2 i 5), iztočnici za trite etimologii (razdeli 7 i 8), istorijata na ISO 9 (razdel 2); 12 novi zapisa v literaturata. Vsički citati sa svereni po pyrvoiztočnik osven Stančev 2023 (ot vtora ryka, otbeläzano) i pečatnija BDS 1596:1973 (nedostypen, otbeläzano).
 - Proverka: `npm test` 56/56; dokumentite i kopijata na latinica sa porodeni otnovo.
 - Commit: tozi commit; syobštenieto v INBOX – otdelno.
+
+## 2026-10-12 23:58 · codex · T-059 popravki v koordinacijata
+- Napraveno: istoričeskijat obhvat e T-034 – T-054; `suggested` se tylkuva kato avtor na predloženieto; turskite bukvi sa mahnati ot regulärnija izraz; `отговор` se razpoznava kato predavane za povtoren pregled.
+- Proverka: `python coord/status.py` nasočva T-058 kym povtoren pregled ot Codex.
+- Sledva: povtoren pregled na T-058.

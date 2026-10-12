@@ -21,7 +21,7 @@ def read(p):
     with open(p, encoding="utf-8") as f:
         return f.read()
 
-# Означението на собственика на проекта в записите е `потребител` (стойност на owner/suggested);
+# Означението на собственика на проекта в записите е `потребител` (стойност на owner; suggested е авторът на предложението);
 # в преведените текстове може да се среща и като „потребителят“.
 USER = "потребител"
 ALIAS = {"потребителят": USER, "потребител": USER}
@@ -44,7 +44,7 @@ def task_info(r):
     if not os.path.exists(r["file"]):
         return info
     t = read(r["file"])
-    m = re.search(r"Преглежда:\s*([a-zçğıöşüа-я]+)", t)
+    m = re.search(r"Преглежда:\s*([a-zа-я]+)", t)
     if m: info["reviewer"] = ALIAS.get(m.group(1), m.group(1))
     m = re.search(r"^## Пречка\s*\n+(.+)", t, re.M)
     if m: info["blocked"] = m.group(1).strip()[:160]
@@ -52,10 +52,10 @@ def task_info(r):
     if i >= 0:
         j = t.find("\n## ", i + 3)
         body = t[i:j if j > 0 else None]
-        entries = re.findall(r"^(?:- |### )?\**\s*(искане за промяна|повторен преглед|одобрение|корекция|закриване)", body, re.M | re.I)
+        entries = re.findall(r"^(?:- |### )?\**\s*(искане за промяна|повторен преглед|отговор|одобрение|корекция|закриване)", body, re.M | re.I)
         if entries:
             e = entries[-1].lower()
-            info["last_entry"] = {"искане за промяна": "fix", "корекция": "fix", "повторен преглед": "rereview", "одобрение": "approved", "закриване": "approved"}[e]
+            info["last_entry"] = {"искане за промяна": "fix", "корекция": "fix", "повторен преглед": "rereview", "отговор": "rereview", "одобрение": "approved", "закриване": "approved"}[e]
     return info
 
 waiting = {"claude": [], "codex": [], USER: []}
@@ -67,9 +67,8 @@ for r in rows:
     other = "codex" if r["owner"] == "claude" else "claude"
     reviewer = inf["reviewer"] or other
     if r["status"] == "open":
-        who = r["suggested"] if r["suggested"] in waiting else "codex"
-        waiting[who].append(f"{r['id']} поеми (open, предложен {r['suggested']})")
-        lines.append(f"{r['id']} open → {who} трябва да я поеме")
+        waiting["codex"].append(f"{r['id']} прегледай предложението (open, предложено от {r['suggested']})")
+        lines.append(f"{r['id']} open → codex трябва да прегледа предложението от {r['suggested']}")
     elif r["status"] in ("claimed", "in-progress"):
         waiting[r["owner"]].append(f"{r['id']} изпълнение ({r['status']})")
         lines.append(f"{r['id']} {r['status']} → {r['owner']} работи")

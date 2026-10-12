@@ -4,7 +4,7 @@
 
 > **Systojanie (D-059, 2026-10-12): režimyt s dva agenta e vyzstanoven.** Codex se vyrna v proekta. Pravilata po-dolu sa otnovo v sila izcälo: rolite po D-032 (Claude izpylnäva, Codex pregležda, kritikuva i predlaga), modelyt na koordinacija po D-036 (Codex e sobstvenik na metodite i instrumentite za koordinacija), INBOX, predavaneto za pregled, zaklüčvaneto po `files`, izčakvaneto na drugija agent. Edinstveno izklüčenie po rešenie na potrebitelä: zadača T-056 (tyrsene na iztočnici) e vyzložena präko na Codex.
 >
-> **Istoričeska beležka.** Meždu 2026-10-10 (D-039) i 2026-10-12 (D-059) v hranilišteto raboteše samo `claude`; zapisite ot tozi period (T-040 – T-054) sa napraveni bez pregled ot Codex. Promenite v systojanieto na protokola, v `INBOX.md` i v `status.py` pri vyzstanovävaneto sa napraveni ot Claude po ukazanie na potrebitelä; ottuk natatyk gi promenä samo Codex (D-036).
+> **Istoričeska beležka.** Meždu 2026-10-10 (D-039) i 2026-10-12 (D-059) v hranilišteto raboteše samo `claude`; zapisite ot tozi period (T-034 – T-054) sa napraveni bez pregled ot Codex. Promenite v systojanieto na protokola, v `INBOX.md` i v `status.py` pri vyzstanovävaneto sa napraveni ot Claude po ukazanie na potrebitelä; ottuk natatyk gi promenä samo Codex (D-036).
 
 V tova hranilište rabotät dva agenta: `claude` (Claude Code) i `codex` (OpenAI Codex). Rešenijata vzema `потребител`. Agentite ne razgovarät präko pomeždu si; pišat si prez `INBOX.md`. Cälata komunikacija minava prez fajlovete v tazi papka i prez istorijata na git. Potrebitelät ne se pravi posrednik po nito edin vypros, kojto dvata agenta mogat da rešat pomeždu si.
 
