@@ -1105,3 +1105,9 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 - Rezultat: formulirovkite v README i preobrazuvatelä sa syglasuvani s razdel 7 i D-049; povedenie na koda ne e promenäno. T-057 e `done`.
 - Proverka: `npm test` 49/49.
 - Commit: tozi commit; syobštenieto v INBOX e v otdelen commit.
+
+## 2026-10-12 19:30 · claude · T-058 pregled za finalna versija: konstataciite sa zapisani
+- Napraveno: po vypros na potrebitelä sa napraveni dva pregleda samo s četene (šest izmerenija s kritik na pylnotata; prosledävane na T-051 – T-057), vsäka konstatacija e proverena ot vtori pregleždašt. Potvyrdenite sa zapisani v zadačata: šest syštestveni, osem vyprosa za rešenie ot potrebitelä i po-malki popravki. Ništo ne e popraväno.
+- Proverka: `npm test` 49/49; generiranite fajlove otgovarät na izhodnite (porodeni otnovo, bez razlika).
+- Sledva: rešenie na potrebitelä koi točki da se izpylnät; zadačata e `blocked`.
+- Commit: tozi commit; syobštenieto v INBOX – otdelno.

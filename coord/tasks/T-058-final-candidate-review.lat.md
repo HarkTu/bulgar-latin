@@ -1,0 +1,103 @@
+---
+id: T-058
+title: Pregled za finalna versija: konstatacii
+status: blocked
+owner: claude
+suggested: claude
+files: [coord/tasks/T-058-final-candidate-review.md]
+created: 2026-10-12
+updated: 2026-10-12
+---
+
+<!-- Генерирано копие на латиница (Bulgar Latin) от T-058-final-candidate-review.md; не редактирай на ръка: npm run build:lat -->
+
+## Cel
+
+Vypros na potrebitelä (2026-10-12, dumi (prevod ot turski): „možeš li da narečeš segašnoto systojanie na proekta kandidat za finalna versija?“ i „napravi ošte edin kratyk krystosan pregled za syglasuvanost, kojto obhvašta i šestte zadači“). Napraveni sa dva pregleda samo s četene: (1) šest nezavisimi pregleda po izmerenija – logika na razrabotkata, vraždeben recenzent, kod sreštu opisanija, opit da se sčupi preobrazuvatelät, gotovite produkti, zapisite – i kritik na pylnotata; (2) prosledävane na posledicite ot T-051 – T-057 zadača po zadača. Vsäka konstatacija e proverena ot vtori, nezavisim pregleždašt, kojto se opitva da ja oprovergae. Tozi fajl zapisva potvyrdenite konstatacii; ništo ne e popraväno.
+
+**Otgovor:** ošte ne. Blokirašta greška näma i jadroto e zdravo, no šestte točki v razdel A träbva da se zatvorät, predi systojanieto da se nareče kandidat za finalna versija.
+
+**Očakva se:** potrebitelät da reši dali i koi točki da se izpylnät i da vzeme rešenijata ot razdel B. Zatova zadačata e `blocked`.
+
+## Kriterii za priemane
+
+- [ ] Razdel A e zatvoren (popraveno ili prieto s rešenie na potrebitelä).
+- [ ] Rešenijata ot razdel B sa vzeti i zapisani v `coord/DECISIONS.md`.
+- [ ] Razdeli V i G sa popraveni ili izrično otloženi.
+- [ ] `npm test` minava; generiranite fajlove sa porodeni otnovo.
+
+## Konstatacii
+
+### A. Syštestveni (šest)
+
+1. **Formulirovkata na P1 i „edna-edinstvena stojnost“.** P1 kazva „vsäka fonema se beleži s edna bukva“, a razdel 7 – če trite bukvi s umlaut imat edna-edinstvena stojnost. Syštijat iztočnik, kojto razdel 7 citira (OPRBE 2012, t. 1.2 i 1.3.3 – 1.3.5), kazva, če ⟦a⟧ i ⟦я⟧ beležat i [ъ] pod udarenie v glagolni okončanija i v kratkata členna forma (⟦četa⟧, ⟦blagodarä⟧, ⟦denä⟧, ⟦broja⟧). Azbukata predava kirilskija pravopis, a ne fonemite: `četa`, `blagodarä`, `denä`, `broja`. Tova nikyde ne e kazano. Mästo: `gen_thesis.js`, P1, tablicata v razdel 4, razdel 7. Predloženie: P1 da stane „nikoja fonema ne se piše s dve bukvi“; nov abzac, če `a`, `ä`, `ja` nasledävat ot kirilicata i tova četene, i zašto (obratimost).
+2. **„Edinstvenijat bylgarski slučaj na ш + т“.** Razdeli 8 i 12 i `README.md` tvyrdät, če izvyn členuvanite syštestvitelni na ⟦-ш⟧ poredicata se srešta samo v čuždi imena. Sobstvenijat korpusen spisyk na proekta sydyrža ⟦haštag⟧, ⟦haštagovete⟧, ⟦heštaga⟧ (i razgovornite ⟦našte⟧, ⟦vašta⟧); preobrazuvatelät gi vryšta kato ⟦haštag⟧. Predloženie: viž B2.
+3. **Latinica v kirilski tekst ne se vryšta i tova ne e opisano.** Rimski cifri, merni edinici, sykraštenija, adresi: ⟦XXI vek⟧ se vryšta kato ⟦XXI vek⟧, ⟦5 km⟧ – kato ⟦5 km⟧, ⟦ISO⟧ – kato ⟦ISO⟧. V Lajpcigskata izvadka tova zasäga 7,80 % ot izrečenijata sreštu 0,03 % za vsički opisani ograničenija zaedno. Razdel 12 kazva „vseki syvremenen bylgarski tekst“, a `README.md` opisva testa na razrabotkata kato dvuposočno preobrazuvane „na celija ì tekst“ (testyt proveräva otdelnite kirilski dumi). Predloženie: viž B1.
+4. **Stranicite v pozovavanijata.** Ot pet svereni pyrvoiztočnika četiri sa s grešna stranica ili beležka (sedem mesta): Trifonov 2010 – 72, ne 71; Ivanov, Skordev, Dobrev 2010 – 123 za bukvite i 121 – 125 za godinite; Duličenko 2002 – 204 i 205, ne 203 i 204; Nomachi 2016 – bel. 15 na s. 185, ne bel. 16. Syštoto v `research/trifonov2010_table1.csv` i `research/corpus-candidates.md`. Ostanalite pozovavanija sys stranica (Scatton, Maslov, Kostadinova, Blažev, Mladenova, Arutünova, Marinov i Vasileva) ne sa svereni s pyrvičnija tekst.
+5. **Podredbata za macOS.** Cifrovijat blok i strelkite ne sa opisani vyv fajla i ne izveždat ništo; sykraštenijata s Command sledvat bukvite, a ne klavišite (Command + klaviš V ne postavä). Pri klaviatura ISO dvata klaviša za skobite i za znacite „po-malko“ i „po-golämo“ sa razmeneni sprämo Windows i sprämo `keyboard/README.md`. Izvodyt e ot fajla i ot dokumentacijata na Apple, ne ot proba na Mac. Mästo: `keyboard/gen_layouts.py`.
+6. **Rešenijata sreštu razrabotkata.** D-058, t. 2 kazva, če bukvite s umlaut se obosnovavat „ne sys zvukova razlika“; razdel 7 sled T-055 pravi obratnoto. D-050 kazva, če tvyrdenieto za zvuka „ne e provereno“; veče e provereno i iztočnicite se razminavat. `README.md` (red 14), imeto na edin test i dva komentara tvyrdät, če ⟦я⟧/⟦ю⟧ sled predstavka „sa dva zvuka“; razrabotkata izrično ne go tvyrdi. Viž B3.
+
+### B. Očakvat rešenie na potrebitelä
+
+1. **Latinskite vmykvanija (A3):** samo da se opišat kato ograničenie, ili da se dobavi mehanizym za zapazvane (markirovka, opcija, predupreždenie v komandnija red).
+2. **⟦haštag⟧ (A2):** osnovata da vleze v spisyka na izklüčenijata, ili zaemkite i razgovornite formi da se pričislät izrično kym izvestnoto ograničenie.
+3. **Zapis v `DECISIONS.md` (A6):** beležka kym D-058 i D-050 ili novo rešenie s dumite na potrebitelä ot T-055.
+4. **Složni dumi:** praviloto za granicata ne se prilaga sled pyrva systavka – ⟦izjava⟧ → `izjava`, no ⟦samoizäva⟧ → `samoizäva`, ⟦voleizävlenie⟧ → `voleizävlenie` (šest rečnikovi edinici; 36 upotrebi v izvadkata). Ili systavkite ⟦samo-⟧, ⟦vole-⟧, ⟦novo-⟧, ⟦polu-⟧ vlizat v praviloto, ili izklüčenieto se opisva.
+5. **⟦nadjala⟧ i ⟦podjala⟧** sa i formi na ⟦nadälam⟧ i ⟦podälam⟧, koito ne sa granica: `nadälam`, no `nadjala`. Da se opiše li, ili da se izbere drugo izpisvane.
+6. **Bukvata ď** e po-visoka ot objavenata visočina na šrifta vyv vsičkite 12 stila i v programi, koito režat po reda, vyrhyt na hačeka se podräzva. Popravkata označava novi šriftove i nov instalacionen fajl; instalatoryt osven tova ne podmenä veče instalirani šriftove.
+7. **Nomer na versijata** (1.0.0, 0.3.3, „Bulgar Latin 1.0“, 0.2.0), **avtor, zaglavie i ezik v svojstvata na docx** (sega bez ime), **adres na hranilišteto**, kym koeto prepraštat razrabotkata i ukazanijata kym rečnika.
+8. **Nerešeni nešta bez sobstvena zadača:** pročit ot nositel na ezika, proba s klavišite na Windows sled D-048, paketi za LibreOffice i Firefox, publikuvane.
+
+### V. Po-malki, po sydyržanie
+
+- Razdel 2 ne spomenava dejstvitelnite predloženija i sporove za latinizacija (anketata ot 1930 g.; slučajat ot 2000 – 2001 g.); nužni sa iztočnici po D-011.
+- Banatskata norma ne e „edinstvenijat primer“: knižninata na bylgarite katolici v Plovdivsko e pisana s latinica.
+- „Pyrvata nacionalna transliteracija“ za BDS 1596:1973 se oprovergava ot syštata stranica na citiranija iztočnik (sistemata ot 1956 g.).
+- Znakyt za ⟦ъ⟧ v tablicata na OON ot 1977 g. e s haček, ne s brevis; sistemite na OON (2012) i BGN/PCGN (2013) veče sa samata obtekaema sistema, a tekstyt gi predstavä kato otdelni.
+- „Cenata na `j` zasäga sravnitelno rädka bukva“: sled praviloto `ja`/`ju` bukvata `j` e po-česta ot `y` (1,64 % sreštu 1,59 %).
+- Dovod (4) za `št` sravnäva 99,5 % s 60,1 %, no načertanijata, koito pokrivat cälata azbuka, sa počti syštite sys i bez bukvata s opaška. Izvadkata vklüčva i 12-te sobstveni šrifta na proekta i proizhodyt ì ne e posočen.
+- Razdel 7: „v ramkata na morfemata“ e po-široko ot dejstvitelnoto pravilo (samo granica predstavka – koren). Tablicata v razdel 4 i mostrenata stranica davat na `ja`/`ju` na granicata zvukova stojnost, kojato razdel 12 ostavä nerešena.
+- Razdel 12: doslovnijat ruski citat e samo v izdanieto ot 2006 g., a e pripisan i na tova ot 1956 g.; tri ot pette primera ne sa v citiranite paragrafi. Ošte se kazva, če novite slučai pri ⟦дж⟧ se dobavät „kym spisyka na izklüčenijata“ (sled D-057 – kym spisyka ot koreni).
+- Uvodyt uprekva obtekaemata sistema za syčetanijata i objaväva nedostatyka za otstranen bez ugovorkata ot rezümeto.
+- Tvyrdenija bez iztočnik, izpolzvani kato dovodi: za šlökavicata i tri etimologii. Četimostta e kriterij, no ne e izsledvana i tova ne e posočeno kato ograničenie.
+- Razrabotkata tvyrdi, če obštijat generator poražda i fajla za HeliBoard; toj e pisan na ryka.
+- `src/translit.js`: komentaryt za ⟦nadjal⟧ ošte kazva „se izgovarät ednakvo“; pyrvijat red nariča preobrazuvatelä „biektiven“.
+- Komanden red: vhod, kojto ne e UTF-8, dava povredeni znaci s kod na izhod 0. Primeryt s kanal v `README.md` e nečetim v Windows PowerShell 5.1.
+- `README.md`, `AGENTS.md`, mostrenata stranica i `package.json` zajavävat „bez digrafi za edinična fonema“ bez ugovorkata za `dz`.
+- `release/README.md`: dva ot primerite za obnovenija rečnik sa neverni (`nadjal` ne e promenen sprämo 0.3.1, `Naďib` ne e v rečnika). `keyboard/README.md` kazva „proverena“ za Windows bez proba s klavišite.
+- `.gitattributes`: pri klonirane s nastrojkite po podrazbirane na Git za Windows izhodnijat rečnik polučava drugi kraišta na reda i zapisanite kontrolni sumi ne syvpadat.
+- `npm run build:docs` iziskva Python i `fonttools`; dokumentite go kazvat samo za šriftovete.
+- Tri opisani povedenija na preobrazuvatelä ne sa zakrepeni s test (razložen kirilski vhod, ⟦ъ⟧ s gravis, redyt na azbukata).
+
+### G. Zapisi i oformlenie
+
+- `README.md` nariča `coord/SETUP.md` „arhivnijat dokument“; rolite v `SETUP.md` sa obratni na D-032. Periodyt bez pregled ot Codex započva ot T-034, ne ot T-040 (`PROTOCOL.md`, T-054). `status.py` čete poleto `suggested` kato „na kogo e predložena“ i ima turski bukvi v edin izraz. Poslednite tri sa fajlove na Codex (D-036) i se predavat prez INBOX.
+- Beležkata v D-055 preprašta kym D-058 za versija 0.3.3; värnoto e T-053.
+- Kirilskata literatura ne e po azbučen red na pet mesta; stranicite na Kostadinova 2011 sa 76 – 84 v literaturata i 76 – 85 v T-056; pet zapisa izbrojavat paragrafi, koito tekstyt ne citira.
+- Ostanala stara formulirovka „edna glasna“ v `research/letter_freq.py` i `test/generated.test.js`; komentari s ⟦ponaďasvam⟧ kato koren izklüčenie; komentaryt nad izčislenieto na `DJB`.
+- Zakriti zadači s neotmetnati kriterii (T-005, T-012, T-014); v T-056 pregledyt zapisva 49/49 za commit, pri kojto testovete bäha 48/49; časovite otmetki na zapisite po T-057 izprevarvat commit-ite.
+- Drebni: `keyboard/README.md` i `gen_layouts.py` sočat otmenenoto D-031; `package-lock.json` e s drugo ime na paketa; `compare.png` reže poslednite bukvi na primernija red; `README.md` dava imeto na zapisa v „Programi i komponenti“ samo na bylgarski.
+
+## Kakvo mina čisto
+
+- Preobrazuvatelät vyrhu vsičkite 867 136 slovoformi v četiri registyra, 1,5 miliona slučajni niza i 600 000 korpusni izrečenija: näma zaguba pri kirilski dumi izvyn opisanite ograničenija.
+- Nad 200 primera v dokumentite davat točno opisanija izhod; generiranite fajlove otgovarät na izhodnite; hranilišteto se vyzproizvežda izcälo ot čisto kopie.
+- Čislata na izsledvaneto se polučavat otnovo ot korpusa; 13 zapisa v literaturata syvpadat s registrite na DOI; pravnite dati sa svereni.
+- Dvata docx se otvarät v Word bez greška i vgradenite šriftove pokrivat teksta; mostrenata stranica raboti v brauzyr; podredbata za Linux se kompilira i dava syštoto kato tazi za Windows.
+- Instalacionnijat fajl 0.3.3 syvpada s kontrolnite sumi i sys zapisite; šriftovete imat vsičkite 30 bukvi v 12-te stila.
+
+## Kakvo ne e provereno
+
+Ostanalite pozovavanija sys stranica (A4); istinski Hunspell; Node 22; macOS i Android na ustrojstvo; Windows na ARM64; nadgraždane vyrhu po-stara instalacija; izgledyt na docx izvyn Word; gramatika i stil na bylgarskija tekst ot nositel na ezika.
+
+## Beležki
+
+Surovite rezultati ot dvata pregleda sa vyv vremennata papka na sesijata i ne sa čast ot hranilišteto; tozi fajl e trajnijat zapis. Temata za izgovora na granicata predstavka – koren beše izklüčena ot pregleda, zaštoto e proverena s iztočnici v T-055 i T-056.
+
+## Beležka za predavane
+
+Popylva se v kraja.
+
+## Pregled
+
+Popylva se ot Codex.
