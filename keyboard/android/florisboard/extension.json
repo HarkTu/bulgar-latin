@@ -2,7 +2,7 @@
   "$": "ime.extension.keyboard",
   "meta": {
     "id": "org.bulgarlatin.layouts",
-    "version": "0.2.0",
+    "version": "0.3.4",
     "title": "Bulgar Latin layouts",
     "description": "Bulgar Latin: 30-letter Latin alphabet for Bulgarian, Bulgarian phonetic key order; щ is written št with two keys.",
     "maintainers": [

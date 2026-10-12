@@ -52,7 +52,7 @@ Pri promäna na podredbata se izpylnäva `python -I research/kbd_compare.py`: sk
 3. Sistemni nastrojki → Klaviatura → Vhodni iztočnici → `+` → v spisyka pod „Drugi“ —
    „Bulgar Latin - BG Phonetic“.
 4. Fajlyt e vyv format na Ukelele; može da se otvarä i redaktira s Ukelele. Klavišyt Option syotvetstva
-   na AltGr v Windows. Pri ISO (evropejski) klaviaturi na Mac klavišyt vlävo ot Z dava `< >`.
+   na AltGr v Windows. Cifrovijat blok, strelkite i klavišite za pridvižvane sa opisani vyv fajla; sykraštenijata s Command sledvat klavišite (Command + klaviš V postavä), kakto v Windows. Pri ISO (evropejski) klaviaturi macOS razmenä kodovete na klaviša vlävo ot 1 i na klaviša vlävo ot Z, zatova tam dvata klaviša sa razmeneni sprämo Windows: `< >` e vlävo ot 1, a `[ ]` – vlävo ot Z. Podredbata ne e izprobvana na Mac.
 
 ## Android: HeliBoard
 

@@ -112,7 +112,7 @@ def gen_floris():
     layout = [[fkey(ch) for ch in r] for r in TOUCH_ROWS]
     ext = {
         "$": "ime.extension.keyboard",
-        "meta": {"id": "org.bulgarlatin.layouts", "version": "0.2.0", "title": "Bulgar Latin layouts",
+        "meta": {"id": "org.bulgarlatin.layouts", "version": "0.3.4", "title": "Bulgar Latin layouts",
                  "description": "Bulgar Latin: 30-letter Latin alphabet for Bulgarian, Bulgarian phonetic key order; щ is written št with two keys.",
                  "maintainers": ["Bulgar Latin"], "license": "mit"},
         "layouts": {"characters": [{"id": "bulgar_latin_bgph", "label": "Bulgar Latin (BG Phonetic)",
@@ -178,7 +178,17 @@ def gen_mac():
         if a is not None: maps[2][vk] = a
         if sa is not None: maps[3][vk] = sa
         maps[4][vk] = s if b.isalpha() else b
-    # Общи небуквени клавиши (виртуални кодове на Apple): return 36, tab 48, delete 51, escape 53, стрелките и др. не се съпоставят (системни)
+    # Слой за Command (индекс 5): съкращенията следват клавишите, не буквите – Command + клавиш V поставя, както в
+    # Windows и както в подредбите на Apple от вида „Dvorak – QWERTY ⌘“. Буквите са на американската подредба.
+    us = {"TLDE": "`", "BKSL": "\\", "LSGT": "§", "SPCE": " ", "AE11": "-", "AE12": "=", "AD11": "[", "AD12": "]",
+          "AC10": ";", "AC11": "'", "AB08": ",", "AB09": ".", "AB10": "/"}
+    us.update({"AE%02d" % (i + 1): ch for i, ch in enumerate("1234567890")})
+    us.update({"AD%02d" % (i + 1): ch for i, ch in enumerate("qwertyuiop")})
+    us.update({"AC%02d" % (i + 1): ch for i, ch in enumerate("asdfghjkl")})
+    us.update({"AB%02d" % (i + 1): ch for i, ch in enumerate("zxcvbnm")})
+    maps[5] = {MAC_VK[k]: us[k] for k in PHYS}
+    # Общи небуквени клавиши (виртуални кодове на Apple): return 36, tab 48, delete 51, escape 53, цифровият блок,
+    # стрелките и клавишите за придвижване. Клавиш без запис не извежда нищо (Apple TN2056), затова се описват всички.
     x = ['<?xml version="1.0" encoding="UTF-8"?>',
          '<!DOCTYPE keyboard SYSTEM "file://localhost/System/Library/DTDs/KeyboardLayout.dtd">',
          '<!-- Bulgar Latin - BG Phonetic: подредба за macOS (генерирана от keyboard/gen_layouts.py). Инсталиране: README.md -->',
@@ -201,10 +211,17 @@ def gen_mac():
          '    <keyMapSelect mapIndex="2"><modifier keys="anyOption"/><modifier keys="anyOption caps"/></keyMapSelect>',
          '    <keyMapSelect mapIndex="3"><modifier keys="anyShift anyOption"/><modifier keys="anyShift anyOption caps"/></keyMapSelect>',
          '    <keyMapSelect mapIndex="4"><modifier keys="caps"/></keyMapSelect>',
+         '    <keyMapSelect mapIndex="5"><modifier keys="command anyShift? caps? anyOption? anyControl?"/></keyMapSelect>',
          '  </modifierMap>',
          '  <keyMapSet id="ANSI">']
-    common = {36: "&#x000D;", 48: "&#x0009;", 51: "&#x0008;", 53: "&#x001B;", 76: "&#x0003;", 117: "&#x007F;"}
-    for idx in range(5):
+    common = {36: "&#x000D;", 48: "&#x0009;", 51: "&#x0008;", 53: "&#x001B;", 76: "&#x0003;", 117: "&#x007F;",
+              # цифров блок: . * + clear / enter - = 0–9
+              65: ".", 67: "*", 69: "+", 71: "&#x001B;", 75: "/", 78: "-", 81: "=",
+              82: "0", 83: "1", 84: "2", 85: "3", 86: "4", 87: "5", 88: "6", 89: "7", 91: "8", 92: "9",
+              # help/insert, home, page up, end, page down, стрелки (наляво, надясно, надолу, нагоре)
+              114: "&#x0005;", 115: "&#x0001;", 116: "&#x000B;", 119: "&#x0004;", 121: "&#x000C;",
+              123: "&#x001C;", 124: "&#x001D;", 125: "&#x001F;", 126: "&#x001E;"}
+    for idx in range(6):
         x.append(f'    <keyMap index="{idx}">')
         for vk in sorted(maps[idx]):
             x.append(f'      <key code="{vk}" output="{esc(maps[idx][vk])}"/>')

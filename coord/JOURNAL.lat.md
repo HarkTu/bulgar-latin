@@ -1127,3 +1127,8 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 - Napraveno: po rešenie na potrebitelä – proučvane na spravočnite spisyci na latinski sykraštenija v drugi dyržavi i v syštestvuvašti preobrazuvateli; pravilo pri vryštane (q/w/x, rimski čisla, spisyk ot 603 dumi ot izvadkata) i markirovka s ⟦ ⟧ (`markLatin`, `--mark`); nov skript `research/latin_keep.py` i `gen_latin_keep.js`; razdel 12 i `README.md`.
 - Proverka: testovete sa pisani predi praviloto; `npm test` 53/53; vyrhu izvadkata: 22 % ot izrečenijata s latinica se vryštat po podrazbirane, 99,95 % s markirovka.
 - Commit: tozi commit; syobštenieto v INBOX – otdelno.
+
+## 2026-10-12 22:35 · claude · T-058 četvyrta partija: macOS, edin nomer na versijata, svojstva na docx (D-065)
+- Napraveno: podredbata za macOS ima cifrov blok, strelki i sloj za Command; `package.json`, lock fajlyt i razširenieto za FlorisBoard sa 0.3.4; dvata docx imat zaglavie, avtor „Bulgar Latin“ i ezik; starijat instalacionen fajl 0.3.3 e iztrit ot potrebitelä i iztrivaneto e zapisano.
+- Proverka: `npm test` 53/53; klaviaturnite fajlove, dokumentite i kopijata na latinica sa porodeni otnovo; fajlyt za macOS e pročeten i proveren po sloeve. Na Mac ne e izprobvano.
+- Commit: tozi commit; syobštenieto v INBOX – otdelno.

@@ -449,10 +449,16 @@ function buildDoc(tf, fonts) {
     });
   });
 
+  const latinEdition = tf("я") !== "я";
   return new Document({
+    // Свойства на документа: заглавие, автор и език (кирилската версия е bg-BG, латинската – bg-Latn).
+    title: docText(tf, "Латинска азбука за българския език"),
+    creator: "Bulgar Latin",
+    lastModifiedBy: "Bulgar Latin",
+    description: docText(tf, "Предложение за латинска азбука за българския език с 30 букви, обратима към кирилицата"),
     fonts,
     styles: {
-      default: { document: { run: { font: DOC_FONT, size: 22 } } },
+      default: { document: { run: { font: DOC_FONT, size: 22, language: { value: latinEdition ? "bg-Latn" : "bg-BG" } } } },
       paragraphStyles: [
         { id: "Heading1", name: "Heading 1", basedOn: "Normal", next: "Normal", quickFormat: true,
           run: { size: 32, bold: true, font: DOC_FONT },

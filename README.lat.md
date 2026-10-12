@@ -67,6 +67,12 @@ node src/cli.js "Джуджето надживя джоба си."
 echo "Ďuďeto nadživä ďoba si." | node src/cli.js --cyr
 ```
 
+### Versii
+
+Izdanieto nosi edin nomer – tozi na instalacionnija fajl i na `package.json` (sega 0.3.4). Šriftovete imat
+sobstven nomer v tablicata s imenata („Bulgar Latin 1.1“, sled versijata na DejaVu 2.37), a paketyt na klaviaturnata
+podredba za Windows – nomera, kojto mu dava MSKLC.
+
 ### Izvestni ograničenija
 
 Tyj kato `дж` i `ьо` se sveždat ot dve kirilski bukvi do edna latinska (`ď`, `ö`),
