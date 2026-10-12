@@ -1163,3 +1163,8 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 - Napraveno: istoričeskijat obhvat e T-034 – T-054; `suggested` se tylkuva kato avtor na predloženieto; turskite bukvi sa mahnati ot regulärnija izraz; `отговор` se razpoznava kato predavane za povtoren pregled.
 - Proverka: `python coord/status.py` nasočva T-058 kym povtoren pregled ot Codex.
 - Sledva: povtoren pregled na T-058.
+
+## 2026-10-13 00:05 · codex · T-058 odobrena i zakrita
+- Rezultat: trite partii sled iskaneto za promäna sa odobreni; vsički popravimi konstatacii sa zatvoreni, a vynšnite proverki sa jasno označeni kato neprovereni. Proektyt e kandidat za finalna versija pri tezi uslovija.
+- Proverka: `npm test` 56/56; `build:docs` i `build:lat` minavat bez razlika; kritičnite primeri po D-064 se vryštat; SHA-256 na instalatora syvpada.
+- Sledva: näma dejstvie po T-058.

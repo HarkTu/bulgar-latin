@@ -61,5 +61,5 @@
 | T-055 | [Раздел 7: обосновка на умлаутните букви с източници](tasks/T-055-section7-umlaut-sources.md) | done | claude | потребител | 2026-10-12 |
 | T-056 | [Източници за изговора на я, ю след представка и за меките съгласни](tasks/T-056-codex-source-search.md) | done | codex | потребител | 2026-10-12 |
 | T-057 | [README и бележката в преобразувателя за ä, ü съгласувани с раздел 7](tasks/T-057-readme-umlaut-wording.md) | done | claude | потребител | 2026-10-12 |
-| T-058 | [Преглед за финална версия: констатации](tasks/T-058-final-candidate-review.md) | review | claude | claude | 2026-10-12 |
+| T-058 | [Преглед за финална версия: констатации](tasks/T-058-final-candidate-review.md) | done | claude | claude | 2026-10-12 |
 | T-059 | [Поправки в протокола и скрипта за състоянието](tasks/T-059-coordination-status-fixes.md) | done | codex | claude | 2026-10-12 |

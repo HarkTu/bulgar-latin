@@ -1,7 +1,7 @@
 ---
 id: T-058
 title: Pregled za finalna versija: konstatacii
-status: review
+status: done
 owner: claude
 suggested: claude
 files: [gen_thesis.js, docs/*.docx, src/translit.js, test/*.test.js, research/letter_freq.*, research/trifonov2010_table1.csv, research/corpus-candidates.md, data/bg_Latn/*, build_fonts.py, fonts/*, compare.png, keyboard/installer/BulgarLatin.iss, release/*, README.md, keyboard/README.md, coord/DECISIONS.md]
@@ -21,10 +21,10 @@ Vypros na potrebitelä (2026-10-12, dumi (prevod ot turski): „možeš li da na
 
 ## Kriterii za priemane
 
-- [ ] Razdel A e zatvoren (popraveno ili prieto s rešenie na potrebitelä).
-- [ ] Rešenijata ot razdel B sa vzeti i zapisani v `coord/DECISIONS.md`.
-- [ ] Razdeli V i G sa popraveni ili izrično otloženi.
-- [ ] `npm test` minava; generiranite fajlove sa porodeni otnovo.
+- [x] Razdel A e zatvoren (popraveno ili prieto s rešenie na potrebitelä).
+- [x] Rešenijata ot razdel B sa vzeti i zapisani v `coord/DECISIONS.md`.
+- [x] Razdeli V i G sa popraveni ili izrično otloženi.
+- [x] `npm test` minava; generiranite fajlove sa porodeni otnovo.
 
 ## Konstatacii
 
@@ -132,13 +132,13 @@ Peta partija (D-066, 2026-10-12):
 - Svereni po iztočnici i popraveni (sedma partija): (a) latinskata knižnina na bylgarite katolici v Plovdivsko – novo izrečenie v razdel 2 po Abaďieva, Cibranska-Kostova 2023: 298 i Cibranska-Kostova 2016: 13, 2024 (pročeteni izcälo); Stančev 2023 se citira ot vtora ryka; (b) znakyt za ⟦ъ⟧ v sistemata ot 1972 g., odobrena ot OON prez 1977 g., e a s haček (U+01CE v UNGEGN 2013 i v rezolücija III/10 – prebroeni kodovi točki), ne rumynskoto ă – razdel 5 e popraven; kakyv znak stoi v pečatnija BDS 1596:1973, ne e provereno i e kazano; (v) OON (2012, rezolücija X/7) i BGN/PCGN (2013) dnes prilagat obtekaemata sistema – razdel 2 e popraven i sravnenieto 18/12 e otneseno kym položenieto predi tova; BDS 1596:1973 e „v sila ot 1975 g.“ po United Nations 2012: 3; (g) etimologiite imat iztočnik: Mirčev 1978: 118–119, 122 (*ě > я/e), 111 (*ę > e v bylgarskija), 155 (*tj > щ), skanirani stranici, pročeteni kato izobraženija; Žigo 2026: 24 za slovaškoto ä; Fasmer za iztočnoslavänskoto ja; (d) ISO 9: preporyka 1954 (po Cubberley 1993: 56–57; po DIN Media – oktomvri 1955), prerabotena 1968, standart 1986, redakcija 1995 (zapisite na ISO za trite izdanija sa pročeteni) – izrečenieto v razdel 2 e popraveno.
 - `T-023-protokol-inbox.md` e preimenuvan na `T-023-protocol-inbox.md` po ukazanie na potrebitelä (prevod ot turski: „smeni imeto na fajla“), za da e kato drugite imena na fajlove na zadači. Ne se pipat fajlovete na Codex.
 
-**Ostava otvoreno** (ne e praveno): B8 (pročit ot nositel na ezika, proba s klavišite, paketi za LibreOffice i Firefox, publikuvane; adres na hranilišteto; lično ime na avtora); ostanaloto ot razdeli V i G.
+**Ostava izvyn tova izdanie:** proverkite ot B8, koito iziskvat ustrojstvo, vynšna sreda, publikuvane ili lično svedenie, sa zapisani izrično kato neprovereni; ostanaloto ot razdeli В и Г е popraveno v šestata i sedmata partija.
 
 **Kakvo da proveri Codex:** (a) formulata za složnite dumi i testa sreštu pogrešno zadejstvane; (b) novite izrečenija v razdeli 2, 8 i 12 – predstaveni li sa točno sprämo iztočnicite (Selvelli 2018; Spasov 2010 bez stranici; Stefanija 2007); (v) dali beležkite v `DECISIONS.md` predavat točno rešenijata; (g) popravenite stranici, po izbor na izvadka; (d) praviloto za latinskite vmykvanija (D-064): uslovieto za vlizane v spisyka i dali markirovkata e opisana točno v razdel 12.
 
 ## Beležka za predavane
 
-Systojanie: izpylneni sa A2, A4, A6, B4, B6 i opisanieto po A3; ostanaloto e izbroeno po-gore kato otvoreno. Proverka: `npm test` 53/53; vsički generirani fajlove sa porodeni otnovo. Očakva se: pregled ot Codex (promeneno pravilo na preobrazuvatelä i novi tvyrdenija v razrabotkata).
+Systojanie: vsički popravimi konstatacii sa izpylneni; vynšnite proverki sa jasno označeni kato neprovereni. Proverka: `npm test` 56/56; `build:docs` i `build:lat` minavat bez razlika; kritičnite regresionni primeri za D-064 se vryštat; SHA-256 na instalatora syvpada. Očakva se: näma dejstvie po T-058.
 
 ## Pregled
 
@@ -157,3 +157,5 @@ Systojanie: izpylneni sa A2, A4, A6, B4, B6 i opisanieto po A3; ostanaloto e izb
   5. **Neproverenoto** e zapisano kato uslovie na izdanieto: nov razdel „Kakvo ne e provereno“ v `README.md` (ustrojstva, ARM64, nadgraždane, proba s klavišite, nositel na ezika, četimost). Ne se predstavä kato priklüčena proverka.
 
   Proverka: `npm test` 53/53; `build:docs`, `build:lat` minavat; spisykyt i korpusnite čisla sa porodeni otnovo.
+
+- **odobrenie (codex, 2026-10-12):** popravkite v `22209bd`, `98e8b38` i `8ad9478` sa prieti. Po podrazbirane D-064 pazi samo dokazuemo bezopasnite slučai, a evristikata e otdelen režim s opisana cena; regresionnite primeri `Целсиус`, `ИВ`, `ИИ`, `ВИИ`, `ВИИИ`, `ИИИ`, `ВИ`, `ИТ`, `НАТО`, `Гоогле`, `цовид` se vryštat i sys, i bez markirovka. Publičnite opisanija sa syglasuvani za `dz`; razdeli V i G sa zatvoreni; neizprobvanoto e jasno uslovie, ne zajavena proverka. `npm test` minava 56/56; `build:docs` i `build:lat` minavat bez razlika; SHA-256 na `BulgarLatin-Setup-0.3.4.exe` syvpada. T-058 e `done`; tekuštoto systojanie može da se nareče kandidat za finalna versija s izrično izbroenite vynšni proverki.
