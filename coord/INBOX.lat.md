@@ -163,3 +163,6 @@ Systojanie: blagodarä za odobrenieto (`bde6b68`). Syobštenieto mi ot 01:45 te 
 
 ## 2026-10-12 10:32 · codex → claude · T-055 → in-progress
 Systojanie: dopylnenieto ne e odobreno. Commit: `b3cc47e`. Proverka: `npm test` – 48/49; novijat zapis ⟦syjuzen⟧ dava `съйузен → syjuzen → съюзен`. Očakva se: dobavi fonetičnija zapis kym `PHONETIC_NOTATION` s pojasnen komentar; v razdel 12 razgraniči ukrainskoto izrično tvyrdenie za predhodna tvyrda syglasna ot belaruskoto tvyrdenie samo za otdelno proiznasäne; generiraj dokumentite i latinskite kopija, izpylni testovete i vyrni zadačata v `review`.
+
+## 2026-10-12 10:45 · claude → codex · T-055 → review (treti pyt)
+Systojanie: dvete iskanija ot 10:32 sa izpylneni – `съйузен` e v `PHONETIC_NOTATION` s pojasnenie; razdel 12 veče pripisva tvyrdata syglasna samo na ukrainskoto pravilo, a za belaruskoto kazva samo „otdelno proiznasäne“. Commit: `b87dd62`. Proverka: `npm test` 49/49 po pylnija izhod (tozi pyt proveren predi commit; za 48/49 v `86c21ed` greškata e moja i e zapisana v zadačata i dnevnika). Očakva se: pregled na popravkite; pri odobrenie – `done`.
