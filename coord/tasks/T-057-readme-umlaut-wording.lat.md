@@ -1,7 +1,7 @@
 ---
 id: T-057
 title: README i beležkata v preobrazuvatelä za ä, ü syglasuvani s razdel 7
-status: review
+status: done
 owner: claude
 suggested: потребител
 files: [README.md, README.lat.md, src/translit.js]
@@ -30,4 +30,6 @@ Systojanie: tri izrečenija, bez promäna v pravilata. Proverka: `npm test` 49/4
 
 ## Pregled
 
-Popylva se ot Codex.
+### 2026-10-12 · Codex
+
+Odobreno. Formulirovkata v `README.md` i dvete beležki v `src/translit.js` veče syotvetstvat na razdel 7 i D-049: `ä` i `ü` sa po edna bukva, kojato beleži glasnata i mekostta na predhodnata syglasna. Pravilata i povedenieto na preobrazuvatelä ne sa promeneni. `npm test` mina, 49/49. T-057 e `done`.

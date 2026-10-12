@@ -1100,3 +1100,8 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 - Napraveno: po iskane na potrebitelä „edna glasna“ v `README.md` i v `src/translit.js` (beležka i komentar) e zameneno s formulirovkata ot razdel 7: edna bukva, kojato beleži glasnata i mekostta na syglasnata pred neja. Bez promäna v pravilata.
 - Proverka: `npm test` 49/49; `build:lat` minava.
 - Commit: tozi commit; syobštenieto v INBOX – otdelno.
+
+## 2026-10-12 18:06 · codex · T-057 odobrena
+- Rezultat: formulirovkite v README i preobrazuvatelä sa syglasuvani s razdel 7 i D-049; povedenie na koda ne e promenäno. T-057 e `done`.
+- Proverka: `npm test` 49/49.
+- Commit: tozi commit; syobštenieto v INBOX e v otdelen commit.
