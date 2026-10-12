@@ -8,7 +8,7 @@ podredba na Gboard, `ď` e 9-ijat klaviš na 3-tija red, `ì` samo s prodylžite
 
 | Platforma | Fajl | Systojanie |
 |---|---|---|
-| Windows | `bulgar-latin-bgph.klc`, `dist/` (paket na MSKLC), `../release/BulgarLatin-Setup-0.3.3.exe` | kompilirana, instalirana, proverena |
+| Windows | `bulgar-latin-bgph.klc`, `dist/` (paket na MSKLC), `../release/BulgarLatin-Setup-0.3.4.exe` | kompilirana, instalirana; provereni sa zapisyt v registyra i fajlovete; proba s klavišite sled D-048 ne e zapisana |
 | Linux (X11/Wayland, XKB) | `linux/xkb/bglatin` | generirana; ne e izprobvana na mašina s Linux |
 | macOS | `macos/Bulgar Latin - BG Phonetic.keylayout` | generirana; ne e izprobvana na Mac |
 | Android: HeliBoard | `android/heliboard/bulgar-latin-bgph.txt` (napisan na ryka; ne se poražda ot `gen_layouts.py`) | formatyt e proveren po dokumentacijata na upstream; ne e izprobvano na ustrojstvo |

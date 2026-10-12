@@ -13,8 +13,8 @@ A B V G D Ď E Ž Z I J K L M N O P R S T U F H C Č Š Y Ö Ü Ä
 - **30 bukvi, dva znaka.** Näma drugi diakritični znaci osven hačeka i umlauta; `щ` se piše s dve bukvi (`št`).
 - **Semejstvo na hačeka:** `č š ž ď`. Hačekyt prevryšta bukvata v nejnoto zadvenečno syotvetstvie. `ď` = `дж` /d͡ʒ/ i obrazuva s `č` ogledalna dvojka bezzvučna–zvučna.
 - **Semejstvo na umlauta:** `ä ö ü`. Dvete točki pokazvat edinstveno mekostta na predhodnata syglasna: `няма` → `näma`, `дюля` → `dülä`, `синьо` → `sinö`.
-- **`я` i `ю` se pišat spored pozicijata (D-049).** Sled syglasna sa edna bukva, `ä`, `ü`, kojato beleži glasnata i mekostta na syglasnata pred neja. V načaloto na dumata, sled glasna i sled `й` sa dva zvuka: `ja`, `ju` (`ябълка` → `jabylka`, `София` → `Sofija`, `юли` → `juli`, `майя` → `majja`). Tova e syotvetstvieto za `а` i `у` na kirilskoto razgraničenie `ьо`/`йо`. V obratnata posoka `ja` → `я`, `ju` → `ю`; v rečnika näma posledovatelnosti `йа` i `йу`. `йа`/`йу` v čuždi imena (`Кайафа`) sa izvestno ograničenie. Starijat pravopis (`äbylka`) se priema na vhoda. `я`/`ю` v načaloto na korena sled predstavka syšto sa dva zvuka i se pišat `ja`/`ju` (D-050): `обява` → `objava`, `изясня` → `izjasnä`; pri `надявам` → `nadävam` i `надясно` → `nadäsno` (na + däsno) obače näma granica. Praviloto se opira na spisyk s predstavki i koreni, a syvpadenijata mu v rečnika sa fiksirani s test; pričastija kato `предял` i `заразял` (ot `преда`, `заразя`) sa izklüčenija i se pišat s `ä`.
-- **`щ` = `št`.** `щ` ne e otdelna fonema, a posledovatelnostta `ш`+`т`; piše se s dve bukvi po rumynskija model `șt` i ne dobavä bukva kym azbukata (30 bukvi). V obratnata posoka `št` vinagi e `щ`; edinstvenoto bylgarsko izklüčenie e syštestvitelno ot ženski rod, zavyršvašto na `ш`, + `-та` (`пустошта`). `шт` v čuždi imena (`Кшиштоф`) e izvestno ograničenie. Starite `ş`/`ș` se priemat na vhoda kato `щ`.
+- **`я` i `ю` se pišat spored pozicijata (D-049).** Sled syglasna sa edna bukva, `ä`, `ü`, kojato beleži glasnata i mekostta na syglasnata pred neja. V načaloto na dumata, sled glasna i sled `й` sa dva zvuka: `ja`, `ju` (`ябълка` → `jabylka`, `София` → `Sofija`, `юли` → `juli`, `майя` → `majja`). Tova e syotvetstvieto za `а` i `у` na kirilskoto razgraničenie `ьо`/`йо`. V obratnata posoka `ja` → `я`, `ju` → `ю`; v rečnika näma posledovatelnosti `йа` i `йу`. `йа`/`йу` v čuždi imena (`Кайафа`) sa izvestno ograničenie. Starijat pravopis (`äbylka`) se priema na vhoda. `я`/`ю` v načaloto na korena sled predstavka po ugovorka syšto se pišat `ja`/`ju` (D-050; praviloto beleži morfemnata granica i ne e tvyrdenie za izgovora); syštoto važi za vtorata systavka na složna duma, kogato pyrvata zavyršva na `-о`/`-е` ili e `полу-`, `гала-` (`самоизява` → `samoizjava`, `волеизявление` → `voleizjavlenie`, D-062): `обява` → `objava`, `изясня` → `izjasnä`; pri `надявам` → `nadävam` i `надясно` → `nadäsno` (na + däsno) obače näma granica. Praviloto se opira na spisyk s predstavki i koreni, a syvpadenijata mu v rečnika sa fiksirani s test; pričastija kato `предял` i `заразял` (ot `преда`, `заразя`) sa izklüčenija i se pišat s `ä`.
+- **`щ` = `št`.** `щ` ne e otdelna fonema, a posledovatelnostta `ш`+`т`; piše se s dve bukvi po rumynskija model `șt` i ne dobavä bukva kym azbukata (30 bukvi). V obratnata posoka `št` po podrazbirane e `щ`; izklüčenijata sa v spisyk: syštestvitelno ot ženski rod, zavyršvašto na `ш`, + `-та` (`пустошта`) i zaemkite `хаштаг`, `хештаг` (D-061). `шт` v čuždi imena (`Кшиштоф`), v zaemki izvyn spisyka i v razgovorni formi (`наште`) e izvestno ograničenie. Starite `ş`/`ș` se priemat na vhoda kato `щ`.
 - **`y` = `ъ` /ɤ/.** Osnovna latinska bukva, opira se na polskata i belaruskata latinska norma.
 - **Granica meždu predstavka i koren (D-057):** `над-/под-/пред-` + koren na `ж-` ot spisyka (`жив-`, `жън-`, `жанр-`) sa dva otdelni zvuka i se pišat `d+ž`: `надживея` → `nadživeja`, `поджанр` → `podžanr`. Vsäko drugo `дж` e edna fonema i se piše `ď`: `джудже` → `ďuďe`, `наджасквам` (na + ďaskam) → `naďaskvam`, `Наджиб` → `Naďib`.
 
@@ -24,7 +24,7 @@ A B V G D Ď E Ž Z I J K L M N O P R S T U F H C Č Š Y Ö Ü Ä
 |---|---|
 | `src/translit.js` | Dvuposočen preobrazuvatel. Raboti v Node i v brauzyr. |
 | `src/cli.js` | Instrument za komandnija red |
-| `test/` | Testove: preobrazuvatel, komanden red, razrabotka (dvuposočno preobrazuvane na celija ì tekst), rečnik |
+| `test/` | Testove: preobrazuvatel, komanden red, razrabotka (dvuposočno preobrazuvane na vsäka kirilska duma ot izhodnija ì fajl), rečnik |
 | `gen_thesis.js` | Generira razrabotkata na kirilica i na latinica v papkata `docs/` |
 | `gen_spell.js`, `gen_wordlist.js` | Generirat pravopisnija rečnik (Hunspell) i spisyka s dumi v `data/bg_Latn/` |
 | `gen_latn_docs.js` | Generira kopijata na latinica na dokumentite (`*.lat.md`, `specimen.lat.html`) |
@@ -33,7 +33,7 @@ A B V G D Ď E Ž Z I J K L M N O P R S T U F H C Č Š Y Ö Ü Ä
 | `specimen.html` | Mostra na šrifta, preobrazuvatel na živo, tablica na bukvite i pravopisno rykovodstvo |
 | `keyboard/` | Klaviaturni podredbi: Windows (`.klc`, paket na MSKLC), Linux (XKB), macOS (`.keylayout`), Android (HeliBoard, FUTO, FlorisBoard, AnySoftKeyboard); generator `gen_layouts.py`; rykovodstvo po platformi `keyboard/README.md` |
 | `docs/` | Generirani dokumenti na razrabotkata |
-| `release/` | Edinen instalacionen fajl: šriftove + klaviatura za Windows (`BulgarLatin-Setup-0.3.3.exe`, Inno Setup; izhoden fajl v `keyboard/installer/`) |
+| `release/` | Edinen instalacionen fajl za Windows: šriftove + klaviatura + pravopisen rečnik (`BulgarLatin-Setup-0.3.4.exe`, Inno Setup; izhoden fajl v `keyboard/installer/`) |
 | `data/bg_BG/` | Rečnik Hunspell `bg_BG` (GPL v2); za testa za dvuposočno preobrazuvane i za korpusnite prebrojavanija |
 | `data/bg_Latn/` | Syštijat rečnik, izpisan na Bulgar Latin (GPL v2): spisyk s dumi (78 238 dumi; `npm run build:wordlist`) i pravopisen rečnik za Hunspell `hunspell/bg_Latn.dic` + `.aff` (867 137 slovoformi; `npm run build:spell`). Vž. `data/bg_Latn/SOURCE.md` |
 | `research/` | Skriptove, dokladi i vizualni dokazatelstva v podkrepa na rešenijata |
@@ -77,9 +77,14 @@ se narušava samo pri samostojatelno izpisanite formi `ДЖ` i `ЬО`: `ДЖ` �
 `дж`, `ьО` → `ö` → `ьо`, `аДЖа` → `aĎa` → `аДжа`. Rečnikovijat test (78 238 dumi,
 tri registyra) pokazva, če tova ograničenie ne se projaväva v običaen tekst.
 
-Čuždite imena s `шт`, `йа` ili `йу` (`Кшиштоф`, `Кайафа`) ne se vryštat: v obratnata posoka `št`, `ja`, `ju` vinagi davat
+Čuždite imena s `шт`, `йа` ili `йу` (`Кшиштоф`, `Кайафа`), kakto i zaemki i razgovorni formi s `шт` izvyn spisyka na izklüčenijata, ne se vryštat: v obratnata posoka `št`, `ja`, `ju` vinagi davat
 `щ`, `я`, `ю`. Praviloto za `дж` na granica poznava samo izbroenite koreni; duma s drug koren na `ж-` sled `над-/под-/пред-`
 bi se izpisala s `ď`, dokato korenyt ne byde dobaven (obratimostta se zapazva).
+
+Obratimostta se otnasä do kirilskite dumi. Latinica v samija kirilski tekst – rimski cifri, označenija na merni
+edinici, sykraštenija, adresi – minava nepromenena kym latinicata, a pri vryštane se čete kato bylgarski tekst
+(rimskoto čislo za dvadeset i pyrvi vek izliza s kirilska posledna bukva, označenieto za kilometyr – s kirilski bukvi).
+Preobrazuvatelät ne može da različi takava vmyknata latinica ot bylgarska duma.
 
 Kirilskite bukvi izvyn syvremennata bylgarska azbuka (`ы`, `э`, `ѣ`, `ѫ`, `ґ`, `є`
 i dr.) ne se preobrazuvat, a preminavat nepromeneni; `ь` izvyn `ьо` syšto se zapazva i
@@ -115,7 +120,7 @@ Sled tova otvorete v brauzyra adresa `http://localhost:8765/specimen.html`.
 
 ## Edinen instalacionen fajl (Windows)
 
-`release/BulgarLatin-Setup-0.3.3.exe` kopira i pravopisnija rečnik v `C:\ProgramData\BulgarLatin\hunspell\` (ne promenä nastrojki; za upotrebata vž. `README.txt` tam). Osven tova instalira 12-te šrifta za cälata sistema i sled tova tiho instalira
+`release/BulgarLatin-Setup-0.3.4.exe` kopira i pravopisnija rečnik v `C:\ProgramData\BulgarLatin\hunspell\` (ne promenä nastrojki; za upotrebata vž. `README.txt` tam). Osven tova instalira 12-te šrifta za cälata sistema i sled tova tiho instalira
 MSI paketa na klaviaturnata podredba; v „Programi i komponenti“ se pojavävat dva zapisa – „Bulgar Latin (šriftove, klaviatura i rečnik)“ i „Bulgar Latin - BG Phonetic“ (samata podredba); premahvaneto na pyrvija premahva i vtorija. Izhodnijat skript
 `keyboard/installer/BulgarLatin.iss` se kompilira s Inno Setup 6. Paketyt ne e podpisan (vyzmožno e predupreždenie
 ot SmartScreen); kontrolnata suma e v `release/SHA256SUMS.txt`. Sled instaliraneto izlezte ot profila si i vlezte otnovo.
@@ -192,7 +197,7 @@ pravena.
 |---|---|---|
 | Preobrazuvatel | Node 22+ (vgraden izpylnitel na testove), brauzyr (UMD), CLI | avtomatični testove (`npm test`): dvuposočno preobrazuvane na 78 238 dumi v tri registyra i na vsičkite 867 136 slovoformi na rečnika |
 | Šriftove | 12 stila, TTF i WOFF2; podmnožestvo, vgradeno v DOCX | proverka na imenata i glifovete, `compare.png`, mostrena stranica |
-| Klaviatura za Windows | izhoden fajl `.klc`, paket na MSKLC (`keyboard/dist/`) i edinen instalacionen fajl (`release/`) | kompilirana s MSKLC 1.4 (2026-10-11, sled D-048); edinnijat instalacionen fajl 0.3.3 e instaliran tiho na mašinata na razrabotčika na 2026-10-11 (provereni sa zapisyt v registyra i fajlovete); proba s klavišite sled D-048 ne e zapisana |
+| Klaviatura za Windows | izhoden fajl `.klc`, paket na MSKLC (`keyboard/dist/`) i edinen instalacionen fajl (`release/`) | kompilirana s MSKLC 1.4 (2026-10-11, sled D-048); edinnijat instalacionen fajl 0.3.4 e instaliran tiho na mašinata na razrabotčika na 2026-10-12 (provereni sa zapisyt v registyra i fajlovete); proba s klavišite sled D-048 ne e zapisana |
 | Klaviatura za Android | HeliBoard, FUTO, FlorisBoard (.flex), AnySoftKeyboard (XML na podredbata; APK ne e kompiliran) | formatite sa provereni po dokumentacijata na upstream; ne e izprobvano na ustrojstvo. Gboard, SwiftKey, Typewise ne priemat personalizirana podredba |
 | Klaviatura za Linux | XKB symbols (`keyboard/linux/xkb/bglatin`) | generirana; ne e izprobvana na mašina s Linux |
 | Klaviatura za macOS | `.keylayout` (format na Ukelele) | generirana; ne e izprobvana na Mac |
@@ -202,7 +207,7 @@ pravena.
 
 ## Rabota s agenti s izkustven intelekt
 
-V tova hranilište rabotät dva agenta, Claude Code i Codex (D-059; meždu 2026-10-10 i 2026-10-12 Codex beše otteglen, D-039). Obštite pravila sa vyv fajla `AGENTS.md`. Zadačite, rešenijata i beležkite za predavane sa v papkata `coord/`. Rykovodstvoto za instalirane na paketa za Windows e vyv fajla `release/README.md`; `coord/SETUP.md` e arhivnijat dokument za rabotata s dva agenta.
+V tova hranilište rabotät dva agenta, Claude Code i Codex (D-059; meždu 2026-10-10 i 2026-10-12 Codex beše otteglen, D-039). Obštite pravila sa vyv fajla `AGENTS.md`. Zadačite, rešenijata i beležkite za predavane sa v papkata `coord/`. Rykovodstvoto za instalirane na paketa za Windows e vyv fajla `release/README.md`; `coord/SETUP.md` e rykovodstvoto za rabotata s dva agenta; za rolite e merodaven `coord/PROTOCOL.md` (D-032).
 
 ## Pri rabota po razrabotkata
 

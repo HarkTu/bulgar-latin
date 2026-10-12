@@ -1,10 +1,10 @@
 ---
 id: T-058
 title: Pregled za finalna versija: konstatacii
-status: in-progress
+status: review
 owner: claude
 suggested: claude
-files: [coord/tasks/T-058-final-candidate-review.md, gen_thesis.js, docs/*.docx, research/trifonov2010_table1.csv, research/corpus-candidates.md, build_fonts.py]
+files: [gen_thesis.js, docs/*.docx, src/translit.js, test/*.test.js, research/letter_freq.*, research/trifonov2010_table1.csv, research/corpus-candidates.md, data/bg_Latn/*, build_fonts.py, fonts/*, compare.png, keyboard/installer/BulgarLatin.iss, release/*, README.md, keyboard/README.md, coord/DECISIONS.md]
 created: 2026-10-12
 updated: 2026-10-12
 ---
@@ -42,7 +42,7 @@ Vypros na potrebitelä (2026-10-12, dumi (prevod ot turski): „možeš li da na
 1. **Latinskite vmykvanija (A3):** samo da se opišat kato ograničenie, ili da se dobavi mehanizym za zapazvane (markirovka, opcija, predupreždenie v komandnija red).
 2. **⟦haštag⟧ (A2):** osnovata da vleze v spisyka na izklüčenijata, ili zaemkite i razgovornite formi da se pričislät izrično kym izvestnoto ograničenie.
 3. **Zapis v `DECISIONS.md` (A6):** beležka kym D-058 i D-050 ili novo rešenie s dumite na potrebitelä ot T-055.
-4. **Složni dumi:** praviloto za granicata ne se prilaga sled pyrva systavka – ⟦izjava⟧ → `izjava`, no ⟦samoizäva⟧ → `samoizäva`, ⟦voleizävlenie⟧ → `voleizävlenie` (šest rečnikovi edinici; 36 upotrebi v izvadkata). Ili systavkite ⟦samo-⟧, ⟦vole-⟧, ⟦novo-⟧, ⟦polu-⟧ vlizat v praviloto, ili izklüčenieto se opisva.
+4. **Složni dumi:** praviloto za granicata ne se prilaga sled pyrva systavka – ⟦izjava⟧ → `izjava`, no ⟦samoizjava⟧ → `samoizäva`, ⟦voleizjavlenie⟧ → `voleizävlenie` (šest rečnikovi edinici; 36 upotrebi v izvadkata). Ili systavkite ⟦samo-⟧, ⟦vole-⟧, ⟦novo-⟧, ⟦polu-⟧ vlizat v praviloto, ili izklüčenieto se opisva.
 5. **⟦nadjala⟧ i ⟦podjala⟧** sa i formi na ⟦nadälam⟧ i ⟦podälam⟧, koito ne sa granica: `nadälam`, no `nadjala`. Da se opiše li, ili da se izbere drugo izpisvane.
 6. **Bukvata ď** e po-visoka ot objavenata visočina na šrifta vyv vsičkite 12 stila i v programi, koito režat po reda, vyrhyt na hačeka se podräzva. Popravkata označava novi šriftove i nov instalacionen fajl; instalatoryt osven tova ne podmenä veče instalirani šriftove.
 7. **Nomer na versijata** (1.0.0, 0.3.3, „Bulgar Latin 1.0“, 0.2.0), **avtor, zaglavie i ezik v svojstvata na docx** (sega bez ime), **adres na hranilišteto**, kym koeto prepraštat razrabotkata i ukazanijata kym rečnika.
@@ -102,11 +102,22 @@ Ukazanie na potrebitelä ot 2026-10-12 (prevod ot turski): „dobavi v razdel 2 
 - **Razdel 2, obštestvenite sporove.** Nov abzac: anketata na „Bylgarska kniga“ ot 1930 g. po Selvelli 2018 (pročetena izcälo, s. 49–62) i sporyt okolo predloženieto na Kronštajner po Spasov 2010 (četen po publikacijata v mrežata, bez stranici – zapisano v literaturata) i Stefanija 2007: 271. Ne sa četeni i ne sa v literaturata: samata anketa, tekstovete na Kronštajner, sbornikyt ot Veliko Tyrnovo. Brojat na učastnicite v anketata i „mnozinstvo“ ne se tvyrdät, zaštoto iztočnikyt ne gi dava.
 - **B6, bukvata ď.** V `build_fonts.py` hačekyt se spleskva po vertikala i se približava do d, kogato inače minava objavenata visočina na šrifta; provereno v pametta za 12-te stila (vyrhyt e s edna edinica pod granicata). Po ukazanie na potrebitelä šriftovete NE sa porodeni otnovo i promänata v `build_fonts.py` NE e v commit.
 
-Ostanaloto ot razdeli A, B, V i G očakva rešenie na potrebitelä.
+Vtora partija, po rešenijata D-060 – D-063 (2026-10-12):
+
+- **A2, ⟦haštag⟧ (D-061).** `ST_STEMS` sydyrža i `haštag`, `heštag` (pyrvo testyt); „edinstvenijat bylgarski slučaj“ e mahnato ot razdeli 8 i 12 i ot `README.md`; zaemkite izvyn spisyka i razgovornite formi sa opisani kato izvestno ograničenie.
+- **B4, složnite dumi (D-062).** Formula: pyrva systavka ot pone tri bukvi, zavyršvašta na -o/-e (ili ⟦polu-⟧, ⟦gala-⟧), + ostatyk, kojto sam popada pod praviloto za granicata. V preobrazuvatelä (`isCompoundFirst`, naj-levijat šev), v `research/letter_freq.py` (`boundary_cut`), s testove; nov abzac „Složni dumi“ v razdel 12. Rečnikyt i spisykyt s dumi sa porodeni otnovo (šest osnovi: `samoizjava`, `samoizjaždam`, `samoizjaždane`, `samoizjam`, `samoobjavä`, `poluizjam`); korpusnoto prebrojavane e povtoreno (39 upotrebi poveče na granica). Proverka za pogrešno zadejstvane: rečnik (vsički slovoformi) i izvadka – näma.
+- **A6 (D-060).** Novi rešenija D-060 – D-063 i beležki kym D-050, D-053, D-055, D-058; `README.md`, imeto na testa i komentarite veče ne tvyrdät „dva zvuka“ za granicata; komentaryt za ⟦nadjal⟧ v preobrazuvatelä e bez „se izgovarät ednakvo“ i spomenava ⟦nadjala⟧/⟦podjala⟧.
+- **A3, latinskite vmykvanija – samo opisanie.** Ograničenieto e zapisano v razdel 12, v `README.md` i v beležkata na `src/translit.js`; „vseki tekst“ e stesneno do „vsäka kirilska duma“. Mehanizym za zapazvane NE e praven – očakva rešenie na potrebitelä (obsyžda se spisyk na rimski cifri i meždunarodni sykraštenija).
+- **B6 (D-063).** Šriftove versija 1.1 (vyrhyt na ď e pod granicata vyv vsičkite 12 stila – provereno vyv fajlovete); `compare.png`; instalacionen fajl 0.3.4 (ISCC, izhod 0), instaliran tiho (izhod 0; v registyra 0.3.4; instaliranite šriftove i rečnik sa ednakvi s tezi v hranilišteto); šriftovete veče se podmenät pri nadgraždane. Starijat fajl 0.3.3 NE e iztrit – očakva potvyrždenie ot potrebitelä; dotogava v `release/` stojat dva fajla, a `SHA256SUMS.txt` i `release/README.md` opisvat samo 0.3.4.
+- Drebni ot razdeli V i G: `README.md` za `SETUP.md` i za sydyržanieto na `release/`; `keyboard/README.md` bez „proverena“; stari formulirovki v komentari; beležkata v D-055.
+
+**Ostava otvoreno** (ne e praveno): A1 (formulirovkata na P1 – potrebitelät osporva opisanieto na izgovora i ne e dal ukazanie); A5 (macOS); B1 (mehanizym za latinskite vmykvanija); B7, B8; ostanaloto ot razdeli V i G.
+
+**Kakvo da proveri Codex:** (a) formulata za složnite dumi i testa sreštu pogrešno zadejstvane; (b) novite izrečenija v razdeli 2, 8 i 12 – predstaveni li sa točno sprämo iztočnicite (Selvelli 2018; Spasov 2010 bez stranici; Stefanija 2007); (v) dali beležkite v `DECISIONS.md` predavat točno rešenijata; (g) popravenite stranici, po izbor na izvadka.
 
 ## Beležka za predavane
 
-Popylva se v kraja.
+Systojanie: izpylneni sa A2, A4, A6, B4, B6 i opisanieto po A3; ostanaloto e izbroeno po-gore kato otvoreno. Proverka: `npm test` 50/50; vsički generirani fajlove sa porodeni otnovo. Očakva se: pregled ot Codex (promeneno pravilo na preobrazuvatelä i novi tvyrdenija v razrabotkata).
 
 ## Pregled
 

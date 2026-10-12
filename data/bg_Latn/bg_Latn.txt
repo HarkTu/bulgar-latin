@@ -51415,7 +51415,7 @@ poluizpyržen
 poluizstinal
 poluizsyhnal
 poluiztrit
-poluizäm
+poluizjam
 poluinteligent
 poluinteligenten
 poluinteligencija
@@ -65434,10 +65434,10 @@ samoiztezanie
 samoiztreblenie
 samoiztykvam
 samoiztykvane
-samoizäva
-samoizäždam
-samoizäždane
-samoizäm
+samoizjava
+samoizjaždam
+samoizjaždane
+samoizjam
 samoindukcija
 samoiniciativa
 samoiniciativen
@@ -65491,7 +65491,7 @@ samoobslužvam
 samoobslužvane
 samoobučavam
 samoobučenie
-samoobävä
+samoobjavä
 samoograniča
 samoograničavam
 samoograničavane

@@ -19,7 +19,8 @@ from fontTools.ttLib.tables._g_l_y_f import Glyph, GlyphComponent
 SRC_DIR = os.path.join("dejavu-fonts-ttf-2.37", "ttf")
 OUT_DIR = "fonts"
 GAP = 40  # разстояние между върха на d и хачека (шрифтови единици, 2048 upm)
-VERSION_TAG = "Bulgar Latin 1.0"
+MIN_GAP = 30  # най-малкото разстояние, когато хачекът се снижава, за да се побере във височината на шрифта
+VERSION_TAG = "Bulgar Latin 1.1"  # 1.1: хачекът на ď се побира във височината на шрифта (T-058)
 
 STYLES = [
     "DejaVuSans", "DejaVuSans-Bold", "DejaVuSans-Oblique", "DejaVuSans-BoldOblique",
@@ -54,8 +55,19 @@ def rebuild_dcaron(font):
 
     slant = math.tan(math.radians(-font["post"].italicAngle))
     d_width = hmtx[d_name][0]
-    dy = (d_glyph.yMax + GAP) - caron_glyph.yMin
-    caron_mid_y = (caron_glyph.yMin + caron_glyph.yMax) / 2
+    # Върхът на хачека не бива да минава обявената височина на шрифта (usWinAscent, hhea.ascent):
+    # програмите, които режат по реда (GDI), иначе подрязват знака. Ако d + GAP + хачек не се побира,
+    # разстоянието се намалява до MIN_GAP и хачекът се сплесква по вертикала, колкото е нужно (T-058).
+    ceiling = min(font["OS/2"].usWinAscent, font["hhea"].ascent)
+    caron_height = caron_glyph.yMax - caron_glyph.yMin
+    gap, scale_y = GAP, 1.0
+    if d_glyph.yMax + gap + caron_height > ceiling:
+        gap = MIN_GAP
+        scale_y = min(1.0, (ceiling - d_glyph.yMax - gap) / caron_height)
+        scale_y = math.floor(scale_y * 16384) / 16384  # F2Dot14, закръглено надолу: върхът остава под границата
+    assert scale_y > 0.7, ("хачекът би се сплескал прекалено", scale_y)
+    dy = math.floor((d_glyph.yMax + gap) - scale_y * caron_glyph.yMin)
+    caron_mid_y = scale_y * (caron_glyph.yMin + caron_glyph.yMax) / 2
     caron_mid_x = (caron_glyph.xMin + caron_glyph.xMax) / 2
     # Цел: хачекът да е центриран върху наклонената ос на новата си височина.
     dx = round(d_width / 2 + (caron_mid_y + dy) * slant - caron_mid_x)
@@ -68,9 +80,13 @@ def rebuild_dcaron(font):
         comp.glyphName = name
         comp.x, comp.y = x, y
         comp.flags = 0x0002 | 0x0004  # ARGS_ARE_XY_VALUES | ROUND_XY_TO_GRID
+        if name == caron_name and scale_y < 1.0:
+            comp.transform = [[1.0, 0.0], [0.0, scale_y]]  # само по вертикала; ширината на хачека се запазва
         new.components.append(comp)
     glyf[dcaron_name] = new
     hmtx[dcaron_name] = hmtx[d_name]  # ширината на кукичката отпадна, метриката на d се върна
+    new.recalcBounds(glyf)
+    assert new.yMax <= ceiling, (dcaron_name, new.yMax, ceiling)
     return dx, dy
 
 

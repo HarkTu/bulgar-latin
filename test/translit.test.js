@@ -67,6 +67,31 @@ test("старото ş и румънското ș се приемат на вх
   assert.equal(toLatin(toCyrillic("ș")), "št");
 });
 
+test("втората съставка на сложна дума се смята за начало на дума (D-062)", () => {
+  // първа съставка на -о/-е (поне три букви) или полу-/гала- + дума, която сама попада под правилото за границата
+  const pairs = [
+    ["самоизява", "samoizjava"], ["Самоизява", "Samoizjava"], ["САМОИЗЯВА", "SAMOIZJAVA"],
+    ["самообявя", "samoobjavä"], ["самоизяждам", "samoizjaždam"], ["самоизям", "samoizjam"],
+    ["волеизявление", "voleizjavlenie"], ["новообявен", "novoobjaven"], ["видеоизявление", "videoizjavlenie"],
+    ["полуизям", "poluizjam"], ["галаобяд", "galaobjad"],
+    // и при дж: само + над + живея
+    ["самонадживяване", "samonadživävane"],
+  ];
+  for (const [c, l] of pairs) {
+    assert.equal(toLatin(c), l, c);
+    assert.equal(toCyrillic(l), c, l);
+  }
+  // не е сложна дума с граница: първата част не завършва на -о/-е или остатъкът не е под правилото
+  const same = [["противобясна", "protivobäsna"], ["чернобял", "černobäl"], ["глобявам", "globävam"],
+    ["запотявам", "zapotävam"], ["самоунизявам", "samounizävam"], ["видиотявам", "vidiotävam"],
+    // корен изключение остава изключение и като втора съставка
+    ["самопредял", "samopredäl"]];
+  for (const [c, l] of same) {
+    assert.equal(toLatin(c), l, c);
+    assert.equal(toCyrillic(l), c, l);
+  }
+});
+
 test("щ = št: обратна посока и изключения (D-042)", () => {
   assert.equal(toCyrillic("štastie Štyrkel ŠTASTIE"), "щастие Щъркел ЩАСТИЕ");
   // съществително от женски род на ш + -та: изключение от ST_STEMS
@@ -77,6 +102,11 @@ test("щ = št: обратна посока и изключения (D-042)", ()
   assert.equal(toCyrillic("Kšištof"), "Кшищоф");
   // може да се разшири с opts.stStems
   assert.equal(toCyrillic("Kšištof", { stStems: ["kšišt"] }), "Кшиштоф");
+  // заемки с ш + т, вписани в ST_STEMS (D-061): хаштаг, хештаг и формите им
+  for (const w of ["хаштаг", "хаштагове", "хаштаговете", "Хаштаг", "ХАШТАГ", "хештаг", "хештага"]) {
+    assert.equal(toCyrillic(toLatin(w)), w, w);
+  }
+  assert.equal(toLatin("хаштаг"), "haštag");
 });
 
 test("разложен (decomposed) вход се нормализира до NFC", () => {
@@ -124,7 +154,7 @@ test("ja/ju: стар правопис, ограничения и корени �
   assert.equal(toLatin("Я"), "Ja");
 });
 
-test("на границата между представка и корен я/ю са два звука: пише се ja/ju (D-050)", () => {
+test("на границата между представка и корен я/ю се пишат ja/ju (D-050)", () => {
   const pairs = [
     ["обява", "objava"], ["Обява", "Objava"], ["ОБЯВА", "OBJAVA"], ["обясни", "objasni"],
     ["изявление", "izjavlenie"], ["разяснение", "razjasnenie"],

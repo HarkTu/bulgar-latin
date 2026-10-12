@@ -3,7 +3,7 @@
 ; Резултат: release\BulgarLatin-Setup-<версия>.exe (неподписан)
 
 #define AppName "Bulgar Latin"
-#define AppVersion "0.3.3"
+#define AppVersion "0.3.4"
 #define KbdProductCode "{{A2FD4C9F-23E2-416A-876C-371B9EC240DF}"
 ; Продуктов код на MSI пакета на версия 0.1 (стара подредба с буквата ş): при надграждане се премахва първо.
 #define OldKbdProductCode "{{9F53282A-A775-4CAD-A66B-BE57FB5869B9}"
@@ -47,18 +47,18 @@ en.InstallKbd32=Installing the keyboard layout (32-bit)...
 
 [Files]
 ; Шрифтове (за цялата система). При премахване се оставят: шрифт в употреба не може да се изтрие, правило на Inno.
-Source: "..\..\fonts\BulgarLatin-Regular.ttf";          DestDir: "{autofonts}"; FontInstall: "Bulgar Latin";                    Flags: onlyifdoesntexist uninsneveruninstall
-Source: "..\..\fonts\BulgarLatin-Bold.ttf";             DestDir: "{autofonts}"; FontInstall: "Bulgar Latin Bold";               Flags: onlyifdoesntexist uninsneveruninstall
-Source: "..\..\fonts\BulgarLatin-Oblique.ttf";          DestDir: "{autofonts}"; FontInstall: "Bulgar Latin Oblique";            Flags: onlyifdoesntexist uninsneveruninstall
-Source: "..\..\fonts\BulgarLatin-BoldOblique.ttf";      DestDir: "{autofonts}"; FontInstall: "Bulgar Latin Bold Oblique";       Flags: onlyifdoesntexist uninsneveruninstall
-Source: "..\..\fonts\BulgarLatinSerif-Regular.ttf";     DestDir: "{autofonts}"; FontInstall: "Bulgar Latin Serif";              Flags: onlyifdoesntexist uninsneveruninstall
-Source: "..\..\fonts\BulgarLatinSerif-Bold.ttf";        DestDir: "{autofonts}"; FontInstall: "Bulgar Latin Serif Bold";         Flags: onlyifdoesntexist uninsneveruninstall
-Source: "..\..\fonts\BulgarLatinSerif-Italic.ttf";      DestDir: "{autofonts}"; FontInstall: "Bulgar Latin Serif Italic";       Flags: onlyifdoesntexist uninsneveruninstall
-Source: "..\..\fonts\BulgarLatinSerif-BoldItalic.ttf";  DestDir: "{autofonts}"; FontInstall: "Bulgar Latin Serif Bold Italic";  Flags: onlyifdoesntexist uninsneveruninstall
-Source: "..\..\fonts\BulgarLatinMono-Regular.ttf";      DestDir: "{autofonts}"; FontInstall: "Bulgar Latin Mono";               Flags: onlyifdoesntexist uninsneveruninstall
-Source: "..\..\fonts\BulgarLatinMono-Bold.ttf";         DestDir: "{autofonts}"; FontInstall: "Bulgar Latin Mono Bold";          Flags: onlyifdoesntexist uninsneveruninstall
-Source: "..\..\fonts\BulgarLatinMono-Oblique.ttf";      DestDir: "{autofonts}"; FontInstall: "Bulgar Latin Mono Oblique";       Flags: onlyifdoesntexist uninsneveruninstall
-Source: "..\..\fonts\BulgarLatinMono-BoldOblique.ttf";  DestDir: "{autofonts}"; FontInstall: "Bulgar Latin Mono Bold Oblique";  Flags: onlyifdoesntexist uninsneveruninstall
+Source: "..\..\fonts\BulgarLatin-Regular.ttf";          DestDir: "{autofonts}"; FontInstall: "Bulgar Latin";                    Flags: ignoreversion uninsneveruninstall
+Source: "..\..\fonts\BulgarLatin-Bold.ttf";             DestDir: "{autofonts}"; FontInstall: "Bulgar Latin Bold";               Flags: ignoreversion uninsneveruninstall
+Source: "..\..\fonts\BulgarLatin-Oblique.ttf";          DestDir: "{autofonts}"; FontInstall: "Bulgar Latin Oblique";            Flags: ignoreversion uninsneveruninstall
+Source: "..\..\fonts\BulgarLatin-BoldOblique.ttf";      DestDir: "{autofonts}"; FontInstall: "Bulgar Latin Bold Oblique";       Flags: ignoreversion uninsneveruninstall
+Source: "..\..\fonts\BulgarLatinSerif-Regular.ttf";     DestDir: "{autofonts}"; FontInstall: "Bulgar Latin Serif";              Flags: ignoreversion uninsneveruninstall
+Source: "..\..\fonts\BulgarLatinSerif-Bold.ttf";        DestDir: "{autofonts}"; FontInstall: "Bulgar Latin Serif Bold";         Flags: ignoreversion uninsneveruninstall
+Source: "..\..\fonts\BulgarLatinSerif-Italic.ttf";      DestDir: "{autofonts}"; FontInstall: "Bulgar Latin Serif Italic";       Flags: ignoreversion uninsneveruninstall
+Source: "..\..\fonts\BulgarLatinSerif-BoldItalic.ttf";  DestDir: "{autofonts}"; FontInstall: "Bulgar Latin Serif Bold Italic";  Flags: ignoreversion uninsneveruninstall
+Source: "..\..\fonts\BulgarLatinMono-Regular.ttf";      DestDir: "{autofonts}"; FontInstall: "Bulgar Latin Mono";               Flags: ignoreversion uninsneveruninstall
+Source: "..\..\fonts\BulgarLatinMono-Bold.ttf";         DestDir: "{autofonts}"; FontInstall: "Bulgar Latin Mono Bold";          Flags: ignoreversion uninsneveruninstall
+Source: "..\..\fonts\BulgarLatinMono-Oblique.ttf";      DestDir: "{autofonts}"; FontInstall: "Bulgar Latin Mono Oblique";       Flags: ignoreversion uninsneveruninstall
+Source: "..\..\fonts\BulgarLatinMono-BoldOblique.ttf";  DestDir: "{autofonts}"; FontInstall: "Bulgar Latin Mono Bold Oblique";  Flags: ignoreversion uninsneveruninstall
 Source: "..\..\fonts\LICENSE-DejaVu.txt";               DestDir: "{app}";       Flags: ignoreversion
 ; Клавиатурен пакет на MSKLC: MSI файловете четат DLL файловете от папките по архитектура до тях, структурата се запазва.
 Source: "..\dist\bulgar-latin-bgph\*"; DestDir: "{app}\keyboard"; Excludes: "README.md,README.lat.md,SHA256SUMS.txt"; Flags: recursesubdirs ignoreversion

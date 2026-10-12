@@ -471,15 +471,15 @@
   },
   "non_basic_latin_share_percent": 3.64,
   "non_basic_latin_share_if_y_for_j_percent": 5.22,
-  "latin_letters": 51116005,
+  "latin_letters": 51116044,
   "non_basic_latin_share_all_positions_percent": 4.77,
   "ja_ju": {
    "я": {
     "initial": 24827,
     "after_vowel": 493211,
-    "after_consonant": 355826,
+    "after_consonant": 355787,
     "other": 65,
-    "prefix_boundary": 13506
+    "prefix_boundary": 13545
    },
    "ю": {
     "initial": 17036,

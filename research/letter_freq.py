@@ -23,7 +23,7 @@ DJ_STEMS = ()
 # Формалното условие отпреди D-057 (над-/под-/пред- + ж, без оглед на корена): думите, които го изпълняват, но не са
 # под правилото, се изброяват за преглед (имена, глаголи с на-/по-/пре- + дж-).
 FORMAL_DJ_RE = re.compile(r"^((?:не|пре|по|за|из|раз|без|въз)*(?:над|под|пред))(ж)")
-# Корен изключение важи и след външните представки, които приема самото правило (понаджасвам, напредял).
+# Корен изключение важи и след външните представки, които приема самото правило (напредял).
 OUTER_DJ = r"(?:не|пре|по|за|из|раз|без|въз)*"
 OUTER_JA = r"(?:не|пре|по|за|до|на|при|про|след)*"
 WORD_RE = re.compile(r"[\u0400-\u04ff]+")
@@ -51,15 +51,39 @@ def iter_sentences(path):
             for line in fh:
                 yield line
 
-# Същото като D-049 / CONSONANTS в src/translit.js: след тези букви я/ю е една гласна (ä/ü); иначе са два звука (ja/ju).
+# Същото като D-049 / CONSONANTS в src/translit.js: след тези букви я/ю стават една буква (ä/ü: гласна + мекост); иначе се пишат ja/ju.
 CONSONANTS = set("бвгджзклмнпрстфхцчшщ")
 VOWELS = set("аъоуеиюяѝ")
-# Същото като D-050 / JA_BOUNDARY_RE в src/translit.js: след представка я/ю в началото на корена са два звука (ja/ju).
+# Същото като D-050 / JA_BOUNDARY_RE в src/translit.js: след представка я/ю в началото на корена се пишат ja/ju.
 JA_BOUNDARY_RE = re.compile(r"^((?:не|пре|по|за|до|на|при|про|след)*(?:(?:об|из|пред|от)(?=яв)|(?:об|из|раз)(?=ясн)|(?:об|из|раз|под|над|пред|от|без)(?=яд|яж|ям$|ял(?:а|и|о|ата|ия|ият|ите|ото)?$)|(?:об|из|раз|под)(?=язд|яжд)|(?:об|раз|из)(?=юзд)|из(?=ящ|юд)|пред(?=яст)|раз(?=яр)|об(?=ят)))([яю])")
 # Същото като JA_BOUNDARY_STEMS в src/translit.js: причастия на -ял, които не са представка + ям.
 JA_BOUNDARY_STEMS = ("предял", "заразял", "поразял")
 DJ_STEM_RE = re.compile("^" + OUTER_DJ + "(?:" + "|".join(DJ_STEMS) + ")") if DJ_STEMS else None
 JA_STEM_RE = re.compile("^" + OUTER_JA + "(?:" + "|".join(JA_BOUNDARY_STEMS) + ")")
+# Същото като D-062 в src/translit.js: втората съставка на сложна дума се смята за начало на дума. Първата съставка
+# е поне три букви и завършва на -о/-е или е една от изброените; остатъкът сам попада под правилото за граница.
+COMPOUND_VOWELS = "ое"
+COMPOUND_FIRSTS = ("полу", "гала")
+
+def boundary_cut(w):
+    """Мястото на разреза след представката (0, ако няма граница) и кое правило е: 'дж', 'яю' или None."""
+    def at(start):
+        rest = w[start:]
+        if not (DJ_STEM_RE and DJ_STEM_RE.match(rest)):
+            m = BOUNDARY_RE.match(rest)
+            if m: return start + m.end(1), "дж"
+        if not JA_STEM_RE.match(rest):
+            m = JA_BOUNDARY_RE.match(rest)
+            if m: return start + m.end(1), "яю"
+        return 0, None
+    cut, kind = at(0)
+    i = 3
+    while not cut and i <= len(w) - 3:
+        first = w[:i]
+        if first[-1] in COMPOUND_VOWELS or first in COMPOUND_FIRSTS:
+            cut, kind = at(i)
+        i += 1
+    return cut, kind
 POS_KEYS = ["я_boundary", "ю_boundary", "я_initial", "я_after_vowel", "я_after_consonant", "я_other", "ю_initial", "ю_after_vowel", "ю_after_consonant", "ю_other", "йа", "йу"]
 
 def count_file(path):
@@ -77,13 +101,14 @@ def count_file(path):
             w = orig.lower()
             for k in ex:
                 if k in w: ex[k][orig] += w.count(k)
-            if 'дж' in w and BOUNDARY_RE.match(w) and not (DJ_STEM_RE and DJ_STEM_RE.match(w)):
+            cut, kind = boundary_cut(w) if ('дж' in w or 'я' in w or 'ю' in w) else (0, None)
+            if kind == "дж":
                 bg['дж_boundary'] += 1; bw["дж"][orig] += 1
             elif 'дж' in w and FORMAL_DJ_RE.match(w):
                 bw["дж_formal"][orig] += 1
             if 'я' in w or 'ю' in w:
-                jb = None if JA_STEM_RE.match(w) else JA_BOUNDARY_RE.match(w)
-                cut = jb.end(1) if jb else -1
+                jb = kind == "яю"
+                cut = cut if jb else -1
                 if jb: bw["яю"][w] += 1
                 for i, ch in enumerate(w):
                     if i == cut:

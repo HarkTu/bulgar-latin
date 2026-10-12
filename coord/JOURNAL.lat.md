@@ -1116,3 +1116,9 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 - Napraveno: po ukazanie na potrebitelä sa svereni 56 pozovavanija po pyrvoiztočnicite i sa popraveni 14 stranici ili obhvati i dve tvyrdenija bez opora v iztočnika; v razdel 2 e dobaven abzac za anketata ot 1930 g. i za spora ot 2000 – 2001 g. s tri novi zapisa v literaturata. Popravkata na visočinata na ď e samo v rabotnoto kopie na `build_fonts.py` (bez commit i bez novi šriftove – ukazanie na potrebitelä).
 - Proverka: `npm test` 49/49; `build:docs`, `build:lat` minavat.
 - Commit: tozi commit (bez `build_fonts.py`).
+
+## 2026-10-12 20:30 · claude · T-058 vtora partija: haštag, složni dumi, rešenija D-060 – D-063, šriftove 1.1, instalacionen fajl 0.3.4
+- Napraveno: po rešenijata na potrebitelä – `haštag`/`heštag` v spisyka na izklüčenijata i ograničenieto v teksta (D-061); pravilo za vtorata systavka na složna duma v preobrazuvatelä, v `letter_freq.py` i v razdel 12 (D-062); novi rešenija i beležki v `DECISIONS.md` (D-060); hačekyt na ď se pobira vyv visočinata na šrifta, šriftove 1.1, instalacionen fajl 0.3.4 kompiliran i instaliran (D-063); 0.3.3 ošte stoi v `release/` i se iztriva sled potvyrždenie ot potrebitelä. Latinskite vmykvanija sa opisani kato ograničenie; mehanizym näma.
+- Proverka: testovete sa pisani predi praviloto (dva ne minavaha); `npm test` 50/50; rečnikyt, spisykyt s dumi, korpusnoto prebrojavane, šriftovete, dokumentite i kopijata na latinica sa porodeni otnovo; ISCC izhod 0; tiho instalirane izhod 0, versija 0.3.4 v registyra.
+- Beležka: časovite otmetki na predišnite zapisi za T-058 (19:25 – 20:40) izprevarvat sistemnija časovnik; tozi e po časovnika.
+- Commit: tozi commit; syobštenieto v INBOX – otdelno.

@@ -4,7 +4,7 @@
 
 | Fajl | Versija | Sydyržanie |
 |---|---|---|
-| `BulgarLatin-Setup-0.3.3.exe` | 0.3.3 (2026-10-11) | **Aktualna.** Sprämo 0.3.1: obnoven pravopisen rečnik (popravenite pravila za granica – `nadäsno`, `nadjal`, `izjuden`, `Naďib`; pravilnite formi na `хвърлей`; 867 137 slovoformi) i po-jasno syobštenie na poslednata stranica. 12 šrifta + klaviaturna podredba za Windows (64 i 32 bita) + pravopisen rečnik (Hunspell; kopira se v `C:\ProgramData\BulgarLatin\hunspell\`, za upotrebata vž. `README.txt` tam). Azbukata e s 30 bukvi; я/ю spored pozicijata sa `ja`/`ju` i `ä`/`ü`. |
+| `BulgarLatin-Setup-0.3.4.exe` | 0.3.4 (2026-10-12) | **Aktualna.** Sprämo 0.3.3: šriftovete sa versija 1.1 – hačekyt na `ď` veče se pobira vyv visočinata na šrifta i ne se podräzva v programi, koito režat po reda; pri nadgraždane instaliranite šriftove se podmenät (predi ostavaha starite). Pravopisnijat rečnik sledva praviloto za složnite dumi (`samoizjava`, `samoobjavä`, `poluizjam`; D-062). 12 šrifta + klaviaturna podredba za Windows (64 i 32 bita) + pravopisen rečnik (Hunspell; kopira se v `C:\ProgramData\BulgarLatin\hunspell\`, za upotrebata vž. `README.txt` tam). Azbukata e s 30 bukvi; я/ю spored pozicijata sa `ja`/`ju` i `ä`/`ü`. |
 
 Instalirane: startirajte fajla i dajte administratorsko potvyrždenie. Tyj kato paketyt ne e podpisan, SmartScreen
 može da pokaže „Windows zaštiti vašija kompütyr“: „Poveče informacija → Izpylni vypreki tova“. Za celostta sravnete

@@ -1,1 +1,1 @@
-1aece72cb877e987a39bf663e68d596d2e42ea576d673caff3d80d8ee724218a *BulgarLatin-Setup-0.3.3.exe
+3731a558e0ad90d17e391d11d34ca2863ea196f64eb79b24b5f59d8961c32c03 *BulgarLatin-Setup-0.3.4.exe

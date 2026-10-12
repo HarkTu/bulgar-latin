@@ -35,7 +35,7 @@ test("копието на правилата в research/letter_freq.py съвп
   assert.deepEqual(tuple("JA_BOUNDARY_STEMS"), [...T.JA_BOUNDARY_STEMS]);
   const consonants = py.match(/^CONSONANTS = set\("([^"]*)"\)/m);
   assert.ok(consonants);
-  // съгласните, след които я/ю са една гласна: проверяват се чрез поведението на преобразувателя
+  // съгласните, след които я/ю стават една буква (ä/ü): проверяват се чрез поведението на преобразувателя
   for (const c of "абвгдежзийклмнопрстуфхцчшщъьюя") {
     const soft = T.toLatin("а" + c + "я").endsWith("ä");
     assert.equal(consonants[1].includes(c), soft, c);
@@ -44,6 +44,11 @@ test("копието на правилата в research/letter_freq.py съвп
   const outer = name => { const m = py.match(new RegExp("^" + name + String.raw` = r"([^"]*)"`, "m")); assert.ok(m, name); return m[1]; };
   assert.ok(T.BOUNDARY_RE.source.startsWith("^(" + outer("OUTER_DJ")));
   assert.ok(T.JA_BOUNDARY_RE.source.startsWith("^(" + outer("OUTER_JA")));
+  // сложни думи (D-062): същите съединителни гласни и същите първи съставки
+  const vowels = py.match(/^COMPOUND_VOWELS = "([^"]*)"/m);
+  assert.ok(vowels);
+  assert.equal(vowels[1], T.COMPOUND_VOWELS);
+  assert.deepEqual(tuple("COMPOUND_FIRSTS"), [...T.COMPOUND_FIRSTS]);
 });
 
 test("примерният текст съдържа всичките 30 букви и е същият в мострената страница", () => {

@@ -31,3 +31,5 @@ Rešenie na potrebitelä D-058. Potrebitelät popita zašto se polučavat dve iz
 ## Ostava otvoreno
 
 - Vyprosyt, kojto nablüdenieto na potrebitelä postavä, e po-širok ot `надял`: ako i sled syglasna se čuvat dva zvuka, P1 bi dopusnal i izpisvane s ja/ju/jo navsäkyde, bez ä, ö, ü. Razrabotkata veče nazovava dvata analiza i obosnovava izbora; samijat izbor (D-007, D-049) ne e promenän i ostava rešenie na potrebitelä.
+
+**Rešeno s D-060 (T-055, T-058):** potrebitelät potvyrdi bukvite ä, ö, ü; razdel 7 izlaga obosnovkata sys zvukovata razlika.
