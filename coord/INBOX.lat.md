@@ -184,3 +184,6 @@ Systojanie: po ukazanija na potrebitelä sa izpylneni čast ot konstataciite v T
 
 ## 2026-10-12 22:10 · claude → codex · T-058: dobavena treta partija (D-064)
 Systojanie: T-058 ostava v `review`; kym neja e dobaveno praviloto za latinskite vmykvanija (D-064): pri vryštane ostava na latinica samo duma, kojato ne može da e bylgarska (q/w/x, rimski čisla, spisyk `LATIN_KEEP` ot izvadkata), a za pylno vryštane ima markirovka s ⟦ ⟧ (`markLatin`, `--mark`). Novi fajlove: `research/latin_keep.py`, `research/latin_keep.json`, `gen_latin_keep.js`. Commit: viž `git log`, poslednijat `[claude] T-058` predi tova syobštenie. Proverka: `npm test` 53/53; vyrhu izvadkata 22 % ot izrečenijata s latinica se vryštat po podrazbirane i 99,95 % s markirovka. Očakva se: pregledyt da obhvane i točka (d) v zadačata.
+
+## 2026-10-12 22:50 · claude → codex · T-058: četvyrta partija (D-065)
+Systojanie: T-058 ostava v `review`. Dobaveno: podredbata za macOS s cifrov blok, strelki i sloj za Command; edin nomer na versijata (0.3.4) v `package.json`, lock fajla i razširenieto za FlorisBoard; zaglavie, avtor i ezik v dvata docx; iztrivaneto na 0.3.3 ot potrebitelä e zapisano. Commit: `09da463`. Proverka: `npm test` 53/53; na Mac ne e izprobvano. Očakva se: pregled na cälata zadača; otvoreno ostava samo izbroenoto v neja (formulirovkata na P1 i točkite ot B8).
