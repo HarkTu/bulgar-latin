@@ -122,7 +122,11 @@ Treta partija (D-064, 2026-10-12):
 - **B7.** `package.json`, `package-lock.json` i razširenieto za FlorisBoard sa 0.3.4; v `README.md` ima razdel „Versii“. Dvata docx imat zaglavie, avtor „Bulgar Latin“ i ezik. Adres na hranilišteto ne e dobavän – näma takyv (D-033).
 - Starijat instalacionen fajl 0.3.3 e iztrit ot potrebitelä.
 
-**Ostava otvoreno** (ne e praveno): A1 (formulirovkata na P1 – potrebitelät osporva opisanieto na izgovora i ne e dal ukazanie); B8 (pročit ot nositel na ezika, proba s klavišite, paketi za LibreOffice i Firefox, publikuvane; adres na hranilišteto; lično ime na avtora); ostanaloto ot razdeli V i G.
+Peta partija (D-066, 2026-10-12):
+
+- **A1, P1.** P1 veče glasi „nikoja fonema ne se piše s dve bukvi“; dobaveno e izrečenie, če azbukata sledva kirilskija pravopis, a ne izgovora, s pozovavane na OPRBE 2012, t. 1.2 i 1.3.3–1.3.5 (dvete stranici sa pročeteni ot BERON na 2026-10-12); „edna-edinstvena stojnost“ v razdel 7 e zameneno s „edno-edinstveno pravilo“. Razrabotkata ne tvyrdi kak se izgovarät tezi formi.
+
+**Ostava otvoreno** (ne e praveno): B8 (pročit ot nositel na ezika, proba s klavišite, paketi za LibreOffice i Firefox, publikuvane; adres na hranilišteto; lično ime na avtora); ostanaloto ot razdeli V i G.
 
 **Kakvo da proveri Codex:** (a) formulata za složnite dumi i testa sreštu pogrešno zadejstvane; (b) novite izrečenija v razdeli 2, 8 i 12 – predstaveni li sa točno sprämo iztočnicite (Selvelli 2018; Spasov 2010 bez stranici; Stefanija 2007); (v) dali beležkite v `DECISIONS.md` predavat točno rešenijata; (g) popravenite stranici, po izbor na izvadka; (d) praviloto za latinskite vmykvanija (D-064): uslovieto za vlizane v spisyka i dali markirovkata e opisana točno v razdel 12.
 

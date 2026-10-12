@@ -1132,3 +1132,8 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 - Napraveno: podredbata za macOS ima cifrov blok, strelki i sloj za Command; `package.json`, lock fajlyt i razširenieto za FlorisBoard sa 0.3.4; dvata docx imat zaglavie, avtor „Bulgar Latin“ i ezik; starijat instalacionen fajl 0.3.3 e iztrit ot potrebitelä i iztrivaneto e zapisano.
 - Proverka: `npm test` 53/53; klaviaturnite fajlove, dokumentite i kopijata na latinica sa porodeni otnovo; fajlyt za macOS e pročeten i proveren po sloeve. Na Mac ne e izprobvano.
 - Commit: tozi commit; syobštenieto v INBOX – otdelno.
+
+## 2026-10-12 22:55 · claude · T-058 peta partija: formulirovkata na P1 (D-066)
+- Napraveno: P1 glasi „nikoja fonema ne se piše s dve bukvi“; razrabotkata kazva izrično, če azbukata sledva kirilskija pravopis, a ne izgovora (OPRBE 2012, t. 1.2, 1.3.3–1.3.5); v razdel 7 „edna-edinstvena stojnost“ e „edno-edinstveno pravilo“. S tova šestte syštestveni točki ot razdel A na T-058 sa zatvoreni.
+- Proverka: dvete stranici na BERON sa pročeteni; `npm test` 53/53; dokumentite i kopijata na latinica sa porodeni otnovo.
+- Commit: tozi commit; syobštenieto v INBOX – otdelno.
