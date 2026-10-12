@@ -1111,3 +1111,8 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 - Proverka: `npm test` 49/49; generiranite fajlove otgovarät na izhodnite (porodeni otnovo, bez razlika).
 - Sledva: rešenie na potrebitelä koi točki da se izpylnät; zadačata e `blocked`.
 - Commit: tozi commit; syobštenieto v INBOX – otdelno.
+
+## 2026-10-12 20:40 · claude · T-058 stranicite v pozovavanijata; obštestvenite sporove v razdel 2
+- Napraveno: po ukazanie na potrebitelä sa svereni 56 pozovavanija po pyrvoiztočnicite i sa popraveni 14 stranici ili obhvati i dve tvyrdenija bez opora v iztočnika; v razdel 2 e dobaven abzac za anketata ot 1930 g. i za spora ot 2000 – 2001 g. s tri novi zapisa v literaturata. Popravkata na visočinata na ď e samo v rabotnoto kopie na `build_fonts.py` (bez commit i bez novi šriftove – ukazanie na potrebitelä).
+- Proverka: `npm test` 49/49; `build:docs`, `build:lat` minavat.
+- Commit: tozi commit (bez `build_fonts.py`).

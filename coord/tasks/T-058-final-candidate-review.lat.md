@@ -1,10 +1,10 @@
 ---
 id: T-058
 title: Pregled za finalna versija: konstatacii
-status: blocked
+status: in-progress
 owner: claude
 suggested: claude
-files: [coord/tasks/T-058-final-candidate-review.md]
+files: [coord/tasks/T-058-final-candidate-review.md, gen_thesis.js, docs/*.docx, research/trifonov2010_table1.csv, research/corpus-candidates.md, build_fonts.py]
 created: 2026-10-12
 updated: 2026-10-12
 ---
@@ -93,6 +93,16 @@ Ostanalite pozovavanija sys stranica (A4); istinski Hunspell; Node 22; macOS i A
 ## Beležki
 
 Surovite rezultati ot dvata pregleda sa vyv vremennata papka na sesijata i ne sa čast ot hranilišteto; tozi fajl e trajnijat zapis. Temata za izgovora na granicata predstavka – koren beše izklüčena ot pregleda, zaštoto e proverena s iztočnici v T-055 i T-056.
+
+## Izpylneno dotuk
+
+Ukazanie na potrebitelä ot 2026-10-12 (prevod ot turski): „dobavi v razdel 2 anketata ot 1930 g. i spora ot 2000 – 2001 g.“; „popravi visočinata na bukvata ď v šrifta, no ošte ne pravi commit i kompilacija“; „proveri i popravi stranicite v pozovavanijata“.
+
+- **A4, stranicite.** Svereni sa 56 pozovavanija sys stranica, paragraf, točka ili beležka po otpečatanite nomera v pyrvoiztočnicite. Popraveni sa 14 grešni stranici ili obhvati: Mladenova 2011 (295), Duličenko 2002 (204, 205), Nomachi 2016 (183; 185, bel. 15), Ivanov, Skordev, Dobrev 2010 (123; 121–122, 124–125), Trifonov 2010 (72, i v dvata fajla v `research/`), Blažev 1970 (839, 839–840; obhvat 833–842), Kostadinova 2011 (obhvat 76–85), ukrainskijat pravopis (s. 13–14). Dve tvyrdenija, koito iztočnikyt ne podkrepä, sa popraveni: „pyrvata nacionalna transliteracija“ (predi neja e sistemata ot 1956 g.) i ruskite primeri v razdel 12 (sega sa samo takiva, koito stojat v citiranite paragrafi; doslovnijat izraz e pripisan samo na izdanieto ot 2006 g.). S ugovorka ostavat: Pašov, Pašova 2000: 6 (četeno po tekstovija sloj na kopieto, izdatelstvoto ne e svereno); Nov pravopisen rečnik 2002: 18 (ot vtora ryka); belaruskijat zakon (po drugo kopie). Syštite stari stranici stojat v istoričeskite zapisi T-010 i T-056 – ne se prenapisvat.
+- **Razdel 2, obštestvenite sporove.** Nov abzac: anketata na „Bylgarska kniga“ ot 1930 g. po Selvelli 2018 (pročetena izcälo, s. 49–62) i sporyt okolo predloženieto na Kronštajner po Spasov 2010 (četen po publikacijata v mrežata, bez stranici – zapisano v literaturata) i Stefanija 2007: 271. Ne sa četeni i ne sa v literaturata: samata anketa, tekstovete na Kronštajner, sbornikyt ot Veliko Tyrnovo. Brojat na učastnicite v anketata i „mnozinstvo“ ne se tvyrdät, zaštoto iztočnikyt ne gi dava.
+- **B6, bukvata ď.** V `build_fonts.py` hačekyt se spleskva po vertikala i se približava do d, kogato inače minava objavenata visočina na šrifta; provereno v pametta za 12-te stila (vyrhyt e s edna edinica pod granicata). Po ukazanie na potrebitelä šriftovete NE sa porodeni otnovo i promänata v `build_fonts.py` NE e v commit.
+
+Ostanaloto ot razdeli A, B, V i G očakva rešenie na potrebitelä.
 
 ## Beležka za predavane
 

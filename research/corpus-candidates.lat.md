@@ -17,7 +17,7 @@ Problem: v razdel 5 na razrabotkata čestotite na ⟦ъ⟧ i ⟦й⟧ se izčisl
 - Razširena žurnalna versija (platena, tablicata ne moža da byde proverena): syštite avtori, "Research on
   Letter and Word Frequency in the Modern Bulgarian Language", *International Journal of
   Knowledge-Based Organizations* 2(3), 2012, 74–90, DOI 10.4018/ijkbo.2012070105.
-- Korpus (statijata ot 2010 g., s. 71): nad 1 090 497 slovoupotrebi; 37,14 % hudožestvena literatura,
+- Korpus (statijata ot 2010 g., s. 72): nad 1 090 497 slovoupotrebi; 37,14 % hudožestvena literatura,
   30,15 % naučni i naučnopopulärni tekstove, 13,08 % vestnici, 19,63 % pravni tekstove, oficialni
   bületini i drugi žanrove.
 - Tablica 1 (otnositelna čestota na bukvite, %): izvlečena ot tekstovija potok na PDF fajla; tyj kato etiketite
@@ -27,7 +27,7 @@ Problem: v razdel 5 na razrabotkata čestotite na ⟦ъ⟧ i ⟦й⟧ se izčisl
 - Stojnosti, nužni za razrabotkata: **ъ 1,832 %**, **й 0,590 %**, syotnošenie 3,1 („okolo tri pyti“ ✓).
   Osven tova ь 0,014 %, ю 0,138 %, я 1,957 %, щ 0,612 %, ш 0,615 %.
 - Ograničenie: etiketite s kirilski bukvi sa sypostaveni po izvod; tablicata v žurnalnata versija ne beše vidäna.
-  V razrabotkata se citira kato „tabl. 1, s. 71“; metodyt na sypostaväne e zapisan v tozi fajl.
+  V razrabotkata se citira kato „tabl. 1, s. 72“; metodyt na sypostaväne e zapisan v tozi fajl.
 
 ## B. Leipzig Corpora Collection (CC BY) — variant za vyzproizvodimo prebrojavane
 
@@ -63,7 +63,7 @@ Problem: v razdel 5 na razrabotkata čestotite na ⟦ъ⟧ i ⟦й⟧ se izčisl
 ## Preporyka
 
 1. Izrečenieto v §5 da se opre na A: „V korpus ot nad 1,09 mln. slovoupotrebi ... ⟦ъ⟧ 1,83 %,
-   ⟦й⟧ 0,59 % (Trifonov, Georgieva-Trifonova 2010: 71, tabl. 1)“; sobstvenoto prebrojavane na razrabotkata
+   ⟦й⟧ 0,59 % (Trifonov, Georgieva-Trifonova 2010: 72, tabl. 1)“; sobstvenoto prebrojavane na razrabotkata
    može da ostane kato vtorostepenen primer (zamestitelite {{Ъ%}}, {{Й%}}).
 2. Nezadylžitelno vtoro dokazatelstvo: vyzproizvodimo prebrojavane s B (nužno e odobrenie za iztegläne na 65–71 MB).
 3. C i D ne se spomenavat v razrabotkata.
