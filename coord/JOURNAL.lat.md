@@ -1149,7 +1149,12 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 - Proverka: testovete sa pisani predi popravkata (dva ne minavaha); `npm test` 53/53.
 - Commit: tozi commit; syobštenieto v INBOX – otdelno.
 
-## 2026-10-12 23:58 · claude · T-058 šesta partija: otloženite drebni točki
+## 2026-10-12 23:34 · claude · T-058 šesta partija: otloženite drebni točki
 - Napraveno: po ukazanie na potrebitelä sa popraveni vsički otloženi točki, koito ne iskat novi iztočnici (uvodyt, dovod (4) za št i šriftovata izvadka bez sobstvenite šriftove, ď i y v razdeli 5 i 8, redyt na literaturata, necitiranite paragrafi, komandnijat red pri vhod izvyn UTF-8, tri novi testa, `.gitattributes`, beležkite za Python, `compare.png`, zapisite na T-005, T-012, T-014, T-056, D-031). Četiri točki čakat sverka po iztočnici.
 - Proverka: testovete sa pisani predi popravkite; `npm test` 56/56; dokumentite, kopijata na latinica, šriftovata izvadka i `compare.png` sa porodeni otnovo.
 - Commit: tozi commit.
+
+## 2026-10-12 23:50 · claude · T-058 sedma partija: četirite točki s iztočnici
+- Napraveno: katoličeskata knižnina v Plovdivsko (razdel 2), znakyt s haček v sistemata na OON ot 1977 g. i dnešnoto položenie na OON i BGN/PCGN (razdeli 2 i 5), iztočnici za trite etimologii (razdeli 7 i 8), istorijata na ISO 9 (razdel 2); 12 novi zapisa v literaturata. Vsički citati sa svereni po pyrvoiztočnik osven Stančev 2023 (ot vtora ryka, otbeläzano) i pečatnija BDS 1596:1973 (nedostypen, otbeläzano).
+- Proverka: `npm test` 56/56; dokumentite i kopijata na latinica sa porodeni otnovo.
+- Commit: tozi commit; syobštenieto v INBOX – otdelno.

@@ -26,7 +26,7 @@
 | T-020 | [Клавиатура: българска фонетична основа + формат на MSKLC](tasks/T-020-klc-msklc-loading.md) | done | codex | codex | 2026-10-10 |
 | T-021 | [Клавиатура: разположи 31-те букви пряко върху клавишите](tasks/T-021-keyboard-digit-row.md) | done | codex | codex | 2026-10-10 |
 | T-022 | [Android: файл с подредба за HeliBoard](tasks/T-022-heliboard-layout.md) | done | codex | codex | 2026-10-10 |
-| T-023 | [Протокол: канал INBOX, правило за променено работно дърво](tasks/T-023-protokol-inbox.md) | done | claude | claude | 2026-10-10 |
+| T-023 | [Протокол: канал INBOX, правило за променено работно дърво](tasks/T-023-protocol-inbox.md) | done | claude | claude | 2026-10-10 |
 | T-024 | [Клавиатура за Windows: AltGr за символите](tasks/T-024-keyboard-symbols-altgr.md) | done | codex | codex | 2026-10-10 |
 | T-025 | [Тест за двупосочно преобразуване върху целия речник](tasks/T-025-dictionary-roundtrip-test.md) | done | claude | claude | 2026-10-10 |
 | T-026 | [Ограничаване на твърдението, README, requirements, таблица на поддръжката](tasks/T-026-claim-and-docs-hardening.md) | done | claude | claude | 2026-10-10 |

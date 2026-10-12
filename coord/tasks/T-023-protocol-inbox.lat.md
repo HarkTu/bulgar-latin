@@ -9,7 +9,7 @@ created: 2026-10-10
 updated: 2026-10-10
 ---
 
-<!-- Генерирано копие на латиница (Bulgar Latin) от T-023-protokol-inbox.md; не редактирай на ръка: npm run build:lat -->
+<!-- Генерирано копие на латиница (Bulgar Latin) от T-023-protocol-inbox.md; не редактирай на ръка: npm run build:lat -->
 
 ## Cel
 

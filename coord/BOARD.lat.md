@@ -28,7 +28,7 @@ Systojanija: `open`, `claimed`, `in-progress`, `review`, `done`, `blocked`. Podr
 | T-020 | [Klaviatura: bylgarska fonetična osnova + format na MSKLC](tasks/T-020-klc-msklc-loading.lat.md) | done | codex | codex | 2026-10-10 |
 | T-021 | [Klaviatura: razpoloži 31-te bukvi präko vyrhu klavišite](tasks/T-021-keyboard-digit-row.lat.md) | done | codex | codex | 2026-10-10 |
 | T-022 | [Android: fajl s podredba za HeliBoard](tasks/T-022-heliboard-layout.lat.md) | done | codex | codex | 2026-10-10 |
-| T-023 | [Protokol: kanal INBOX, pravilo za promeneno rabotno dyrvo](tasks/T-023-protokol-inbox.lat.md) | done | claude | claude | 2026-10-10 |
+| T-023 | [Protokol: kanal INBOX, pravilo za promeneno rabotno dyrvo](tasks/T-023-protocol-inbox.lat.md) | done | claude | claude | 2026-10-10 |
 | T-024 | [Klaviatura za Windows: AltGr za simvolite](tasks/T-024-keyboard-symbols-altgr.lat.md) | done | codex | codex | 2026-10-10 |
 | T-025 | [Test za dvuposočno preobrazuvane vyrhu celija rečnik](tasks/T-025-dictionary-roundtrip-test.lat.md) | done | claude | claude | 2026-10-10 |
 | T-026 | [Ograničavane na tvyrdenieto, README, requirements, tablica na poddryžkata](tasks/T-026-claim-and-docs-hardening.lat.md) | done | claude | claude | 2026-10-10 |
