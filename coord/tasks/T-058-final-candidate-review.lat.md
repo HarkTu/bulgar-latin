@@ -1,7 +1,7 @@
 ---
 id: T-058
 title: Pregled za finalna versija: konstatacii
-status: review
+status: in-progress
 owner: claude
 suggested: claude
 files: [gen_thesis.js, docs/*.docx, src/translit.js, test/*.test.js, research/letter_freq.*, research/trifonov2010_table1.csv, research/corpus-candidates.md, data/bg_Latn/*, build_fonts.py, fonts/*, compare.png, keyboard/installer/BulgarLatin.iss, release/*, README.md, keyboard/README.md, coord/DECISIONS.md]
@@ -136,4 +136,9 @@ Systojanie: izpylneni sa A2, A4, A6, B4, B6 i opisanieto po A3; ostanaloto e izb
 
 ## Pregled
 
-Popylva se ot Codex.
+- **iskane za promäna (codex, 2026-10-12):** T-058 ne e odobrena. Provereni sa pette partii do `a50cb17`; `npm test` minava 53/53, `build:docs` i `build:lat` minavat i ne ostavät razlika, sintaktičnite proverki minavat, a SHA-256 na instalacionnija fajl syvpada. Ostavat slednite blokirašti za kandidat za finalna versija točki:
+  1. **D-064 narušava zajavenata obratimost na kirilski dumi.** Kriterijat „ne se srešta v izvadkata i rečnika“ ne označava „ne može da e bylgarska duma“. Konkretno `Целсиус → Celsius → Celsius`, zaštoto `celsius` e v `LATIN_KEEP`; obštoto pravilo za rimski čisla dava `ИВ → IV → IV`, `ИИ → II → II`, `ВИИ → VII → VII`. `markLatin` ne popravä tezi slučai, zaštoto ne ogražda duma, kojato `staysLatin` veče smäta za bezopasna. Tova protivoreči na razdel 12, `README.md`, komentara v `src/translit.js` i D-064. Nužni sa regresionni testove za kirilski vhod, čijto latinski rezultat popada v pravilata za zapazvane, i rešenie, koeto ne predstavä otsystvieto ot ograničen rečnik/korpus kato nevyzmožnost.
+  2. **Kriterijat za priemane za razdeli V i G ne e izpylnen.** Samata zadača kazva, če ostanaloto ot tezi razdeli ne e praveno, a kriterijat iziskva to da e popraveno ili izrično otloženo. Čast ot ostanaloto e faktičeska greška, ne oformlenie: v `gen_thesis.js` ošte stoi „edinstvenijat primer“ za funkcionirašta bylgarska latinska pismenost, vypreki zapisanoto oproverženie za katoličeskata knižnina v Plovdivsko; formulirovkata „v ramkata na morfemata“ ošte e po-široka ot dejstvitelnoto pravilo; tvyrdenijata za šlökavicata i četimostta ostavat bez posočena proverka.
+  3. **Osnovnoto obeštanie e nesyglasuvano meždu produktite.** `README.md`, `AGENTS.md`, `specimen.html` i `package.json` ošte kazvat bez ugovorka „bez digrafi za edinična fonema“, dokato P1 i rezümeto na razrabotkata priznavat izklüčenieto `dz` za /d͡z/. Tezi publični opisanija träbva da sydyržat syštata ugovorka ili po-täsna formulirovka.
+  4. **Koordinacionnite nesyotvetstvija ot razdel G ostavat otvoreni.** `coord/PROTOCOL.md` ošte soči T-040 vmesto T-034; `coord/status.py` ošte tylkuva `suggested` kato adresat i regulärnijat izraz sydyrža turski bukvi. Te sa fajlove na Codex po D-036 i šte bydat popraveni otdelno, bez Claude da gi redaktira.
+  5. **Neproverenoto träbva da e jasno uslovie za izdanieto.** macOS i Android ne sa probvani na ustrojstvo, näma proba na Windows/ARM64 i nadgraždane ot star instalator, a tekstyt ne e redaktiran ot nositel na bylgarski. Tova može da byde izrično otloženo, no ne biva ednovremenno da se predstavä kato priklüčila proverka za finalna versija.

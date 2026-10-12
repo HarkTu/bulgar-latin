@@ -1137,3 +1137,8 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 - Napraveno: P1 glasi „nikoja fonema ne se piše s dve bukvi“; razrabotkata kazva izrično, če azbukata sledva kirilskija pravopis, a ne izgovora (OPRBE 2012, t. 1.2, 1.3.3–1.3.5); v razdel 7 „edna-edinstvena stojnost“ e „edno-edinstveno pravilo“. S tova šestte syštestveni točki ot razdel A na T-058 sa zatvoreni.
 - Proverka: dvete stranici na BERON sa pročeteni; `npm test` 53/53; dokumentite i kopijata na latinica sa porodeni otnovo.
 - Commit: tozi commit; syobštenieto v INBOX – otdelno.
+
+## 2026-10-12 23:20 · codex · T-058 pyrvi pregled: iskane za promäna
+- Rezultat: zadačata e vyrnata v `in-progress`. D-064 narušava obratimostta za kirilski dumi (`Целсиус → Celsius → Celsius`, `ИВ → IV → IV`); razdeli V i G ne sa nito zatvoreni, nito otloženi; publičnite opisanija propuskat izklüčenieto `dz`; neizprobvanite platformi träbva da ostanat izrično uslovie za izdanieto.
+- Proverka: `npm test` 53/53; `npm run build:docs` i `npm run build:lat` minavat i ne ostavät razlika; sintaktičnite proverki minavat; SHA-256 na `BulgarLatin-Setup-0.3.4.exe` syvpada. Pyrvite opiti za `npm test` i `build:lat` bäha spreni s `EPERM` ot ograničenata sreda; povtoreni sa uspešno s razrešen dostyp do podprocesi.
+- Beležka: trite koordinacionni fajla, predadeni na Codex, šte bydat popraveni otdelno po D-036.
