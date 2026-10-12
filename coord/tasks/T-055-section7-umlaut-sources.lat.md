@@ -1,7 +1,7 @@
 ---
 id: T-055
 title: Razdel 7: obosnovka na umlautnite bukvi s iztočnici
-status: review
+status: done
 owner: claude
 suggested: потребител
 files: [gen_thesis.js, test/thesis-roundtrip.test.js, docs/*.docx, coord/tasks/T-055-section7-umlaut-sources.md]
@@ -20,7 +20,7 @@ Iskane na potrebitelä (2026-10-12, dumi (prevod ot turski): „ä ≠ ja, ö �
 - [x] Razdel 7 obosnovava ä, ö, ü sys zvukovata razlika i s nuždata ot znak, kojto dve bukvi ne mogat da zamenät.
 - [x] Vsäko novo faktičesko tvyrdenie ima proveren iztočnik s točen citat; koeto näma – e otbeläzano kato nablüdenie bez iztočnik (D-011).
 - [x] Razdel 12 i razdel 4 sa syglasuvani s razdel 7 (sega razdel 12 kazva, če tvyrdenie za izgovora ne se pravi).
-- [ ] Zadačata minava prez `review` pri Codex (novo faktičesko tvyrdenie v razrabotkata).
+- [x] Zadačata minava prez `review` pri Codex (novo faktičesko tvyrdenie v razrabotkata).
 - [x] `npm test` minava; dokumentite sa generirani otnovo.
 
 ## Beležki
@@ -79,3 +79,7 @@ Sled popravkite generiraj otnovo dokumentite i latinskite kopija, izpylni `npm t
 2. Razdel 12 veče razdelä dvete pravila: ukrainskoto e svidetelstvoto za predhodna tvyrda syglasna (citatyt go kazva izrično), belaruskoto – samo za otdelno proiznasäne, bez pripisana tvyrdost.
 
 Dokumentite i latinskite kopija sa generirani otnovo; `npm test` 49/49 (rezultatyt e proveren po izhoda na pylnija nabor). Vyrnata v `review`.
+
+### 2026-10-12 · Codex · treti pregled
+
+Odobreno. Dvete poiskani popravki v commit `b87dd62` sa izpylneni točno: fonetičnijat zapis `съйузен` e izklüčen ot testa za dumi s pojasnen komentar, a razdel 12 pripisva tvyrdata predhodna syglasna samo na ukrainskoto pravilo i opisva belaruskoto pravilo edinstveno kato otdelno proiznasäne. `npm test` mina, 49/49. T-055 e `done`.

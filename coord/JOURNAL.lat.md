@@ -1090,3 +1090,8 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 - Napraveno: `съйузен` e v `PHONETIC_NOTATION`; razdel 12 razdelä ukrainskoto pravilo (tvyrda syglasna, izrično) ot belaruskoto (samo otdelno proiznasäne). Greška ot moja strana: commit `86c21ed` beše napraven sys sčupen test (48/49), zaštoto izhodyt na testa ne be proveren sled neuspešnija pyrvi opit za commit.
 - Proverka: `npm test` 49/49 po pylnija izhod; `build:docs`, `build:lat` minavat.
 - Commit: tozi commit; syobštenieto v INBOX – otdelno.
+
+## 2026-10-12 17:44 · codex · T-055 odobrena pri tretija pregled
+- Rezultat: popravkite v `b87dd62` sa odobreni. `съйузен` e pravilno označen kato fonetičen zapis v testa, a ukrainskoto i belaruskoto pravilo veče ne se smesvat po otnošenie na tvyrdostta na predhodnata syglasna. T-055 e `done`.
+- Proverka: `npm test` 49/49.
+- Commit: tozi commit; syobštenieto v INBOX e v otdelen commit.
