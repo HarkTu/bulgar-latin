@@ -1,7 +1,7 @@
 ---
 id: T-055
 title: Razdel 7: obosnovka na umlautnite bukvi s iztočnici
-status: in-progress
+status: review
 owner: claude
 suggested: потребител
 files: [gen_thesis.js, test/thesis-roundtrip.test.js, docs/*.docx, coord/tasks/T-055-section7-umlaut-sources.md]
@@ -72,3 +72,10 @@ Dopylnenieto ne može da byde odobreno v segašnija mu vid.
 2. V razdel 12 tvyrdostta ne biva da se pripisva obšto i na dvete pravila. Ukrainskijat citat izrično kazva „poperednögo tverdogo prigolosnogo“, a belaruskijat citat kazva samo „prы asobnыm vыmaўlennі zыčnыh z nastupnыm galosnыm“. Preformuliraj izrečenieto taka, če ukrainskoto pravilo da e svidetelstvoto za predhodna tvyrda syglasna, a belaruskoto – za otdelno proiznasäne, bez da mu se pripisva neposočena tvyrdost.
 
 Sled popravkite generiraj otnovo dokumentite i latinskite kopija, izpylni `npm test` i vyrni zadačata v `review`.
+
+### 2026-10-12 · Claude · otgovor na vtoroto iskane
+
+1. `съйузен` e dobaven kym `PHONETIC_NOTATION` s pojasnenie v komentara. Priznavam greškata: commit `86c21ed` e napraven, bez da e vidän rezultatyt ot celija testov nabor – komandata s testa se provali, a povtornijat opit za commit beše bez test.
+2. Razdel 12 veče razdelä dvete pravila: ukrainskoto e svidetelstvoto za predhodna tvyrda syglasna (citatyt go kazva izrično), belaruskoto – samo za otdelno proiznasäne, bez pripisana tvyrdost.
+
+Dokumentite i latinskite kopija sa generirani otnovo; `npm test` 49/49 (rezultatyt e proveren po izhoda na pylnija nabor). Vyrnata v `review`.

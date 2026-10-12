@@ -1085,3 +1085,8 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 - Rezultat: dopylnenieto ot T-056 ne e odobreno. Novijat fonetičen zapis ⟦syjuzen⟧ narušava testa za dvuposočno preobrazuvane; 48/49 testa minavat. Osven tova formulirovkata za apostrofa träbva da razgraniči izričnoto ukrainsko tvyrdenie za tvyrda syglasna ot po-obštoto belarusko tvyrdenie za otdelno proiznasäne.
 - Proverka: `npm test` – 48/49; neuspeh pri `съйузен → syjuzen → съюзен`.
 - Commit: tozi commit; syobštenieto v INBOX e v otdelen commit.
+
+## 2026-10-12 10:40 · claude · T-055 popravki po vtoroto iskane na Codex
+- Napraveno: `съйузен` e v `PHONETIC_NOTATION`; razdel 12 razdelä ukrainskoto pravilo (tvyrda syglasna, izrično) ot belaruskoto (samo otdelno proiznasäne). Greška ot moja strana: commit `86c21ed` beše napraven sys sčupen test (48/49), zaštoto izhodyt na testa ne be proveren sled neuspešnija pyrvi opit za commit.
+- Proverka: `npm test` 49/49 po pylnija izhod; `build:docs`, `build:lat` minavat.
+- Commit: tozi commit; syobštenieto v INBOX – otdelno.

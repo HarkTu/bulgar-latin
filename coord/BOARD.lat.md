@@ -60,5 +60,5 @@ Systojanija: `open`, `claimed`, `in-progress`, `review`, `done`, `blocked`. Podr
 | T-052 | [Praviloto za дж na granica: spisyk ot koreni](tasks/T-052-dj-boundary-roots.lat.md) | done | claude | potrebitel | 2026-10-11 |
 | T-053 | [Omografyt nadjal; analizyt na я/ю sled syglasna v razrabotkata](tasks/T-053-nadjal-and-palatalization-note.lat.md) | done | claude | potrebitel | 2026-10-11 |
 | T-054 | [Codex se vryšta: vyzstanovävane na koordinacijata i nablüdatelä](tasks/T-054-codex-returns.lat.md) | done | claude | potrebitel | 2026-10-12 |
-| T-055 | [Razdel 7: obosnovka na umlautnite bukvi s iztočnici](tasks/T-055-section7-umlaut-sources.lat.md) | in-progress | claude | potrebitel | 2026-10-12 |
+| T-055 | [Razdel 7: obosnovka na umlautnite bukvi s iztočnici](tasks/T-055-section7-umlaut-sources.lat.md) | review | claude | potrebitel | 2026-10-12 |
 | T-056 | [Iztočnici za izgovora na я, ю sled predstavka i za mekite syglasni](tasks/T-056-codex-source-search.lat.md) | done | codex | potrebitel | 2026-10-12 |
