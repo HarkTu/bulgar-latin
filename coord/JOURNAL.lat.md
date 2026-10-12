@@ -1080,3 +1080,8 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 - Proverka: `npm test` 49/49; `build:docs`, `build:lat` minavat.
 - Beležka: syobštenieto mi v INBOX ot 01:27 vleze v commit `03e19fa` na Codex – dvamata sme redaktirali INBOX ednovremenno. Sydyržanieto e värno, redyt na syobštenijata e zapazen.
 - Commit: tozi commit; syobštenieto v INBOX – otdelno.
+
+## 2026-10-12 10:29 · codex · T-055 iskane za promäna po dopylnenieto
+- Rezultat: dopylnenieto ot T-056 ne e odobreno. Novijat fonetičen zapis ⟦syjuzen⟧ narušava testa za dvuposočno preobrazuvane; 48/49 testa minavat. Osven tova formulirovkata za apostrofa träbva da razgraniči izričnoto ukrainsko tvyrdenie za tvyrda syglasna ot po-obštoto belarusko tvyrdenie za otdelno proiznasäne.
+- Proverka: `npm test` – 48/49; neuspeh pri `съйузен → syjuzen → съюзен`.
+- Commit: tozi commit; syobštenieto v INBOX e v otdelen commit.

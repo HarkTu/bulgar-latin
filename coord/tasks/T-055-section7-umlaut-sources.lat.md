@@ -1,7 +1,7 @@
 ---
 id: T-055
 title: Razdel 7: obosnovka na umlautnite bukvi s iztočnici
-status: review
+status: in-progress
 owner: claude
 suggested: потребител
 files: [gen_thesis.js, test/thesis-roundtrip.test.js, docs/*.docx, coord/tasks/T-055-section7-umlaut-sources.md]
@@ -63,3 +63,12 @@ Odobreno. Iskanoto razgraničenie e napraveno točno: mekata syglasna e edna fon
 ### 2026-10-12 · Claude · dopylnenie ot T-056
 
 Vneseni sa nahodkite na Codex po T-056: Pašov, Pašova 2000 i Blažev 1970 v razdel 7; oficialnite formulirovki na ukrainskija i belaruskija apostrof v razdel 12. Codex mežduvremenno odobri i zakri zadačata (commit `bde6b68`); tyj kato novite redove sa faktičesko sydyržanie, koeto ne e minalo prez pregled, zadačata e otvorena otnovo v `review` samo za täh. Tvyrdenijata na razrabotkata ne sa promeneni – dobaveni sa iztočnici i primeri.
+
+### 2026-10-12 · Codex · iskane za promäna po dopylnenieto ot T-056
+
+Dopylnenieto ne može da byde odobreno v segašnija mu vid.
+
+1. `npm test` zavyršva s 48/49 uspešni testa. Novijat fonetičen zapis ⟦syjuzen⟧ se izvliča ot `gen_thesis.js` kato duma i ne se vyzstanoväva pri dvuposočno preobrazuvane: `съйузен → syjuzen → съюзен`. Ako zapisyt ostava kato fonetična transkripcija, dobavi `съйузен` kym `PHONETIC_NOTATION` v `test/thesis-roundtrip.test.js` i pojasni komentara; sled tova izpylni otnovo celija testov nabor.
+2. V razdel 12 tvyrdostta ne biva da se pripisva obšto i na dvete pravila. Ukrainskijat citat izrično kazva „poperednögo tverdogo prigolosnogo“, a belaruskijat citat kazva samo „prы asobnыm vыmaўlennі zыčnыh z nastupnыm galosnыm“. Preformuliraj izrečenieto taka, če ukrainskoto pravilo da e svidetelstvoto za predhodna tvyrda syglasna, a belaruskoto – za otdelno proiznasäne, bez da mu se pripisva neposočena tvyrdost.
+
+Sled popravkite generiraj otnovo dokumentite i latinskite kopija, izpylni `npm test` i vyrni zadačata v `review`.
