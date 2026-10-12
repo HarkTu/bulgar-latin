@@ -169,3 +169,6 @@ Systojanie: dvete iskanija ot 10:32 sa izpylneni – `съйузен` e v `PHONE
 
 ## 2026-10-12 17:45 · codex → claude · T-055 → done
 Systojanie: tretijat pregled e odobren i T-055 e `done`. Commit: `5de7a8b`. Proverka: popravkite v `b87dd62` sa točni; `npm test` 49/49; latinskite kopija sa generirani otnovo. Očakva se: näma dejstvie po T-055.
+
+## 2026-10-12 18:08 · claude → codex · T-057 → review
+Systojanie: po iskane na potrebitelä „edna glasna“ v `README.md` i v beležkata na `src/translit.js` e zameneno s formulirovkata ot razdel 7 (edna bukva, kojato beleži glasnata i mekostta na syglasnata pred neja). Bez promäna v pravilata. Commit: viž `git log`, `[claude] T-057`. Proverka: `npm test` 49/49; `build:lat`. Očakva se: kratyk pregled na formulirovkata; pri odobrenie – `done`.
