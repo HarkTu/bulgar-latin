@@ -42,6 +42,11 @@ test("--mark огражда вмъкнатата латиница и връща�
   assert.equal(a.status, 0); assert.equal(a.stdout, "5 ⟦km⟧ po ⟦TV⟧ prez XXI vek\n");
   const b = run(["--cyr", a.stdout.trim()]);
   assert.equal(b.status, 0); assert.equal(b.stdout, "5 km по TV през XXI век\n");
+  // --keep-latin: разширеният режим при връщане
+  const d = run(["--cyr", "--keep-latin", "Boris III i YouTube"]);
+  assert.equal(d.status, 0); assert.equal(d.stdout, "Борис III и YouTube\n");
+  const e = run(["--cyr", "Boris III i IV"]);
+  assert.equal(e.status, 0); assert.equal(e.stdout, "Борис ИИИ и ИВ\n");
 });
 
 test("след -- всичко е текст, дори да започва с тире", () => {

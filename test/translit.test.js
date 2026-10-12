@@ -92,31 +92,40 @@ test("втората съставка на сложна дума се смята
   }
 });
 
-test("латиница в кирилски текст: общи правила, списък и маркировка (D-064)", () => {
+test("латиница в кирилски текст: сигурни правила, разширен режим и маркировка (D-064)", () => {
   const back = s => toCyrillic(toLatin(s));
-  // думи с буква извън азбуката (q, w, x) остават изцяло на латиница
+  // По подразбиране остава на латиница само дума, която никоя кирилска дума не може да даде:
+  // с буква извън азбуката (q, w, x) и римско число с X.
   assert.equal(back("гледа WWE и ползва Windows"), "гледа WWE и ползва Windows");
   assert.equal(toCyrillic("BMW"), "BMW");
-  // римски числа с X и еднозначните без X (II, III, IV, VII, VIII)
-  assert.equal(back("през XXI век Борис III и Иван Асен II"), "през XXI век Борис III и Иван Асен II");
-  assert.equal(back("XIX, XVIII, IV, VII и VIII"), "XIX, XVIII, IV, VII и VIII");
-  // думи от списъка LATIN_KEEP, без оглед на регистъра
-  assert.equal(back("YouTube, Google и COVID"), "YouTube, Google и COVID");
-  assert.equal(back("covid и Covid"), "covid и Covid");
-  // двусмислените остават български: в списъка няма нищо, което може да е българска дума или съкращение
-  assert.equal(toCyrillic("IT, TV, NATO, VI, I, V"), "ИТ, ТВ, НАТО, ВИ, И, В");
-  assert.equal(back("ВИ, ИТ и НАТО"), "ВИ, ИТ и НАТО");
-  // мерните единици се пишат и с кирилица, и с латиница: без маркировка се четат като кирилица
+  assert.equal(back("през XXI век, XIX и XVIII"), "през XXI век, XIX и XVIII");
+  // Регресия (преглед на Codex): кирилска дума, чийто латински вид прилича на латинска дума или на римско число,
+  // се връща на кирилица – отсъствието от речника и от извадката не значи, че думата е невъзможна.
+  for (const w of ["Целсиус", "ИВ", "ИИ", "ВИИ", "ВИИИ", "ИИИ", "ВИ", "ИТ", "НАТО", "Гоогле", "цовид"]) {
+    assert.equal(back(w), w, w);
+    assert.equal(toCyrillic(toLatin(w, { markLatin: true })), w, w + " (с маркировка)");
+  }
+  // всичко двусмислено се чете като български текст
+  assert.equal(toCyrillic("IT, TV, NATO, VI, I, V, II, IV"), "ИТ, ТВ, НАТО, ВИ, И, В, ИИ, ИВ");
   assert.equal(back("5 км"), "5 км");
   assert.equal(back("5 km"), "5 км");
-  // правилата и списъкът се изключват с keepLatin: false
+  // сигурните правила се изключват с keepLatin: false
   assert.equal(toCyrillic("XXI", { keepLatin: false }), "XXИ");
-  // допълнителни думи: opts.latinWords
+
+  // Разширен режим (по избор, евристика): списъкът LATIN_KEEP и римските II, III, IV, VII, VIII остават на латиница.
+  const ext = { keepLatin: "extended" };
+  assert.equal(toCyrillic("Boris III gleda YouTube, Google i COVID", ext), "Борис III гледа YouTube, Google и COVID");
+  assert.equal(toCyrillic("covid, IV, VII", ext), "covid, IV, VII");
+  assert.equal(toCyrillic("IT, TV, VI, I, V", ext), "ИТ, ТВ, ВИ, И, В");
+  // цената на разширения режим: кирилска дума със същия латински вид остава на латиница
+  assert.equal(toCyrillic(toLatin("ИВ"), ext), "IV");
+  // допълнителни думи: opts.latinWords (във всеки режим)
   assert.equal(toCyrillic("5 km", { latinWords: ["km"] }), "5 km");
 
-  // маркировка: с markLatin латинските думи, които иначе не биха се върнали, се ограждат с ⟦ ⟧
-  assert.equal(toLatin("5 km по TV в IT сектора на XXI век", { markLatin: true }), "5 ⟦km⟧ po ⟦TV⟧ v ⟦IT⟧ sektora na XXI vek");
-  const mixed = "През XXI век Иван Асен II измина 5 km при –5 °C; вж. https://ibl.bas.bg и office@primer.bg, a не ИТ.";
+  // Маркировка: с markLatin всяка латинска поредица от входа, която не е сигурна, се огражда с ⟦ ⟧.
+  assert.equal(toLatin("5 km по TV в IT сектора на XXI век при Борис III", { markLatin: true }),
+    "5 ⟦km⟧ po ⟦TV⟧ v ⟦IT⟧ sektora na XXI vek pri Boris ⟦III⟧");
+  const mixed = "През XXI век Иван Асен II измина 5 km при –5 °C и гледа YouTube; вж. https://ibl.bas.bg и office@primer.bg, а не ИТ и ИВ.";
   assert.equal(toCyrillic(toLatin(mixed, { markLatin: true })), mixed);
   // маркираният текст се пази и без опция при връщане; маркерите се махат
   assert.equal(toCyrillic("⟦The Times⟧ pisa"), "The Times писа");

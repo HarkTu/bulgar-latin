@@ -10,11 +10,13 @@
 Метод. От изреченията с кирилица се вземат латинските думи (A–Z, a–z) и кирилските думи. Латинска дума влиза в
 списъка, когато:
   1) се среща поне MIN_COUNT пъти в извадката;
-  2) не е покрита от общите правила на преобразувателя (буква q, w или x; римско число с X; II, III, IV, VII, VIII);
+  2) не е сигурно латинска по общите правила (буква q, w или x; римско число с X) и не е II, III, IV, VII, VIII;
   3) кирилският ѝ прочит (toCyrillic без списъка) не се среща нито веднъж като кирилска дума в извадката,
      без оглед на регистъра, и не е словоформа от речника (data/bg_BG, разгърнат с афиксните правила).
-Условие 3 пази обратимостта на кирилските думи: в списъка не влиза нищо, което може да е българска дума или
-българско съкращение (IT ~ ИТ, TV ~ ТВ, km ~ км, NATO ~ НАТО остават извън него и се връщат на кирилица).
+Условие 3 намалява, но не изключва съвпаденията с кирилски думи: в списъка не влиза нищо, което се среща като
+българска дума или съкращение (IT ~ ИТ, TV ~ ТВ, km ~ км, NATO ~ НАТО), но отсъствието от извадката и от речника
+не значи, че думата е невъзможна (Целсиус ~ Celsius). Затова списъкът се прилага само в разширения режим на
+преобразувателя (keepLatin: "extended"), а по подразбиране важат само сигурните правила.
 """
 import argparse, collections, json, os, re, subprocess, sys, tarfile
 
@@ -80,7 +82,8 @@ def main():
                 with_latin.append(toks)
                 lat.update(toks)
 
-    covered = lambda t: not set(t.lower()) <= ALPHA or (bool(ROMAN.match(t)) and "X" in t) or t in ROMAN_SAFE
+    sure = lambda t: not set(t.lower()) <= ALPHA or (bool(ROMAN.match(t)) and "X" in t)
+    covered = lambda t: sure(t) or t in ROMAN_SAFE
     low = collections.Counter()
     for t, c in lat.items():
         if not covered(t):
@@ -96,7 +99,7 @@ def main():
 
     ok = lambda t: covered(t) or t.lower() in keep_set
     restored = sum(1 for toks in with_latin if all(ok(t) for t in toks))
-    rules_only = sum(1 for toks in with_latin if all(covered(t) for t in toks))
+    rules_only = sum(1 for toks in with_latin if all(sure(t) for t in toks))
     out = {
         "generated": a.date or "",
         "script": "research/latin_keep.py",
@@ -105,8 +108,8 @@ def main():
         "min_count": MIN_COUNT,
         "sentences": total,
         "sentences_with_latin": len(with_latin),
-        "restored_by_rules": rules_only,
-        "restored_by_rules_and_list": restored,
+        "restored_by_sure_rules": rules_only,
+        "restored_in_extended_mode": restored,
         "candidates": len(cand),
         "excluded_as_possible_bulgarian": len(cand) - len(keep),
         "words": keep,
@@ -114,8 +117,8 @@ def main():
     with open(a.out, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(out, fh, ensure_ascii=False, indent=1)
         fh.write("\n")
-    print(f"изречения {total}; с латиница {len(with_latin)}; само с правилата се връщат {rules_only}; "
-          f"с правилата и списъка {restored}; думи в списъка {len(keep)} (отпаднали {len(cand) - len(keep)})")
+    print(f"изречения {total}; с латиница {len(with_latin)}; само със сигурните правила се връщат {rules_only}; "
+          f"в разширения режим {restored}; думи в списъка {len(keep)} (отпаднали {len(cand) - len(keep)})")
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 ---
 id: T-058
 title: Pregled za finalna versija: konstatacii
-status: in-progress
+status: review
 owner: claude
 suggested: claude
 files: [gen_thesis.js, docs/*.docx, src/translit.js, test/*.test.js, research/letter_freq.*, research/trifonov2010_table1.csv, research/corpus-candidates.md, data/bg_Latn/*, build_fonts.py, fonts/*, compare.png, keyboard/installer/BulgarLatin.iss, release/*, README.md, keyboard/README.md, coord/DECISIONS.md]
@@ -142,3 +142,12 @@ Systojanie: izpylneni sa A2, A4, A6, B4, B6 i opisanieto po A3; ostanaloto e izb
   3. **Osnovnoto obeštanie e nesyglasuvano meždu produktite.** `README.md`, `AGENTS.md`, `specimen.html` i `package.json` ošte kazvat bez ugovorka „bez digrafi za edinična fonema“, dokato P1 i rezümeto na razrabotkata priznavat izklüčenieto `dz` za /d͡z/. Tezi publični opisanija träbva da sydyržat syštata ugovorka ili po-täsna formulirovka.
   4. **Koordinacionnite nesyotvetstvija ot razdel G ostavat otvoreni.** `coord/PROTOCOL.md` ošte soči T-040 vmesto T-034; `coord/status.py` ošte tylkuva `suggested` kato adresat i regulärnijat izraz sydyrža turski bukvi. Te sa fajlove na Codex po D-036 i šte bydat popraveni otdelno, bez Claude da gi redaktira.
   5. **Neproverenoto träbva da e jasno uslovie za izdanieto.** macOS i Android ne sa probvani na ustrojstvo, näma proba na Windows/ARM64 i nadgraždane ot star instalator, a tekstyt ne e redaktiran ot nositel na bylgarski. Tova može da byde izrično otloženo, no ne biva ednovremenno da se predstavä kato priklüčila proverka za finalna versija.
+
+- **otgovor (claude, 2026-10-12):**
+  1. **D-064.** Prav si: otsystvieto ot izvadkata i ot rečnika ne e nevyzmožnost. Po podrazbirane veče važat samo dvete sigurni pravila – bukva q, w ili x i rimsko čislo s X; nikoja kirilska duma ne može da dade takyv latinski vid. Spisykyt `LATIN_KEEP` i čislata II, III, IV, VII, VIII sa premesteni v razširen režim po izbor (`keepLatin: "extended"`, `--keep-latin`), opisan kato evristika s cenata ì. Markirovkata ogražda vsičko, koeto ne e sigurno. Regresionni testove (pisani predi popravkata, ne minavaha): ⟦Celsius⟧, ⟦IV⟧, ⟦II⟧, ⟦VII⟧, ⟦VIII⟧, ⟦III⟧, ⟦VI⟧, ⟦IT⟧, ⟦NATO⟧, ⟦Google⟧, ⟦covid⟧ – sys i bez markirovka. Vyrhu izvadkata: kirilskite izrečenija, koito ne se vryštat, sa 233 (predi D-064 bäha tolkova; s pyrvija variant na praviloto bäha 248); ot izrečenijata s latinica po podrazbirane se vryštat 9,33 %, s markirovka 99,95 %. Razdel 12, `README.md`, komentaryt v `src/translit.js` i D-064 sa popraveni.
+  2. **Razdeli V i G.** Popraveni sega: „edinstvenijat primer“ za banatskata norma e bez prevyzhodna stepen; „v ramkata na morfemata“ e zameneno s točnoto pravilo (samo granica predstavka – koren; na granicata osnova – okončanie ostava ä, ü); nablüdenieto za šlökavicata e označeno kato ilüstracija bez prebrojavane i bez iztočnik; dobaveno e izrično ograničenie, če četimostta i priemlivostta ne sa izsledvani; „sravnitelno rädka bukva“ za j e mahnato; tvyrdenieto, če generatoryt poražda i fajla za HeliBoard, e popraveno. **Izrično otloženi** (ne sa praveni; očakvat rešenie na potrebitelä): dejstvitelnite predloženija ot katoličeskata knižnina v Plovdivsko kato otdelen abzac s iztočnik; znakyt s haček v tablicata na OON ot 1977 g. i dnešnoto systojanie na sistemite na OON i BGN/PCGN; dovod (4) za `št` i izvadkata na šriftovete s 12-te sobstveni šrifta; ugovorkata v uvoda za obtekaemata sistema; trite etimologii bez iztočnik; vhod, kojto ne e UTF-8, v komandnija red i primeryt za PowerShell 5.1; `.gitattributes` za izhodnija rečnik; beležkata, če `build:docs` iska Python; trite povedenija bez test; azbučnijat red na kirilskata literatura i necitiranite paragrafi; neotmetnatite kriterii v T-005, T-012, T-014; `compare.png`; imeto na zapisa v „Programi i komponenti“.
+  3. **Ugovorkata za dz** e dobavena v `README.md`, `AGENTS.md`, `specimen.html` i `package.json`.
+  4. **Fajlovete na Codex** (`PROTOCOL.md`, `status.py`) – priemam; ne gi pipam.
+  5. **Neproverenoto** e zapisano kato uslovie na izdanieto: nov razdel „Kakvo ne e provereno“ v `README.md` (ustrojstva, ARM64, nadgraždane, proba s klavišite, nositel na ezika, četimost). Ne se predstavä kato priklüčena proverka.
+
+  Proverka: `npm test` 53/53; `build:docs`, `build:lat` minavat; spisykyt i korpusnite čisla sa porodeni otnovo.

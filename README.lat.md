@@ -2,7 +2,7 @@
 
 # Bulgar Latin
 
-Predloženie za latinska azbuka za bylgarskija ezik s 30 bukvi, bez digrafi za edinična fonema i obratima kym kirilicata. Obratimostta važi za syvremenen bylgarski tekst, normaliziran do NFC. Izvestni ograničenija (vž. [Izvestni ograničenija](#izvestni-ograničenija)): tyj kato `дж` i `ьо` se sveždat do edna latinska bukva (`ď`, `ö`), nezavisimijat registyr na vtorata kirilska bukva ne se zapazva; v običaen tekst (dumi izcälo s malki bukvi, s glavna pyrva bukva ili izcälo s glavni) tova se projaväva samo pri samostojatelnite formi `ДЖ`/`ЬО`. 78 238-te dumi ot rečnika Hunspell `bg_BG` se proverävat s test v tri registyra (`test/dictionary-roundtrip.test.js`). Proektyt vklüčva dvuposočen preobrazuvatel, šriftovo semejstvo, koeto izčertava bukvata `ď` s nacionalen glif, razrabotka, kojato izlaga naučnata obosnovka na azbukata, klaviaturni podredbi, pravopisen rečnik i instalacionen fajl za Windows. Čuždite imena s `шт`, `йа` ili `йу` (`Кшиштоф`, `Кайафа`) se vryštat kato `щ`, `я`, `ю` (vž. razdel 12 na razrabotkata).
+Predloženie za latinska azbuka za bylgarskija ezik s 30 bukvi, bez digrafi za edinična fonema (s edno izklüčenie: rädkoto /d͡z/ ostava `dz`) i obratima kym kirilicata. Obratimostta važi za syvremenen bylgarski tekst, normaliziran do NFC. Izvestni ograničenija (vž. [Izvestni ograničenija](#izvestni-ograničenija)): tyj kato `дж` i `ьо` se sveždat do edna latinska bukva (`ď`, `ö`), nezavisimijat registyr na vtorata kirilska bukva ne se zapazva; v običaen tekst (dumi izcälo s malki bukvi, s glavna pyrva bukva ili izcälo s glavni) tova se projaväva samo pri samostojatelnite formi `ДЖ`/`ЬО`. 78 238-te dumi ot rečnika Hunspell `bg_BG` se proverävat s test v tri registyra (`test/dictionary-roundtrip.test.js`). Proektyt vklüčva dvuposočen preobrazuvatel, šriftovo semejstvo, koeto izčertava bukvata `ď` s nacionalen glif, razrabotka, kojato izlaga naučnata obosnovka na azbukata, klaviaturni podredbi, pravopisen rečnik i instalacionen fajl za Windows. Čuždite imena s `шт`, `йа` ili `йу` (`Кшиштоф`, `Кайафа`) se vryštat kato `щ`, `я`, `ю` (vž. razdel 12 na razrabotkata).
 
 ```
 A B V G D Ď E Ž Z I J K L M N O P R S T U F H C Č Š Y Ö Ü Ä
@@ -89,13 +89,15 @@ tri registyra) pokazva, če tova ograničenie ne se projaväva v običaen tekst.
 bi se izpisala s `ď`, dokato korenyt ne byde dobaven (obratimostta se zapazva).
 
 Obratimostta se otnasä do kirilskite dumi. Latinica v samija kirilski tekst – rimski cifri, označenija na merni
-edinici, sykraštenija, imena, adresi – minava nepromenena kym latinicata. Pri vryštane (D-064) ostava na latinica
-samo duma, kojato ne može da e bylgarska: s bukva `q`, `w` ili `x`; rimsko čislo s `X` i čislata `II`, `III`, `IV`,
-`VII`, `VIII`; duma ot spisyka `LATIN_KEEP` (česti latinski dumi, čijto kirilski pročit ne se srešta kato bylgarska duma;
-`research/latin_keep.py`, `node gen_latin_keep.js`). Dvusmislenoto se čete kato bylgarski tekst: `IT` → `ИТ`, `km` → `км`,
-`VI` → `ВИ`, zaštoto pravopisyt dopuska i dvete pismenosti. Za pylno vryštane ima markirovka: `node src/cli.js --mark`
-(ili `toLatin(текст, { markLatin: true })`) ogražda vmyknatata latinica s `⟦ ⟧`, a `--cyr` pazi ogradenoto i maha
-skobite. `toCyrillic(текст, { keepLatin: false })` izklüčva pravilata, `latinWords` dobavä dumi.
+edinici, sykraštenija, imena, adresi – minava nepromenena kym latinicata. Pri vryštane (D-064) po podrazbirane ostava na latinica
+samo duma, kojato nikoja kirilska duma ne može da dade: s bukva `q`, `w` ili `x` i rimsko čislo s `X`. Vsičko drugo se
+čete kato bylgarski tekst (`IT` → `ИТ`, `km` → `км`, `II` → `ИИ`), zaštoto pravopisyt dopuska i dvete pismenosti; taka nito
+edna kirilska duma ne se gubi. Za pylno vryštane ima markirovka: `node src/cli.js --mark` (ili
+`toLatin(текст, { markLatin: true })`) ogražda vmyknatata latinica s `⟦ ⟧`, a `--cyr` pazi ogradenoto i maha skobite.
+Razširen režim po izbor: `--cyr --keep-latin` (ili `toCyrillic(текст, { keepLatin: "extended" })`) pazi i rimskite
+`II`, `III`, `IV`, `VII`, `VIII` i dumite ot spisyka `LATIN_KEEP` (`research/latin_keep.py`, `node gen_latin_keep.js`).
+Tova e evristika: kirilska duma sys syštija latinski vid (`ИВ`, `Целсиус`) togava ostava na latinica.
+`keepLatin: false` izklüčva i sigurnite pravila, `latinWords` dobavä dumi.
 
 Kirilskite bukvi izvyn syvremennata bylgarska azbuka (`ы`, `э`, `ѣ`, `ѫ`, `ґ`, `є`
 i dr.) ne se preobrazuvat, a preminavat nepromeneni; `ь` izvyn `ьо` syšto se zapazva i
@@ -215,6 +217,13 @@ pravena.
 | Klaviatura za iOS | näma | sistemata ne priema personalizirana podredba; vyzmožno e samo s klaviaturno priloženie ot App Store |
 | Pravopisen rečnik | Hunspell: `data/bg_Latn/hunspell/` (867 137 slovoformi) | izpitan v Notepad++ (DSpellCheck), Floorp i Zen; vklüčen v instalacionnija paket za Windows |
 | Podreždane (collation), prenasäne na srički | näma | — |
+
+### Kakvo ne e provereno
+
+Tova izdanie ne e preminalo slednite proverki i te sa uslovie, a ne svyršena rabota: podredbite za macOS, Linux i Android
+ne sa izprobvani na ustrojstvo (za Linux e provereno samo kompiliraneto); näma proba na Windows na ARM64 i na nadgraždane
+vyrhu po-stara instalacija; näma proba s klavišite na Windows sled D-048; tekstyt na razrabotkata i na dokumentite ne e
+redaktiran ot nositel na bylgarski ezik; četimostta i priemlivostta na azbukata ne sa izsledvani s potrebiteli.
 
 ## Rabota s agenti s izkustven intelekt
 

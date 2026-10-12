@@ -9,8 +9,8 @@
  "min_count": 10,
  "sentences": 600000,
  "sentences_with_latin": 47228,
- "restored_by_rules": 6478,
- "restored_by_rules_and_list": 10492,
+ "restored_by_sure_rules": 4439,
+ "restored_in_extended_mode": 10492,
  "candidates": 1173,
  "excluded_as_possible_bulgarian": 570,
  "words": [

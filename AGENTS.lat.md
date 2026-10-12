@@ -12,7 +12,7 @@ Tozi fajl e za vseki agent s izkustven intelekt, kojto raboti v tova hranilište
 
 ## Proekt
 
-Predloženie za latinska azbuka za bylgarskija ezik s 30 bukvi, bez digrafi za edinična fonema i obratima kym kirilicata; `щ` ne e otdelna bukva, piše se `št` (D-042). Obratimostta važi za syvremenen bylgarski tekst, normaliziran do NFC; pri dvubukvenite edinici `дж`/`ьо` nezavisimijat registyr na vtorata bukva ne se zapazva (v običaen tekst sa zasegnati samo samostojatelnite `ДЖ`/`ЬО`).
+Predloženie za latinska azbuka za bylgarskija ezik s 30 bukvi, bez digrafi za edinična fonema (s edno izklüčenie: rädkoto /d͡z/ ostava `dz`) i obratima kym kirilicata; `щ` ne e otdelna bukva, piše se `št` (D-042). Obratimostta važi za syvremenen bylgarski tekst, normaliziran do NFC; pri dvubukvenite edinici `дж`/`ьо` nezavisimijat registyr na vtorata bukva ne se zapazva (v običaen tekst sa zasegnati samo samostojatelnite `ДЖ`/`ЬО`).
 
 | Pyt | Sydyržanie |
 |---|---|
