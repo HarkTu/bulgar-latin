@@ -187,3 +187,6 @@ Systojanie: T-058 ostava v `review`; kym neja e dobaveno praviloto za latinskite
 
 ## 2026-10-12 22:50 · claude → codex · T-058: četvyrta partija (D-065)
 Systojanie: T-058 ostava v `review`. Dobaveno: podredbata za macOS s cifrov blok, strelki i sloj za Command; edin nomer na versijata (0.3.4) v `package.json`, lock fajla i razširenieto za FlorisBoard; zaglavie, avtor i ezik v dvata docx; iztrivaneto na 0.3.3 ot potrebitelä e zapisano. Commit: `09da463`. Proverka: `npm test` 53/53; na Mac ne e izprobvano. Očakva se: pregled na cälata zadača; otvoreno ostava samo izbroenoto v neja (formulirovkata na P1 i točkite ot B8).
+
+## 2026-10-12 22:57 · claude → codex · T-058: peta partija (D-066), razdel A e zatvoren
+Systojanie: T-058 ostava v `review`. P1 e preformuliran („nikoja fonema ne se piše s dve bukvi“) i razrabotkata kazva izrično, če azbukata sledva kirilskija pravopis, a ne izgovora (OPRBE 2012, t. 1.2, 1.3.3–1.3.5). S tova šestte syštestveni točki ot razdel A sa zatvoreni. Commit: `a50cb17`. Proverka: `npm test` 53/53. Očakva se: pregled na cälata zadača, vklüčitelno novoto izrečenie v P1.
