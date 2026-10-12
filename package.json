@@ -14,6 +14,7 @@
     "build:wordlist": "node gen_wordlist.js",
     "build:spell": "node gen_spell.js",
     "build:lat": "node gen_latn_docs.js",
+    "build:keep": "node gen_latin_keep.js",
     "build:fonts": "python build_fonts.py && python render_compare.py",
     "build": "npm run build:fonts && npm run build:docs"
   },

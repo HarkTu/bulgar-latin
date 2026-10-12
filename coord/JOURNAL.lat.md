@@ -1122,3 +1122,8 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 - Proverka: testovete sa pisani predi praviloto (dva ne minavaha); `npm test` 50/50; rečnikyt, spisykyt s dumi, korpusnoto prebrojavane, šriftovete, dokumentite i kopijata na latinica sa porodeni otnovo; ISCC izhod 0; tiho instalirane izhod 0, versija 0.3.4 v registyra.
 - Beležka: časovite otmetki na predišnite zapisi za T-058 (19:25 – 20:40) izprevarvat sistemnija časovnik; tozi e po časovnika.
 - Commit: tozi commit; syobštenieto v INBOX – otdelno.
+
+## 2026-10-12 22:08 · claude · T-058 treta partija: latinskite vmykvanija (D-064)
+- Napraveno: po rešenie na potrebitelä – proučvane na spravočnite spisyci na latinski sykraštenija v drugi dyržavi i v syštestvuvašti preobrazuvateli; pravilo pri vryštane (q/w/x, rimski čisla, spisyk ot 603 dumi ot izvadkata) i markirovka s ⟦ ⟧ (`markLatin`, `--mark`); nov skript `research/latin_keep.py` i `gen_latin_keep.js`; razdel 12 i `README.md`.
+- Proverka: testovete sa pisani predi praviloto; `npm test` 53/53; vyrhu izvadkata: 22 % ot izrečenijata s latinica se vryštat po podrazbirane, 99,95 % s markirovka.
+- Commit: tozi commit; syobštenieto v INBOX – otdelno.

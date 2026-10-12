@@ -35,7 +35,12 @@
  *  - Небългарски кирилски букви (ы, э, ё, і, ї, є, ђ, љ, њ, џ …) и латински букви извън азбуката
  *    (q, w, x …) минават непроменени, без предупреждение; изходът тогава е със смесена писменост.
  *  - Латиница в кирилския вход (римски цифри, мерни единици, съкращения, адреси) минава непроменена към
- *    латиницата, а при връщане се чете като български текст: XXI -> XXИ, km -> км. Известно ограничение.
+ *    латиницата. При връщане (D-064) остава на латиница дума, която не може да е българска: с буква
+ *    q, w или x; римско число с X и числата II, III, IV, VII, VIII; дума от списъка LATIN_KEEP (чести
+ *    латински думи от извадката, чийто кирилски прочит не се среща като българска дума). Всичко
+ *    двусмислено се чете като български текст (IT -> ИТ, km -> км, I -> И): известно ограничение.
+ *    Пълно връщане: toLatin(текст, { markLatin: true }) огражда такива думи с ⟦ ⟧, а toCyrillic пази
+ *    ограденото и маха маркерите. opts.keepLatin: false изключва правилата; opts.latinWords добавя думи.
  *  - Известно ограничение за регистъра: самостоятелните изцяло главни двубуквени "ДЖ" и "ЬО"
  *    не могат да пренесат в една латинска буква регистъра на втората буква (Ď -> Дж, Ö -> Ьо).
  *    По същия начин самостоятелните "JA" / "JU" при връщане стават "Ja" / "Ju". Същото важи за
@@ -159,6 +164,22 @@
   const isCompoundFirst = first => COMPOUND_VOWELS.includes(first[first.length - 1]) || COMPOUND_FIRSTS.includes(first);
 
   const lowerAll = arr => arr.map(s => String(s).toLowerCase());
+
+  // Латински вмъквания в кирилски текст (D-064). При връщане остава на латиница само дума, която не може да е
+  // българска. Римските числа без X са само тези, чийто кирилски прочит не е българска дума (VI = ВИ, I = И, V = В
+  // остават български). Списъкът LATIN_KEEP е от research/latin_keep.json.
+  const ROMAN_RE = /^M{0,3}(?:CM|CD|D?C{0,3})(?:XC|XL|L?X{0,3})(?:IX|IV|V?I{0,3})$/;
+  const ROMAN_SAFE = ["II", "III", "IV", "VII", "VIII"];
+  // <latin-keep: поражда се от gen_latin_keep.js, не се редактира на ръка>
+  const LATIN_KEEP = new Set("about academy access act action actualno advanced airbus airlines alive all alliance alpha alphabet america american angels animal apple around ascii association atlantic attack avn baby back ballet basic battle bay beam beautiful beauty before believe bell bellingcat benz better beyond billboard binance biontech bitcoin black blackstone block blood bloomberg blue blues body boeing book books boom boot bosch boston boy boys british brother brothers bsd bulgaria bull burning business caf california call cambridge camp canada canal candy capital cartoon casa cash casino cat cbs cd celsius center century ch challenge championship chanel change channel charles chart chase chess chevron chicago child children china choice chris cinema circle cisv citigroup city classic cloud club cm cnbc coca code cole college com come comedy comes comics common company computer conference control cool core corp corporation country court cov covid cr credit cross css cube cup daily dance dancing day days dead death deep defense design deutsche deutschland devil dictionary die digital direct dirty discovery disney dj double dragon dragons dream dreams dungeons dynamics earth ec eclipse economics economist edition editor electric electronics empire energy engine england english eniac enterprise entertainment esg espn eth ethereum eur euractiv euro eurofighter europa europe european eventim ever evil eye eyes face facebook factcheck factor factory fair falcon family fantasy fda ferrari finance financial fire first fitch five flash fleet fly food forbes force forever fortran foundation four free freedom fuelo full fund future gallery game games gemcorp generation gesellschaft ghz girl girls golden good google grace great greatest green groovy groupe guardian guide guitar hall hand happy have hbo hdmi health heart heaven hell hello henry here high hills history hms home hope horizon house html http https hyundai hz ibm icgb iec igb impact independent industries innovation institute intelligence international ios ipad iphone ipv irc iron isbn italia itf itunes jack james japan javascript javelin jazz jean joe john joint jones joseph journal joy jp jpmorgan jr js junior just justice jysk kbc kelly khz kill kiss kitchen lady last lcd league life light lights linkedin little live llc lng love ltd lufthansa lz machine magazine magic mail main mall management manager maria mastercard mcdonald mckinsey metacritic mhz michael microsoft mind mirage miss mode money moody mother motion movie msdn museum music mvc national nature nbc nct nft ngc night nissan noble north norton nothing nukem number nvidia object ocean office oil oneplus online oracle orange orchestra other our out page paradise paramount party pascal pay paypal pc pci pda peace people perfect perl peugeot pfizer ph philips php picture pictures pierre place play player playstation please plus police policing politico porsche prince private prize processing productions project proof public publishing pure purple racing rain ratings ray rca record records renault republic research reuters revolut revolution rfc rich richard right rights rise road rock rolling rolls romantic room roses rover royal royce ruby russia ryanair sachs sars say scala schneider school science sciences search sears second secret security seedblink series server service services sh she shell siemens single sky smith society sony sound source south space special spider spotify stanley starbucks state states station stay stone story street study style suisse summer summit sunday survivor suse svg system systems tbi team technologies technology teen telegraph th that theatre they things third this thomas three tiger time times today together tokyo tonight touch tour toyota trade training true trust truth ttf type typhoon uefi unicredit unilever united university url usb usd utc utf vc venture ventures vhs virgin vision visual vivacom vogue voice volume ya yahoo yc year years york you young your youtube zapernik zeitung zone zoom".split(" "));
+  // </latin-keep>
+  const isLatinOnly = bare => /^[A-Za-z]+$/.test(bare);
+  const staysLatin = (bare, extra) => isLatinOnly(bare) && (/[qwx]/i.test(bare) ||
+    (ROMAN_RE.test(bare) && (bare.includes("X") || ROMAN_SAFE.includes(bare))) ||
+    LATIN_KEEP.has(bare.toLowerCase()) || (!!extra && extra.includes(bare.toLowerCase())));
+  const MARK_OPEN = "\u27E6", MARK_CLOSE = "\u27E7";   // ⟦ ⟧
+  const MARKED_RE = /\u27E6([^\u27E6\u27E7]*)\u27E7/g;
+
   // Дума = букви със знаците за ударение между тях (знаците не прекъсват думата).
   const WORD_RE = /[\p{L}][\p{L}\p{M}]*/gu;
 
@@ -167,8 +188,20 @@
     const warn = typeof opts.warn === "function" ? opts.warn : null;
     const djRe = stemRe(OUTER_DJ, DJ_STEMS.concat(lowerAll(opts.djStems || [])));
     const jaRe = stemRe(OUTER_JA, JA_BOUNDARY_STEMS.concat(lowerAll(opts.jaBoundaryStems || [])));
+    const latinWords = lowerAll(opts.latinWords || []);
     // ѐ / Ѐ (U+0450, U+0400) са е + знак за ударение: разлагат се, за да се преобразува буквата е
-    return String(text).normalize("NFC").replace(/[\u0400\u0450]/g, ch => ch.normalize("NFD")).replace(WORD_RE, w => {
+    let src = String(text).normalize("NFC");
+    // Маркировка (D-064): всяка поредица от латински букви във входа се огражда с ⟦ ⟧, освен когато е цяла дума,
+    // която и без това остава на латиница при връщане. Така се пазят и латински букви вътре в кирилска дума.
+    if (opts.markLatin) {
+      const input = src;
+      src = input.replace(/\p{Script=Latin}[\p{Script=Latin}\p{M}]*/gu, (run, at) => {
+        const before = at ? input[at - 1] : "", after = input[at + run.length] || "";
+        const whole = !/[\p{L}\p{M}]/u.test(before) && !/\p{L}/u.test(after);
+        return whole && staysLatin(run, latinWords) ? run : MARK_OPEN + run + MARK_CLOSE;
+      });
+    }
+    return src.replace(/[\u0400\u0450]/g, ch => ch.normalize("NFD")).replace(WORD_RE, w => {
       const { letters, marks } = splitMarks(w);
       const bare = letters.join(""), lw = bare.toLowerCase();
       // и двете правила за граница зависят от представката в началото на думата; съвпада най-много едно
@@ -201,11 +234,21 @@
     opts = opts || {};
     const stems = ST_STEMS.concat(lowerAll(opts.stStems || []));
     const jaStems = JA_STEMS.concat(lowerAll(opts.jaStems || []));
-    return String(text).normalize("NFC").replace(/[\u00C0-\u024F\u1E00-\u1EFF]/g, decomposeForeign).replace(WORD_RE, w => {
+    const keepLatin = opts.keepLatin !== false, latinWords = lowerAll(opts.latinWords || []);
+    const convert = part => part.replace(/[\u00C0-\u024F\u1E00-\u1EFF]/g, decomposeForeign).replace(WORD_RE, w => {
       const { letters, marks } = splitMarks(w);
-      const lw = letters.join("").toLowerCase();
+      const bare = letters.join(""), lw = bare.toLowerCase();
+      if (keepLatin && !marks.some(Boolean) && staysLatin(bare, latinWords)) return w;   // D-064
       return lettersToCyrillic(letters, marks, stems.some(st => lw.startsWith(st)), jaStems.some(st => lw.startsWith(st)));
-    }).normalize("NFC");
+    });
+    // оградените с ⟦ ⟧ части са латиница от кирилския оригинал: пазят се, маркерите се махат
+    const src = String(text).normalize("NFC");
+    let out = "", last = 0;
+    for (const m of src.matchAll(MARKED_RE)) {
+      out += convert(src.slice(last, m.index)) + m[1];
+      last = m.index + m[0].length;
+    }
+    return (out + convert(src.slice(last))).normalize("NFC");
   }
 
   function lettersToCyrillic(L, M, keepSt, keepJa) {
@@ -238,5 +281,5 @@
   const ALPHABET = Object.freeze("A B V G D Ď E Ž Z I J K L M N O P R S T U F H C Č Š Y Ö Ü Ä".split(" "));
   for (const a of [DJ_STEMS, ST_STEMS, JA_STEMS, JA_BOUNDARY_STEMS]) Object.freeze(a);
   return { toLatin, toCyrillic, ALPHABET, BOUNDARY_RE, JA_BOUNDARY_RE, DJ_STEMS, ST_STEMS, JA_STEMS, JA_BOUNDARY_STEMS,
-    COMPOUND_VOWELS, COMPOUND_FIRSTS: Object.freeze(COMPOUND_FIRSTS.slice()) };
+    LATIN_KEEP, ROMAN_SAFE: Object.freeze(ROMAN_SAFE.slice()), COMPOUND_VOWELS, COMPOUND_FIRSTS: Object.freeze(COMPOUND_FIRSTS.slice()) };
 });

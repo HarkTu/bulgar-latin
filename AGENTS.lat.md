@@ -20,6 +20,7 @@ Predloženie za latinska azbuka za bylgarskija ezik s 30 bukvi, bez digrafi za e
 | `src/cli.js` | Instrument za komandnija red |
 | `test/` | Testove s vgradenija izpylnitel na testove na Node |
 | `gen_thesis.js` | Generira bylgarskata razrabotka na kirilica i na latinica v `docs/` |
+| `gen_latin_keep.js` | Vpisva v preobrazuvatelä spisyka na latinskite dumi, koito se pazät pri vryštane (`research/latin_keep.json`) |
 | `gen_spell.js`, `gen_wordlist.js` | Generirat pravopisnija rečnik (Hunspell) i spisyka s dumi v `data/bg_Latn/` |
 | `gen_latn_docs.js` | Generira kopijata na latinica na dokumentite (`*.lat.md`, `specimen.lat.html`) |
 | `build_fonts.py` | Generira ot izhodnite fajlove na DejaVu semejstvoto „Bulgar Latin“ s 12 stila v `fonts/` |

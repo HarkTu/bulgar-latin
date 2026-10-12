@@ -92,6 +92,40 @@ test("втората съставка на сложна дума се смята
   }
 });
 
+test("латиница в кирилски текст: общи правила, списък и маркировка (D-064)", () => {
+  const back = s => toCyrillic(toLatin(s));
+  // думи с буква извън азбуката (q, w, x) остават изцяло на латиница
+  assert.equal(back("гледа WWE и ползва Windows"), "гледа WWE и ползва Windows");
+  assert.equal(toCyrillic("BMW"), "BMW");
+  // римски числа с X и еднозначните без X (II, III, IV, VII, VIII)
+  assert.equal(back("през XXI век Борис III и Иван Асен II"), "през XXI век Борис III и Иван Асен II");
+  assert.equal(back("XIX, XVIII, IV, VII и VIII"), "XIX, XVIII, IV, VII и VIII");
+  // думи от списъка LATIN_KEEP, без оглед на регистъра
+  assert.equal(back("YouTube, Google и COVID"), "YouTube, Google и COVID");
+  assert.equal(back("covid и Covid"), "covid и Covid");
+  // двусмислените остават български: в списъка няма нищо, което може да е българска дума или съкращение
+  assert.equal(toCyrillic("IT, TV, NATO, VI, I, V"), "ИТ, ТВ, НАТО, ВИ, И, В");
+  assert.equal(back("ВИ, ИТ и НАТО"), "ВИ, ИТ и НАТО");
+  // мерните единици се пишат и с кирилица, и с латиница: без маркировка се четат като кирилица
+  assert.equal(back("5 км"), "5 км");
+  assert.equal(back("5 km"), "5 км");
+  // правилата и списъкът се изключват с keepLatin: false
+  assert.equal(toCyrillic("XXI", { keepLatin: false }), "XXИ");
+  // допълнителни думи: opts.latinWords
+  assert.equal(toCyrillic("5 km", { latinWords: ["km"] }), "5 km");
+
+  // маркировка: с markLatin латинските думи, които иначе не биха се върнали, се ограждат с ⟦ ⟧
+  assert.equal(toLatin("5 km по TV в IT сектора на XXI век", { markLatin: true }), "5 ⟦km⟧ po ⟦TV⟧ v ⟦IT⟧ sektora na XXI vek");
+  const mixed = "През XXI век Иван Асен II измина 5 km при –5 °C; вж. https://ibl.bas.bg и office@primer.bg, a не ИТ.";
+  assert.equal(toCyrillic(toLatin(mixed, { markLatin: true })), mixed);
+  // маркираният текст се пази и без опция при връщане; маркерите се махат
+  assert.equal(toCyrillic("⟦The Times⟧ pisa"), "The Times писа");
+  // незатворен маркер не е маркировка
+  assert.equal(toCyrillic("⟦km"), "⟦км");
+  // кирилски текст без латиница не получава маркери
+  assert.equal(toLatin("няма латиница", { markLatin: true }), "näma latinica");
+});
+
 test("щ = št: обратна посока и изключения (D-042)", () => {
   assert.equal(toCyrillic("štastie Štyrkel ŠTASTIE"), "щастие Щъркел ЩАСТИЕ");
   // съществително от женски род на ш + -та: изключение от ST_STEMS

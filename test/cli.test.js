@@ -37,6 +37,13 @@ test("знакът BOM в началото на stdin не попада в из�
   assert.equal(r.stdout, "jabylka\n");
 });
 
+test("--mark огражда вмъкнатата латиница и връщането е пълно (D-064)", () => {
+  const a = run(["--mark", "5 km по TV през XXI век"]);
+  assert.equal(a.status, 0); assert.equal(a.stdout, "5 ⟦km⟧ po ⟦TV⟧ prez XXI vek\n");
+  const b = run(["--cyr", a.stdout.trim()]);
+  assert.equal(b.status, 0); assert.equal(b.stdout, "5 km по TV през XXI век\n");
+});
+
 test("след -- всичко е текст, дори да започва с тире", () => {
   const a = run(["--cyr", "--", "-ta", "--help"]);
   assert.equal(a.status, 0); assert.equal(a.stdout, "-та --хелп\n");

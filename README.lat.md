@@ -26,6 +26,7 @@ A B V G D Ď E Ž Z I J K L M N O P R S T U F H C Č Š Y Ö Ü Ä
 | `src/cli.js` | Instrument za komandnija red |
 | `test/` | Testove: preobrazuvatel, komanden red, razrabotka (dvuposočno preobrazuvane na vsäka kirilska duma ot izhodnija ì fajl), rečnik |
 | `gen_thesis.js` | Generira razrabotkata na kirilica i na latinica v papkata `docs/` |
+| `gen_latin_keep.js` | Vpisva v preobrazuvatelä spisyka na latinskite dumi, koito se pazät pri vryštane (`research/latin_keep.json`) |
 | `gen_spell.js`, `gen_wordlist.js` | Generirat pravopisnija rečnik (Hunspell) i spisyka s dumi v `data/bg_Latn/` |
 | `gen_latn_docs.js` | Generira kopijata na latinica na dokumentite (`*.lat.md`, `specimen.lat.html`) |
 | `build_fonts.py` | Generira ot izhodnite fajlove na DejaVu šriftovo semejstvo s 12 stila v papkata `fonts/` |
@@ -82,9 +83,13 @@ tri registyra) pokazva, če tova ograničenie ne se projaväva v običaen tekst.
 bi se izpisala s `ď`, dokato korenyt ne byde dobaven (obratimostta se zapazva).
 
 Obratimostta se otnasä do kirilskite dumi. Latinica v samija kirilski tekst – rimski cifri, označenija na merni
-edinici, sykraštenija, adresi – minava nepromenena kym latinicata, a pri vryštane se čete kato bylgarski tekst
-(rimskoto čislo za dvadeset i pyrvi vek izliza s kirilska posledna bukva, označenieto za kilometyr – s kirilski bukvi).
-Preobrazuvatelät ne može da različi takava vmyknata latinica ot bylgarska duma.
+edinici, sykraštenija, imena, adresi – minava nepromenena kym latinicata. Pri vryštane (D-064) ostava na latinica
+samo duma, kojato ne može da e bylgarska: s bukva `q`, `w` ili `x`; rimsko čislo s `X` i čislata `II`, `III`, `IV`,
+`VII`, `VIII`; duma ot spisyka `LATIN_KEEP` (česti latinski dumi, čijto kirilski pročit ne se srešta kato bylgarska duma;
+`research/latin_keep.py`, `node gen_latin_keep.js`). Dvusmislenoto se čete kato bylgarski tekst: `IT` → `ИТ`, `km` → `км`,
+`VI` → `ВИ`, zaštoto pravopisyt dopuska i dvete pismenosti. Za pylno vryštane ima markirovka: `node src/cli.js --mark`
+(ili `toLatin(текст, { markLatin: true })`) ogražda vmyknatata latinica s `⟦ ⟧`, a `--cyr` pazi ogradenoto i maha
+skobite. `toCyrillic(текст, { keepLatin: false })` izklüčva pravilata, `latinWords` dobavä dumi.
 
 Kirilskite bukvi izvyn syvremennata bylgarska azbuka (`ы`, `э`, `ѣ`, `ѫ`, `ґ`, `є`
 i dr.) ne se preobrazuvat, a preminavat nepromeneni; `ь` izvyn `ьо` syšto se zapazva i

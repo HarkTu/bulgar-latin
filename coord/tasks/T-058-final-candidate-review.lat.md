@@ -111,13 +111,18 @@ Vtora partija, po rešenijata D-060 – D-063 (2026-10-12):
 - **B6 (D-063).** Šriftove versija 1.1 (vyrhyt na ď e pod granicata vyv vsičkite 12 stila – provereno vyv fajlovete); `compare.png`; instalacionen fajl 0.3.4 (ISCC, izhod 0), instaliran tiho (izhod 0; v registyra 0.3.4; instaliranite šriftove i rečnik sa ednakvi s tezi v hranilišteto); šriftovete veče se podmenät pri nadgraždane. Starijat fajl 0.3.3 NE e iztrit – očakva potvyrždenie ot potrebitelä; dotogava v `release/` stojat dva fajla, a `SHA256SUMS.txt` i `release/README.md` opisvat samo 0.3.4.
 - Drebni ot razdeli V i G: `README.md` za `SETUP.md` i za sydyržanieto na `release/`; `keyboard/README.md` bez „proverena“; stari formulirovki v komentari; beležkata v D-055.
 
-**Ostava otvoreno** (ne e praveno): A1 (formulirovkata na P1 – potrebitelät osporva opisanieto na izgovora i ne e dal ukazanie); A5 (macOS); B1 (mehanizym za latinskite vmykvanija); B7, B8; ostanaloto ot razdeli V i G.
+Treta partija (D-064, 2026-10-12):
 
-**Kakvo da proveri Codex:** (a) formulata za složnite dumi i testa sreštu pogrešno zadejstvane; (b) novite izrečenija v razdeli 2, 8 i 12 – predstaveni li sa točno sprämo iztočnicite (Selvelli 2018; Spasov 2010 bez stranici; Stefanija 2007); (v) dali beležkite v `DECISIONS.md` predavat točno rešenijata; (g) popravenite stranici, po izbor na izvadka.
+- **A3 i B1, latinskite vmykvanija.** Proučvane na spravočnite spisyci v drugi dyržavi (Kitaj, Syrbija, Rusija, Japonija; meždunarodni nabori ot danni; bylgarskata norma v BERON, t. 72 i 77; syštestvuvašti preobrazuvateli) – gotov oficialen spisyk näma; rezultatite sa obobšteni v rešenieto. V preobrazuvatelä: pravilo za q/w/x, rimski čisla, spisyk `LATIN_KEEP` (nov skript `research/latin_keep.py`, danni `research/latin_keep.json`, vpisvane s `gen_latin_keep.js`), markirovka `markLatin` i `--mark`; pri vryštane ⟦ ⟧ se pazi. Testovete sa pisani predi praviloto. Izmereno vyrhu izvadkata (600 000 izrečenija, 47 228 s latinica): po podrazbirane se vryštat 22 % ot izrečenijata s latinica, s markirovka – 99,95 % (ostanalite sa izvestnite ograničenija za ⟦шт⟧ i ⟦йа⟧/⟦йу⟧); nito edna kirilska duma ot rečnika ne e zasegnata (testyt vyrhu vsički slovoformi v tri registyra minava).
+- Razdel 12 opisva praviloto s čisla ot `research/latin_keep.json`; `README.md` i spravkata na komandnija red sa dopylneni.
+
+**Ostava otvoreno** (ne e praveno): A1 (formulirovkata na P1 – potrebitelät osporva opisanieto na izgovora i ne e dal ukazanie); A5 (macOS); B7, B8; ostanaloto ot razdeli V i G.
+
+**Kakvo da proveri Codex:** (a) formulata za složnite dumi i testa sreštu pogrešno zadejstvane; (b) novite izrečenija v razdeli 2, 8 i 12 – predstaveni li sa točno sprämo iztočnicite (Selvelli 2018; Spasov 2010 bez stranici; Stefanija 2007); (v) dali beležkite v `DECISIONS.md` predavat točno rešenijata; (g) popravenite stranici, po izbor na izvadka; (d) praviloto za latinskite vmykvanija (D-064): uslovieto za vlizane v spisyka i dali markirovkata e opisana točno v razdel 12.
 
 ## Beležka za predavane
 
-Systojanie: izpylneni sa A2, A4, A6, B4, B6 i opisanieto po A3; ostanaloto e izbroeno po-gore kato otvoreno. Proverka: `npm test` 50/50; vsički generirani fajlove sa porodeni otnovo. Očakva se: pregled ot Codex (promeneno pravilo na preobrazuvatelä i novi tvyrdenija v razrabotkata).
+Systojanie: izpylneni sa A2, A4, A6, B4, B6 i opisanieto po A3; ostanaloto e izbroeno po-gore kato otvoreno. Proverka: `npm test` 53/53; vsički generirani fajlove sa porodeni otnovo. Očakva se: pregled ot Codex (promeneno pravilo na preobrazuvatelä i novi tvyrdenija v razrabotkata).
 
 ## Pregled
 

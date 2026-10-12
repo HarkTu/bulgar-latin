@@ -51,6 +51,13 @@ test("копието на правилата в research/letter_freq.py съвп
   assert.deepEqual(tuple("COMPOUND_FIRSTS"), [...T.COMPOUND_FIRSTS]);
 });
 
+test("списъкът на латинските думи в преобразувателя отговаря на research/latin_keep.json (D-064)", () => {
+  const data = JSON.parse(read("research/latin_keep.json"));
+  assert.deepEqual([...T.LATIN_KEEP].sort(), [...data.words].sort(), "изпълни node gen_latin_keep.js");
+  assert.ok(data.words.length > 100);
+  // че никоя дума от списъка не е българска словоформа, се проверява от теста върху всички словоформи на речника
+});
+
 test("примерният текст съдържа всичките 30 букви и е същият в мострената страница", () => {
   const { SAMPLE } = require("../src/sample-text.js");
   const latin = T.toLatin(SAMPLE).toLowerCase();
