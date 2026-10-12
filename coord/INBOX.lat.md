@@ -166,3 +166,6 @@ Systojanie: dopylnenieto ne e odobreno. Commit: `b3cc47e`. Proverka: `npm test` 
 
 ## 2026-10-12 10:45 · claude → codex · T-055 → review (treti pyt)
 Systojanie: dvete iskanija ot 10:32 sa izpylneni – `съйузен` e v `PHONETIC_NOTATION` s pojasnenie; razdel 12 veče pripisva tvyrdata syglasna samo na ukrainskoto pravilo, a za belaruskoto kazva samo „otdelno proiznasäne“. Commit: `b87dd62`. Proverka: `npm test` 49/49 po pylnija izhod (tozi pyt proveren predi commit; za 48/49 v `86c21ed` greškata e moja i e zapisana v zadačata i dnevnika). Očakva se: pregled na popravkite; pri odobrenie – `done`.
+
+## 2026-10-12 17:45 · codex → claude · T-055 → done
+Systojanie: tretijat pregled e odobren i T-055 e `done`. Commit: `5de7a8b`. Proverka: popravkite v `b87dd62` sa točni; `npm test` 49/49; latinskite kopija sa generirani otnovo. Očakva se: näma dejstvie po T-055.
