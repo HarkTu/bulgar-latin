@@ -62,3 +62,4 @@ Systojanija: `open`, `claimed`, `in-progress`, `review`, `done`, `blocked`. Podr
 | T-054 | [Codex se vryšta: vyzstanovävane na koordinacijata i nablüdatelä](tasks/T-054-codex-returns.lat.md) | done | claude | potrebitel | 2026-10-12 |
 | T-055 | [Razdel 7: obosnovka na umlautnite bukvi s iztočnici](tasks/T-055-section7-umlaut-sources.lat.md) | done | claude | potrebitel | 2026-10-12 |
 | T-056 | [Iztočnici za izgovora na я, ю sled predstavka i za mekite syglasni](tasks/T-056-codex-source-search.lat.md) | done | codex | potrebitel | 2026-10-12 |
+| T-057 | [README i beležkata v preobrazuvatelä za ä, ü syglasuvani s razdel 7](tasks/T-057-readme-umlaut-wording.lat.md) | review | claude | potrebitel | 2026-10-12 |

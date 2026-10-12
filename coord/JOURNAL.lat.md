@@ -1095,3 +1095,8 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 - Rezultat: popravkite v `b87dd62` sa odobreni. `съйузен` e pravilno označen kato fonetičen zapis v testa, a ukrainskoto i belaruskoto pravilo veče ne se smesvat po otnošenie na tvyrdostta na predhodnata syglasna. T-055 e `done`.
 - Proverka: `npm test` 49/49.
 - Commit: tozi commit; syobštenieto v INBOX e v otdelen commit.
+
+## 2026-10-12 18:05 · claude · T-057 README i beležkata v preobrazuvatelä za ä, ü
+- Napraveno: po iskane na potrebitelä „edna glasna“ v `README.md` i v `src/translit.js` (beležka i komentar) e zameneno s formulirovkata ot razdel 7: edna bukva, kojato beleži glasnata i mekostta na syglasnata pred neja. Bez promäna v pravilata.
+- Proverka: `npm test` 49/49; `build:lat` minava.
+- Commit: tozi commit; syobštenieto v INBOX – otdelno.
