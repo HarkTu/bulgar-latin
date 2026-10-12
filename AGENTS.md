@@ -33,7 +33,7 @@
 ## Команди
 
 - Тест: `npm test`
-- Генериране на разработката: `npm run build:docs`
+- Генериране на разработката: `npm run build:docs` (нужни са и Python и `fonttools`: подмножество на шрифта се вгражда в DOCX)
 - Генериране на шрифтовете: `npm run build:fonts` (нужни са Python, `fonttools`, `pillow`, `brotli`)
 - Копия на латиница на документите: `npm run build:lat`
 - Правописен речник и списък с думи: `npm run build:spell`, `npm run build:wordlist`

@@ -3,7 +3,7 @@
 //   по подразбиране: кирилица -> латиница;  --cyr: латиница -> кирилица;  --help: тази справка
 //   --mark: латинските думи в кирилския текст, които при връщане биха се прочели като български, се ограждат с ⟦ ⟧
 //   --: край на опциите; всичко след него е текст, дори да започва с тире (bglat --cyr -- -ta)
-// Код на изход: 0 при успех (и при предупреждения), 2 при непозната опция.
+// Код на изход: 0 при успех (и при предупреждения), 2 при непозната опция, 3 при вход, който не е UTF-8.
 const { toLatin, toCyrillic } = require("./translit");
 
 const USAGE = "Употреба: bglat [--cyr] [--keep-latin] [--mark] [--] [текст...]\n" +
@@ -15,7 +15,8 @@ const USAGE = "Употреба: bglat [--cyr] [--keep-latin] [--mark] [--] [т�
   "              които при връщане биха се прочели като български; така връщането е пълно\n" +
   "  --          край на опциите: следващите аргументи са текст, дори да започват с тире\n" +
   "  --help      тази справка\n" +
-  "Ако няма текст, се чете стандартният вход (UTF-8). В Windows PowerShell 5.1 задайте\n" +
+  "Ако няма текст, се чете стандартният вход (само UTF-8; друго кодиране е грешка с код 3).\n" +
+  "В Windows PowerShell 5.1 задайте\n" +
   "  $OutputEncoding = [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)\n";
 
 const args = process.argv.slice(2);
@@ -35,4 +36,13 @@ process.stdout.on("error", e => { if (e.code === "EPIPE") process.exit(0); throw
 const run = t => process.stdout.write(rev ? toCyrillic(t, keep ? { keepLatin: "extended" } : {}) : toLatin(t, { markLatin: mark, warn: m => console.error("ПРЕДУПРЕЖДЕНИЕ:", m) }));
 if (words.length) { run(words.join(" ")); process.stdout.write("\n"); }
 // Знакът за начало на файл (BOM, U+FEFF), който някои обвивки добавят пред входа, не е част от текста.
-else { let buf = ""; process.stdin.setEncoding("utf8"); process.stdin.on("data", d => (buf += d)); process.stdin.on("end", () => run(buf.replace(/^﻿+/, ""))); }
+else {
+  const chunks = [];
+  process.stdin.on("data", d => chunks.push(d));
+  process.stdin.on("end", () => {
+    let buf;
+    try { buf = new TextDecoder("utf-8", { fatal: true }).decode(Buffer.concat(chunks)); }
+    catch (e) { process.stderr.write("Входът не е UTF-8 (напр. Windows-1251 или UTF-16); преобразувайте го в UTF-8.\n"); process.exit(3); }
+    run(buf.replace(/^﻿+/, ""));
+  });
+}

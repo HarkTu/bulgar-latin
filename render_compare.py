@@ -12,7 +12,7 @@ SAMPLE = "Ďď rď Aď ďa ďuďe Ďob nadživeja štastie Sofija näma Öö Ü�
 SRC = os.path.join("dejavu-fonts-ttf-2.37", "ttf")
 paths = [os.path.join(SRC, "DejaVuSans.ttf")] + sorted(glob.glob("fonts/*.ttf"))
 ROW = 92
-img = Image.new("RGB", (1500, 20 + ROW * len(paths)), "white")
+img = Image.new("RGB", (1900, 20 + ROW * len(paths)), "white")
 draw = ImageDraw.Draw(img)
 label = ImageFont.truetype(os.path.join(SRC, "DejaVuSans.ttf"), 18)
 for i, path in enumerate(paths):

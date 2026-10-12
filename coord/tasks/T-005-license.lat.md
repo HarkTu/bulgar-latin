@@ -22,10 +22,12 @@ updated: 2026-10-09
 
 ## Kriterii za priemane
 
-- [ ] Potrebitelät e vzel rešenieto si i to e dobaveno vyv fajla `DECISIONS.md`.
-- [ ] Agent e dobavil fajla `LICENSE` i e obnovil razdela za licenza v README.
+- [x] Potrebitelät e vzel rešenieto si i to e dobaveno vyv fajla `DECISIONS.md`.
+- [x] Agent e dobavil fajla `LICENSE` i e obnovil razdela za licenza v README.
 
 ## Beležka za predavane
+
+Zadačata e izpylnena i zapisana v razdel „Pregled“ (2026-10-09). Otmetkite na kriteriite sa postaveni pri pregleda za finalna versija (T-058, 2026-10-12).
 
 ## Pregled
 

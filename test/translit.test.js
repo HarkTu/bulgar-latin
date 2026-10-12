@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { toLatin, toCyrillic } = require("../src/translit");
+const { toLatin, toCyrillic, ALPHABET } = require("../src/translit");
 
 const PAIRS = [
   ["джудже", "ďuďe"], ["Джоб", "Ďob"], ["ДЖОБ", "ĎOB"], ["джезве", "ďezve"],
@@ -154,6 +154,22 @@ test("щ = št: обратна посока и изключения (D-042)", ()
 
 test("разложен (decomposed) вход се нормализира до NFC", () => {
   assert.equal(toCyrillic("d\u030Cuďe"), "джудже");
+  // кирилски вход в NFD (й като и + U+0306, ѝ като и + U+0300): обичаен за текст от macOS
+  assert.equal(toLatin("ма\u0438\u0306ка"), "majka");
+  assert.equal(toLatin("\u0438\u0300"), "ì");
+  assert.equal(toCyrillic(toLatin("ма\u0438\u0306ка")), "майка");
+});
+
+test("ударение с гравис върху ъ (както в речниците) се връща", () => {
+  // ъ̀ е ъ + U+0300; в латиницата става y + U+0300 (ỳ, U+1EF3 в NFC)
+  assert.equal(toLatin("ъ\u0300гъл"), "\u1EF3gyl");
+  assert.equal(toCyrillic("\u1EF3gyl"), "ъ\u0300гъл");
+  assert.equal(toCyrillic(toLatin("Ъ\u0300ГЪЛ")), "Ъ\u0300ГЪЛ");
+});
+
+test("азбуката е от 30 букви в обявения ред", () => {
+  assert.deepEqual([...ALPHABET], "A B V G D Ď E Ž Z I J K L M N O P R S T U F H C Č Š Y Ö Ü Ä".split(" "));
+  assert.equal(ALPHABET.length, 30);
 });
 
 test("ь извън съчетанието ьо предизвиква предупреждение и се запазва", () => {

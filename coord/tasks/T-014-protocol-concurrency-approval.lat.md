@@ -29,10 +29,12 @@ Na 2026-10-09 potrebitelät kaza i na dvata agenta da sledät papkata za koordin
 
 ## Kriterii za priemane
 
-- [ ] Potrebitelät odobräva ili popravä teksta. Ako go othvyrli, Claude vryšta promänata v `PROTOCOL.md`.
-- [ ] Rešenieto se zapisva vyv fajla `DECISIONS.md` kato D-013.
+- [x] Potrebitelät odobräva ili popravä teksta. Ako go othvyrli, Claude vryšta promänata v `PROTOCOL.md`.
+- [x] Rešenieto se zapisva vyv fajla `DECISIONS.md` kato D-013.
 
 ## Beležka za predavane
+
+Zadačata e izpylnena i zapisana v razdel „Pregled“ (2026-10-09). Otmetkite na kriteriite sa postaveni pri pregleda za finalna versija (T-058, 2026-10-12).
 
 ## Pregled
 

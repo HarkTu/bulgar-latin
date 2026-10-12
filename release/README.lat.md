@@ -14,7 +14,7 @@ syšto se aktivira edva sled povtorno vlizane v profila.
 
 Fajlovete na rečnika se razprostranävat s GNU GPL v2 (`COPYING` do instaliranija rečnik v `C:\ProgramData\BulgarLatin\hunspell\`; v hranilišteto: `data/bg_Latn/COPYING`); instaliraneto ne promenä nastrojkite na nikoja programa.
 
-Premahvane: „Programi i komponenti“ → „Bulgar Latin (šriftove, klaviatura i rečnik)“. Klaviaturnata podredba i fajlovete na rečnika se premahvat;
+Premahvane: „Programi i komponenti“ → „Bulgar Latin (šriftove, klaviatura i rečnik)“ (pri anglijski interfejs na Windows: „Bulgar Latin (fonts, keyboard and dictionary)“). Klaviaturnata podredba i fajlovete na rečnika se premahvat;
 šriftovete se ostavät na mästo po pravilo na Windows (šrift v upotreba ne može da se iztrie), pri želanie
 se premahvat ot Nastrojki → Šriftove.
 

@@ -20,9 +20,11 @@ updated: 2026-10-09
 
 ## Kriterii za priemane
 
-- [ ] I četirite rešenija sa vzeti i syotvetnijat agent e polučil zadača.
+- [x] I četirite rešenija sa vzeti i syotvetnijat agent e polučil zadača.
 
 ## Beležka za predavane
+
+Zadačata e izpylnena i zapisana v razdel „Pregled“ (2026-10-09). Otmetkite na kriteriite sa postaveni pri pregleda za finalna versija (T-058, 2026-10-12).
 
 ## Pregled
 

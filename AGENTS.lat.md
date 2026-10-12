@@ -35,7 +35,7 @@ Predloženie za latinska azbuka za bylgarskija ezik s 30 bukvi, bez digrafi za e
 ## Komandi
 
 - Test: `npm test`
-- Generirane na razrabotkata: `npm run build:docs`
+- Generirane na razrabotkata: `npm run build:docs` (nužni sa i Python i `fonttools`: podmnožestvo na šrifta se vgražda v DOCX)
 - Generirane na šriftovete: `npm run build:fonts` (nužni sa Python, `fonttools`, `pillow`, `brotli`)
 - Kopija na latinica na dokumentite: `npm run build:lat`
 - Pravopisen rečnik i spisyk s dumi: `npm run build:spell`, `npm run build:wordlist`

@@ -4,7 +4,7 @@
 
 Edinstven iztočnik: `gen_layouts.py` (generira vsičko osven `.klc` za Windows i fajla za HeliBoard, kojto e napisan na ryka). Rešenija za razpoloženieto: D-025
 (bylgarska fonetična osnova), D-027 (vsički bukvi sa direktno na klaviš), D-028 (Android: redyt na bylgarskata fonetična
-podredba na Gboard, `ď` e 9-ijat klaviš na 3-tija red, `ì` samo s prodylžitelno natiskane na `i`), D-031 (simvolite sa s AltGr), D-042 i D-043 (щ ne e otdelna bukva, `št` se piše s dva klaviša; azbukata e s 30 bukvi), D-046 (ü e sysedno na š), D-047 i D-048 (čestite znaci sa s edin klaviš ili s Shift; skobite sa gore vlävo).
+podredba na Gboard, `ď` e 9-ijat klaviš na 3-tija red, `ì` samo s prodylžitelno natiskane na `i`), D-042 i D-043 (щ ne e otdelna bukva, `št` se piše s dva klaviša; azbukata e s 30 bukvi), D-046 (ü e sysedno na š), D-047 i D-048 (čestite znaci sa s edin klaviš ili s Shift; skobite sa gore vlävo).
 
 | Platforma | Fajl | Systojanie |
 |---|---|---|

@@ -67,6 +67,10 @@ node src/cli.js "Джуджето надживя джоба си."
 echo "Ďuďeto nadživä ďoba si." | node src/cli.js --cyr
 ```
 
+Primerite sa za bash i PowerShell 7. V Windows PowerShell 5.1 kanalyt podava teksta v drugo kodirane i izhodyt e
+nečetim; predi tova zadajte `$OutputEncoding = [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)`
+(syštoto piše `node src/cli.js --help`). Vhod, kojto ne e UTF-8, e greška s kod na izhod 3.
+
 ### Versii
 
 Izdanieto nosi edin nomer – tozi na instalacionnija fajl i na `package.json` (sega 0.3.4). Šriftovete imat
@@ -104,7 +108,7 @@ i dr.) ne se preobrazuvat, a preminavat nepromeneni; `ь` izvyn `ьо` syšto se
 preobrazuvatelät izdava predupreždenie. Zatova tvyrdenieto za obratimost e ograničeno do
 syvremenen bylgarski tekst, normaliziran do NFC.
 
-Za povtorno generirane na razrabotkata:
+Za povtorno generirane na razrabotkata (nužni sa i Python s `fonttools`: podmnožestvoto na šrifta se vgražda v DOCX):
 
 ```bash
 npm run build:docs
@@ -134,7 +138,7 @@ Sled tova otvorete v brauzyra adresa `http://localhost:8765/specimen.html`.
 ## Edinen instalacionen fajl (Windows)
 
 `release/BulgarLatin-Setup-0.3.4.exe` kopira i pravopisnija rečnik v `C:\ProgramData\BulgarLatin\hunspell\` (ne promenä nastrojki; za upotrebata vž. `README.txt` tam). Osven tova instalira 12-te šrifta za cälata sistema i sled tova tiho instalira
-MSI paketa na klaviaturnata podredba; v „Programi i komponenti“ se pojavävat dva zapisa – „Bulgar Latin (šriftove, klaviatura i rečnik)“ i „Bulgar Latin - BG Phonetic“ (samata podredba); premahvaneto na pyrvija premahva i vtorija. Izhodnijat skript
+MSI paketa na klaviaturnata podredba; v „Programi i komponenti“ se pojavävat dva zapisa – „Bulgar Latin (šriftove, klaviatura i rečnik)“ (pri anglijski interfejs na Windows: „Bulgar Latin (fonts, keyboard and dictionary)“) i „Bulgar Latin - BG Phonetic“ (samata podredba); premahvaneto na pyrvija premahva i vtorija. Izhodnijat skript
 `keyboard/installer/BulgarLatin.iss` se kompilira s Inno Setup 6. Paketyt ne e podpisan (vyzmožno e predupreždenie
 ot SmartScreen); kontrolnata suma e v `release/SHA256SUMS.txt`. Sled instaliraneto izlezte ot profila si i vlezte otnovo.
 
@@ -208,7 +212,7 @@ pravena.
 
 | Komponent | Systojanie | Proverka |
 |---|---|---|
-| Preobrazuvatel | Node 22+ (vgraden izpylnitel na testove), brauzyr (UMD), CLI | avtomatični testove (`npm test`): dvuposočno preobrazuvane na 78 238 dumi v tri registyra i na vsičkite 867 136 slovoformi na rečnika |
+| Preobrazuvatel | Node 22+ (vgraden izpylnitel na testove), brauzyr (UMD), CLI | avtomatični testove (`npm test`): dvuposočno preobrazuvane na 78 238 dumi v tri registyra i na vsičkite 867 136 slovoformi na rečnika (s edno zapisano izklüčenie: grešnata forma `хвърлейа` v izhodnija rečnik) |
 | Šriftove | 12 stila, TTF i WOFF2; podmnožestvo, vgradeno v DOCX | proverka na imenata i glifovete, `compare.png`, mostrena stranica |
 | Klaviatura za Windows | izhoden fajl `.klc`, paket na MSKLC (`keyboard/dist/`) i edinen instalacionen fajl (`release/`) | kompilirana s MSKLC 1.4 (2026-10-11, sled D-048); edinnijat instalacionen fajl 0.3.4 e instaliran tiho na mašinata na razrabotčika na 2026-10-12 (provereni sa zapisyt v registyra i fajlovete); proba s klavišite sled D-048 ne e zapisana |
 | Klaviatura za Android | HeliBoard, FUTO, FlorisBoard (.flex), AnySoftKeyboard (XML na podredbata; APK ne e kompiliran) | formatite sa provereni po dokumentacijata na upstream; ne e izprobvano na ustrojstvo. Gboard, SwiftKey, Typewise ne priemat personalizirana podredba |

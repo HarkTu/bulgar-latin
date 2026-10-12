@@ -1,4 +1,4 @@
-# Генериране на шрифтовете: npm run build:fonts (build_fonts.py, render_compare.py)
+# Генериране на шрифтовете: npm run build:fonts (build_fonts.py, render_compare.py); fonttools е нужен и за npm run build:docs (вграждане на подмножество на шрифта)
 # Проверени версии (2026-10-10, Python 3.12): fonttools 4.66.1, pillow 12.3.0, brotli 1.2.0
 fonttools>=4.50
 pillow>=10

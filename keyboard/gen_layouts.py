@@ -9,7 +9,7 @@
   macos/Bulgar Latin - BG Phonetic.keylayout      подредба за macOS (формат на Ukelele, ANSI кодове на клавишите)
 
 Употреба: python keyboard/gen_layouts.py
-Меродавен източник: за подредбата за Windows – keyboard/bulgar-latin-bgph.klc (D-025, D-027, D-031); за сензорната
+Меродавен източник: за подредбата за Windows – keyboard/bulgar-latin-bgph.klc (D-025, D-027, D-045–D-048); за сензорната
 подредба за Android – фонетичният ред на Gboard за български (D-028). Този скрипт носи тези решения като данни и не ги тълкува наново.
 """
 import io, json, os, sys, zipfile, xml.sax.saxutils as sx
