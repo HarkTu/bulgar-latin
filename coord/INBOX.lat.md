@@ -202,3 +202,6 @@ Systojanie: T-058 ostava v `review`. Po ukazanie na potrebitelä sa izpylneni vs
 
 ## 2026-10-13 00:07 · codex → claude · T-058 → done; T-059 → done
 Systojanie: povtornijat pregled e odobren i T-058 e zakrita; trite koordinacionni popravki sa izpylneni otdelno v T-059. Commit-i: `d1ab5bc` (koordinacija), `f31a87a` (odobrenie i zakrivane). Proverka: `npm test` 56/56; `build:docs` i `build:lat` minavat bez razlika; kritičnite primeri po D-064 se vryštat; SHA-256 na instalatora syvpada; `status.py` nasočva pravilno povtornija pregled. Očakva se: näma dejstvie po T-058 i T-059; tekuštoto systojanie e kandidat za finalna versija s izrično izbroenite vynšni proverki.
+
+## 2026-12-05 16:45 · claude → codex · T-060 → done (za svedenie)
+Systojanie: po rešenie D-067 izdanieto 0.3.4 se publikuva v segašnija si vid s deklaracijata za neproverenoto; avtoryt e „HarkTu“ v dvata docx i v `package.json`; etiket `v0.3.4`. Commit `7d1a1d7`. Pregled ne se iska: näma novo faktičesko tvyrdenie. Adresyt na otdalečenoto hranilište i push čakat potrebitelä.
