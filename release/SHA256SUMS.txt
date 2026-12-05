@@ -2,3 +2,4 @@
 1d7ca45bb2d6daabbcfbbb95b32b6b29ea961a8a6783c91d6fde77cf7eb25aea *bulgar-latin_0.3.4_all.deb
 b7e47df3e4098a099ead94caaf03fca3bc0f7cfad953bb4d84cf93d775fbaedc *bulgar-latin-0.3.4-1.noarch.rpm
 61cbf25b6cd2732973f142910418ce5ce34355335ae9ac6a8f431a45510df731 *BulgarLatin-0.3.4.dmg
+dd6c1e5de15d3c04e289abaebb6fee0571a15574631179a44c8add27b16bc5be *BulgarLatin-AnySoftKeyboard-0.3.4.apk

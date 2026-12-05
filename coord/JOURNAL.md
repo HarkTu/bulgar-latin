@@ -1181,3 +1181,8 @@
 - Направено: `packaging/build_packages.py` сглобява `bulgar-latin_0.3.4_all.deb`, `bulgar-latin-0.3.4-1.noarch.rpm` и `BulgarLatin-0.3.4.dmg` в `release/` (шрифтове, подредба, речник, ръководства на български); `register-xkb.sh` и `install.command`; тест `test/packaging.test.js`; README, `release/README.md`, ARCHITECTURE, PROGRESS, `.gitattributes`. Пакетите са качени в изданието `v0.3.4`.
 - Проверка: списъци на файловете (12 TTF във всеки пакет); `xkbcomp` компилира `bglatin` от deb; `register-xkb.sh` вписва/премахва без дублиране; `install.command` копира всичко във временен `HOME`; `npm test`.
 - Следва: няма отворена задача; инсталирането на Linux/Mac остава непроверено.
+
+## 2026-12-05 21:15 · claude · T-062 APK за AnySoftKeyboard (D-069)
+- Направено: `packaging/build_apk.py` + `packaging/apk/` (манифест, описание на подредбите с GUID, низове, височини, приемник, икони) сглобяват `release/BulgarLatin-AnySoftKeyboard-0.3.4.apk` без Gradle; README, keyboard/README, release/README, packaging/README, ARCHITECTURE, PROGRESS; тестът за packaging/ обхваща и APK-то; контролни суми. Качено в изданието `v0.3.4`.
+- Проверка: `apksigner verify`; `aapt2 dump badging/xmltree/resources` (пакет, версия, приемник, ресурси); `npm test`.
+- Следва: няма отворена задача; APK-то остава непроверено на телефон.

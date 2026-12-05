@@ -8,6 +8,7 @@
 | `bulgar-latin_0.3.4_all.deb` | 0.3.4 (2026-12-05) | Debian/Ubuntu: 12 шрифта (`/usr/share/fonts/truetype/bulgar-latin/`), подредба XKB `bglatin` + описание в `/etc/xkb/rules/evdev.xml`, речник Hunspell `bg_Latn` (`/usr/share/hunspell/`), ръководство в `/usr/share/doc/bulgar-latin/README.txt`. Регистрация на подредбата в настройките: `sudo sh /usr/share/bulgar-latin/register-xkb.sh`. Не е изпробван на машина с Linux. |
 | `bulgar-latin-0.3.4-1.noarch.rpm` | 0.3.4 (2026-12-05) | Fedora/openSUSE: същото съдържание; шрифтовете в `/usr/share/fonts/bulgar-latin/`. Не е изпробван на машина с Linux. |
 | `BulgarLatin-0.3.4.dmg` | 0.3.4 (2026-12-05) | macOS: папки `Fonts`, `Keyboard Layouts`, `Spelling` и скрипт `install.command`, който ги копира в `~/Library` (без администраторска парола); ръководство `README.txt` в образа. Образът е ISO 9660 с разширенията на Apple, сглобен на Linux; не е изпробван на Mac. |
+| `BulgarLatin-AnySoftKeyboard-0.3.4.apk` | 0.3.4 (2026-12-05) | Android: езиков пакет за AnySoftKeyboard (пакет `com.anysoftkeyboard.languagepack.bulgarlatin`, versionCode 304) с подредбата „Bulgar Latin – BG Phonetic“; без речник. Инсталира се като APK от този източник; после AnySoftKeyboard → Languages → включете подредбата. Самоподписан ключ. Не е изпробван на устройство. |
 
 Инсталиране (Windows): стартирайте файла и дайте администраторско потвърждение. Тъй като пакетът не е подписан, SmartScreen
 може да покаже „Windows защити вашия компютър“: „Повече информация → Изпълни въпреки това“. За целостта сравнете

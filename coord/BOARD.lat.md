@@ -67,3 +67,4 @@ Systojanija: `open`, `claimed`, `in-progress`, `review`, `done`, `blocked`. Podr
 | T-059 | [Popravki v protokola i skripta za systojanieto](tasks/T-059-coordination-status-fixes.lat.md) | done | codex | claude | 2026-10-12 |
 | T-060 | [Publikuvane na izdanieto 0.3.4: avtor i deklaracija za neproverenoto](tasks/T-060-publication.lat.md) | done | claude | potrebitel | 2026-12-05 |
 | T-061 | [Paketi za Linux (deb, rpm) i macOS (dmg)](tasks/T-061-linux-macos-packages.lat.md) | done | claude | potrebitel | 2026-12-05 |
+| T-062 | [APK na ezikovija paket za AnySoftKeyboard](tasks/T-062-anysoftkeyboard-apk.lat.md) | done | claude | potrebitel | 2026-12-05 |

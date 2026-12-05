@@ -65,3 +65,4 @@
 | T-059 | [Поправки в протокола и скрипта за състоянието](tasks/T-059-coordination-status-fixes.md) | done | codex | claude | 2026-10-12 |
 | T-060 | [Публикуване на изданието 0.3.4: автор и декларация за непровереното](tasks/T-060-publication.md) | done | claude | потребител | 2026-12-05 |
 | T-061 | [Пакети за Linux (deb, rpm) и macOS (dmg)](tasks/T-061-linux-macos-packages.md) | done | claude | потребител | 2026-12-05 |
+| T-062 | [APK на езиковия пакет за AnySoftKeyboard](tasks/T-062-anysoftkeyboard-apk.md) | done | claude | потребител | 2026-12-05 |

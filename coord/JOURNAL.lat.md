@@ -1183,3 +1183,8 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 - Napraveno: `packaging/build_packages.py` sglobäva `bulgar-latin_0.3.4_all.deb`, `bulgar-latin-0.3.4-1.noarch.rpm` i `BulgarLatin-0.3.4.dmg` v `release/` (šriftove, podredba, rečnik, rykovodstva na bylgarski); `register-xkb.sh` i `install.command`; test `test/packaging.test.js`; README, `release/README.md`, ARCHITECTURE, PROGRESS, `.gitattributes`. Paketite sa kačeni v izdanieto `v0.3.4`.
 - Proverka: spisyci na fajlovete (12 TTF vyv vseki paket); `xkbcomp` kompilira `bglatin` ot deb; `register-xkb.sh` vpisva/premahva bez dublirane; `install.command` kopira vsičko vyv vremenen `HOME`; `npm test`.
 - Sledva: näma otvorena zadača; instaliraneto na Linux/Mac ostava neprovereno.
+
+## 2026-12-05 21:15 · claude · T-062 APK za AnySoftKeyboard (D-069)
+- Napraveno: `packaging/build_apk.py` + `packaging/apk/` (manifest, opisanie na podredbite s GUID, nizove, visočini, priemnik, ikoni) sglobävat `release/BulgarLatin-AnySoftKeyboard-0.3.4.apk` bez Gradle; README, keyboard/README, release/README, packaging/README, ARCHITECTURE, PROGRESS; testyt za packaging/ obhvašta i APK-to; kontrolni sumi. Kačeno v izdanieto `v0.3.4`.
+- Proverka: `apksigner verify`; `aapt2 dump badging/xmltree/resources` (paket, versija, priemnik, resursi); `npm test`.
+- Sledva: näma otvorena zadača; APK-to ostava neprovereno na telefon.

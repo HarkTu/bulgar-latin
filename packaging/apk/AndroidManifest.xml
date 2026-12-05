@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Езиков пакет (add-on) за AnySoftKeyboard с подредбата „Bulgar Latin - BG Phonetic“.
+     Приложението няма екран: AnySoftKeyboard го открива по приемника с действието KEYBOARD и чете
+     @xml/bulgarlatin_keyboards (вж. addons/languages/*/pack/src/main/AndroidManifest.xml в хранилището на AnySoftKeyboard).
+     __VERSION_CODE__ и __VERSION_NAME__ се заместват от packaging/build_apk.py по package.json. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.anysoftkeyboard.languagepack.bulgarlatin"
+    android:versionCode="__VERSION_CODE__"
+    android:versionName="__VERSION_NAME__">
+
+    <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="35" />
+
+    <queries>
+        <package android:name="com.menny.android.anysoftkeyboard" />
+    </queries>
+
+    <application
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false">
+        <receiver
+            android:name="com.anysoftkeyboard.languagepack.bulgarlatin.PackBroadcastReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.menny.android.anysoftkeyboard.KEYBOARD" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.ALTERNATIVE" />
+                <category android:name="android.intent.category.SELECTED_ALTERNATIVE" />
+            </intent-filter>
+            <meta-data
+                android:name="com.menny.android.anysoftkeyboard.keyboards"
+                android:resource="@xml/bulgarlatin_keyboards" />
+        </receiver>
+    </application>
+</manifest>

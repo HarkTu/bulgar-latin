@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bulgar Latin за AnySoftKeyboard</string>
+    <string name="bulgarlatin_keyboard">Bulgar Latin – BG Phonetic</string>
+    <string name="bulgarlatin_keyboard_description">Българска латиница с 30 букви на фонетична основа: q→ä, w→v, x→ö, v→ž, [→š, ]→ü, ;→ď, \'→č; щ се пише с š и t.</string>
+</resources>

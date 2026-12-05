@@ -12,7 +12,7 @@
 | Android: HeliBoard | `android/heliboard/bulgar-latin-bgph.txt` (написан на ръка; не се поражда от `gen_layouts.py`) | форматът е проверен по документацията на upstream; не е изпробвано на устройство |
 | Android: FUTO Keyboard | `android/futo/bulgar-latin-bgph.yaml` | форматът е проверен по LayoutSpec.md; не е изпробвано на устройство |
 | Android: FlorisBoard | `android/florisboard/bulgar-latin-bgph.flex` | структурата е същата като на вградената папка с разширения; полето `popup` и импортирането не са изпробвани на устройство |
-| Android: AnySoftKeyboard | `android/anysoftkeyboard/bulgar_latin_bgph.xml` | XML файлът на подредбата е готов; APK на езиковия пакет не е компилиран (вж. по-долу) |
+| Android: AnySoftKeyboard | `android/anysoftkeyboard/bulgar_latin_bgph.xml`; APK в `release/BulgarLatin-AnySoftKeyboard-0.3.4.apk` | APK на езиковия пакет е сглобен (`packaging/build_apk.py`); не е изпробван на устройство |
 | Android: Gboard, SwiftKey, Typewise | — | **невъзможно:** тези приложения не приемат файл с потребителска подредба |
 | iOS / iPadOS | — | **невъзможно:** системата не приема персонализирана подредба; става само чрез пълно клавиатурно приложение от App Store |
 
@@ -82,11 +82,15 @@ FUTO не импортира персонализирана подредба о�
 ## Android: AnySoftKeyboard
 
 AnySoftKeyboard приема персонализирана подредба само като отделно приложение „езиков пакет“ (APK). Файлът с подредбата
-е готов: `android/anysoftkeyboard/bulgar_latin_bgph.xml`. За APK се копира шаблонът
-`addons/languages/` от хранилището на AnySoftKeyboard (`english` → `bulgarlatin`), в `*_keyboards.xml` тази
-подредба се описва с нов GUID и се компилира с `./gradlew :languages:bulgarlatin:apk:assembleDebug`
-(нужни са JDK 17 и Android SDK; на тази машина няма JDK, затова не е компилирано). Източник:
-github.com/AnySoftKeyboard/LanguagePack README (достъп 2026-10-10).
+е `android/anysoftkeyboard/bulgar_latin_bgph.xml`, а APK-то на езиковия пакет е `release/BulgarLatin-AnySoftKeyboard-0.3.4.apk`
+(пакет `com.anysoftkeyboard.languagepack.bulgarlatin`). То повтаря структурата на официалните пакети в хранилището на
+AnySoftKeyboard (`addons/languages/*/pack`: приемник с действието `com.menny.android.anysoftkeyboard.KEYBOARD` и
+описание на подредбите в `res/xml/*_keyboards.xml` с постоянен GUID), но се сглобява без Gradle:
+`python3 packaging/build_apk.py` (aapt2, javac, d8, zipalign, apksigner; изходните файлове са в `packaging/apk/`).
+Инсталиране: разрешете инсталирането от този източник, отворете APK-то на телефона, после AnySoftKeyboard → Languages →
+включете „Bulgar Latin – BG Phonetic“. Пакетът е подписан със самоподписан ключ и не е в Play Store; речник за
+AnySoftKeyboard няма. Не е изпробван на устройство. Източник за структурата: github.com/AnySoftKeyboard/AnySoftKeyboard,
+`addons/languages/bulgarian` и `addons/languages/english` (достъп 2026-12-05).
 
 ## Защо няма Gboard, SwiftKey, Typewise и iOS
 

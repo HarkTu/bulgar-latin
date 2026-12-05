@@ -14,7 +14,7 @@ podredba na Gboard, `ď` e 9-ijat klaviš na 3-tija red, `ì` samo s prodylžite
 | Android: HeliBoard | `android/heliboard/bulgar-latin-bgph.txt` (napisan na ryka; ne se poražda ot `gen_layouts.py`) | formatyt e proveren po dokumentacijata na upstream; ne e izprobvano na ustrojstvo |
 | Android: FUTO Keyboard | `android/futo/bulgar-latin-bgph.yaml` | formatyt e proveren po LayoutSpec.md; ne e izprobvano na ustrojstvo |
 | Android: FlorisBoard | `android/florisboard/bulgar-latin-bgph.flex` | strukturata e syštata kato na vgradenata papka s razširenija; poleto `popup` i importiraneto ne sa izprobvani na ustrojstvo |
-| Android: AnySoftKeyboard | `android/anysoftkeyboard/bulgar_latin_bgph.xml` | XML fajlyt na podredbata e gotov; APK na ezikovija paket ne e kompiliran (vž. po-dolu) |
+| Android: AnySoftKeyboard | `android/anysoftkeyboard/bulgar_latin_bgph.xml`; APK v `release/BulgarLatin-AnySoftKeyboard-0.3.4.apk` | APK na ezikovija paket e sgloben (`packaging/build_apk.py`); ne e izprobvan na ustrojstvo |
 | Android: Gboard, SwiftKey, Typewise | — | **nevyzmožno:** tezi priloženija ne priemat fajl s potrebitelska podredba |
 | iOS / iPadOS | — | **nevyzmožno:** sistemata ne priema personalizirana podredba; stava samo črez pylno klaviaturno priloženie ot App Store |
 
@@ -84,11 +84,15 @@ tazi funkcija. Otvorenijat JSON se pazi otdelno i v nearhiviran vid v `android/f
 ## Android: AnySoftKeyboard
 
 AnySoftKeyboard priema personalizirana podredba samo kato otdelno priloženie „ezikov paket“ (APK). Fajlyt s podredbata
-e gotov: `android/anysoftkeyboard/bulgar_latin_bgph.xml`. Za APK se kopira šablonyt
-`addons/languages/` ot hranilišteto na AnySoftKeyboard (`english` → `bulgarlatin`), v `*_keyboards.xml` tazi
-podredba se opisva s nov GUID i se kompilira s `./gradlew :languages:bulgarlatin:apk:assembleDebug`
-(nužni sa JDK 17 i Android SDK; na tazi mašina näma JDK, zatova ne e kompilirano). Iztočnik:
-github.com/AnySoftKeyboard/LanguagePack README (dostyp 2026-10-10).
+e `android/anysoftkeyboard/bulgar_latin_bgph.xml`, a APK-to na ezikovija paket e `release/BulgarLatin-AnySoftKeyboard-0.3.4.apk`
+(paket `com.anysoftkeyboard.languagepack.bulgarlatin`). To povtarä strukturata na oficialnite paketi v hranilišteto na
+AnySoftKeyboard (`addons/languages/*/pack`: priemnik s dejstvieto `com.menny.android.anysoftkeyboard.KEYBOARD` i
+opisanie na podredbite v `res/xml/*_keyboards.xml` s postojanen GUID), no se sglobäva bez Gradle:
+`python3 packaging/build_apk.py` (aapt2, javac, d8, zipalign, apksigner; izhodnite fajlove sa v `packaging/apk/`).
+Instalirane: razrešete instaliraneto ot tozi iztočnik, otvorete APK-to na telefona, posle AnySoftKeyboard → Languages →
+vklüčete „Bulgar Latin – BG Phonetic“. Paketyt e podpisan sys samopodpisan klüč i ne e v Play Store; rečnik za
+AnySoftKeyboard näma. Ne e izprobvan na ustrojstvo. Iztočnik za strukturata: github.com/AnySoftKeyboard/AnySoftKeyboard,
+`addons/languages/bulgarian` i `addons/languages/english` (dostyp 2026-12-05).
 
 ## Zašto näma Gboard, SwiftKey, Typewise i iOS
 

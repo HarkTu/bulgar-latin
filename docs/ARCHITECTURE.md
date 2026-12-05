@@ -10,6 +10,7 @@
 | шрифтове | Python + `fonttools`, `pillow`, `brotli` | `requirements.txt` | производни от DejaVu 2.37, WOFF2 |
 | инсталатор | Inno Setup | `keyboard/installer/` | един файл за Windows |
 | пакети за Linux и macOS | Python 3 + `dpkg-deb`, `fakeroot`, `rpmbuild`, `genisoimage` (на Linux/WSL) | `packaging/` | deb, rpm, dmg от готовите файлове |
+| APK за AnySoftKeyboard | Python 3 + `aapt2`, `javac`, `d8`, `zipalign`, `apksigner`, Android SDK (на Linux/WSL) | `packaging/apk/`, `packaging/build_apk.py` | езиков пакет без Gradle |
 
 ## Верига на генериране (изходен файл → генериран файл)
 ```

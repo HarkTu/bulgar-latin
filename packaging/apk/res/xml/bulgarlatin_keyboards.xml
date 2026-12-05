@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Списък на подредбите в езиковия пакет за AnySoftKeyboard. Идентификаторът (GUID) е постоянен за всички версии:
+     по него AnySoftKeyboard пази избора на потребителя. defaultDictionaryLocale е „bg-Latn“ (няма речник за
+     AnySoftKeyboard в този пакет; речникът Hunspell не е в неговия формат). -->
+<Keyboards>
+    <Keyboard nameResId="@string/bulgarlatin_keyboard" iconResId="@drawable/ic_status_bulgarlatin"
+              layoutResId="@xml/bulgar_latin_bgph" id="a28f02a8-6f5a-49ac-9772-e43bd48ed7e9"
+              defaultDictionaryLocale="bg-Latn" description="@string/bulgarlatin_keyboard_description"
+              index="1" defaultEnabled="true" />
+</Keyboards>
