@@ -464,8 +464,8 @@ function buildDoc(tf, fonts) {
   return new Document({
     // Свойства на документа: заглавие, автор и език (кирилската версия е bg-BG, латинската – bg-Latn).
     title: docText(tf, "Латинска азбука за българския език"),
-    creator: "Bulgar Latin",
-    lastModifiedBy: "Bulgar Latin",
+    creator: "HarkTu",
+    lastModifiedBy: "HarkTu",
     description: docText(tf, "Предложение за латинска азбука за българския език с 30 букви, обратима към кирилицата"),
     fonts,
     styles: {

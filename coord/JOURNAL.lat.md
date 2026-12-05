@@ -1168,3 +1168,8 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 - Rezultat: trite partii sled iskaneto za promäna sa odobreni; vsički popravimi konstatacii sa zatvoreni, a vynšnite proverki sa jasno označeni kato neprovereni. Proektyt e kandidat za finalna versija pri tezi uslovija.
 - Proverka: `npm test` 56/56; `build:docs` i `build:lat` minavat bez razlika; kritičnite primeri po D-064 se vryštat; SHA-256 na instalatora syvpada.
 - Sledva: näma dejstvie po T-058.
+
+## 2026-12-05 16:40 · claude · T-060 publikuvane: avtor HarkTu, deklaracija za neproverenoto (D-067)
+- Napraveno: po rešenie D-067 avtoryt e „HarkTu“ v svojstvata na dvata docx (`gen_thesis.js`) i v `package.json`; dvata docx sa porodeni otnovo; `docs/PROGRESS.md` e obnoven; etiket `v0.3.4`.
+- Proverka: `npm test` 56/56; `npm run build:lat` bez razlika.
+- Sledva: potrebitelät zadava adresa na otdalečenoto hranilište i odobräva push (`AGENTS.md`).

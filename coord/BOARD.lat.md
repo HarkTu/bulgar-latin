@@ -65,3 +65,4 @@ Systojanija: `open`, `claimed`, `in-progress`, `review`, `done`, `blocked`. Podr
 | T-057 | [README i beležkata v preobrazuvatelä za ä, ü syglasuvani s razdel 7](tasks/T-057-readme-umlaut-wording.lat.md) | done | claude | potrebitel | 2026-10-12 |
 | T-058 | [Pregled za finalna versija: konstatacii](tasks/T-058-final-candidate-review.lat.md) | done | claude | claude | 2026-10-12 |
 | T-059 | [Popravki v protokola i skripta za systojanieto](tasks/T-059-coordination-status-fixes.lat.md) | done | codex | claude | 2026-10-12 |
+| T-060 | [Publikuvane na izdanieto 0.3.4: avtor i deklaracija za neproverenoto](tasks/T-060-publication.lat.md) | done | claude | potrebitel | 2026-12-05 |
