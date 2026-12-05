@@ -139,6 +139,7 @@ python -m http.server 8765
 MSI пакета на клавиатурната подредба; в „Програми и компоненти“ се появяват два записа – „Bulgar Latin (шрифтове, клавиатура и речник)“ (при английски интерфейс на Windows: „Bulgar Latin (fonts, keyboard and dictionary)“) и „Bulgar Latin - BG Phonetic“ (самата подредба); премахването на първия премахва и втория. Изходният скрипт
 `keyboard/installer/BulgarLatin.iss` се компилира с Inno Setup 6. Пакетът не е подписан (възможно е предупреждение
 от SmartScreen); контролната сума е в `release/SHA256SUMS.txt`. След инсталирането излезте от профила си и влезте отново.
+Хранилището е публикувано на https://github.com/HarkTu/bulgar-latin; файлът и контролната сума са и в изданието `v0.3.4` там (https://github.com/HarkTu/bulgar-latin/releases/tag/v0.3.4).
 
 ## Клавиатурна подредба за Windows
 

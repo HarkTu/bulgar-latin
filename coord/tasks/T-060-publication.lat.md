@@ -21,7 +21,7 @@ Rešenie na potrebitelä D-067 (2026-12-05, dumi (prevod ot turski): „publikuv
 - [x] Etiket `v0.3.4` vyrhu commit-a na zadačata (lokalen; izpraštaneto e otdelno rešenie).
 
 ## Beležki
-Adresyt na otdalečenoto hranilište ne e zadaden (`git remote` e prazen). Dobaväneto mu i push sa dejstvija izvyn pravata na agenta (`AGENTS.md`) i čakat potrebitelä. Instalacionnijat fajl ostava nepodpisan (README, „Edinen instalacionen fajl“).
+Publikuvano na 2026-12-05 po izrično ukazanie na potrebitelä: https://github.com/HarkTu/bulgar-latin (klon `main`, etiket `v0.3.4`, izdanie s instalacionnija fajl i kontrolnite sumi). Instalacionnijat fajl ostava nepodpisan (README, „Edinen instalacionen fajl“).
 
 ## Beležka za predavane
 Systojanie: done. Proverka: `npm test`; `git tag -n v0.3.4`. Risk: näma promäna v preobrazuvatelä, šriftovete i podredbite.

@@ -1173,3 +1173,8 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 - Napraveno: po rešenie D-067 avtoryt e „HarkTu“ v svojstvata na dvata docx (`gen_thesis.js`) i v `package.json`; dvata docx sa porodeni otnovo; `docs/PROGRESS.md` e obnoven; etiket `v0.3.4`.
 - Proverka: `npm test` 56/56; `npm run build:lat` bez razlika.
 - Sledva: potrebitelät zadava adresa na otdalečenoto hranilište i odobräva push (`AGENTS.md`).
+
+## 2026-12-05 19:35 · claude · T-060 publikuvano: HarkTu/bulgar-latin, izdanie v0.3.4
+- Napraveno: po ukazanie na potrebitelä (prevod ot turski: „HarkTu/bulgar-latin, publično, push“, „napravi vsičko ti“) hranilišteto e syzdadeno v GitHub, `main` i etiketyt `v0.3.4` sa izprateni, izdanieto `v0.3.4` nosi instalacionnija fajl i kontrolnite sumi. Adresyt e vpisan v `README.md`, `release/README.md` i `package.json`.
+- Proverka: `git ls-remote origin` pokazva `main` i `v0.3.4`; svalen ot izdanieto fajl ima SHA-256 `3731a558…`, ravna na `release/SHA256SUMS.txt`.
+- Sledva: näma otvorena zadača.

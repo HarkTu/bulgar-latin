@@ -141,6 +141,7 @@ Sled tova otvorete v brauzyra adresa `http://localhost:8765/specimen.html`.
 MSI paketa na klaviaturnata podredba; v „Programi i komponenti“ se pojavävat dva zapisa – „Bulgar Latin (šriftove, klaviatura i rečnik)“ (pri anglijski interfejs na Windows: „Bulgar Latin (fonts, keyboard and dictionary)“) i „Bulgar Latin - BG Phonetic“ (samata podredba); premahvaneto na pyrvija premahva i vtorija. Izhodnijat skript
 `keyboard/installer/BulgarLatin.iss` se kompilira s Inno Setup 6. Paketyt ne e podpisan (vyzmožno e predupreždenie
 ot SmartScreen); kontrolnata suma e v `release/SHA256SUMS.txt`. Sled instaliraneto izlezte ot profila si i vlezte otnovo.
+Hranilišteto e publikuvano na https://github.com/HarkTu/bulgar-latin; fajlyt i kontrolnata suma sa i v izdanieto `v0.3.4` tam (https://github.com/HarkTu/bulgar-latin/releases/tag/v0.3.4).
 
 ## Klaviaturna podredba za Windows
 

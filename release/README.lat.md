@@ -2,6 +2,8 @@
 
 # Versii na Bulgar Latin
 
+Izdanijata sa publikuvani i na https://github.com/HarkTu/bulgar-latin/releases.
+
 | Fajl | Versija | Sydyržanie |
 |---|---|---|
 | `BulgarLatin-Setup-0.3.4.exe` | 0.3.4 (2026-10-12) | **Aktualna.** Sprämo 0.3.3: šriftovete sa versija 1.1 – hačekyt na `ď` veče se pobira vyv visočinata na šrifta i ne se podräzva v programi, koito režat po reda; pri nadgraždane instaliranite šriftove se podmenät (predi ostavaha starite). Pravopisnijat rečnik sledva praviloto za složnite dumi (`samoizjava`, `samoobjavä`, `poluizjam`; D-062). 12 šrifta + klaviaturna podredba za Windows (64 i 32 bita) + pravopisen rečnik (Hunspell; kopira se v `C:\ProgramData\BulgarLatin\hunspell\`, za upotrebata vž. `README.txt` tam). Azbukata e s 30 bukvi; я/ю spored pozicijata sa `ja`/`ju` i `ä`/`ü`. |
