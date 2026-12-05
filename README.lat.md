@@ -34,7 +34,8 @@ A B V G D Ď E Ž Z I J K L M N O P R S T U F H C Č Š Y Ö Ü Ä
 | `specimen.html` | Mostra na šrifta, preobrazuvatel na živo, tablica na bukvite i pravopisno rykovodstvo |
 | `keyboard/` | Klaviaturni podredbi: Windows (`.klc`, paket na MSKLC), Linux (XKB), macOS (`.keylayout`), Android (HeliBoard, FUTO, FlorisBoard, AnySoftKeyboard); generator `gen_layouts.py`; rykovodstvo po platformi `keyboard/README.md` |
 | `docs/` | Generirani dokumenti na razrabotkata |
-| `release/` | Edinen instalacionen fajl za Windows: šriftove + klaviatura + pravopisen rečnik (`BulgarLatin-Setup-0.3.4.exe`, Inno Setup; izhoden fajl v `keyboard/installer/`) |
+| `release/` | Instalacionnite paketi: Windows (`BulgarLatin-Setup-0.3.4.exe`, Inno Setup; izhoden fajl v `keyboard/installer/`), Linux (`bulgar-latin_0.3.4_all.deb`, `bulgar-latin-0.3.4-1.noarch.rpm`) i macOS (`BulgarLatin-0.3.4.dmg`); kontrolni sumi v `SHA256SUMS.txt` |
+| `packaging/` | Generatoryt na paketite za Linux i macOS (`build_packages.py`) i rykovodstvata, koito vlizat v täh |
 | `data/bg_BG/` | Rečnik Hunspell `bg_BG` (GPL v2); za testa za dvuposočno preobrazuvane i za korpusnite prebrojavanija |
 | `data/bg_Latn/` | Syštijat rečnik, izpisan na Bulgar Latin (GPL v2): spisyk s dumi (78 238 dumi; `npm run build:wordlist`) i pravopisen rečnik za Hunspell `hunspell/bg_Latn.dic` + `.aff` (867 137 slovoformi; `npm run build:spell`). Vž. `data/bg_Latn/SOURCE.md` |
 | `research/` | Skriptove, dokladi i vizualni dokazatelstva v podkrepa na rešenijata |
@@ -143,6 +144,16 @@ MSI paketa na klaviaturnata podredba; v „Programi i komponenti“ se pojaväva
 ot SmartScreen); kontrolnata suma e v `release/SHA256SUMS.txt`. Sled instaliraneto izlezte ot profila si i vlezte otnovo.
 Hranilišteto e publikuvano na https://github.com/HarkTu/bulgar-latin; fajlyt i kontrolnata suma sa i v izdanieto `v0.3.4` tam (https://github.com/HarkTu/bulgar-latin/releases/tag/v0.3.4).
 
+## Paketi za Linux i macOS
+
+`release/bulgar-latin_0.3.4_all.deb` (Debian, Ubuntu) i `release/bulgar-latin-0.3.4-1.noarch.rpm` (Fedora, openSUSE) instalirat 12-te šrifta,
+podredbata XKB (`/usr/share/X11/xkb/symbols/bglatin`, opisanie za libxkbcommon v `/etc/xkb/rules/evdev.xml`) i rečnika za Hunspell
+(`/usr/share/hunspell/bg_Latn.*`). Paketyt ne promenä sistemnija registyr na XKB; za da se pojavi podredbata v nastrojkite na sredata,
+se puska vednyž `sudo sh /usr/share/bulgar-latin/register-xkb.sh`. Rykovodstvoto e v `/usr/share/doc/bulgar-latin/README.txt`.
+`release/BulgarLatin-0.3.4.dmg` sydyrža šriftovete, fajla `.keylayout`, rečnika i skripta `install.command`, kojto gi kopira v
+`~/Library` na tekuštija potrebitel; rykovodstvoto e v obraza (`README.txt`). Paketite se sglobävat s `python3 packaging/build_packages.py`
+na Linux (vž. `packaging/README.md`) i ne sa izprobvani na mašina s Linux ili Mac.
+
 ## Klaviaturna podredba za Windows
 
 Osnovnata podredba `keyboard/bulgar-latin-bgph.klc` sledva razpoloženieto na Windows **Bulgarian (Phonetic
@@ -217,16 +228,17 @@ pravena.
 | Šriftove | 12 stila, TTF i WOFF2; podmnožestvo, vgradeno v DOCX | proverka na imenata i glifovete, `compare.png`, mostrena stranica |
 | Klaviatura za Windows | izhoden fajl `.klc`, paket na MSKLC (`keyboard/dist/`) i edinen instalacionen fajl (`release/`) | kompilirana s MSKLC 1.4 (2026-10-11, sled D-048); edinnijat instalacionen fajl 0.3.4 e instaliran tiho na mašinata na razrabotčika na 2026-10-12 (provereni sa zapisyt v registyra i fajlovete); proba s klavišite sled D-048 ne e zapisana |
 | Klaviatura za Android | HeliBoard, FUTO, FlorisBoard (.flex), AnySoftKeyboard (XML na podredbata; APK ne e kompiliran) | formatite sa provereni po dokumentacijata na upstream; ne e izprobvano na ustrojstvo. Gboard, SwiftKey, Typewise ne priemat personalizirana podredba |
-| Klaviatura za Linux | XKB symbols (`keyboard/linux/xkb/bglatin`) | generirana; ne e izprobvana na mašina s Linux |
-| Klaviatura za macOS | `.keylayout` (format na Ukelele) | generirana; ne e izprobvana na Mac |
+| Klaviatura za Linux | XKB symbols (`keyboard/linux/xkb/bglatin`); v paketite deb i rpm | generirana; fajlyt ot paketa se kompilira s `xkbcomp` (proverka: `packaging/`); ne e izprobvana na mašina s Linux |
+| Klaviatura za macOS | `.keylayout` (format na Ukelele); v obraza dmg | generirana; ne e izprobvana na Mac |
 | Klaviatura za iOS | näma | sistemata ne priema personalizirana podredba; vyzmožno e samo s klaviaturno priloženie ot App Store |
-| Pravopisen rečnik | Hunspell: `data/bg_Latn/hunspell/` (867 137 slovoformi) | izpitan v Notepad++ (DSpellCheck), Floorp i Zen; vklüčen v instalacionnija paket za Windows |
+| Pravopisen rečnik | Hunspell: `data/bg_Latn/hunspell/` (867 137 slovoformi) | izpitan v Notepad++ (DSpellCheck), Floorp i Zen; vklüčen v paketite za Windows, Linux i macOS |
 | Podreždane (collation), prenasäne na srički | näma | — |
 
 ### Kakvo ne e provereno
 
 Tova izdanie ne e preminalo slednite proverki i te sa uslovie, a ne svyršena rabota: podredbite za macOS, Linux i Android
-ne sa izprobvani na ustrojstvo (za Linux e provereno samo kompiliraneto); näma proba na Windows na ARM64 i na nadgraždane
+ne sa izprobvani na ustrojstvo (za Linux e provereno samo kompiliraneto); paketite deb, rpm i dmg ne sa instalirani na mašina
+s Linux ili Mac (provereno e samo sydyržanieto im); näma proba na Windows na ARM64 i na nadgraždane
 vyrhu po-stara instalacija; näma proba s klavišite na Windows sled D-048; tekstyt na razrabotkata i na dokumentite ne e
 redaktiran ot nositel na bylgarski ezik; četimostta i priemlivostta na azbukata ne sa izsledvani s potrebiteli.
 

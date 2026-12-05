@@ -1178,3 +1178,8 @@ Dobavä se samo v kraja. Formatyt e opisan vyv fajla `PROTOCOL.md`.
 - Napraveno: po ukazanie na potrebitelä (prevod ot turski: „HarkTu/bulgar-latin, publično, push“, „napravi vsičko ti“) hranilišteto e syzdadeno v GitHub, `main` i etiketyt `v0.3.4` sa izprateni, izdanieto `v0.3.4` nosi instalacionnija fajl i kontrolnite sumi. Adresyt e vpisan v `README.md`, `release/README.md` i `package.json`.
 - Proverka: `git ls-remote origin` pokazva `main` i `v0.3.4`; svalen ot izdanieto fajl ima SHA-256 `3731a558…`, ravna na `release/SHA256SUMS.txt`.
 - Sledva: näma otvorena zadača.
+
+## 2026-12-05 20:05 · claude · T-061 paketi za Linux i macOS (D-068)
+- Napraveno: `packaging/build_packages.py` sglobäva `bulgar-latin_0.3.4_all.deb`, `bulgar-latin-0.3.4-1.noarch.rpm` i `BulgarLatin-0.3.4.dmg` v `release/` (šriftove, podredba, rečnik, rykovodstva na bylgarski); `register-xkb.sh` i `install.command`; test `test/packaging.test.js`; README, `release/README.md`, ARCHITECTURE, PROGRESS, `.gitattributes`. Paketite sa kačeni v izdanieto `v0.3.4`.
+- Proverka: spisyci na fajlovete (12 TTF vyv vseki paket); `xkbcomp` kompilira `bglatin` ot deb; `register-xkb.sh` vpisva/premahva bez dublirane; `install.command` kopira vsičko vyv vremenen `HOME`; `npm test`.
+- Sledva: näma otvorena zadača; instaliraneto na Linux/Mac ostava neprovereno.

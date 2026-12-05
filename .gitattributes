@@ -3,3 +3,7 @@
 data/** -text
 research/*.json -text
 research/*.csv -text
+# Скриптовете за Unix в пакетите се четат на Linux и macOS: винаги LF
+packaging/*.command eol=lf
+packaging/*.sh eol=lf
+packaging/*.py eol=lf

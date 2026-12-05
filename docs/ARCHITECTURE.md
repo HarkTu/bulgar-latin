@@ -9,6 +9,7 @@
 | документи | `docx`, `jszip` | `package.json` | генериране на DOCX без Word |
 | шрифтове | Python + `fonttools`, `pillow`, `brotli` | `requirements.txt` | производни от DejaVu 2.37, WOFF2 |
 | инсталатор | Inno Setup | `keyboard/installer/` | един файл за Windows |
+| пакети за Linux и macOS | Python 3 + `dpkg-deb`, `fakeroot`, `rpmbuild`, `genisoimage` (на Linux/WSL) | `packaging/` | deb, rpm, dmg от готовите файлове |
 
 ## Верига на генериране (изходен файл → генериран файл)
 ```

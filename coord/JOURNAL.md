@@ -1176,3 +1176,8 @@
 - Направено: по указание на потребителя (превод от турски: „HarkTu/bulgar-latin, публично, push“, „направи всичко ти“) хранилището е създадено в GitHub, `main` и етикетът `v0.3.4` са изпратени, изданието `v0.3.4` носи инсталационния файл и контролните суми. Адресът е вписан в `README.md`, `release/README.md` и `package.json`.
 - Проверка: `git ls-remote origin` показва `main` и `v0.3.4`; свален от изданието файл има SHA-256 `3731a558…`, равна на `release/SHA256SUMS.txt`.
 - Следва: няма отворена задача.
+
+## 2026-12-05 20:05 · claude · T-061 пакети за Linux и macOS (D-068)
+- Направено: `packaging/build_packages.py` сглобява `bulgar-latin_0.3.4_all.deb`, `bulgar-latin-0.3.4-1.noarch.rpm` и `BulgarLatin-0.3.4.dmg` в `release/` (шрифтове, подредба, речник, ръководства на български); `register-xkb.sh` и `install.command`; тест `test/packaging.test.js`; README, `release/README.md`, ARCHITECTURE, PROGRESS, `.gitattributes`. Пакетите са качени в изданието `v0.3.4`.
+- Проверка: списъци на файловете (12 TTF във всеки пакет); `xkbcomp` компилира `bglatin` от deb; `register-xkb.sh` вписва/премахва без дублиране; `install.command` копира всичко във временен `HOME`; `npm test`.
+- Следва: няма отворена задача; инсталирането на Linux/Mac остава непроверено.
