@@ -1186,3 +1186,8 @@
 - Направено: `packaging/build_apk.py` + `packaging/apk/` (манифест, описание на подредбите с GUID, низове, височини, приемник, икони) сглобяват `release/BulgarLatin-AnySoftKeyboard-0.3.4.apk` без Gradle; README, keyboard/README, release/README, packaging/README, ARCHITECTURE, PROGRESS; тестът за packaging/ обхваща и APK-то; контролни суми. Качено в изданието `v0.3.4`.
 - Проверка: `apksigner verify`; `aapt2 dump badging/xmltree/resources` (пакет, версия, приемник, ресурси); `npm test`.
 - Следва: няма отворена задача; APK-то остава непроверено на телефон.
+
+## 2026-12-06 00:30 · claude · пренаписване на историята: скрит адрес на електронната поща (D-070)
+- Направено: `git filter-repo --email-callback` замени личния адрес на потребителя със скрития адрес на GitHub във всички 293 commit-а и в етикета `v0.3.4`; `main` и етикетът са изпратени с `--force`; `git config user.email` е сменен локално; mirror копие на старата история в `../bulgar-latin-font.bak-20261206.git`. В `package.json` е добавено полето `license: MIT`.
+- Проверка: `git log --all --format=%ae%n%ce | sort -u` дава само скрития адрес; GitHub API: последният commit и tagger със скрития адрес, изданието v0.3.4 с 6 файла, не е чернова.
+- Следва: потребителят включва в GitHub „Keep my email addresses private“ и „Block command line pushes that expose my email“; старите SHA остават в кеша на GitHub.
